@@ -1,3 +1,4 @@
+import { DraftAlert } from '../ui/draft-alert';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -20,6 +21,7 @@ type DetailLoad = { post: CommunityPost; error: null } | { post: null; error: st
 
 @Component({
   imports: [
+    DraftAlert,
     CommunityPostCard,
     DatePipe,
     FormsModule,
@@ -51,6 +53,8 @@ export class CommunityDetailPage implements OnInit {
   protected readonly reportTarget = signal<{ kind: 'post' | 'comment'; id: string } | null>(null);
   protected readonly error = signal('');
   protected readonly interactionError = signal('');
+  protected readonly commentError = signal('');
+  protected readonly editError = signal('');
   protected readonly notice = signal('');
   protected commentBody = '';
   protected editBody = '';
@@ -137,7 +141,7 @@ export class CommunityDetailPage implements OnInit {
     const body = this.commentBody.trim();
     if (!post || !body || this.commentPending()) return;
     this.commentPending.set(true);
-    this.interactionError.set('');
+    this.commentError.set('');
     this.community
       .createComment(post.id, body, this.replyTo()?.id ?? null)
       .pipe(
@@ -153,11 +157,12 @@ export class CommunityDetailPage implements OnInit {
           this.commentBody = '';
           this.replyTo.set(null);
         },
-        error: (reason) => this.interactionError.set(this.community.errorMessage(reason)),
+        error: (reason) => this.commentError.set(this.community.errorMessage(reason)),
       });
   }
 
   protected startEdit(comment: CommunityComment): void {
+    this.editError.set('');
     this.editing.set(comment);
     this.editBody = comment.body ?? '';
   }
@@ -167,6 +172,7 @@ export class CommunityDetailPage implements OnInit {
     const body = this.editBody.trim();
     if (!comment || !body || this.commentPending()) return;
     this.commentPending.set(true);
+    this.editError.set('');
     this.community
       .updateComment(comment, body)
       .pipe(
@@ -180,7 +186,7 @@ export class CommunityDetailPage implements OnInit {
           );
           this.editing.set(null);
         },
-        error: (reason) => this.interactionError.set(this.community.errorMessage(reason)),
+        error: (reason) => this.editError.set(this.community.errorMessage(reason)),
       });
   }
 
@@ -301,6 +307,8 @@ export class CommunityDetailPage implements OnInit {
     this.error.set('');
     this.interactionError.set('');
     this.notice.set('');
+    this.commentError.set('');
+    this.editError.set('');
     this.loading.set(true);
   }
 

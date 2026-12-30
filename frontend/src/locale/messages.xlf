@@ -2,6 +2,21 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="dmWording" datatype="html">
+        <source>This could sound hurtful. Your message hasn’t been sent.</source>
+      </trans-unit>
+      <trans-unit id="dmWordingPrivacy" datatype="html">
+        <source>OMA checked the text automatically. Moderators only see a message if it’s reported.</source>
+      </trans-unit>
+      <trans-unit id="dmWordingEdit" datatype="html">
+        <source>Edit message</source>
+      </trans-unit>
+      <trans-unit id="dmWordingSend" datatype="html">
+        <source>Send anyway</source>
+      </trans-unit>
+      <trans-unit id="communityWordingRejected" datatype="html">
+        <source>This wording could be read as a threat or harassment. Please rephrase it before publishing.</source>
+      </trans-unit>
       <trans-unit id="adminEyebrow" datatype="html">
         <source>Closed Alpha operations</source>
         <context-group purpose="location">

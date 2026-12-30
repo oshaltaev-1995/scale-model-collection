@@ -342,6 +342,7 @@ export class CommunityService {
         : 'COMMUNITY_UNAVAILABLE';
     const messages: Record<string, string> = {
       PUBLIC_PROFILE_REQUIRED: $localize`:@@communityProfileRequired:Create and activate your public profile before sharing with the community.`,
+      COMMUNITY_WORDING_REJECTED: $localize`:@@communityWordingRejected:This wording could be read as a threat or harassment. Please rephrase it before publishing.`,
       COMMUNITY_POSTING_RESTRICTED: $localize`:@@communityPostPostingRestricted:Community posting is temporarily unavailable for this account.`,
       COMMUNITY_RATE_LIMITED: $localize`:@@communityPostRateLimited:You are sharing too quickly. Wait a moment and try again.`,
       COMMUNITY_LINK_UNAVAILABLE: $localize`:@@communityLinkUnavailable:The linked collectible is no longer available to publish.`,

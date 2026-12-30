@@ -17,6 +17,7 @@ from scale_model_collection.comments import (
     CommentTargetUnavailableError,
     CommentUnavailableError,
     CommentValidationError,
+    CommentWordingRejected,
     RootThreadEntry,
     create_comment,
     create_reply,
@@ -154,6 +155,10 @@ def _root_response(entry: RootThreadEntry) -> PublicItemRootResponse:
 def _raise_body_or_author(error: Exception) -> NoReturn:
     if isinstance(error, CommentAuthorUnavailableError):
         raise auth_error("COMMENT_PUBLIC_PROFILE_REQUIRED", status.HTTP_409_CONFLICT) from error
+    if isinstance(error, CommentWordingRejected):
+        raise auth_error(
+            "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
+        ) from error
     if isinstance(error, CommentValidationError):
         raise auth_error("COMMENT_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
     if isinstance(error, CommentMentionLimitError):

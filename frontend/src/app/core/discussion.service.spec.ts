@@ -26,6 +26,16 @@ describe('DiscussionService', () => {
     TestBed.resetTestingModule();
   });
 
+  it('asks the author to edit problematic wording without implying an account restriction', () => {
+    const error = new HttpErrorResponse({
+      status: 422,
+      error: { detail: { code: 'COMMUNITY_WORDING_REJECTED' } },
+    });
+    expect(service.errorMessage(error)).toBe(
+      'This wording could be read as a threat or harassment. Please rephrase it before publishing.',
+    );
+  });
+
   it('shows the restriction deadline and handles a missing or invalid date', () => {
     const message = (expires_at?: string) =>
       service.errorMessage(

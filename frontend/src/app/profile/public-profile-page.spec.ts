@@ -187,6 +187,8 @@ describe('PublicProfilePage', () => {
       'collector-43',
       'Hello collector',
       expect.any(String),
+      undefined,
+      false,
     );
   });
 

@@ -161,7 +161,7 @@
           </button>
         </div>
         @if (composeError()) {
-          <p class="workspace-message error" role="alert">{{ composeError() }}</p>
+          <p class="workspace-message error" role="alert" appDraftAlert>{{ composeError() }}</p>
         }
         @if (notice()) {
           <p class="workspace-message success" role="status">{{ notice() }}</p>

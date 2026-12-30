@@ -55,7 +55,9 @@
       <textarea
         id="exchange-message-body"
         name="exchangeMessageBody"
+        #messageField
         [(ngModel)]="draft"
+        (ngModelChange)="messageAttempt.dismissWarning()"
         maxlength="4000"
         rows="5"
         [disabled]="sending()"
@@ -70,7 +72,11 @@
         <button type="button" [disabled]="sending()" (click)="close()" i18n="@@cancelAction">
           Cancel
         </button>
-        <button class="primary" type="submit" [disabled]="!draft.trim() || sending()">
+        <button
+          class="primary"
+          type="submit"
+          [disabled]="!draft.trim() || sending() || messageAttempt.warning()"
+        >
           @if (sending()) {
             <span i18n="@@messagesSending">Sending…</span>
           } @else {
@@ -78,6 +84,12 @@
           }
         </button>
       </div>
+      @if (messageAttempt.warning()) {
+        <app-message-wording
+          (edit)="messageAttempt.dismissWarning(); messageField.focus()"
+          (proceed)="send(true)"
+        />
+      }
     </form>
   </section>
 </div>

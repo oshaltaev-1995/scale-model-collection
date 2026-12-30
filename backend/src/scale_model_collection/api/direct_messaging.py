@@ -49,6 +49,7 @@ from scale_model_collection.messaging import (
     MessagingParticipantsUnavailableError,
     MessagingSequenceError,
     MessagingValidationError,
+    MessagingWordingWarning,
     advance_read_marker,
     append_message,
     create_conversation_with_first_message,
@@ -79,6 +80,7 @@ from scale_model_collection.models import (
     UserBlock,
     UserStatus,
 )
+from scale_model_collection.moderation_email import enqueue_removal_warning
 from scale_model_collection.public_exchange import EligibleExchangeOffer
 from scale_model_collection.public_profile_consent import (
     current_public_profile_consent_predicate,
@@ -183,6 +185,7 @@ class MessageHistoryResponse(BaseModel):
 
 
 class StartConversationRequest(StrictRequest):
+    wording_confirmed: bool = Field(default=False, strict=True)
     target_handle: str
     body: str
     client_message_id: UUID
@@ -190,6 +193,7 @@ class StartConversationRequest(StrictRequest):
 
 
 class SendMessageRequest(StrictRequest):
+    wording_confirmed: bool = Field(default=False, strict=True)
     body: str
     client_message_id: UUID
     context: ExchangeOfferContextRequest | None = None
@@ -637,6 +641,8 @@ def _raise_send_error(error: Exception) -> None:
             status.HTTP_429_TOO_MANY_REQUESTS,
             retry_after_seconds=error.retry_after_seconds,
         ) from error
+    if isinstance(error, MessagingWordingWarning):
+        raise auth_error("MESSAGE_WORDING_WARNING", status.HTTP_409_CONFLICT) from error
     if isinstance(error, MessagingValidationError):
         raise auth_error("MESSAGE_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
     if isinstance(error, ExchangeMessageContextUnavailableError):
@@ -950,6 +956,7 @@ async def start_conversation(
                 recipient_user_id=target.owner_user_id,
                 client_message_id=payload.client_message_id,
                 body=payload.body,
+                wording_confirmed=payload.wording_confirmed,
             )
             await attach_exchange_context_to_new_message(
                 session,
@@ -1095,6 +1102,7 @@ async def post_message(
                 sender_user_id=auth.user.id,
                 client_message_id=payload.client_message_id,
                 body=payload.body,
+                wording_confirmed=payload.wording_confirmed,
             )
             await attach_exchange_context_to_new_message(
                 session,
@@ -1402,6 +1410,10 @@ async def post_moderator_report_resolution(
                 note=payload.note,
                 request_id=getattr(request.state, "request_id", None),
             )
+            if created and payload.outcome == DirectMessageReportResolutionOutcome.MESSAGE_REMOVED:
+                report = await session.get(DirectMessageReport, entry.report_id)
+                if report is not None:
+                    await enqueue_removal_warning(session, request.app.state.settings, report)
             if not created and entry.resolution is not None:
                 if entry.resolution.outcome != payload.outcome:
                     raise auth_error("MODERATION_CONFLICT", status.HTTP_409_CONFLICT)

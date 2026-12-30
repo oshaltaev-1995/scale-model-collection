@@ -28,6 +28,7 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.moderation_text import explicit_attack
 from scale_model_collection.notifications import (
     emit_comment_reply_created,
     emit_item_comment_created,
@@ -91,6 +92,10 @@ class CommentPage:
 class ReplyPage:
     entries: list[CommentEntry]
     total: int
+
+
+class CommentWordingRejected(CommentValidationError):
+    pass
 
 
 def clean_comment_body(value: str) -> str:
@@ -432,6 +437,8 @@ async def create_comment(
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
     _validate_mention_bound(cleaned)
+    if explicit_attack(cleaned):
+        raise CommentWordingRejected
     target_id = await _public_item(session, handle=handle, item_id=item_id)
     author = await _active_author(session, author_user_id)
     await enforce_discussion_mutation(
@@ -471,6 +478,8 @@ async def create_reply(
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
     _validate_mention_bound(cleaned)
+    if explicit_attack(cleaned):
+        raise CommentWordingRejected
     root = await session.scalar(
         select(PublicItemComment).where(PublicItemComment.id == root_id).with_for_update()
     )
@@ -539,6 +548,8 @@ async def edit_own_comment(
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
     _validate_mention_bound(cleaned)
+    if explicit_attack(cleaned):
+        raise CommentWordingRejected
     row = (
         await session.execute(
             select(PublicItemComment, PublicProfile)

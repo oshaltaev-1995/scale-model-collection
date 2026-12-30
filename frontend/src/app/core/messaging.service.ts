@@ -210,12 +210,14 @@ export class MessagingService {
     body: string,
     clientMessageId: string,
     context?: ExchangeOfferContextRequest,
+    wordingConfirmed = false,
   ): Observable<SendResponse> {
     return this.http.post<SendResponse>(`${this.apiBase}/direct-conversations`, {
       target_handle: targetHandle,
       body,
       client_message_id: clientMessageId,
       ...(context ? { context } : {}),
+      ...(wordingConfirmed ? { wording_confirmed: true } : {}),
     });
   }
 
@@ -224,10 +226,16 @@ export class MessagingService {
     body: string,
     clientMessageId: string,
     context?: ExchangeOfferContextRequest,
+    wordingConfirmed = false,
   ): Observable<DirectMessage> {
     return this.http.post<DirectMessage>(
       `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}/messages`,
-      { body, client_message_id: clientMessageId, ...(context ? { context } : {}) },
+      {
+        body,
+        client_message_id: clientMessageId,
+        ...(context ? { context } : {}),
+        ...(wordingConfirmed ? { wording_confirmed: true } : {}),
+      },
     );
   }
 

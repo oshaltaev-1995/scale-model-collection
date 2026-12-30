@@ -2,7 +2,7 @@
 
 from datetime import datetime
 from typing import Annotated, Literal, cast
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -13,6 +13,7 @@ from scale_model_collection.api.owner_admin_auth import SiteAdminAuth, SiteAdmin
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.closed_alpha import invitation_email_digest
 from scale_model_collection.config import Settings
+from scale_model_collection.email import ModerationNotice
 from scale_model_collection.models import (
     AccountDeletionRequest,
     AuditEvent,
@@ -21,6 +22,7 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.moderation_email import enqueue_moderation_email
 from scale_model_collection.security import normalize_email, utcnow
 
 router = APIRouter(prefix="/api/v1/admin", tags=["application-admin"])
@@ -326,6 +328,16 @@ async def update_user_status(
                 .values(revoked_at=utcnow())
             )
             revoked_sessions = int(getattr(result, "rowcount", 0) or 0)
+        if before != user.status and user.email_verified_at is not None and not user.deleted_at:
+            await enqueue_moderation_email(
+                session,
+                request.app.state.settings,
+                recipient_id=user.id,
+                notice=ModerationNotice.DISABLED
+                if payload.status == "disabled"
+                else ModerationNotice.RESTORED,
+                event_id=uuid4(),
+            )
         audit(
             session,
             action="owner_admin.user_status_updated",

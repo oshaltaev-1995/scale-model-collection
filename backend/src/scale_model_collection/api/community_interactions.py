@@ -49,6 +49,7 @@ from scale_model_collection.community_reports import (
     create_community_report,
 )
 from scale_model_collection.community_trust import (
+    PUBLIC_TEXT_REVIEWER,
     CommunityContentKind,
     CommunityModerationDecision,
     assess_community_submission,
@@ -59,6 +60,7 @@ from scale_model_collection.models import (
     Notification,
     NotificationType,
     Post,
+    PostAudience,
     PostComment,
     PostReaction,
     PostReactionKind,
@@ -441,9 +443,14 @@ async def create_comment(
                 session,
                 user_id=auth.user.id,
                 content_kind=CommunityContentKind.COMMENT,
+                provider=PUBLIC_TEXT_REVIEWER if post.audience == PostAudience.PUBLIC else None,
                 body=payload.body,
                 target_post_id=post.id,
             )
+            if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
+                raise auth_error(
+                    "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
+                )
             if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
                 raise _reject_unsafe_comment(
                     request,
@@ -590,7 +597,9 @@ async def update_comment(
             )
             if row is None:
                 raise _neutral_not_found()
-            await _readable_post(session, post_id=row.post_id, viewer_user_id=auth.user.id)
+            post, _, _ = await _readable_post(
+                session, post_id=row.post_id, viewer_user_id=auth.user.id
+            )
             if row.updated_at != payload.expected_updated_at:
                 raise auth_error("COMMUNITY_COMMENT_STALE", status.HTTP_409_CONFLICT)
             await enforce_community_interaction(
@@ -603,10 +612,15 @@ async def update_comment(
                 session,
                 user_id=auth.user.id,
                 content_kind=CommunityContentKind.COMMENT,
+                provider=PUBLIC_TEXT_REVIEWER if post.audience == PostAudience.PUBLIC else None,
                 body=payload.body,
                 target_post_id=row.post_id,
                 exclude_content_id=row.id,
             )
+            if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
+                raise auth_error(
+                    "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
+                )
             if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
                 raise _reject_unsafe_comment(
                     request,
@@ -617,30 +631,28 @@ async def update_comment(
             await session.flush()
             profile = await session.get(PublicProfile, row.author_public_profile_id)
             if assessment.decision == CommunityModerationDecision.REVIEW:
-                post = await session.get(Post, row.post_id)
-                if post is not None:
-                    automated = await create_automated_review(
+                automated = await create_automated_review(
+                    session,
+                    _settings(request),
+                    target_kind="comment",
+                    post=post,
+                    comment=row,
+                    rule=assessment.rule or "low_information",
+                )
+                if automated.created:
+                    audit(
                         session,
-                        _settings(request),
-                        target_kind="comment",
-                        post=post,
-                        comment=row,
-                        rule=assessment.rule or "low_information",
+                        action="community.automated_review_created",
+                        actor_user_id=None,
+                        target_user_id=auth.user.id,
+                        resource_type="community_content_report",
+                        resource_id=automated.report.id,
+                        request_id=getattr(request.state, "request_id", None),
+                        metadata={
+                            "rule": assessment.rule or "review",
+                            "target_kind": "comment",
+                        },
                     )
-                    if automated.created:
-                        audit(
-                            session,
-                            action="community.automated_review_created",
-                            actor_user_id=None,
-                            target_user_id=auth.user.id,
-                            resource_type="community_content_report",
-                            resource_id=automated.report.id,
-                            request_id=getattr(request.state, "request_id", None),
-                            metadata={
-                                "rule": assessment.rule or "review",
-                                "target_kind": "comment",
-                            },
-                        )
         return _comment_response(row, profile, viewer_user_id=auth.user.id)
     except (CommunityPostingRestrictedError, CommunityRateLimitedError) as exc:
         raise _interaction_error(exc) from exc

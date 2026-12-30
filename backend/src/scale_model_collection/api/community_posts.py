@@ -39,6 +39,7 @@ from scale_model_collection.community_links import (
 )
 from scale_model_collection.community_media import post_media_keys
 from scale_model_collection.community_trust import (
+    PUBLIC_TEXT_REVIEWER,
     CommunityContentKind,
     CommunityModerationDecision,
     assess_community_submission,
@@ -615,8 +616,13 @@ async def create_post(
                 user_id=auth.user.id,
                 content_kind=CommunityContentKind.POST,
                 body=payload.body,
+                provider=PUBLIC_TEXT_REVIEWER if payload.audience == "public" else None,
                 linked_object_count=len(payload.links),
             )
+            if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
+                raise auth_error(
+                    "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
+                )
             if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
                 raise _reject_unsafe_submission(
                     request,
@@ -729,7 +735,13 @@ async def update_post(
                 event_type=CommunityAbuseEventType.COMMUNITY_POST_EDITED,
             )
             assessment = None
-            if "body" in payload.model_fields_set and payload.body is not None:
+            # Changing from followers-only to public must also review the existing text.
+            next_audience = payload.audience or row.audience
+            publishing = (
+                row.audience != PostAudience.PUBLIC and next_audience == PostAudience.PUBLIC
+            )
+            candidate = payload.body if payload.body is not None else row.body
+            if candidate is not None and ("body" in payload.model_fields_set or publishing):
                 linked_object_count = (
                     len(payload.links or [])
                     if "links" in payload.model_fields_set
@@ -748,10 +760,15 @@ async def update_post(
                     session,
                     user_id=auth.user.id,
                     content_kind=CommunityContentKind.POST,
-                    body=payload.body,
+                    body=candidate,
+                    provider=PUBLIC_TEXT_REVIEWER if next_audience == PostAudience.PUBLIC else None,
                     linked_object_count=linked_object_count,
                     exclude_content_id=row.id,
                 )
+                if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
+                    raise auth_error(
+                        "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
+                    )
                 if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
                     raise _reject_unsafe_submission(
                         request,

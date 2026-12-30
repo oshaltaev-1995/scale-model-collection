@@ -30,6 +30,7 @@ from scale_model_collection.models import (
     PostComment,
     PublicProfile,
 )
+from scale_model_collection.moderation_email import enqueue_removal_warning
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import ObjectStorage
 
@@ -391,6 +392,7 @@ async def resolve_community_report(
                 note=payload.note,
                 settings=_settings(request),
             )
+            await enqueue_removal_warning(session, _settings(request), report)
         else:
             report.outcome = CommunityReportOutcome.NO_ACTION.value
             report.moderator_user_id = auth.user.id

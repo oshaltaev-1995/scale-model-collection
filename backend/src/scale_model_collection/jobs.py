@@ -80,6 +80,10 @@ from scale_model_collection.models import (
     WorkerInstance,
     WorkerState,
 )
+from scale_model_collection.moderation_email import (
+    MODERATION_EMAIL_JOB_KIND,
+    process_moderation_email,
+)
 from scale_model_collection.notification_email import (
     NOTIFICATION_EMAIL_JOB_KIND,
     process_notification_email,
@@ -759,6 +763,14 @@ class Worker:
                     restore_id=restore_id,
                     owner_user_id=owner_user_id,
                     expected_expiry=source_expires_at,
+                )
+            elif job.kind == MODERATION_EMAIL_JOB_KIND:
+                provider_id = await process_moderation_email(
+                    self.sessions,
+                    job_id=job.id,
+                    payload=payload,
+                    email_service=self.email_service,
+                    settings=self.settings,
                 )
             elif job.kind == NOTIFICATION_EMAIL_JOB_KIND:
                 try:

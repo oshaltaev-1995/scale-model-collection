@@ -26,6 +26,28 @@ describe('MessagingService', () => {
     TestBed.resetTestingModule();
   });
 
+  it('sends explicit wording confirmation on new conversations and replies', () => {
+    const context = { kind: 'exchange_offer' as const, offer_id: 'offer-1' };
+    service.startConversation('collector-43', 'Hello', 'client-1', context, true).subscribe();
+    const start = http.expectOne('/api/v1/direct-conversations');
+    expect(start.request.body).toEqual({
+      target_handle: 'collector-43',
+      body: 'Hello',
+      client_message_id: 'client-1',
+      context,
+      wording_confirmed: true,
+    });
+    start.flush({});
+    service.sendMessage('c', 'Again', 'client-2', undefined, true).subscribe();
+    const reply = http.expectOne('/api/v1/direct-conversations/c/messages');
+    expect(reply.request.body).toEqual({
+      body: 'Again',
+      client_message_id: 'client-2',
+      wording_confirmed: true,
+    });
+    reply.flush({});
+  });
+
   it('uses the bounded inbox, history, unread and explicit read contracts', () => {
     service.listInbox('next/cursor').subscribe();
     const inbox = http.expectOne((request) => request.url === '/api/v1/direct-conversations');

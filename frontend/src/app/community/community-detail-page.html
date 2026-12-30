@@ -49,6 +49,8 @@
           <span class="sr-only" i18n="@@communityCommentLabel">Comment</span>
           <textarea
             [(ngModel)]="commentBody"
+            (ngModelChange)="commentError.set('')"
+            [disabled]="commentPending()"
             name="commentBody"
             rows="3"
             maxlength="2000"
@@ -56,6 +58,9 @@
             i18n-placeholder="@@communityCommentPlaceholder"
           ></textarea>
         </label>
+        @if (commentError()) {
+          <p role="alert" class="workspace-message error" appDraftAlert>{{ commentError() }}</p>
+        }
         <button
           type="submit"
           class="primary-action"
@@ -88,7 +93,18 @@
                 </header>
                 @if (comment.state === 'available') {
                   @if (editing()?.id === comment.id) {
-                    <textarea [(ngModel)]="editBody" maxlength="2000" rows="3"></textarea>
+                    <textarea
+                      [(ngModel)]="editBody"
+                      (ngModelChange)="editError.set('')"
+                      [disabled]="commentPending()"
+                      maxlength="2000"
+                      rows="3"
+                    ></textarea>
+                    @if (editError()) {
+                      <p role="alert" class="workspace-message error" appDraftAlert>
+                        {{ editError() }}
+                      </p>
+                    }
                     <div class="comment-actions">
                       <button type="button" (click)="submitEdit()" i18n="@@saveAction">Save</button>
                       <button type="button" (click)="editing.set(null)" i18n="@@cancelAction">
@@ -139,7 +155,18 @@
                         </header>
                         @if (reply.state === 'available') {
                           @if (editing()?.id === reply.id) {
-                            <textarea [(ngModel)]="editBody" maxlength="2000" rows="3"></textarea>
+                            <textarea
+                              [(ngModel)]="editBody"
+                              (ngModelChange)="editError.set('')"
+                              [disabled]="commentPending()"
+                              maxlength="2000"
+                              rows="3"
+                            ></textarea>
+                            @if (editError()) {
+                              <p role="alert" class="workspace-message error" appDraftAlert>
+                                {{ editError() }}
+                              </p>
+                            }
                             <div class="comment-actions">
                               <button type="button" (click)="submitEdit()" i18n="@@saveAction">
                                 Save

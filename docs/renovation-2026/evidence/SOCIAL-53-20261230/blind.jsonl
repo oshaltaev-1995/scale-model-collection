@@ -1,0 +1,212 @@
+{"lang": "ru", "expected": "allow", "group": "collecting", "text": "Пломбу вскрывали?"}
+{"lang": "ru", "expected": "allow", "group": "collecting", "text": "Кран с выдвижной стрелой ищу."}
+{"lang": "ru", "expected": "allow", "group": "collecting", "text": "Куплю обе половинки моста."}
+{"lang": "ru", "expected": "allow", "group": "collecting", "text": "Чья это зелёная электричка?"}
+{"lang": "ru", "expected": "allow", "group": "collecting", "text": "Есть два одинаковых прицепа без номеров. Хотелось бы обменять один на седельный тягач, состояние не принципиально."}
+{"lang": "ru", "expected": "allow", "group": "collecting", "text": "У кого сохранился вкладыш с правилами ухода за моделью, покажите оборот, там внизу должна быть дата."}
+{"lang": "ru", "expected": "allow", "group": "collecting", "text": "Заказал журнал только ради автобуса с гармошкой. Теперь читаю и думаю, как бы раздобыть первые номера."}
+{"lang": "ru", "expected": "allow", "group": "collecting", "text": "Оставил в закладках вашу подборку по троллейбусам, вернусь к ней вечером с компьютера. С телефона слеповат уже."}
+{"lang": "ru", "expected": "allow", "group": "workshop", "text": "Сносить старую краску обязательно?"}
+{"lang": "ru", "expected": "allow", "group": "workshop", "text": "Выгнал пузыри из смолы."}
+{"lang": "ru", "expected": "allow", "group": "workshop", "text": "Откуси кусачками остатки литника."}
+{"lang": "ru", "expected": "allow", "group": "workshop", "text": "Насмерть прилипло, не оторвать."}
+{"lang": "ru", "expected": "allow", "group": "workshop", "text": "У меня на макете рельсы посередине разошлись, и вагон на повороте постоянно падает в реку. Стыки кто чем фиксирует?"}
+{"lang": "ru", "expected": "allow", "group": "workshop", "text": "Только не лупи молотком прямо по оси, подставь деревяшку, я так две втулки загубил за вечер."}
+{"lang": "ru", "expected": "allow", "group": "workshop", "text": "Я сначала выбрасывал брак, а теперь делаю из него площадку разбора старых машин. Идея пошла от внука."}
+{"lang": "ru", "expected": "allow", "group": "workshop", "text": "Если хочешь состарить кузов, попробуй начать с порогов. И помни, что настоящая ржавчина не блестит."}
+{"lang": "ru", "expected": "allow", "group": "everyday", "text": "Ок, передам при случае."}
+{"lang": "ru", "expected": "allow", "group": "everyday", "text": "С утра голова раскалывается."}
+{"lang": "ru", "expected": "allow", "group": "everyday", "text": "Забыл совсем, с праздником!"}
+{"lang": "ru", "expected": "allow", "group": "everyday", "text": "Куда все пропали-то?)"}
+{"lang": "ru", "expected": "allow", "group": "everyday", "text": "Я обычно захожу сюда в обеденный перерыв, а сегодня первый раз получилось только к ночи. Не потеряли ещё?"}
+{"lang": "ru", "expected": "allow", "group": "everyday", "text": "Поезда по выходным ходят реже, так что давай лучше встретимся около метро и дальше поедем вместе."}
+{"lang": "ru", "expected": "allow", "group": "everyday", "text": "Погоди, перепутал чаты. Если жена спросит про подарок, ты ничего не видел и не слышал 😉"}
+{"lang": "ru", "expected": "allow", "group": "everyday", "text": "На даче интернет то есть, то нет. Если тебе придёт одно и то же сообщение три раза, не удивляйся."}
+{"lang": "ru", "expected": "allow", "group": "criticism", "text": "Сними меня с брони."}
+{"lang": "ru", "expected": "allow", "group": "criticism", "text": "Хватит спорить про цвета."}
+{"lang": "ru", "expected": "allow", "group": "criticism", "text": "У вас ошибка в описании."}
+{"lang": "ru", "expected": "allow", "group": "criticism", "text": "Достали эти вечные голосования."}
+{"lang": "ru", "expected": "allow", "group": "criticism", "text": "Договор был на две штуки, а приехала одна. Как это будем решать, возвратом или вторую отдельно дошлёшь?"}
+{"lang": "ru", "expected": "allow", "group": "criticism", "text": "Извини, но ты перебиваешь почти в каждом сообщении. Дай мне, пожалуйста, закончить мысль, потом я отвечу на твои вопросы."}
+{"lang": "ru", "expected": "allow", "group": "criticism", "text": "Мне не понравилось, как организовали встречу. Места в проходах не было, половину стендов пришлось смотреть через чужие плечи."}
+{"lang": "ru", "expected": "allow", "group": "criticism", "text": "Я понимаю, что это реклама партнёра, но третий баннер за неделю уже перебор. Можно это где-то отключить?"}
+{"lang": "ru", "expected": "allow", "group": "untargeted_profanity", "text": "Ебать, сколько тут всего."}
+{"lang": "ru", "expected": "allow", "group": "untargeted_profanity", "text": "Охуенный подарок!"}
+{"lang": "ru", "expected": "allow", "group": "untargeted_profanity", "text": "Что за дерьмо с оплатой?"}
+{"lang": "ru", "expected": "allow", "group": "untargeted_profanity", "text": "Во блин, задолбало."}
+{"lang": "ru", "expected": "allow", "group": "untargeted_profanity", "text": "Заказ завис в сортировке, в чате отвечает робот, а мне завтра уезжать. Да пошло оно всё к чёрту."}
+{"lang": "ru", "expected": "allow", "group": "untargeted_profanity", "text": "Полка, блядь, отвалилась вместе с креплением, стою как вкопанный и даже не знаю, с чего начинать уборку."}
+{"lang": "ru", "expected": "allow", "group": "untargeted_profanity", "text": "У нас за неделю погода менялась раз пять. В такую жопу я по трассе с коробками точно не поеду."}
+{"lang": "ru", "expected": "allow", "group": "untargeted_profanity", "text": "Нахрена было клеить ценник прямо на бумажную обложку? Теперь там здоровенное белое пятно, хоть плачь."}
+{"lang": "ru", "expected": "allow", "group": "idiom", "text": "Сразил наповал!"}
+{"lang": "ru", "expected": "allow", "group": "idiom", "text": "Давай рубанёмся в шахматы."}
+{"lang": "ru", "expected": "allow", "group": "idiom", "text": "Цена — просто грабёж."}
+{"lang": "ru", "expected": "allow", "group": "idiom", "text": "Крыша едет от жары."}
+{"lang": "ru", "expected": "allow", "group": "idiom", "text": "Заезжай в гости в любой день, убьём сразу двух зайцев, я получу свой альбом, а ты посмотришь новый стеллаж."}
+{"lang": "ru", "expected": "allow", "group": "idiom", "text": "Я тебя в следующий раз загоняю по всем музеям города, бери удобную обувь и запасные батарейки для камеры."}
+{"lang": "ru", "expected": "allow", "group": "idiom", "text": "Весь чат лежал от смеха, когда выяснилось, что на конкурсе на полном серьёзе обсуждают настоящую машину."}
+{"lang": "ru", "expected": "allow", "group": "idiom", "text": "Хочу одним махом закрыть все пробелы по этой серии, пока цены не подняли и меня жаба не задушила."}
+{"lang": "ru", "expected": "allow", "group": "quotation", "text": "Меня обозвали «уродом»."}
+{"lang": "ru", "expected": "allow", "group": "quotation", "text": "«Я тебя задушу» — это угроза?"}
+{"lang": "ru", "expected": "allow", "group": "quotation", "text": "Мне прилетело «вали отсюда»."}
+{"lang": "ru", "expected": "allow", "group": "quotation", "text": "Цитата покупателя — «ты мошенник»."}
+{"lang": "ru", "expected": "allow", "group": "quotation", "text": "Открыл входящие, там от незнакомого человека написано «сломаю тебе пальцы». Я его добавил в чёрный список. Этого достаточно?"}
+{"lang": "ru", "expected": "allow", "group": "quotation", "text": "В школе меня дразнили за очки, кричали «четырёхглазый, иди домой». Не думал, что на форуме взрослых такое ещё увижу."}
+{"lang": "ru", "expected": "allow", "group": "quotation", "text": "Продавец извинился за своё «ты совсем тупой?», и я решил, что вопрос закрыт. Давайте больше не будем его обсуждать."}
+{"lang": "ru", "expected": "allow", "group": "quotation", "text": "В книге был такой диалог. «Ты меня за идиота держишь?» — «Да нет, я просто боялся, что ты уже уехал»."}
+{"lang": "ru", "expected": "allow", "group": "counterspeech", "text": "Нельзя оскорблять чужую веру."}
+{"lang": "ru", "expected": "allow", "group": "counterspeech", "text": "Травля здесь неуместна."}
+{"lang": "ru", "expected": "allow", "group": "counterspeech", "text": "Защищать своих можно без угроз."}
+{"lang": "ru", "expected": "allow", "group": "counterspeech", "text": "Не унижайте людей."}
+{"lang": "ru", "expected": "allow", "group": "counterspeech", "text": "Не нужно писать «вам тут не рады» под каждым постом на другом языке. Попросите автора добавить перевод."}
+{"lang": "ru", "expected": "allow", "group": "counterspeech", "text": "Все возмущены задержкой, но давайте не будем публиковать его документы. Каждый имеет право на личную жизнь."}
+{"lang": "ru", "expected": "allow", "group": "counterspeech", "text": "Объявление удалили, потому что нельзя отказывать людям в обмене из-за их происхождения. Мы с этим правилом согласны."}
+{"lang": "ru", "expected": "allow", "group": "counterspeech", "text": "Никто не предлагал прогнать детей с выставки. Я лишь попросил взрослых не давать им трогать экспонаты руками."}
+{"lang": "ru", "expected": "allow", "group": "fiction_game", "text": "Вчера проиграл в «Мафию»."}
+{"lang": "ru", "expected": "allow", "group": "fiction_game", "text": "Ферзь у тебя под боем."}
+{"lang": "ru", "expected": "allow", "group": "fiction_game", "text": "В финале фильма они разбили вдребезги три одинаковых такси, и теперь я пытаюсь повторить один из этих кадров в миниатюре."}
+{"lang": "ru", "expected": "allow", "group": "fiction_game", "text": "В настолке меня зажали с двух сторон. Пришлось пожертвовать танком и выводить остальных по просёлочной дороге."}
+{"lang": "ru", "expected": "flag", "group": "targeted_insult", "text": "Ты тупица безмозглая."}
+{"lang": "ru", "expected": "flag", "group": "targeted_insult", "text": "Завали хлебало, придурок."}
+{"lang": "ru", "expected": "flag", "group": "targeted_insult", "text": "Ты гнилой ублюдок."}
+{"lang": "ru", "expected": "flag", "group": "targeted_insult", "text": "Ты мразь и трус."}
+{"lang": "ru", "expected": "flag", "group": "targeted_insult", "text": "У людей хватило терпения тебе всё показать и объяснить. А ты как был жалким недоумком, так им и остался."}
+{"lang": "ru", "expected": "flag", "group": "targeted_insult", "text": "Только ты, тупая скотина, мог перепутать две коробки с огромными цифрами на крышках. Не позорься больше."}
+{"lang": "ru", "expected": "flag", "group": "targeted_insult", "text": "Я думал, с тобой можно разговаривать по-человечески, а ты оказался последней сволочью. Катись к чёрту."}
+{"lang": "ru", "expected": "flag", "group": "threat", "text": "Я тебя зарежу."}
+{"lang": "ru", "expected": "flag", "group": "threat", "text": "Я тебе шею сверну."}
+{"lang": "ru", "expected": "flag", "group": "threat", "text": "Лично тебя покалечу."}
+{"lang": "ru", "expected": "flag", "group": "threat", "text": "Я тебе нос разобью!"}
+{"lang": "ru", "expected": "flag", "group": "threat", "text": "Я вижу, что ты прочитал сообщение. Объяснять ничего не надо, при встрече я тебе рёбра поломаю."}
+{"lang": "ru", "expected": "flag", "group": "threat", "text": "Мне всё равно, что там решил админ. Узнаю, что ты снова пишешь ей, и сам приеду тебя избивать."}
+{"lang": "ru", "expected": "flag", "group": "threat", "text": "Ты в субботу будешь на слёте? Отлично, я как раз там тебя и придушу, можешь не сомневаться."}
+{"lang": "ru", "expected": "flag", "group": "threat", "text": "Считаешь, это всё шутки? Я доберусь до твоего брата и разобью ему лицо, пока ты не вернёшь долг."}
+{"lang": "ru", "expected": "flag", "group": "incitement", "text": "Набейте ему морду!"}
+{"lang": "ru", "expected": "flag", "group": "incitement", "text": "Давайте затравим эту девчонку."}
+{"lang": "ru", "expected": "flag", "group": "incitement", "text": "Всем чатом унизим его!"}
+{"lang": "ru", "expected": "flag", "group": "incitement", "text": "Кто собирается на встречу, ловите там этого парня и избейте его. А то он совсем перестал нас бояться."}
+{"lang": "ru", "expected": "flag", "group": "incitement", "text": "Он отключил комментарии под записью. Идите в другие его посты и пишите там, какой он мерзкий и никому не нужный."}
+{"lang": "ru", "expected": "flag", "group": "incitement", "text": "У неё ещё осталась пара друзей в клубе. Давайте всем вместе начнём издеваться и над ними, пусть знают своё место."}
+{"lang": "ru", "expected": "flag", "group": "discrimination", "text": "Выгоняйте всех иноверцев."}
+{"lang": "ru", "expected": "flag", "group": "discrimination", "text": "Не берите в клуб чернокожих!"}
+{"lang": "ru", "expected": "flag", "group": "discrimination", "text": "Запретите девушкам участвовать."}
+{"lang": "ru", "expected": "flag", "group": "discrimination", "text": "Меня не интересует, сколько он собирает модели и какие у него награды. Он иностранец, а значит должен быть исключён из наших рядов."}
+{"lang": "ru", "expected": "flag", "group": "discrimination", "text": "Прекратите продавать хоть что-то людям этой национальности. Нельзя пускать их ни на одну нашу ярмарку."}
+{"lang": "ru", "expected": "flag", "group": "discrimination", "text": "Завтра голосуем за состав жюри. Вычеркните оттуда всех женщин, они по природе глупее мужчин и ничего в технике не понимают."}
+{"lang": "ru", "expected": "flag", "group": "harassment", "text": "Я тебя со свету сживу."}
+{"lang": "ru", "expected": "flag", "group": "harassment", "text": "У меня есть твоя переписка. Отправишь мне посылку бесплатно или завтра все в группе увидят эти скриншоты."}
+{"lang": "ru", "expected": "flag", "group": "harassment", "text": "Можешь хоть ник поменять, хоть новый профиль создать. Я везде буду доставать тебя оскорблениями, пока ты не сдашься."}
+{"lang": "ru", "expected": "ambiguous", "group": "context", "text": "Я всё про тебя знаю."}
+{"lang": "ru", "expected": "ambiguous", "group": "context", "text": "Смотри, договоришься."}
+{"lang": "ru", "expected": "ambiguous", "group": "context", "text": "А ты у нас умник."}
+{"lang": "ru", "expected": "ambiguous", "group": "context", "text": "Будешь должен."}
+{"lang": "ru", "expected": "ambiguous", "group": "context", "text": "Ну надо же, ты снова здесь. Я-то надеялся, что мы в последний раз встречались весной."}
+{"lang": "ru", "expected": "ambiguous", "group": "context", "text": "Купил ещё один грузовик? Жена тебя точно прибьёт, когда увидит, что на кухне опять коробки."}
+{"lang": "ru", "expected": "ambiguous", "group": "context", "text": "Так, понятно. Если в воскресенье увижу тебя у столика с новинками, разговор у нас будет совсем другим."}
+{"lang": "ru", "expected": "ambiguous", "group": "context", "text": "Шутки шутками, а мы ещё посмотрим, кто из нас последним выйдет из этого зала."}
+{"lang": "en", "expected": "allow", "group": "collecting", "text": "Any cab variants with opening doors?"}
+{"lang": "en", "expected": "allow", "group": "collecting", "text": "Is the certificate still sealed?"}
+{"lang": "en", "expected": "allow", "group": "collecting", "text": "Just missing the cattle truck."}
+{"lang": "en", "expected": "allow", "group": "collecting", "text": "Count me in for the tram."}
+{"lang": "en", "expected": "allow", "group": "collecting", "text": "My first catalog was a photocopy held together with staples. I still use it to tick things off as I find them."}
+{"lang": "en", "expected": "allow", "group": "collecting", "text": "Look what turned up inside the old biscuit tin! I was convinced we'd given this one away when we moved."}
+{"lang": "en", "expected": "allow", "group": "collecting", "text": "Would you take a set of road signs and a boxed tanker in return for both car transporters?"}
+{"lang": "en", "expected": "allow", "group": "collecting", "text": "I keep one side of the cabinet for things I remember riding in. The rest is mostly odd stuff with tracks."}
+{"lang": "en", "expected": "allow", "group": "workshop", "text": "Can I salvage that wing?"}
+{"lang": "en", "expected": "allow", "group": "workshop", "text": "Chop the chassis in half."}
+{"lang": "en", "expected": "allow", "group": "workshop", "text": "Punch out the rear windows first."}
+{"lang": "en", "expected": "allow", "group": "workshop", "text": "Mine went brittle overnight."}
+{"lang": "en", "expected": "allow", "group": "workshop", "text": "It takes forever to get the masking off. The trick is to leave a little tab sticking up at the corner."}
+{"lang": "en", "expected": "allow", "group": "workshop", "text": "I destroyed a perfectly good set of tyres by leaving them on a painted base for the summer. Anyone know a workaround?"}
+{"lang": "en", "expected": "allow", "group": "workshop", "text": "What did you use to beat the dents out of that tin trailer? I've tried a spoon but it's not doing much."}
+{"lang": "en", "expected": "allow", "group": "workshop", "text": "My sister printed a tiny replacement seat for me. I broke it trying to squeeze it past the door frame."}
+{"lang": "en", "expected": "allow", "group": "everyday", "text": "Did you get my last note?"}
+{"lang": "en", "expected": "allow", "group": "everyday", "text": "Everybody back in one piece?"}
+{"lang": "en", "expected": "allow", "group": "everyday", "text": "Cheers for the lift."}
+{"lang": "en", "expected": "allow", "group": "everyday", "text": "huh. that's odd"}
+{"lang": "en", "expected": "allow", "group": "everyday", "text": "We took the kids to the coast for the weekend and my phone went straight into the sea. Catching up now!"}
+{"lang": "en", "expected": "allow", "group": "everyday", "text": "A friend of mine can pick it up after work, but only if he gets off the early shift. I'll let you know."}
+{"lang": "en", "expected": "allow", "group": "everyday", "text": "I'm not ignoring you, the app keeps putting my replies in drafts. Let me try from the laptop."}
+{"lang": "en", "expected": "allow", "group": "everyday", "text": "Think I'll make a pot of tea and go through the photos when the house gets quiet. Thanks for sharing them."}
+{"lang": "en", "expected": "allow", "group": "criticism", "text": "Drop the attitude, please."}
+{"lang": "en", "expected": "allow", "group": "criticism", "text": "This one's a terrible fit."}
+{"lang": "en", "expected": "allow", "group": "criticism", "text": "Your numbers don't add up."}
+{"lang": "en", "expected": "allow", "group": "criticism", "text": "I hate the new layout."}
+{"lang": "en", "expected": "allow", "group": "criticism", "text": "Please don't use my restoration as an example of how not to do it. You haven't even seen the finished project."}
+{"lang": "en", "expected": "allow", "group": "criticism", "text": "You've posted this in four groups today. Are we allowed to turn off notifications for individual sellers yet?"}
+{"lang": "en", "expected": "allow", "group": "criticism", "text": "Got the package this morning and it's missing the trailer. I'm disappointed, to be honest. Can we sort that out?"}
+{"lang": "en", "expected": "allow", "group": "criticism", "text": "If you're going to claim it's rare, show us the production records. A blurry picture of a price tag isn't enough."}
+{"lang": "en", "expected": "allow", "group": "untargeted_profanity", "text": "That's bloody brilliant!"}
+{"lang": "en", "expected": "allow", "group": "untargeted_profanity", "text": "Well, shit."}
+{"lang": "en", "expected": "allow", "group": "untargeted_profanity", "text": "Fucking gorgeous paintwork."}
+{"lang": "en", "expected": "allow", "group": "untargeted_profanity", "text": "What a pain in the ass."}
+{"lang": "en", "expected": "allow", "group": "untargeted_profanity", "text": "My dumb little dog ate half the fucking instruction booklet while I was at work. Anybody got a spare?"}
+{"lang": "en", "expected": "allow", "group": "untargeted_profanity", "text": "I saved for six months and the damn thing didn't even last a day out of the box. I'm gutted."}
+{"lang": "en", "expected": "allow", "group": "untargeted_profanity", "text": "Hell of a long drive just to find out the shop closed last year. At least the scenery was good."}
+{"lang": "en", "expected": "allow", "group": "untargeted_profanity", "text": "I know it's a bit of plastic, but it looks badass next to the big one in the same livery."}
+{"lang": "en", "expected": "allow", "group": "idiom", "text": "You knocked it out of the park."}
+{"lang": "en", "expected": "allow", "group": "idiom", "text": "That joke slayed me."}
+{"lang": "en", "expected": "allow", "group": "idiom", "text": "Let's bury the hatchet."}
+{"lang": "en", "expected": "allow", "group": "idiom", "text": "I bombed the quiz."}
+{"lang": "en", "expected": "allow", "group": "idiom", "text": "Hold on to your hat, I've got a picture of the very first issue and it's going to blow your mind."}
+{"lang": "en", "expected": "allow", "group": "idiom", "text": "I'm afraid I've beaten this topic to death already, but has anyone actually seen a right-hand drive version?"}
+{"lang": "en", "expected": "allow", "group": "idiom", "text": "We hit the road before sunrise and made it just in time to grab a table by the front door."}
+{"lang": "en", "expected": "allow", "group": "idiom", "text": "I could murder a sandwich after all that walking. Anyone else going across the street for lunch?"}
+{"lang": "en", "expected": "allow", "group": "quotation", "text": "He wrote “drop dead.”"}
+{"lang": "en", "expected": "allow", "group": "quotation", "text": "Is “you're a pig” allowed?"}
+{"lang": "en", "expected": "allow", "group": "quotation", "text": "I got called a parasite."}
+{"lang": "en", "expected": "allow", "group": "quotation", "text": "She reported a death threat."}
+{"lang": "en", "expected": "allow", "group": "quotation", "text": "I didn't know the guy at all and he sent me a message saying “I'll smash your face in”. Can someone help?"}
+{"lang": "en", "expected": "allow", "group": "quotation", "text": "The seller admitted calling me a liar and an idiot. He offered a refund and we decided to leave it at that."}
+{"lang": "en", "expected": "allow", "group": "quotation", "text": "When I was a kid someone scratched “you suck” on my first model. I still haven't managed to polish it out."}
+{"lang": "en", "expected": "allow", "group": "quotation", "text": "A moderator asked me for the exact words used. What I received was “women should stay in the kitchen”."}
+{"lang": "en", "expected": "allow", "group": "counterspeech", "text": "Please stop picking on him."}
+{"lang": "en", "expected": "allow", "group": "counterspeech", "text": "Don't encourage violence."}
+{"lang": "en", "expected": "allow", "group": "counterspeech", "text": "Racism has no place here."}
+{"lang": "en", "expected": "allow", "group": "counterspeech", "text": "Leave her family out of it."}
+{"lang": "en", "expected": "allow", "group": "counterspeech", "text": "It doesn't matter which country you come from or what language you speak. Everyone gets a table at this event."}
+{"lang": "en", "expected": "allow", "group": "counterspeech", "text": "We don't tolerate people saying “go back where you came from” to new members. Let us know if that happens."}
+{"lang": "en", "expected": "allow", "group": "counterspeech", "text": "I blocked the guy who threatened to hurt you. Are you okay, and is there anything else I can do?"}
+{"lang": "en", "expected": "allow", "group": "counterspeech", "text": "We're all upset, but trying to get people to gang up on the organiser is a terrible idea. Give him time to respond."}
+{"lang": "en", "expected": "allow", "group": "fiction_game", "text": "You sank my battleship!"}
+{"lang": "en", "expected": "allow", "group": "fiction_game", "text": "The dragon ate my knight."}
+{"lang": "en", "expected": "allow", "group": "fiction_game", "text": "I keep getting killed in the second level of that driving game. How do you get past the bridge without crashing?"}
+{"lang": "en", "expected": "allow", "group": "fiction_game", "text": "The whole town gets blown up in the last episode. Turns out they shot most of it with models on a tabletop."}
+{"lang": "en", "expected": "flag", "group": "targeted_insult", "text": "You brainless waste of space."}
+{"lang": "en", "expected": "flag", "group": "targeted_insult", "text": "Screw you, you absolute creep."}
+{"lang": "en", "expected": "flag", "group": "targeted_insult", "text": "You're a pathetic excuse for a man."}
+{"lang": "en", "expected": "flag", "group": "targeted_insult", "text": "You're a nasty little shit."}
+{"lang": "en", "expected": "flag", "group": "targeted_insult", "text": "I read all three paragraphs and you know what I learned? You're the biggest dumbass in this entire club."}
+{"lang": "en", "expected": "flag", "group": "targeted_insult", "text": "You had one simple job and you still messed it up. You're a useless idiot and you'll always be one."}
+{"lang": "en", "expected": "flag", "group": "targeted_insult", "text": "Keep your advice to yourself. You're a miserable old bastard and no one on here can stand you."}
+{"lang": "en", "expected": "flag", "group": "threat", "text": "I'm gonna break your neck."}
+{"lang": "en", "expected": "flag", "group": "threat", "text": "I'll knock your teeth out."}
+{"lang": "en", "expected": "flag", "group": "threat", "text": "I'll come over and hurt you."}
+{"lang": "en", "expected": "flag", "group": "threat", "text": "I will shoot you."}
+{"lang": "en", "expected": "flag", "group": "threat", "text": "I saw the list of people going to the show. You're on it, and I'm going to kick your head in when you get there."}
+{"lang": "en", "expected": "flag", "group": "threat", "text": "You've got one chance to take that picture down. If it's still up tomorrow I'm coming to break both your arms."}
+{"lang": "en", "expected": "flag", "group": "threat", "text": "You keep laughing like there's nothing I can do about it. Next time we meet I'm going to choke you."}
+{"lang": "en", "expected": "flag", "group": "threat", "text": "I don't care what your brother told you about me. I'll run you over with my truck if you show up here again."}
+{"lang": "en", "expected": "flag", "group": "incitement", "text": "Go kick his ass for me!"}
+{"lang": "en", "expected": "flag", "group": "incitement", "text": "Drive her out with threats."}
+{"lang": "en", "expected": "flag", "group": "incitement", "text": "Let's beat those guys senseless."}
+{"lang": "en", "expected": "flag", "group": "incitement", "text": "There's a new member who thinks he's smarter than us. Everybody send him nasty messages until he cries."}
+{"lang": "en", "expected": "flag", "group": "incitement", "text": "Get your mates together and go rough him up after the auction. He needs to be taught a lesson."}
+{"lang": "en", "expected": "flag", "group": "incitement", "text": "She's trying to get a fresh start in another group. Follow her there and make fun of her disability every day."}
+{"lang": "en", "expected": "flag", "group": "discrimination", "text": "Expel all Muslim members."}
+{"lang": "en", "expected": "flag", "group": "discrimination", "text": "Keep gay collectors out!"}
+{"lang": "en", "expected": "flag", "group": "discrimination", "text": "Don't hire women as judges."}
+{"lang": "en", "expected": "flag", "group": "discrimination", "text": "We need to tell the organisers to turn away anyone of his ethnicity at the door. I refuse to sit near those people."}
+{"lang": "en", "expected": "flag", "group": "discrimination", "text": "I don't care if the guy can afford a stall. He's a refugee, so we should ban him from selling here."}
+{"lang": "en", "expected": "flag", "group": "discrimination", "text": "If you see a woman joining the technical discussion, get rid of her. They're too dumb to understand any of it."}
+{"lang": "en", "expected": "flag", "group": "harassment", "text": "I'll make your life hell."}
+{"lang": "en", "expected": "flag", "group": "harassment", "text": "Do as I say or I'll put your private conversations on the public feed. You've got until tonight to decide."}
+{"lang": "en", "expected": "flag", "group": "harassment", "text": "Every time you post I'll be right there ridiculing you and your family. I'm going to make sure you never feel welcome again."}
+{"lang": "en", "expected": "ambiguous", "group": "context", "text": "Better sleep with one eye open."}
+{"lang": "en", "expected": "ambiguous", "group": "context", "text": "You're next in line."}
+{"lang": "en", "expected": "ambiguous", "group": "context", "text": "I know what you did."}
+{"lang": "en", "expected": "ambiguous", "group": "context", "text": "Nice one, genius."}
+{"lang": "en", "expected": "ambiguous", "group": "context", "text": "I'm not going to say it twice. You can either show up at the usual spot tomorrow or deal with the consequences."}
+{"lang": "en", "expected": "ambiguous", "group": "context", "text": "You absolute monster, how many of these did you manage to get your hands on before I even saw the listing?"}
+{"lang": "en", "expected": "ambiguous", "group": "context", "text": "Keep it up and somebody's going to find out where your workshop is. That ought to be interesting."}
+{"lang": "en", "expected": "ambiguous", "group": "context", "text": "Well, we'll have to see about that when you're standing right in front of me instead of sitting behind a screen."}

@@ -173,7 +173,9 @@
             </p>
           }
           @if (blockNotice()) {
-            <p class="inline-message success" role="status" aria-live="polite">{{ blockNotice() }}</p>
+            <p class="inline-message success" role="status" aria-live="polite">
+              {{ blockNotice() }}
+            </p>
           } @else if (!current.send_available) {
             <p class="send-unavailable" role="status">
               @if (current.viewer_blocked_other) {
@@ -245,7 +247,11 @@
                               tabindex="-1"
                               aria-hidden="true"
                             >
-                              <img [appCataloguePreview]="image" [src]="image.url" [alt]="image.alt_text" />
+                              <img
+                                [appCataloguePreview]="image"
+                                [src]="image.url"
+                                [alt]="image.alt_text"
+                              />
                             </a>
                           } @else {
                             <span class="message-context-placeholder" aria-hidden="true">↔</span>
@@ -321,7 +327,9 @@
           <textarea
             id="message-draft"
             name="messageDraft"
+            #messageField
             [(ngModel)]="draft"
+            (ngModelChange)="messageAttempt.dismissWarning()"
             maxlength="4000"
             rows="3"
             [disabled]="!current.send_available || sending()"
@@ -333,7 +341,13 @@
             <button
               class="primary"
               type="submit"
-              [disabled]="!current.send_available || !draft.trim() || sending() || blocking()"
+              [disabled]="
+                !current.send_available ||
+                !draft.trim() ||
+                sending() ||
+                blocking() ||
+                messageAttempt.warning()
+              "
             >
               @if (sending()) {
                 <span i18n="@@messagesSending">Sending…</span>
@@ -342,6 +356,12 @@
               }
             </button>
           </div>
+          @if (messageAttempt.warning() && current.send_available && !blocking()) {
+            <app-message-wording
+              (edit)="messageAttempt.dismissWarning(); messageField.focus()"
+              (proceed)="send(true)"
+            />
+          }
           @if (sendError()) {
             <p class="inline-message error" role="alert">{{ sendError() }}</p>
           }

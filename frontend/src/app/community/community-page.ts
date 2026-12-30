@@ -1,3 +1,4 @@
+import { DraftAlert } from '../ui/draft-alert';
 import { Location } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -47,7 +48,7 @@ type RecommendationUndo = { removed: RemovedPost[] } & (
 );
 
 @Component({
-  imports: [CommunityPostCard, FormsModule, RouterLink],
+  imports: [DraftAlert, CommunityPostCard, FormsModule, RouterLink],
   selector: 'app-community-page',
   styleUrl: './community-page.scss',
   templateUrl: './community-page.html',

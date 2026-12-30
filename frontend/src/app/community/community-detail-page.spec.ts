@@ -40,6 +40,59 @@ const comment: CommunityComment = {
 describe('CommunityDetailPage', () => {
   afterEach(() => TestBed.resetTestingModule());
 
+  it('shows rejected comments, edits and replies next to the correct draft', async () => {
+    const reject = () => throwError(() => new Error('Rejected'));
+    const rootComment = { ...comment, is_owner: true };
+    const reply = { ...rootComment, id: 'my-reply', parent_comment_id: comment.id };
+    await TestBed.configureTestingModule({
+      imports: [CommunityDetailPage],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
+        {
+          provide: ActivatedRoute,
+          useValue: { paramMap: of(convertToParamMap({ postId: post.id })) },
+        },
+        {
+          provide: CommunityService,
+          useValue: {
+            get: () => of(post),
+            listComments: () => of({ items: [rootComment, reply], next_cursor: null }),
+            createComment: reject,
+            updateComment: reject,
+            errorMessage: () => 'Please rephrase',
+          },
+        },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CommunityDetailPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const page = fixture.componentInstance;
+    page['commentBody'] = 'My comment';
+    page['submitComment']();
+    fixture.detectChanges();
+    expect(root.querySelector('#discussion form [role=alert]')?.textContent).toContain(
+      'Please rephrase',
+    );
+    expect(page['commentBody']).toBe('My comment');
+    for (const target of [rootComment, reply]) {
+      page['startEdit'](target);
+      page['editBody'] = 'My changes';
+      page['submitEdit']();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(
+        root.querySelector('.comment textarea')?.closest('article')?.querySelector('[role=alert]')
+          ?.textContent,
+      ).toContain('Please rephrase');
+      expect(page['editBody']).toBe('My changes');
+    }
+    expect(page['commentBody']).toBe('My comment');
+    expect(page['comments']()).toEqual([rootComment, reply]);
+  });
+
   it('renders detail and tombstones only after the owner confirms delete', async () => {
     const get = vi.fn(() => of(post));
     const remove = vi.fn(() => of(undefined));

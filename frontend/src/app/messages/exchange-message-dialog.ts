@@ -1,3 +1,4 @@
+import { MessageWording } from '../messages/message-composer';
 import {
   Component,
   DestroyRef,
@@ -21,7 +22,7 @@ import { CataloguePreview } from '../ui/catalogue-preview';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 @Component({
-  imports: [CataloguePreview, DialogFocusDirective, FormsModule],
+  imports: [MessageWording, CataloguePreview, DialogFocusDirective, FormsModule],
   selector: 'app-exchange-message-dialog',
   styleUrl: './exchange-message-dialog.scss',
   templateUrl: './exchange-message-dialog.html',
@@ -30,7 +31,7 @@ export class ExchangeMessageDialog {
   protected readonly conditionLabel = conditionLabel;
   private readonly messaging = inject(MessagingService);
   private readonly router = inject(Router);
-  private readonly messageAttempt = new MessageAttempt();
+  protected readonly messageAttempt = new MessageAttempt();
   private readonly destroyRef = inject(DestroyRef);
 
   @Input({ required: true }) offer!: PublicExchangeOffer;
@@ -44,17 +45,24 @@ export class ExchangeMessageDialog {
     if (!this.sending()) this.closed.emit();
   }
 
-  protected send(): void {
+  protected send(confirmed = false): void {
     const body = this.draft.trim();
     if (!body || body.length > 4000 || this.sending()) return;
-    const clientMessageId = this.messageAttempt.idFor(this.offer.offer_id, body);
+    const clientMessageId = this.messageAttempt.begin(this.offer.offer_id, body, confirmed);
+    if (!clientMessageId) return;
     this.sending.set(true);
     this.error.set('');
     this.messaging
-      .startConversation(this.offer.collector.handle, body, clientMessageId, {
-        kind: 'exchange_offer',
-        offer_id: this.offer.offer_id,
-      })
+      .startConversation(
+        this.offer.collector.handle,
+        body,
+        clientMessageId,
+        {
+          kind: 'exchange_offer',
+          offer_id: this.offer.offer_id,
+        },
+        confirmed,
+      )
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.sending.set(false)),
@@ -66,7 +74,10 @@ export class ExchangeMessageDialog {
           this.closed.emit();
           void this.router.navigate(['/messages', result.conversation.id]);
         },
-        error: (error) => this.error.set(this.messaging.errorMessage(error)),
+        error: (error) => {
+          if (this.messageAttempt.warn(error, clientMessageId)) return;
+          this.error.set(this.messaging.errorMessage(error));
+        },
       });
   }
 

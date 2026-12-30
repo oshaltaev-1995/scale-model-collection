@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
@@ -9,6 +10,37 @@ import { ExchangeMessageDialog } from './exchange-message-dialog';
 
 describe('ExchangeMessageDialog', () => {
   afterEach(() => TestBed.resetTestingModule());
+
+  it('confirms only the warned exchange proposal and retains the offer context', async () => {
+    const start = vi
+      .fn()
+      .mockReturnValueOnce(
+        throwError(
+          () =>
+            new HttpErrorResponse({
+              status: 409,
+              error: { detail: { code: 'MESSAGE_WORDING_WARNING' } },
+            }),
+        ),
+      )
+      .mockReturnValueOnce(of({ conversation: { id: 'conversation-1' } }));
+    const { fixture, router } = await render(start);
+    const page = fixture.componentInstance;
+    page['draft'] = 'My proposal';
+    page['send']();
+    fixture.detectChanges();
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(page['draft']).toBe('My proposal');
+    fixture.nativeElement.querySelector('.wording-actions button:last-child').click();
+    expect(start.mock.calls[1]).toEqual([
+      'collector-one',
+      'My proposal',
+      start.mock.calls[0][2],
+      { kind: 'exchange_offer', offer_id: 'offer-1' },
+      true,
+    ]);
+    expect(router.navigate).toHaveBeenCalledTimes(1);
+  });
 
   it('shows safe context, requires a body, and cancel sends nothing', async () => {
     const { fixture, startConversation } = await render();
@@ -47,6 +79,7 @@ describe('ExchangeMessageDialog', () => {
       'Could we discuss an exchange?',
       startConversation.mock.calls[0][2],
       { kind: 'exchange_offer', offer_id: 'offer-1' },
+      false,
     ]);
     expect(router.navigate).toHaveBeenCalledWith(['/messages', 'conversation-1']);
   });

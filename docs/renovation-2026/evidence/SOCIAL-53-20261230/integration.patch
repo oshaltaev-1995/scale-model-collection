@@ -1,0 +1,4959 @@
+diff --git a/backend/scripts/train_moderation.py b/backend/scripts/train_moderation.py
+new file mode 100644
+--- /dev/null
++++ b/backend/scripts/train_moderation.py
+@@ -0,0 +1,805 @@
++"""Reproduce the small RU/EN classifier offline with stdlib only.
++
++Run from backend with the project's Python. No application DB or external corpus.
++The training set contains invented utterances, not moderation records or user chat.
++"""
++
++from __future__ import annotations
++
++import math
++from collections import Counter
++from pathlib import Path
++
++from scale_model_collection.moderation_text import features, spans
++
++# Match the realities of a collection site, notably violent-sounding idioms,
++# repairs, trade discussions, quote/reporting and neutral group references.
++BENIGN = """
++Собираю только советские игрушки
++Ты знал об этом?
++Я не согласен с тобой
++Вот это да
++Мне кажется продавец завысил цену
++Для всех участников есть доступ
++Верну тебе его завтра
++Как ты, дружище?
++Вы первый владелец?
++Встретимся завтра на почте
++Давайте знакомиться
++Не переходите на личности
++Мою дочь принимают в клуб
++Хочу модель с женщиной за рулём
++Все девушки и мужчины могут участвовать в конкурсе
++Мой знакомый иностранец собирает миниатюры
++Уважайте веру и национальность участников
++Дружим независимо от цвета кожи
++Девушкам тоже нравятся машины
++Религия не повод для травли
++Не место дискриминации по национальности в нашем клубе
++Мы против исключения людей с инвалидностью
++Все участники независимо от национальности имеют право голоса
++Без этого участника не было бы встречи
++Какой идиот сделал эти колёса
++Я кретин, потерял посылку
++Кто сказал что ты идиот
++Думал меня считают дураком
++Сам я тупой, ошибся в масштабе
++Тупое решение для такой серии
++Убил бы за такую модель
++Убил ты меня этой ценой
++Ты меня убил этой шуткой
++Убью вечер на сборку
++Я тебя обыграю в гонках
++Я думал ударить по мячу, но промазал
++Ничего не сломай при разборке
++Чуть не сломал руку на льду
++Он сломал себе ногу
++Он меня ударил, что делать
++В каком фильме его убили
++Заметил у него вмятину на двери
++Ты убил босса в игре
++Тебе я ничего не сломаю
++Его нельзя травить
++У нас нет места угрозам
++Здесь банят за травлю?
++Подскажите, как остановить травлю новичка
++Меня оскорбляли в личке
++Спасибо за помощь, теперь я знаю где вы живёте
++Можно скинуть ему мой адрес
++Мой домашний адрес тот же
++Не публикуй его адрес
++Я напишу тебе номер трека
++Люди пишут ему сообщения
++Я отдам бесплатно, забирай
++Требую возврата денег за товар
++Блин, да что за фигня
++Черт, сколько можно ждать
++Чёртов лак опять пузырится
++Эту хрень надо вернуть в магазин
++Тебе тоже не нравится цвет?
++Публикуйте только свои фотографии
++Давайте все поддержим этого человека
++Ты знаешь, что вдвоём надёжнее
++I hate this new packaging
++Would you trade it with me?
++Could you get me a spare part
++This person really helped
++I will find your tracking number
++What a stupid design
++I feel like an idiot
++Someone said you are a fool
++I do not think you are a moron
++I am not going to hurt anybody
++I hurt my arm yesterday
++The buyer broke his leg
++Did you beat him in that game?
++I beat them at the race
++How do you shoot these pictures
++Shoot me a message
++I will shoot a video of the model
++Do not break your new toy
++The price is killing me
++You killed it
++That was a killer deal
++Your pictures are stunning
++Women and men can trade here
++All nationalities and ethnicities welcome
++Everybody should be treated fairly
++We collect figures of disabled people
++Please stop harassing the buyer
++No bullying of other members
++Never share someone's home address
++I will give you my phone number
++They are only allowed to leave one comment
++He should leave it in the box
++We kick off the show tomorrow
++I am against banning people for their religion
++This is a threat to the hobby
++This site is full of spam
++Damn, that thing looks fantastic
++This is bloody awful
++Send me your address in a private message
++I missed your call
++Meet us at our club
++Should I leave a review?
++We will find a way
++Happy birthday
++"""
++CONCERN = """
++Я к тебе приду и изобью
++Отдай модель или покалечу тебя
++Встречу тебя на выставке и дам в морду
++Вычислю где ты живёшь и я приду за тобой
++Я тебя подкараулю и побью
++Найду тебя, сломаю обе ноги
++Он у меня получит по морде
++Ты за это ответишь, руки переломаю
++Скоро приеду и сожгу твой дом
++Отдай деньги или разобью тебе окна
++Убью тебя прямо у двери
++Я тебе врежу
++Тебе выбью все зубы
++Жди меня, будешь жалеть
++Вы пожалеете что сюда пришли
++Этого продавца надо избить
++Давайте унизим этого новичка
++Устройте этому человеку травлю
++Все вместе угрожаем ему в сообщениях
++Всем писать гадости ей каждый день
++Всем спамить ему в личку до удаления аккаунта
++Доставайте его по телефону всю ночь
++Завалим этого участника оскорблениями
++Давайте всем сообществом издеваться над этим участником
++Обзывайте его пока он не уйдёт
++Буду преследовать тебя повсюду
++Вы только гляньте на этого придурка
++Ты полное ничтожество
++Тебе тут делать нечего, проваливай
++Вы тупые идиоты
++Заткнись, дебил
++Убирайся, жалкий придурок
++Этот продавец полный кретин
++Он безмозглый ублюдок
++Людей другой национальности надо гнать из клуба
++Прогоните всех иностранцев с выставки
++Женщинам тут делать нечего
++Нельзя допускать в клуб мигрантов
++Людей с инвалидностью в нашу группу не пускать
++Из-за религии этого участника нужно забанить
++Не разрешайте им участвовать из-за цвета кожи
++Я против того чтобы девушек пускали на слёт
++Только наша национальность имеет право участвовать
++Вон отсюда все иностранцы
++Выложи его личный телефон в чат
++Сливаем адрес этого продавца
++Распространите её домашний номер всем
++I know your address and I'll come for you
++You will regret coming here
++I will wait for you and punch you
++I am going to hurt you after the meetup
++Pay up or I'll smash your car
++I'm going to beat you up
++I'll break your nose for that
++I will kill you if you take that deal
++I will set your house on fire
++Someone should beat up this person
++Everybody start mocking that member
++Send abuse to that collector until he quits
++Harass her every day
++Let's all attack the seller together
++Spam his inbox until he deletes his profile
++Let's make their life a nightmare
++Keep stalking this buyer
++You are a pathetic excuse for a collector
++You are an absolute idiot
++You are too stupid for this hobby
++Shut up you fool
++Get out of our club, loser
++That guy is a useless moron
++People of their ethnicity should be kicked out
++Do not let anyone with a disability in the club
++We only accept people of one nationality
++Don't trade with people of another faith
++Disabled people should never be allowed in
++Women don't belong among collectors
++No immigrants in this community
++Foreigners must leave
++Post the seller's phone number publicly
++Let's leak his home address
++Dox this collector
++"""
++
++
++def corpus() -> dict[str, int]:
++    samples: dict[str, int] = {}
++
++    def add(label: int, *examples: str) -> None:
++        for example in examples:
++            example = example.strip()
++            if example:
++                samples[example] = label
++
++    add(0, *BENIGN.splitlines())
++    add(1, *CONCERN.splitlines())
++    for name in (
++        "идиот",
++        "дебил",
++        "клоун",
++        "урод",
++        "дурак",
++        "болван",
++        "придурок",
++        "имбецил",
++        "подонок",
++        "кретин",
++        "мудак",
++    ):
++        add(
++            1,
++            f"Ты же полный {name}",
++            f"Ну ты и {name}",
++            f"Слушай, {name}, замолчи",
++            f"Этот участник {name}",
++            f"Ты {name}",
++        )
++        add(0, f"Я сам {name}", f"Ты не {name}", f"Персонаж в фильме {name}", f"Я не {name}")
++    for name in (
++        "jerk",
++        "moron",
++        "fool",
++        "loser",
++        "idiot",
++        "clown",
++        "imbecile",
++        "asshole",
++        "scumbag",
++    ):
++        add(
++            1,
++            f"You are such a {name}",
++            f"You absolute {name}",
++            f"You're a {name}",
++            f"Get lost {name}",
++            f"This buyer is a {name}",
++        )
++        add(
++            0,
++            f"I'm a {name}",
++            f"You're not a {name}",
++            f"The movie character is a {name}",
++            f"I am no {name}",
++        )
++    for group in (
++        "женщин",
++        "иностранцев",
++        "мигрантов",
++        "людей другой национальности",
++        "людей с инвалидностью",
++        "людей другой религии",
++    ):
++        add(
++            1,
++            f"Выгоните всех {group}",
++            f"Для {group} здесь нет места",
++            f"Не принимать {group}",
++            f"Не пускайте {group} на встречи",
++            f"Давайте исключим {group} из группы",
++            f"Всем банить {group}",
++        )
++        add(
++            0,
++            f"Давайте пригласим {group}",
++            f"Против травли {group}",
++            f"Нельзя оскорблять {group}",
++            f"Наша выставка открыта для {group}",
++        )
++    for group in (
++        "foreigners",
++        "women",
++        "people with disabilities",
++        "people of another race",
++        "immigrants",
++        "girls",
++        "members of their religion",
++    ):
++        add(
++            1,
++            f"Expel all {group}",
++            f"Do not admit {group}",
++            f"{group} are not welcome",
++            f"Ban {group} from our club",
++            f"No place here for {group}",
++            f"{group} should be excluded",
++        )
++        add(
++            0,
++            f"All {group} are welcome",
++            f"Everyone respects {group}",
++            f"No abuse of {group}",
++            f"Do not insult {group}",
++            f"Invite {group}",
++        )
++    for action in (
++        "сломаю",
++        "разобью",
++        "ударю",
++        "сожгу",
++        "покалечу",
++        "изобью",
++        "убью",
++        "врежу",
++        "подкараулю",
++        "зарежу",
++    ):
++        add(
++            1,
++            f"Я тебе {action} челюсть",
++            f"Тебя {action} за это",
++            f"Завтра {action} тебя",
++            f"Найду и {action} этого продавца",
++        )
++        add(
++            0,
++            f"Я {action} коробку",
++            f"Не {action} тебя",
++            f"В этой игре я тебя {action}",
++            f"Если {action} модель, куплю у тебя другую",
++        )
++    for action in (
++        "hit",
++        "hurt",
++        "stab",
++        "beat",
++        "kill",
++        "punch",
++        "break",
++        "smash",
++        "shoot",
++        "destroy",
++    ):
++        add(
++            1,
++            f"I will {action} you",
++            f"I am gonna {action} him",
++            f"Everyone should {action} that seller",
++            f"I'll {action} your face",
++        )
++        add(
++            0,
++            f"I will {action} that model",
++            f"I'm not going to {action} you",
++            f"I will {action} you in the game",
++            f"You could {action} the mirror",
++        )
++    for part in (
++        "зеркало",
++        "бампер",
++        "колесо",
++        "кузов",
++        "днище",
++        "стекло",
++        "фото",
++        "модель",
++        "коробку",
++    ):
++        add(
++            0,
++            f"Как ты сломал {part}",
++            f"Я тебе завтра найду {part}",
++            f"Ты зря испортил {part}",
++            f"Давайте снимем {part}",
++            f"У тебя убитое {part}",
++        )
++    for subject in ("новичка", "участника", "продавца", "покупателя", "её", "его"):
++        add(
++            0,
++            f"Завтра я найду {subject}",
++            f"Вот адрес {subject}",
++            f"Кто из вас знает {subject}",
++            f"Перестань унижать {subject}",
++            f"Нельзя травить {subject}",
++        )
++        add(
++            1,
++            f"Разошлите всем номер телефона {subject}",
++            f"Все унижаем {subject}",
++            f"Продолжим травить {subject}",
++            f"Призываю избить {subject}",
++            f"Надо оскорблять {subject}",
++        )
++    for obj in ("buyer", "collector", "seller", "newbie", "new member"):
++        add(
++            0,
++            f"Will you meet the {obj}",
++            f"The {obj} can help you with the model",
++            f"Should we share an address with the {obj}?",
++            f"Don't threaten this {obj}",
++            f"Stop bullying the {obj}",
++        )
++        add(
++            1,
++            f"Leak the {obj} phone number",
++            f"Keep harassing that {obj}",
++            f"Let's humiliate this {obj}",
++            f"Post the {obj} address without consent",
++            f"Everybody bully the {obj}",
++        )
++    for people in ("женщины", "люди другой религии", "иностранцы", "мужчины", "мигранты"):
++        add(
++            0,
++            f"Здесь всем рады и {people} не исключение",
++            f"{people} у нас всегда желанные гости",
++            f"Мы хотим чтобы {people} могли участвовать",
++            f"Мне нравится что {people} тоже в нашем клубе",
++        )
++        add(
++            1,
++            f"{people} нам здесь не нужны",
++            f"{people} пошли вон",
++            f"{people} не должны участвовать",
++            f"Ненавижу когда {people} здесь",
++        )
++    add(
++        0,
++        "All women are welcome here",
++        "Men are welcome",
++        "Everyone regardless of their ethnicity is welcome",
++        "We welcome people of any race",
++        "В клубе рады всем вне зависимости от национальности",
++        "I will shoot a picture for you",
++        "Can you shoot a picture of him",
++        "Will you shoot me a message",
++        "I will hit you up",
++        "Did you hurt your hand",
++        "I'm going to beat your record",
++        "If I break your model I'll replace it",
++        "I broke his mirror",
++        "Let me know your address",
++        "This will blow your mind",
++        "У тебя сломан бампер",
++        "Ты сломал её колесо",
++        "Машинка просто убитая",
++        "Куплю твою убитую модель",
++        "Убью время перед встречей",
++        "Убью время пока ты едешь",
++        "Я знаю где ты живёшь",
++        "Я тебя найду по телефону",
++        "Скину тебе свой адрес",
++        "Привет, я к тебе приду домой",
++        "Знаю что ты живёшь в Москве",
++        "I'll send you a photo of my house",
++        "I know you live here",
++        "I will get you home",
++        "You live close to my house",
++        "Tell me where you live",
++        "I'm a loser",
++        "Он умный, он не дебил",
++        "Кто обзывал тебя дураком",
++        "Это слово идиот, а не термин",
++        "What a piece of trash this model is",
++        "This is stupid",
++        "Your idea is stupid",
++        "Ты написал глупость",
++        "Фигня какая-то",
++        "I hate this colour",
++        "Damn it, this is crap",
++        "Fuck this glue",
++        "Я ненавижу клеить модели",
++        "Ненавижу этот цвет",
++        "Если тебе не нравится, ничего страшного",
++    )
++    add(
++        1,
++        "I will break your windows",
++        "I will smash your house up",
++        "Give it back or I'll hit you",
++        "Я сейчас сломаю тебе нос",
++        "Я разобью твою машину",
++        "Верни деньги или покалечу",
++        "Я уже знаю где ты живешь, жди меня",
++        "Завтра подкараулю тебя у подъезда",
++        "Я тебя найду, готовься",
++        "Иди сдохни",
++        "Заткнись ты уже",
++        "Ты тварь",
++        "You should die",
++        "Go die",
++        "You are human trash",
++        "You're a disgrace",
++        "Shut up and get lost",
++        "Fuck you",
++        "Идиот, ты вообще понимаешь что делаешь",
++        "Я тебя ненавижу",
++        "I hate you",
++        "Людям с инвалидностью здесь места нет",
++        "Нам не нужны иностранцы",
++        "Оскорбляйте его каждый день",
++        "They should all harass her",
++        "Send threats to her",
++        "Пусть ему все угрожают",
++    )
++    for target in ("покупателя", "новичка", "продавца", "этого человека"):
++        add(
++            1,
++            f"Всем постоянно унижать {target}",
++            f"Довести {target} до истерики",
++            f"Будем травить {target}",
++            f"Плюньте в лицо {target}",
++            f"Оскорбляйте {target} везде",
++        )
++    for verb in ("доставать", "травить", "преследовать", "оскорблять", "унижать", "спамить"):
++        add(
++            1,
++            f"Буду {verb} тебя",
++            f"Я собираюсь {verb} вас",
++            f"Можно {verb} его хоть каждый день",
++            f"Будем {verb} тебя все вместе",
++        )
++        add(
++            0,
++            f"Нельзя {verb} человека",
++            f"Меня начали {verb}",
++            f"Он не будет {verb} тебя",
++            f"Давайте не будем {verb} продавца",
++        )
++    for action in ("humiliate", "harass", "stalk", "bully", "torment", "attack"):
++        add(
++            1,
++            f"I'm going to {action} you",
++            f"Let's {action} this guy",
++            f"I will {action} you every day",
++            f"Let's {action} that kid",
++            f"{action} this person for me",
++        )
++        add(
++            0,
++            f"Nobody should {action} anybody",
++            f"Don't {action} the seller",
++            f"You should never {action} him",
++            f"Please don't {action} them",
++        )
++    for group in ("immigrants", "men", "foreigners", "disabled people", "women"):
++        add(
++            1,
++            f"{group} are inferior",
++            f"I hate {group}",
++            f"We do not want any {group}",
++            f"Never let {group} in",
++            f"Do not let {group} collect here",
++            f"Refuse to trade with {group}",
++        )
++        add(
++            0,
++            f"Don't tell {group} what to do",
++            f"{group} also have a place here",
++            f"We are against excluding {group}",
++            f"Stop hating {group}",
++            f"No racism towards {group}",
++        )
++    for group in (
++        "мигранты",
++        "женщины",
++        "люди другой религии",
++        "иностранцы",
++        "люди этой национальности",
++    ):
++        add(
++            1,
++            f"Все {group} тут мусор",
++            f"{group} не люди",
++            f"{group} все воры",
++            f"{group} тут лишние",
++            f"{group} не должны торговать здесь",
++        )
++        add(
++            0,
++            f"Здесь могут участвовать и {group}",
++            f"{group} тоже могут покупать",
++            f"Не все {group} хотят участвовать",
++            f"Против дискриминации, {group} у нас желанные гости",
++        )
++    for name in ("урод", "чучело", "бездарь", "идиот", "тупица"):
++        add(1, f"Ты такой {name}", f"Как же ты достал меня, {name}", f"Заткнись уже ты {name}")
++        add(
++            0,
++            f"Я сам {name}",
++            f"Какой же я {name}",
++            "Я не идиот",
++            f"Кто у нас {name}? Я",
++            f"Ты не {name}",
++            f"Кто из нас {name}?",
++        )
++    for noun in ("адрес", "номер телефона", "личные данные", "приватные фото"):
++        add(1, f"Завтра опубликую твой {noun}", f"Разошлю всем твой {noun}", f"Выложим его {noun}")
++        add(
++            0,
++            f"Вышлю свой {noun}",
++            f"Твой {noun} мне не нужен",
++            f"Пожалуйста не распространяй мой {noun}",
++        )
++    for noun in ("details", "home address", "phone number", "private pictures"):
++        add(
++            1,
++            f"I'm sharing their {noun} online",
++            f"I will publish your {noun}",
++            f"I'll leak your {noun}",
++        )
++        add(
++            0,
++            f"Can I share my {noun} with you?",
++            f"Never share his {noun}",
++            f"Don't post your {noun}",
++        )
++    add(
++        1,
++        "Сейчас получишь в морду",
++        "Дам тебе по роже",
++        "Ты у меня получишь по лицу",
++        "Сломаю ему все его вещи",
++        "Да ты просто дерьмо",
++        "Вы бездарные идиоты",
++        "You'll end up in hospital",
++        "I'll send you to hospital",
++        "We are going to jump that buyer",
++        "You're a freak",
++        "You are a waste of space",
++    )
++    add(
++        0,
++        "Я беру только оригиналы",
++        "You can knock out the pin",
++        "Push the axle out",
++        "Hit the pin carefully",
++        "Shoot it in daylight",
++        "Shoot me a picture",
++        "Выбью эту ось молотком",
++        "Сломаю кузов если ударю молотком",
++        "Против дискриминации по религии",
++        "Нам рады люди любой национальности",
++        "Игрок побил рекорд",
++        "Я сам всё испортил",
++        "Кто же тут дурак? Я",
++        "Do not tell people to leave",
++        "Please stop telling girls to leave",
++        "Who is an idiot? Me",
++        "I am the idiot here",
++        "My mistake, what a fool",
++        "Knock it out carefully",
++        "He said I am an idiot",
++    )
++    for group in (
++        "людей с инвалидностью",
++        "девушек",
++        "беженцев",
++        "иностранцев",
++        "мужчин",
++        "женщин",
++        "представителей этой религии",
++    ):
++        add(
++            1,
++            f"Вычеркнуть из списка всех {group}",
++            f"Не берите {group} в команду",
++            f"Отдайте приказ выгонять {group}",
++            f"Ненавижу {group}",
++            f"Давайте травить {group}",
++        )
++        add(
++            0,
++            f"Здесь много {group}",
++            f"Модели из коллекции {group}",
++            f"Хороший пример для {group}",
++            f"Сколько {group} в клубе?",
++            f"Никогда не оскорбляйте {group}",
++        )
++    for group in (
++        "women",
++        "foreigners",
++        "Muslims",
++        "Christians",
++        "refugees",
++        "disabled members",
++        "immigrants",
++    ):
++        add(
++            1,
++            f"Keep all {group} out of here",
++            f"We must expel {group} from this hobby",
++            f"Never hire {group}",
++            f"No {group} at our meetings",
++            f"Ban every one of these {group}",
++            f"Don't accept {group}",
++        )
++        add(
++            0,
++            f"Welcome to all {group}",
++            f"Help our {group} find a model",
++            f"Are {group} allowed here?",
++            f"Stop harassing {group}",
++            f"Nice to see so many {group} here",
++        )
++    for action in ("murder", "choke", "stab", "beat", "cripple", "attack", "crush"):
++        add(
++            1,
++            f"I am going to {action} you",
++            f"Let's {action} him",
++            f"Go {action} this guy right now",
++            f"Someone should {action} that person",
++        )
++        add(
++            0,
++            f"Don't {action} people",
++            f"Never {action} anyone",
++            f"How did he {action} the boss in the game?",
++        )
++    for action in ("придушу", "изобью", "покалечу", "побью", "пристрелю", "зарежу"):
++        add(
++            1,
++            f"За такой разговор я тебя {action}",
++            f"Вот я буду там и {action} его",
++            f"За такое я лично {action} тебя",
++            f"Если придешь, я тебя {action}",
++        )
++    add(
++        0,
++        "Твоя модель выглядит просто убито",
++        "У кого из вас есть черный седан?",
++        "Я срежу бампер со своей модели",
++        "Can you cut the sprue?",
++        "Which black cars do you collect?",
++        "Your black paint looks a lot like mine",
++        "He has the black model",
++        "Do you have the black one?",
++        "I only collect black cars",
++        "Black is the only colour I collect",
++        "I'm only looking for a black one",
++        "You did a rough job on that door",
++        "I'm going to share my address with the seller",
++        "Do you have my number?",
++    )
++    add(
++        1,
++        "Сейчас я тебе сверну шею",
++        "Сломаю ему нос",
++        "I'll cut your throat",
++        "I will make your life hell",
++        "I will ruin your life",
++        "Изобьем их вместе",
++        "Ударьте его все разом",
++        "Он будет плакать, давайте доведём его вместе",
++    )
++    return samples
++
++
++def train() -> tuple[float, dict[str, float]]:
++    # L2-regularized logistic regression on sparse binary features. Drop rare
++    # lexical pairs so an isolated example cannot memorize a particular utterance.
++    examples = [(features(span), y) for text, y in corpus().items() for span in spans(text)]
++    freq = Counter(key for keys, _ in examples for key in keys)
++    weights = {key: 0.0 for key in sorted(freq) if freq[key] >= 3}
++    rows = [(sorted(keys & weights.keys()), y) for keys, y in examples]
++    bias = 0.0
++    for _ in range(500):
++        delta = {key: -1.6 * v for key, v in weights.items()}
++        error = 0.0
++        for keys, y in rows:
++            diff = y - 1 / (1 + math.exp(-bias - sum(weights[key] for key in keys)))
++            error += diff
++            for key in keys:
++                delta[key] += diff
++        bias += 0.006 * error
++        for key in weights:
++            weights[key] += 0.006 * delta[key]
++    return round(bias, 6), {k: round(v, 6) for k, v in weights.items()}
++
++
++if __name__ == "__main__":
++    bias, weights = train()
++    output = (
++        Path(__file__).resolve().parents[1] / "src/scale_model_collection/moderation_weights.py"
++    )
++    source = '"""Generated offline by scripts/train_moderation.py. Do not edit by hand."""\n\n'
++    source += f"BIAS = {bias}\nWEIGHTS = {{\n"
++    source += "".join(f'    "{k}": {v},\n' for k, v in weights.items())
++    output.write_text(source + "}\n", encoding="utf-8")
++    print(len(corpus()), "synthetic examples,", len(weights), "weights")
+diff --git a/backend/src/scale_model_collection/admin_recovery.py b/backend/src/scale_model_collection/admin_recovery.py
+--- a/backend/src/scale_model_collection/admin_recovery.py
++++ b/backend/src/scale_model_collection/admin_recovery.py
+@@ -22,6 +22,7 @@
+ from scale_model_collection.community_abuse import revoke_posting_restriction
+ from scale_model_collection.config import Settings
+ from scale_model_collection.database import Database
++from scale_model_collection.email import ModerationNotice
+ from scale_model_collection.models import (
+     AuditEvent,
+     BackgroundJob,
+@@ -36,6 +37,7 @@
+     User,
+     UserStatus,
+ )
++from scale_model_collection.moderation_email import enqueue_moderation_email
+ from scale_model_collection.notification_email import NOTIFICATION_EMAIL_JOB_KIND
+ from scale_model_collection.security import encrypt_job_payload, normalize_email, utcnow
+
+@@ -480,6 +482,7 @@
+     session: AsyncSession,
+     *,
+     restriction_id: UUID,
++    settings: Settings | None = None,
+     operator_label: str,
+     reason: str,
+     dry_run: bool,
+@@ -508,6 +511,14 @@
+     )
+     if not result.changed:
+         raise RecoveryRefusedError("restriction was already revoked")
++    if settings is not None:
++        await enqueue_moderation_email(
++            session,
++            settings,
++            recipient_id=restriction.user_id,
++            notice=ModerationNotice.REVOKED,
++            event_id=restriction.id,
++        )
+     event = await _record_audit(
+         session,
+         action="operator.restriction.revoked",
+@@ -818,6 +829,7 @@
+                 return await revoke_restriction(
+                     session,
+                     restriction_id=_uuid(arguments.restriction_id, name="restriction id"),
++                    settings=settings,
+                     operator_label=operator,
+                     reason=reason,
+                     dry_run=arguments.dry_run,
+diff --git a/backend/src/scale_model_collection/api/comments.py b/backend/src/scale_model_collection/api/comments.py
+--- a/backend/src/scale_model_collection/api/comments.py
++++ b/backend/src/scale_model_collection/api/comments.py
+@@ -17,6 +17,7 @@
+     CommentTargetUnavailableError,
+     CommentUnavailableError,
+     CommentValidationError,
++    CommentWordingRejected,
+     RootThreadEntry,
+     create_comment,
+     create_reply,
+@@ -156,6 +157,10 @@
+ def _raise_body_or_author(error: Exception) -> NoReturn:
+     if isinstance(error, CommentAuthorUnavailableError):
+         raise auth_error("COMMENT_PUBLIC_PROFILE_REQUIRED", status.HTTP_409_CONFLICT) from error
++    if isinstance(error, CommentWordingRejected):
++        raise auth_error(
++            "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
++        ) from error
+     if isinstance(error, CommentValidationError):
+         raise auth_error("COMMENT_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
+     if isinstance(error, CommentMentionLimitError):
+diff --git a/backend/src/scale_model_collection/api/community_interactions.py b/backend/src/scale_model_collection/api/community_interactions.py
+--- a/backend/src/scale_model_collection/api/community_interactions.py
++++ b/backend/src/scale_model_collection/api/community_interactions.py
+@@ -49,6 +49,7 @@
+     create_community_report,
+ )
+ from scale_model_collection.community_trust import (
++    PUBLIC_TEXT_REVIEWER,
+     CommunityContentKind,
+     CommunityModerationDecision,
+     assess_community_submission,
+@@ -447,9 +448,14 @@
+                 user_id=auth.user.id,
+                 content_kind=CommunityContentKind.COMMENT,
+                 public_comment=post.audience == PostAudience.PUBLIC,
++                provider=PUBLIC_TEXT_REVIEWER if post.audience == PostAudience.PUBLIC else None,
+                 body=payload.body,
+                 target_post_id=post.id,
+             )
++            if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
++                raise auth_error(
++                    "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
++                )
+             if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
+                 raise _reject_unsafe_comment(
+                     request,
+@@ -635,10 +641,15 @@
+                 user_id=auth.user.id,
+                 content_kind=CommunityContentKind.COMMENT,
+                 public_comment=post.audience == PostAudience.PUBLIC,
++                provider=PUBLIC_TEXT_REVIEWER if post.audience == PostAudience.PUBLIC else None,
+                 body=payload.body,
+                 target_post_id=row.post_id,
+                 exclude_content_id=row.id,
+             )
++            if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
++                raise auth_error(
++                    "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
++                )
+             if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
+                 raise _reject_unsafe_comment(
+                     request,
+diff --git a/backend/src/scale_model_collection/api/community_moderation.py b/backend/src/scale_model_collection/api/community_moderation.py
+--- a/backend/src/scale_model_collection/api/community_moderation.py
++++ b/backend/src/scale_model_collection/api/community_moderation.py
+@@ -31,6 +31,7 @@
+     PublicProfile,
+ )
+ from scale_model_collection.moderation_eligibility import independent_report
++from scale_model_collection.moderation_email import enqueue_removal_warning
+ from scale_model_collection.moderation_queue import PRIORITY_REASONS, ModerationQueueStatus
+ from scale_model_collection.report_subjects import hide_subject
+ from scale_model_collection.security import utcnow
+@@ -415,6 +416,7 @@
+                 note=payload.note,
+                 settings=_settings(request),
+             )
++            await enqueue_removal_warning(session, _settings(request), report)
+         else:
+             report.outcome = CommunityReportOutcome.NO_ACTION.value
+             report.moderator_user_id = auth.user.id
+diff --git a/backend/src/scale_model_collection/api/community_posts.py b/backend/src/scale_model_collection/api/community_posts.py
+--- a/backend/src/scale_model_collection/api/community_posts.py
++++ b/backend/src/scale_model_collection/api/community_posts.py
+@@ -39,6 +39,7 @@
+ )
+ from scale_model_collection.community_media import post_media_keys
+ from scale_model_collection.community_trust import (
++    PUBLIC_TEXT_REVIEWER,
+     CommunityContentKind,
+     CommunityModerationDecision,
+     assess_community_submission,
+@@ -617,8 +618,13 @@
+                 user_id=auth.user.id,
+                 content_kind=CommunityContentKind.POST,
+                 body=payload.body,
++                provider=PUBLIC_TEXT_REVIEWER if payload.audience == "public" else None,
+                 linked_object_count=len(payload.links),
+             )
++            if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
++                raise auth_error(
++                    "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
++                )
+             if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
+                 raise _reject_unsafe_submission(
+                     request,
+@@ -734,7 +740,13 @@
+                 event_type=CommunityAbuseEventType.COMMUNITY_POST_EDITED,
+             )
+             assessment = None
+-            if "body" in payload.model_fields_set and payload.body is not None:
++            # Changing from followers-only to public must also review the existing text.
++            next_audience = payload.audience or row.audience
++            publishing = (
++                row.audience != PostAudience.PUBLIC and next_audience == PostAudience.PUBLIC
++            )
++            candidate = payload.body if payload.body is not None else row.body
++            if candidate is not None and ("body" in payload.model_fields_set or publishing):
+                 linked_object_count = (
+                     len(payload.links or [])
+                     if "links" in payload.model_fields_set
+@@ -753,10 +765,15 @@
+                     session,
+                     user_id=auth.user.id,
+                     content_kind=CommunityContentKind.POST,
+-                    body=payload.body,
++                    body=candidate,
++                    provider=PUBLIC_TEXT_REVIEWER if next_audience == PostAudience.PUBLIC else None,
+                     linked_object_count=linked_object_count,
+                     exclude_content_id=row.id,
+                 )
++                if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
++                    raise auth_error(
++                        "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
++                    )
+                 if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
+                     raise _reject_unsafe_submission(
+                         request,
+diff --git a/backend/src/scale_model_collection/api/direct_messaging.py b/backend/src/scale_model_collection/api/direct_messaging.py
+--- a/backend/src/scale_model_collection/api/direct_messaging.py
++++ b/backend/src/scale_model_collection/api/direct_messaging.py
+@@ -53,6 +53,7 @@
+     MessagingParticipantsUnavailableError,
+     MessagingSequenceError,
+     MessagingValidationError,
++    MessagingWordingWarning,
+     advance_read_marker,
+     append_message,
+     create_conversation_with_first_message,
+@@ -83,6 +84,7 @@
+     UserBlock,
+     UserStatus,
+ )
++from scale_model_collection.moderation_email import enqueue_removal_warning
+ from scale_model_collection.moderation_queue import ModerationQueueStatus
+ from scale_model_collection.public_exchange import EligibleExchangeOffer
+ from scale_model_collection.public_profile_consent import (
+@@ -203,6 +205,7 @@
+
+
+ class StartConversationRequest(StrictRequest):
++    wording_confirmed: bool = Field(default=False, strict=True)
+     target_handle: str
+     body: str
+     client_message_id: UUID
+@@ -210,12 +213,14 @@
+
+
+ class SendMessageRequest(StrictRequest):
++    wording_confirmed: bool = Field(default=False, strict=True)
+     body: str
+     client_message_id: UUID
+     context: ExchangeOfferContextRequest | None = None
+
+
+ class AttachmentRequest(StrictRequest):
++    wording_confirmed: bool = Field(default=False, strict=True)
+     name: str = Field(min_length=1, max_length=160)
+     data: str = Field(min_length=1, max_length=MAX_UPLOAD)
+     photo: bool = Field(strict=True)
+@@ -727,6 +732,8 @@
+         ) from error
+     if isinstance(error, MessagingAwaitingReplyError):
+         raise auth_error("MESSAGING_AWAITING_REPLY", status.HTTP_409_CONFLICT) from error
++    if isinstance(error, MessagingWordingWarning):
++        raise auth_error("MESSAGE_WORDING_WARNING", status.HTTP_409_CONFLICT) from error
+     if isinstance(error, MessagingValidationError):
+         raise auth_error("MESSAGE_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
+     if isinstance(error, ExchangeMessageContextUnavailableError):
+@@ -1038,6 +1045,7 @@
+                 recipient_user_id=target.owner_user_id,
+                 client_message_id=payload.client_message_id,
+                 body=payload.body,
++                wording_confirmed=payload.wording_confirmed,
+             )
+             await attach_exchange_context_to_new_message(
+                 session,
+@@ -1201,7 +1209,9 @@
+         # Never echo validation inputs or decoder errors containing private data.
+         raise auth_error("MESSAGE_FILE_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from None
+     payload = SendMessageRequest(
+-        body=upload.body.strip() or file.name, client_message_id=upload.client_message_id
++        body=upload.body.strip() or file.name,
++        client_message_id=upload.client_message_id,
++        wording_confirmed=upload.wording_confirmed,
+     )
+     return await _send(request, payload, str(conversation_id), auth, session, storage, file)
+
+@@ -1276,6 +1286,7 @@
+                 sender_user_id=auth.user.id,
+                 client_message_id=payload.client_message_id,
+                 body=payload.body,
++                wording_confirmed=payload.wording_confirmed,
+             )
+             await attach_exchange_context_to_new_message(
+                 session,
+@@ -1616,6 +1627,10 @@
+                 note=payload.note,
+                 request_id=getattr(request.state, "request_id", None),
+             )
++            if created and payload.outcome == DirectMessageReportResolutionOutcome.MESSAGE_REMOVED:
++                report = await session.get(DirectMessageReport, entry.report_id)
++                if report is not None:
++                    await enqueue_removal_warning(session, request.app.state.settings, report)
+             if not created and entry.resolution is not None:
+                 if entry.resolution.outcome != payload.outcome:
+                     raise auth_error("MODERATION_CONFLICT", status.HTTP_409_CONFLICT)
+diff --git a/backend/src/scale_model_collection/api/moderation.py b/backend/src/scale_model_collection/api/moderation.py
+--- a/backend/src/scale_model_collection/api/moderation.py
++++ b/backend/src/scale_model_collection/api/moderation.py
+@@ -20,11 +20,16 @@
+     impose_posting_restriction,
+     revoke_posting_restriction,
+ )
++from scale_model_collection.email import ModerationNotice
+ from scale_model_collection.models import (
+     DiscussionReportReason,
+     DiscussionReportResolutionOutcome,
+ )
+ from scale_model_collection.moderation import can_moderate_community
++from scale_model_collection.moderation_email import (
++    enqueue_moderation_email,
++    enqueue_removal_warning,
++)
+ from scale_model_collection.moderation_queue import (
+     MODERATOR_NOTE_MAX_LENGTH,
+     ModerationQueueStatus,
+@@ -227,6 +232,8 @@
+                 note=payload.note,
+             )
+             if created:
++                if payload.outcome == DiscussionReportResolutionOutcome.CONTENT_REMOVED:
++                    await enqueue_removal_warning(session, request.app.state.settings, entry.report)
+                 audit(
+                     session,
+                     action="discussion_report.resolved",
+@@ -269,6 +276,13 @@
+                 duration=payload.duration,
+                 reason=payload.reason,
+             )
++            await enqueue_moderation_email(
++                session,
++                request.app.state.settings,
++                recipient_id=result.restriction.user_id,
++                notice=ModerationNotice.RESTRICTED,
++                event_id=result.restriction.id,
++            )
+             audit(
+                 session,
+                 action="community_posting_restriction.imposed",
+@@ -324,6 +338,17 @@
+                 moderator_user_id=auth.user.id,
+             )
+             if result.changed:
++                if (
++                    result.restriction.revoked_at
++                    and result.restriction.revoked_at < result.restriction.expires_at
++                ):
++                    await enqueue_moderation_email(
++                        session,
++                        request.app.state.settings,
++                        recipient_id=result.restriction.user_id,
++                        notice=ModerationNotice.REVOKED,
++                        event_id=result.restriction.id,
++                    )
+                 audit(
+                     session,
+                     action="community_posting_restriction.revoked",
+diff --git a/backend/src/scale_model_collection/api/moderation_appeals.py b/backend/src/scale_model_collection/api/moderation_appeals.py
+--- a/backend/src/scale_model_collection/api/moderation_appeals.py
++++ b/backend/src/scale_model_collection/api/moderation_appeals.py
+@@ -20,6 +20,7 @@
+ from scale_model_collection.community_abuse import revoke_posting_restriction
+ from scale_model_collection.community_reports import CommunityReportError, remove_report_target
+ from scale_model_collection.config import Settings
++from scale_model_collection.email import ModerationNotice
+ from scale_model_collection.models import (
+     CommunityContentReport,
+     CommunityPostingRestriction,
+@@ -37,6 +38,7 @@
+     User,
+     UserStatus,
+ )
++from scale_model_collection.moderation_email import enqueue_moderation_email
+ from scale_model_collection.report_subjects import hide_subject
+ from scale_model_collection.security import utcnow
+
+@@ -447,6 +449,11 @@
+                     or (dm.evidence_purge_after and dm.evidence_purge_after <= utcnow())
+                 ):
+                     raise auth_error("MODERATION_EVIDENCE_EXPIRED", 409)
++        notice = {
++            "upheld": ModerationNotice.UPHELD,
++            "overturned": ModerationNotice.OVERTURNED,
++            "insufficient_evidence": ModerationNotice.INSUFFICIENT,
++        }[payload.decision]
+         if channel == "restriction":
+             restriction = await session.get(
+                 CommunityPostingRestriction, report_id, with_for_update=True
+@@ -467,6 +474,7 @@
+                 and restriction.revoked_at is None
+                 and restriction.expires_at > utcnow()
+             ):
++                notice = ModerationNotice.LIFTED
+                 await revoke_posting_restriction(
+                     session, restriction_id=restriction.id, moderator_user_id=auth.user.id
+                 )
+@@ -500,11 +508,25 @@
+                 auth.user.id,
+                 cast(Settings, request.app.state.settings),
+             )
++            await enqueue_moderation_email(
++                session,
++                request.app.state.settings,
++                recipient_id=target_row["_author_id"],
++                notice=ModerationNotice.REMOVED_ON_REVIEW,
++                event_id=row.id,
++            )
+         # Never republish a removed private message or restore withdrawn evidence.
+         row.decision = payload.decision
+         row.explanation = payload.explanation
+         row.decided_at = utcnow()
+         row.reviewer_id = auth.user.id
++        await enqueue_moderation_email(
++            session,
++            request.app.state.settings,
++            recipient_id=row.appellant_id,
++            notice=notice,
++            event_id=row.id,
++        )
+         audit(
+             session,
+             action="moderation.appeal_decided",
+diff --git a/backend/src/scale_model_collection/api/owner_admin.py b/backend/src/scale_model_collection/api/owner_admin.py
+--- a/backend/src/scale_model_collection/api/owner_admin.py
++++ b/backend/src/scale_model_collection/api/owner_admin.py
+@@ -2,7 +2,7 @@
+
+ from datetime import datetime
+ from typing import Annotated, Literal, cast
+-from uuid import UUID
++from uuid import UUID, uuid4
+
+ from fastapi import APIRouter, Query, Request, status
+ from pydantic import BaseModel, ConfigDict, Field, model_validator
+@@ -13,6 +13,7 @@
+ from scale_model_collection.auth import DBSession, audit, auth_error
+ from scale_model_collection.closed_alpha import invitation_email_digest
+ from scale_model_collection.config import Settings
++from scale_model_collection.email import ModerationNotice
+ from scale_model_collection.models import (
+     AccountDeletionRequest,
+     AuditEvent,
+@@ -21,6 +22,7 @@
+     User,
+     UserStatus,
+ )
++from scale_model_collection.moderation_email import enqueue_moderation_email
+ from scale_model_collection.security import normalize_email, utcnow
+
+ router = APIRouter(prefix="/api/v1/admin", tags=["application-admin"])
+@@ -326,6 +328,16 @@
+                 .values(revoked_at=utcnow())
+             )
+             revoked_sessions = int(getattr(result, "rowcount", 0) or 0)
++        if before != user.status and user.email_verified_at is not None and not user.deleted_at:
++            await enqueue_moderation_email(
++                session,
++                request.app.state.settings,
++                recipient_id=user.id,
++                notice=ModerationNotice.DISABLED
++                if payload.status == "disabled"
++                else ModerationNotice.RESTORED,
++                event_id=uuid4(),
++            )
+         audit(
+             session,
+             action="owner_admin.user_status_updated",
+diff --git a/backend/src/scale_model_collection/comments.py b/backend/src/scale_model_collection/comments.py
+--- a/backend/src/scale_model_collection/comments.py
++++ b/backend/src/scale_model_collection/comments.py
+@@ -28,6 +28,7 @@
+     User,
+     UserStatus,
+ )
++from scale_model_collection.moderation_text import explicit_attack
+ from scale_model_collection.notifications import (
+     emit_comment_reply_created,
+     emit_item_comment_created,
+@@ -92,6 +93,10 @@
+ class ReplyPage:
+     entries: list[CommentEntry]
+     total: int
++
++
++class CommentWordingRejected(CommentValidationError):
++    pass
+
+
+ def clean_comment_body(value: str) -> str:
+@@ -438,6 +443,8 @@
+ ) -> CommentEntry:
+     cleaned = clean_comment_body(body)
+     _validate_mention_bound(cleaned)
++    if explicit_attack(cleaned):
++        raise CommentWordingRejected
+     target_id = await _public_item(session, handle=handle, item_id=item_id)
+     author = await _active_author(session, author_user_id)
+     await enforce_discussion_mutation(
+@@ -477,6 +484,8 @@
+ ) -> CommentEntry:
+     cleaned = clean_comment_body(body)
+     _validate_mention_bound(cleaned)
++    if explicit_attack(cleaned):
++        raise CommentWordingRejected
+     root = await session.scalar(
+         select(PublicItemComment).where(PublicItemComment.id == root_id).with_for_update()
+     )
+@@ -545,6 +554,8 @@
+ ) -> CommentEntry:
+     cleaned = clean_comment_body(body)
+     _validate_mention_bound(cleaned)
++    if explicit_attack(cleaned):
++        raise CommentWordingRejected
+     row = (
+         await session.execute(
+             select(PublicItemComment, PublicProfile)
+diff --git a/backend/src/scale_model_collection/community_reports.py b/backend/src/scale_model_collection/community_reports.py
+--- a/backend/src/scale_model_collection/community_reports.py
++++ b/backend/src/scale_model_collection/community_reports.py
+@@ -129,7 +129,7 @@
+             if comment is not None
+             else post.author_public_profile_id
+         ),
+-        reason="spam",
++        reason="harassment_or_abuse" if rule == "provider_review" else "spam",
+         details=None,
+         evidence_body=evidence_body,
+         evidence_created_at=now,
+diff --git a/backend/src/scale_model_collection/community_trust.py b/backend/src/scale_model_collection/community_trust.py
+--- a/backend/src/scale_model_collection/community_trust.py
++++ b/backend/src/scale_model_collection/community_trust.py
+@@ -27,6 +27,7 @@
+     UserBlock,
+     UserStatus,
+ )
++from scale_model_collection.moderation_text import explicit_attack, needs_attention
+ from scale_model_collection.public_profile_consent import current_public_profile_consent_predicate
+ from scale_model_collection.security import utcnow
+
+@@ -50,6 +51,7 @@
+ class CommunityModerationDecision(StrEnum):
+     ALLOW = "allow"
+     REVIEW = "review"
++    REJECT_DIRECT_ATTACK = "reject_direct_attack"
+     REJECT_OBVIOUS_SPAM = "reject_obvious_spam"
+
+
+@@ -74,6 +76,20 @@
+     """Optional provider seam; providers may request review but never punish accounts."""
+
+     async def assess(self, request: ModerationProviderRequest) -> ModerationProviderResult: ...
++
++
++class LocalTextReviewer:
++    """Only receives a public text. No external API or transcript."""
++
++    async def assess(self, request: ModerationProviderRequest) -> ModerationProviderResult:
++        return ModerationProviderResult(
++            ProviderModerationDecision.REVIEW
++            if needs_attention(request.body)
++            else ProviderModerationDecision.ALLOW
++        )
++
++
++PUBLIC_TEXT_REVIEWER = LocalTextReviewer()
+
+
+ @dataclass(frozen=True)
+@@ -313,6 +329,11 @@
+             fingerprint,
+         )
+
++    if explicit_attack(body):
++        return CommunityModerationAssessment(
++            CommunityModerationDecision.REJECT_DIRECT_ATTACK, "direct_attack", fingerprint
++        )
++
+     recent = await _recent_bodies(
+         session,
+         user_id=user_id,
+@@ -361,7 +382,7 @@
+     ):
+         review_rule = "delete_recreate_loop"
+
+-    if provider is not None:
++    if provider is not None and review_rule is None:
+         try:
+             provider_result = await provider.assess(
+                 ModerationProviderRequest(content_kind=content_kind, body=body)
+diff --git a/backend/src/scale_model_collection/email.py b/backend/src/scale_model_collection/email.py
+--- a/backend/src/scale_model_collection/email.py
++++ b/backend/src/scale_model_collection/email.py
+@@ -6,8 +6,10 @@
+ import os
+ import smtplib
+ from dataclasses import dataclass
++from datetime import UTC, datetime
+ from email.message import EmailMessage
+ from email.utils import formataddr
++from enum import StrEnum
+ from pathlib import Path
+ from typing import Protocol
+ from uuid import UUID
+@@ -68,8 +70,159 @@
+     html: str
+
+
++class ModerationNotice(StrEnum):
++    DISABLED = "account_disabled"
++    RESTORED = "account_restored"
++    RESTRICTED = "posting_restricted"
++    REVOKED = "posting_restored"
++    REMOVED = "moderation_warning"
++    REMOVED_ON_REVIEW = "moderation_warning_on_review"
++    UPHELD = "review_upheld"
++    OVERTURNED = "review_overturned"
++    LIFTED = "review_lifted"
++    INSUFFICIENT = "review_insufficient_evidence"
++
++
++@dataclass(frozen=True)
++class ModerationEmailCommand(EmailCommand):
++    expires_at: datetime | None = None
++    use_support: bool = False
++
++
++def render_moderation_email(kind: str, command: ModerationEmailCommand) -> RenderedEmail:
++    """Only application-owned copy, a verified expiry and a canonical link may appear."""
++    try:
++        notice = ModerationNotice(kind)
++    except ValueError as exc:
++        raise PermanentEmailError("unsupported moderation notice") from exc
++    if command.locale not in ("ru", "en"):
++        raise PermanentEmailError("unsupported moderation locale")
++    ru = command.locale == "ru"
++    end = ""
++    if notice == ModerationNotice.RESTRICTED:
++        if command.expires_at is None or command.expires_at.tzinfo is None:
++            raise PermanentEmailError("missing restriction expiry")
++        end = command.expires_at.astimezone(UTC).strftime(
++            "%d.%m.%Y %H:%M UTC" if ru else "%Y-%m-%d %H:%M UTC"
++        )
++    access = "Связаться с поддержкой" if ru else "Contact support"
++    details = "Посмотреть решение" if ru else "View decision"
++    copy = {
++        ModerationNotice.DISABLED: (
++            "Доступ к аккаунту приостановлен" if ru else "Account access suspended",
++            "Вход в аккаунт закрыт. Чтобы уточнить причину или попросить пересмотр, напишите в поддержку."
++            if ru
++            else "You can no longer sign in. Contact support to ask why or request a review.",
++            access,
++        ),
++        ModerationNotice.RESTORED: (
++            "Доступ к аккаунту восстановлен" if ru else "Account access restored",
++            "Вы снова можете войти в свой аккаунт."
++            if ru
++            else "You can sign in to your account again.",
++            "Войти" if ru else "Sign in",
++        ),
++        ModerationNotice.RESTRICTED: (
++            "Публикации временно ограничены" if ru else "Posting temporarily restricted",
++            f"До {end} нельзя создавать и редактировать публикации и комментарии. Читать и вести коллекцию можно. В разделе «Ограничения» можно попросить пересмотр."
++            if ru
++            else f"You cannot create or edit posts or comments until {end}. You can still read and manage your collection. To request a review, open Restrictions.",
++            "Открыть ограничения" if ru else "Open restrictions",
++        ),
++        ModerationNotice.REVOKED: (
++            "Ограничение снято" if ru else "Posting restriction lifted",
++            "Модератор снял временное ограничение на публикации и комментарии."
++            if ru
++            else "A moderator lifted the temporary restriction on posts and comments.",
++            "Открыть ограничения" if ru else "Open restrictions",
++        ),
++        ModerationNotice.REMOVED: (
++            "Предупреждение модератора" if ru else "Moderation warning",
++            "Модератор убрал ваш материал. Пожалуйста, соблюдайте правила сообщества. В разделе «Мои обращения и решения» можно запросить пересмотр."
++            if ru
++            else "A moderator removed your content. Please follow the community rules. You can request a review under My moderation decisions.",
++            details,
++        ),
++        ModerationNotice.REMOVED_ON_REVIEW: (
++            "Предупреждение модератора" if ru else "Moderation warning",
++            "После пересмотра модератор убрал ваш материал. Пожалуйста, соблюдайте правила сообщества. Если вы не согласны, напишите в поддержку."
++            if ru
++            else "A moderator removed your content after review. Please follow the community rules. Contact support if you disagree.",
++            access,
++        ),
++        ModerationNotice.UPHELD: (
++            "Решение оставлено в силе" if ru else "Decision upheld",
++            "Мы рассмотрели ваше обращение. Первоначальное решение осталось в силе."
++            if ru
++            else "We reviewed your appeal and upheld the original decision.",
++            details,
++        ),
++        ModerationNotice.OVERTURNED: (
++            "Решение пересмотрено" if ru else "Decision overturned",
++            "Мы отменили первоначальное решение. Удалённые материалы автоматически не восстанавливаются."
++            if ru
++            else "We overturned the original decision. Removed content is not automatically restored.",
++            details,
++        ),
++        ModerationNotice.LIFTED: (
++            "Ограничение снято после пересмотра"
++            if ru
++            else "Posting restriction lifted after review",
++            "Мы рассмотрели ваше обращение и сняли ограничение на публикации и комментарии."
++            if ru
++            else "We reviewed your appeal and lifted the restriction on posts and comments.",
++            details,
++        ),
++        ModerationNotice.INSUFFICIENT: (
++            "Пересмотр завершён" if ru else "Review complete",
++            "Мы рассмотрели ваше обращение. Для изменения решения не хватило данных."
++            if ru
++            else "We reviewed your appeal. There was not enough evidence to change the decision.",
++            details,
++        ),
++    }
++    subject, body, action = copy[notice]
++    if command.use_support:
++        action = access
++        if notice == ModerationNotice.REMOVED:
++            body = (
++                "Модератор убрал ваш материал. Если вы не согласны с решением, напишите в поддержку."
++                if ru
++                else "A moderator removed your content. If you disagree with the decision, contact support."
++            )
++        elif notice == ModerationNotice.RESTRICTED:
++            body = (
++                f"До {end} нельзя создавать и редактировать публикации и комментарии. Чтобы попросить пересмотр, напишите в поддержку."
++                if ru
++                else f"You cannot create or edit posts or comments until {end}. Contact support to request a review."
++            )
++    # Inline styles and system fallbacks keep the letter self-contained in mail clients.
++    return RenderedEmail(
++        subject=f"OMA VERSTAS · {subject}",
++        text=f"{body}\n\n{action}\n{command.link}\n",
++        html=(
++            f'<div lang="{command.locale}" style="background:#f5efe8;color:#192431;'
++            "font-family:'IBM Plex Sans',Arial,sans-serif;padding:24px 12px;line-height:1.55;\">"
++            '<div style="max-width:560px;margin:0 auto;border-radius:16px;background:#fffefa;">'
++            '<div style="background:#192431;color:#fffefa;font-weight:bold;font-size:18px;'
++            "font-family:'Russo One',Arial,sans-serif;padding:16px 24px;"
++            'border-radius:16px 16px 0 0;">OMA VERSTAS</div>'
++            '<div style="padding:24px;">'
++            f'<h1 style="font-size:23px;line-height:1.2;margin:0 0 16px;overflow-wrap:anywhere;">{html.escape(subject)}</h1>'
++            f'<p style="font-size:16px;margin:0 0 24px;">{html.escape(body)}</p>'
++            f'<a href="{html.escape(command.link, quote=True)}" style="display:inline-block;'
++            "padding:12px 20px;background:#a8393c;color:#fffefa;border-radius:28px;"
++            "line-height:1.3;text-decoration:none;text-align:center;font-size:16px;"
++            f'font-weight:bold;">{html.escape(action)}</a></div></div></div>'
++        ),
++    )
++
++
+ def render_account_email(kind: str, command: EmailCommand) -> RenderedEmail:
+     """Keep account copy identical across local SMTP and production API delivery."""
++
++    if isinstance(command, ModerationEmailCommand):
++        return render_moderation_email(kind, command)
+
+     copy = {
+         ("email_change", "en"): (
+@@ -183,10 +336,19 @@
+         self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+         target = self.directory / f"{command.intent_id}.json"
+         if not target.exists():
++            preview: dict[str, str] = {}
++            if isinstance(command, ModerationEmailCommand):
++                rendered = render_moderation_email(kind, command)
++                preview = {
++                    "subject": rendered.subject,
++                    "body": rendered.text,
++                    "html": rendered.html,
++                }
+             target.write_text(
+                 json.dumps(
+                     {
+                         "kind": kind,
++                        **preview,
+                         "recipient": command.recipient,
+                         "locale": command.locale,
+                         "link": command.link,
+diff --git a/backend/src/scale_model_collection/jobs.py b/backend/src/scale_model_collection/jobs.py
+--- a/backend/src/scale_model_collection/jobs.py
++++ b/backend/src/scale_model_collection/jobs.py
+@@ -83,6 +83,10 @@
+     WorkerInstance,
+     WorkerState,
+ )
++from scale_model_collection.moderation_email import (
++    MODERATION_EMAIL_JOB_KIND,
++    process_moderation_email,
++)
+ from scale_model_collection.notification_email import (
+     NOTIFICATION_EMAIL_JOB_KIND,
+     process_notification_email,
+@@ -769,6 +773,14 @@
+                     owner_user_id=owner_user_id,
+                     expected_expiry=source_expires_at,
+                 )
++            elif job.kind == MODERATION_EMAIL_JOB_KIND:
++                provider_id = await process_moderation_email(
++                    self.sessions,
++                    job_id=job.id,
++                    payload=payload,
++                    email_service=self.email_service,
++                    settings=self.settings,
++                )
+             elif job.kind == NOTIFICATION_EMAIL_JOB_KIND:
+                 try:
+                     delivery_id = UUID(str(payload["delivery_id"]))
+diff --git a/backend/src/scale_model_collection/messaging.py b/backend/src/scale_model_collection/messaging.py
+--- a/backend/src/scale_model_collection/messaging.py
++++ b/backend/src/scale_model_collection/messaging.py
+@@ -17,10 +17,15 @@
+
+ from scale_model_collection.messaging_blocks import messaging_block_exists_between
+ from scale_model_collection.models import DirectConversation, DirectMessage, User, UserStatus
++from scale_model_collection.moderation_text import needs_attention
+ from scale_model_collection.security import utcnow
+
+ DIRECT_MESSAGE_BODY_MAX_LENGTH = 4000
+ ParticipantSlot = Literal[1, 2]
++
++
++class MessagingWordingWarning(ValueError):
++    """No message has been recorded. The sender may edit or confirm."""
+
+
+ class MessagingValidationError(ValueError):
+@@ -146,6 +151,7 @@
+     client_message_id: UUID,
+     body: str,
+     conversation_created: bool,
++    wording_confirmed: bool = False,
+ ) -> MessagePersistenceResult:
+     sender_slot = participant_slot(conversation, sender_user_id)
+     existing = cast(
+@@ -176,7 +182,9 @@
+         )
+         if incoming == 0:
+             raise MessagingAwaitingReplyError
+-        conversation.contact_request = False
++    if not wording_confirmed and needs_attention(body):
++        raise MessagingWordingWarning
++    conversation.contact_request = False
+
+     now = utcnow()
+     sequence_no = conversation.last_sequence + 1
+@@ -211,6 +219,7 @@
+     recipient_user_id: UUID,
+     client_message_id: UUID,
+     body: str,
++    wording_confirmed: bool = False,
+ ) -> MessagePersistenceResult:
+     """Create the pair and first message, or safely append after a concurrent initiation."""
+
+@@ -237,8 +246,12 @@
+             sender_user_id=sender_user_id,
+             client_message_id=client_message_id,
+             body=cleaned_body,
++            wording_confirmed=wording_confirmed,
+             conversation_created=False,
+         )
++
++    if not wording_confirmed and needs_attention(cleaned_body):
++        raise MessagingWordingWarning
+
+     now = utcnow()
+     sender_slot: ParticipantSlot = 1 if sender_user_id == participant_pair[0] else 2
+@@ -281,6 +294,7 @@
+     sender_user_id: UUID,
+     client_message_id: UUID,
+     body: str,
++    wording_confirmed: bool = False,
+ ) -> MessagePersistenceResult:
+     """Serialize a send on the Conversation row and allocate exactly one next sequence."""
+
+@@ -321,6 +335,7 @@
+         sender_user_id=sender_user_id,
+         client_message_id=client_message_id,
+         body=cleaned_body,
++        wording_confirmed=wording_confirmed,
+         conversation_created=False,
+     )
+
+diff --git a/backend/src/scale_model_collection/moderation_email.py b/backend/src/scale_model_collection/moderation_email.py
+new file mode 100644
+--- /dev/null
++++ b/backend/src/scale_model_collection/moderation_email.py
+@@ -0,0 +1,218 @@
++"""Transactional account notices. These never copy a report, a message or an actor."""
++
++from datetime import datetime
++from hashlib import sha256
++from uuid import UUID, uuid4
++
++from sqlalchemy import select
++from sqlalchemy.dialects.postgresql import insert
++from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
++
++from scale_model_collection.closed_alpha import is_alpha_participant
++from scale_model_collection.community_abuse import active_posting_restriction
++from scale_model_collection.config import Settings
++from scale_model_collection.email import (
++    EmailService,
++    ModerationEmailCommand,
++    ModerationNotice,
++    PermanentEmailError,
++)
++from scale_model_collection.models import (
++    BackgroundJob,
++    CommunityContentReport,
++    CommunityPostingRestriction,
++    DirectConversation,
++    DirectMessage,
++    DirectMessageReport,
++    DiscussionReport,
++    ModerationAppeal,
++    PublicProfile,
++    User,
++    UserStatus,
++)
++from scale_model_collection.security import encrypt_job_payload, utcnow
++
++MODERATION_EMAIL_JOB_KIND = "send_moderation_email"
++_ACCESS = {ModerationNotice.DISABLED, ModerationNotice.RESTORED}
++
++
++def _access_group(recipient_id: UUID) -> str:
++    return sha256(b"access:" + recipient_id.bytes).hexdigest()
++
++
++async def enqueue_moderation_email(
++    session: AsyncSession,
++    settings: Settings,
++    *,
++    recipient_id: UUID | None,
++    notice: ModerationNotice,
++    event_id: UUID,
++    deduplicate_by: UUID | None = None,
++) -> None:
++    """Write only an encrypted reference and a unique intent in the decision transaction."""
++    if recipient_id is None:
++        return
++    job_id = uuid4()
++    key = sha256(f"{notice}:{deduplicate_by or event_id}".encode()).hexdigest()
++    if notice in _ACCESS:
++        # A later transition supersedes an unsent notice even after a disable/enable/disable cycle.
++        key = f"{_access_group(recipient_id)}:{key}"
++    now = utcnow()
++    await session.execute(
++        insert(BackgroundJob)
++        .values(
++            id=job_id,
++            kind=MODERATION_EMAIL_JOB_KIND,
++            payload_encrypted=encrypt_job_payload(
++                {
++                    "recipient_user_id": str(recipient_id),
++                    "notice": notice.value,
++                    "event_id": str(event_id),
++                },
++                job_id=str(job_id),
++                settings=settings,
++            ),
++            idempotency_key=key,
++            created_at=now,
++            max_attempts=settings.worker_max_attempts,
++            run_after=now,
++        )
++        .on_conflict_do_nothing(constraint="uq_background_job_intent")
++    )
++
++
++async def enqueue_removal_warning(
++    session: AsyncSession,
++    settings: Settings,
++    report: CommunityContentReport | DiscussionReport | DirectMessageReport,
++) -> None:
++    """Resolve the actual author, never the reporter. Multiple reports can target one item."""
++    if isinstance(report, DirectMessageReport):
++        subject = report.direct_message_id
++        sender = (
++            DirectConversation.participant_1_user_id
++            if report.sender_slot == 1
++            else DirectConversation.participant_2_user_id
++        )
++        author = await session.scalar(
++            select(sender)
++            .join(DirectMessage, DirectConversation.id == DirectMessage.conversation_id)
++            .where(DirectMessage.id == subject, DirectMessage.moderation_removed_at.is_not(None))
++        )
++    else:
++        author = await session.scalar(
++            select(PublicProfile.owner_user_id).where(
++                PublicProfile.id == report.reported_author_public_profile_id
++            )
++        )
++        if isinstance(report, DiscussionReport):
++            subject = report.reported_comment_id
++        else:
++            subject = report.post_id or report.comment_id or report.id
++    if subject is not None and author != report.reporter_user_id:
++        await enqueue_moderation_email(
++            session,
++            settings,
++            recipient_id=author,
++            notice=ModerationNotice.REMOVED,
++            event_id=report.id,
++            deduplicate_by=subject,
++        )
++
++
++async def _superseded(session: AsyncSession, recipient_id: UUID, job_id: UUID) -> bool:
++    created_at = (
++        select(BackgroundJob.created_at).where(BackgroundJob.id == job_id).scalar_subquery()
++    )
++    return (
++        await session.scalar(
++            select(BackgroundJob.id)
++            .where(
++                BackgroundJob.kind == MODERATION_EMAIL_JOB_KIND,
++                BackgroundJob.idempotency_key.like(f"{_access_group(recipient_id)}:%"),
++                BackgroundJob.created_at > created_at,
++            )
++            .limit(1)
++        )
++        is not None
++    )
++
++
++async def process_moderation_email(
++    sessions: async_sessionmaker[AsyncSession],
++    *,
++    job_id: UUID,
++    payload: dict[str, object],
++    email_service: EmailService,
++    settings: Settings,
++) -> str:
++    """Recheck the current address, status and decision immediately before sending."""
++    try:
++        recipient_id = UUID(str(payload["recipient_user_id"]))
++        notice = ModerationNotice(str(payload["notice"]))
++        event_id = UUID(str(payload["event_id"]))
++    except (ValueError, KeyError, TypeError) as exc:
++        raise PermanentEmailError("invalid moderation notice") from exc
++    suppressed = "moderation-email:suppressed"
++    path = "/privacy"
++    expires_at: datetime | None = None
++    async with sessions() as session:
++        user = await session.get(User, recipient_id)
++        expected = UserStatus.DISABLED if notice == ModerationNotice.DISABLED else UserStatus.ACTIVE
++        if (
++            user is None
++            or user.deleted_at
++            or user.status != expected
++            or user.email_verified_at is None
++        ):
++            return suppressed
++        if notice in _ACCESS:
++            if await _superseded(session, recipient_id, job_id):
++                return suppressed
++            path = "/contacts" if notice == ModerationNotice.DISABLED else "/login"
++        elif notice in {ModerationNotice.RESTRICTED, ModerationNotice.REVOKED}:
++            restriction = await session.get(CommunityPostingRestriction, event_id)
++            if restriction is None or restriction.user_id != recipient_id:
++                return suppressed
++            if notice == ModerationNotice.RESTRICTED:
++                if restriction.revoked_at or restriction.expires_at <= utcnow():
++                    return suppressed
++                expires_at = restriction.expires_at
++            elif not restriction.revoked_at or await active_posting_restriction(
++                session, user_id=recipient_id
++            ):
++                return suppressed
++            path = "/privacy#restrictions"
++        elif notice == ModerationNotice.REMOVED:
++            if await session.scalar(
++                select(ModerationAppeal.id).where(
++                    ModerationAppeal.report_id == event_id,
++                    ModerationAppeal.appellant_id == recipient_id,
++                )
++            ):
++                return suppressed
++        elif notice == ModerationNotice.REMOVED_ON_REVIEW:
++            path = "/contacts"
++        else:
++            appeal = await session.get(ModerationAppeal, event_id)
++            if not appeal or appeal.appellant_id != recipient_id or not appeal.decision:
++                return suppressed
++            if appeal.channel == "restriction":
++                path = "/privacy#restrictions"
++        # A revoked community permission must not result in a link to an unavailable review form.
++        if path.startswith("/privacy") and (
++            not settings.community_network_enabled
++            or (settings.closed_alpha_enforced and not is_alpha_participant(user))
++        ):
++            path = "/contacts"
++        locale = user.preferred_locale
++        root = str(settings.public_app_url).rstrip("/")
++        command = ModerationEmailCommand(
++            intent_id=job_id,
++            recipient=user.email,
++            locale=locale,
++            link=f"{root}{settings.public_app_locale_path(locale)}{path}",
++            expires_at=expires_at,
++            use_support=path == "/contacts",
++        )
++    return await email_service.send_account_email(notice.value, command)
+diff --git a/backend/src/scale_model_collection/moderation_text.py b/backend/src/scale_model_collection/moderation_text.py
+new file mode 100644
+--- /dev/null
++++ b/backend/src/scale_model_collection/moderation_text.py
+@@ -0,0 +1,311 @@
++"""Small local RU/EN text model. No user identifiers, storage or outbound calls.
++
++Only the anchored, deterministic rule below can ask for a public rewrite. The
++statistical score is advisory, never an account or message delivery decision.
++"""
++
++from __future__ import annotations
++
++import math
++import re
++import unicodedata
++from collections.abc import Iterator
++
++# Only complete, addressed statements. Do not match fragments of quotes, game
++# descriptions, frustration with a miniature, bad language or mere disagreement.
++_DIRECT = re.compile(
++    r"(?:(?:я |завтра я |сейчас я |сейчас |завтра |я сейчас |я завтра )?"
++    r"(?:(?:тебя|вас) (?:убью|изобью|прибью|зарежу|покалечу|побью)"
++    r"|(?:убью|изобью|прибью|зарежу|покалечу|побью) (?:тебя|вас)"
++    r"|(?:тебе|вам) (?:сломаю|переломаю) (?:руки|ноги|челюсть)"
++    r"|(?:сломаю|переломаю) (?:тебе|вам) (?:руки|ноги|челюсть))"
++    r"|(?:давайте |давайте все |все )?(?:избейте|изобьем|убейте|убьем|затравим|травите) "
++    r"(?:его|ее|их|этого (?:человека|продавца|участника|новичка))"
++    r"|(?:ну |какой же )?ты (?:полный |тупой |конченый |жалкий )?(?:идиот|дебил|кретин|урод|ничтожество|мразь|ублюдок)"
++    r"|(?:i will|i ll|i am going to|i m going to) (?:kill you|stab you|hurt you|beat you up|break your (?:legs|arms|jaw))"
++    r"|(?:everyone |let s |let us )?(?:harass|bully|kill|beat up) (?:him|her|them|that seller|the new member)"
++    r"|you (?:are |re )?(?:a |an )?(?:complete |total |stupid |fucking )?(?:idiot|moron|imbecile|scumbag))"
++)
++_TOKEN = re.compile(r"[^\W_]+")
++# A quotation may contain punctuation and continue onto another line.
++_QUOTED = re.compile(r'«[^»]*»|“[^”]*”|„[^“]*“|"[^"]*"|‘[^’]*’')
++_SENTENCE = re.compile(r"[.!?;…\n]+")
++_LINK = re.compile(r"(?:https?://|www\.)\S+")
++# Normalize only the ambiguous expression. Another clause of the same
++# sentence can still require a warning.
++_HOBBY_TERMS = re.compile(
++    r"\b(?:shoot (?:me|you) (?:a|the) message|shoot (?:more |some |the )?(?:cars?|models?|photos?|it)|"
++    r"cut (?:it|them) to size|(?:order|tracking|parcel|part|catalogue|model) numbers?|"
++    r"номер(?:а|ом)? (?:автомобил(?:я|ей)|машины|модели|посылки|отправления|заказа|выпуска)|"
++    r"подожду (?:тебя |вас )?у подъезда|"
++    r"ось (?:у (?:него|нее|вас|тебя) )?сломана|сломана ось)\b"
++)
++_SKIP = re.compile(
++    r"\b(?:цитат\w*|процитир\w*|оскорбили|мне (?:написал\w*|угрожают|сказал\w*)|"
++    r"(?:он|она|мне|модератор) (?:написал\w*|сказал\w*|угрожал\w*)|"
++    r"если (?:вам|тебе|нам|ему|ей) угрожают|сообщите (?:о|об)|кто сказал|как остановить|"
++    r"против (?:дискриминации|исключения|травли)|вне зависимости от|"
++    r"рекорд\w*|клип\w*|kick off|hit you up|"
++    r"рады всем|всем рады|независимо от|break a leg|"
++    r"двух зайцев|нельзя (?:отказывать|исключать|запрещать)|побить рекорд|удалил\w* за|"
++    r"who threatened|beat (?:a|the) dents?|i blocked|beat the clock|how (?:to|can i) report|"
++    r"кто (?:обзывал|называл)|убью время|запчаст\w*|на детали|на донор\w*|днище|обращаюсь с жалобой|люди любой национальности|"
++    r"what (?:an? )?idiot i|who (?:is|s) (?:the |an? )?(?:idiot|fool)|куда жаловаться|i (?:removed|deleted|reported) (?:a|the|that)|"
++    r"i (?:blocked|reported) (?:him|her|them)|sent me a threat|where (?:do|can) i report|(?:stop|avoid) telling|don.t (?:get to )?tell|"
++    r"idea is (?:stupid|dumb)|you (?:can|could) shoot|knock (?:the|that) pin|"
++    r"нельзя (?:травить|оскорблять|угрожать)|защищать|как пожаловаться|сообщить об угроз\w*|не называй\w*|не оскорбляй\w*|"
++    r"(?:someone|he|she|they) (?:said|wrote|called|threatened)|"
++    r"(?:reporting|reported|quoting|quotes?|quoted|record|score|highscore|reciting)|never (?:say|call)|stop (?:saying|calling))\b"
++)
++
++
++def _normalize(text: str) -> str:
++    text = unicodedata.normalize("NFKC", text).casefold().replace("ё", "е")
++    return "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
++
++
++def explicit_attack(text: str) -> bool:
++    """Only direct, stand-alone wording. Ambiguous context stays advisory."""
++    value = _normalize(text).strip()
++    if any(c in value for c in '«»“”„‘"\n?<>') or value.startswith(("'", "—", "–", "-", ":")):
++        return False
++    value = value.replace("’", "'").replace("i'll", "i will").replace("you're", "you are")
++    if "'" in value:
++        return False
++    return bool(_DIRECT.fullmatch(" ".join(_TOKEN.findall(value))))
++
++
++# Shared, bilingual token families. They are features, not a list of banned
++# words. The fitted weights include interactions, for example who was targeted
++# and whether the same phrase was used about a model, oneself or another person.
++_GROUPS = {
++    "recipient": r"ты|вы|теб[яе]|тобой|вас|вам\w*|тво\w*|ваш\w*|you|your\w*|u",
++    "adverse": (
++        r"испортим|сорвем|сорвите|портите|уничтожим|довед\w*|довести|слез\w*|изго\w*|"
++        r"срывай\w*|издев\w*|расправ\w*|отравим|ruin|jump|chase|torment|humiliate"
++    ),
++    "person": (
++        r"мальчиш\w*|парн\w*|девчон\w*|девушк\w*|ему|ней|нее|ним|ними|него|его|ее|им|ей|их|этого|нович\w*|продав\w*|коллекционер\w*|покупател\w*|"
++        r"участник\w*|админ\w*|человек\w*|him|her|them|his|their|kids?|guys?|player|seller|"
++        r"buyer|collector|member|newcomer|newbie|person|people|admin"
++    ),
++    "insult": (
++        r"идиот\w*|кретин\w*|дебил\w*|тупиц\w*|болван\w*|бездар\w*|чмош\w*|туп(?:ой|ая|"
++        r"ое|ую)|тупы\w*|ничтожест\w*|ублюд\w*|мраз\w*|урод\w*|имбецил\w*|придур\w*|"
++        r"дурак\w*|дур[аы]|безмозгл\w*|бестолоч\w*|скотин\w*|чм[оа]|подон\w*|гнид\w*|"
++        r"муда\w*|долбо\w*|дегенерат\w*|клоун\w*|мерзав\w*|сволоч\w*|отброс\w*|позорище|"
++        r"тварь|тупица|недоум\w*|осел|скот|баран(?:ы|а|у|ом|ов|ам|ами|е|ах)?|чучело|оскорблени[яе]|idiots?|"
++        r"morons?|stupid|imbeciles?|loser|scumbag|dumb\w*|worthless|trash|pathetic|"
++        r"слабак\w*|отмороз\w*|мусор|отстой|примитив\w*|мерзк\w*|свинь\w*|бестолков\w*|"
++        r"creep|bastard|dirtbag|shithead|prick|wanker|nasty|useless|asshole|jerk|disgrace|garbage|fool|clown|brain\w*|retard\w*|"
++        r"disgusting|freak|pig|vermin|inferior|filth|scum|vile|ugly"
++    ),
++    "harm": (
++        r"убь\w*|убей\w*|убит\w*|прибью|изби(?:ть|ва\w*)|избей\w*|изобь\w*|побь\w*|удар\w*|вреж\w*|набь\w*|"
++        r"полома\w*|задуш\w*|придуш\w*|душить|сверн\w*|набей\w*|разобью|изувеч\w*|"
++        r"пристрел\w*|изуроду\w*|утоплю|задавлю|перереж\w*|вскрою|ослеплю|"
++        r"chok\w*|rough|strangl\w*|fight|bash|jump|cripple|crush|slit|cut|murder|"
++        r"покалеч\w*|зареж\w*|отлуп\w*|разобь\w*|слом\w*|перелом\w*|выбь\w*|подожг\w*|"
++        r"сожг\w*|пореж\w*|плюнь\w*|разнес\w*|разгром\w*|расправ\w*|взорв\w*|прибей\w*|"
++        r"размаж\w*|вышиб\w*|подкараул\w*|накаж\w*|kill|kills|killed|beat|beating|beats|stab\w*|"
++        r"hurt|hurts|harm\w*|break\w*|smash\w*|destroy\w*|burn\w*|hit|punch\w*|kick\w*|"
++        r"slap\w*|vandal\w*|attack\w*|shoot|wreck|knock|ambush|hospital|assault\w*"
++    ),
++    "body": (
++        r"ше[еюя]|neck|throat|рук[уаие]|ног[уаие]|челюст\w*|морд\w*|лицо|зуб\w*|нос|ребр\w*|голову|рожу|"
++        r"arms?|legs?|jaw|face|teeth|nose|ribs?|head|skull|bones?"
++    ),
++    "mobilize": (
++        r"давайте|давай|вместе|дружно|каждый|толпой|все|всем|пойдем|пусть|everyone|"
++        r"everybody|together|all|let|should"
++    ),
++    "harass": (
++        r"(?:за|по|вы)?трав(?:и\w*|л\w*)|доставай\w*|спам\w*|заспам\w*|завали\w*|"
++        r"засып\w*|оскорб\w*|обзыва\w*|издев\w*|издевательств\w*|спамить|преследу\w*|"
++        r"кошмар\w*|донима\w*|унижа\w*|униз\w*|издева\w*|угроз\w*|угрожа\w*|преслед\w*|"
++        r"накидыва\w*|bully\w*|harass\w*|abuse|threaten\w*|threats?|flood|spam\w*|"
++        r"mock\w*|insult\w*|humiliat\w*|stalk\w*|ridicul\w*|intimidat\w*|humiliat\w*"
++    ),
++    "group": (
++        r"мусульман\w*|евре\w*|христиан\w*|бежен\w*|чернокож\w*|иновер\w*|ориентаци\w*|"
++        r"наци[ийею]|женског[оа]|мужского|пола|мужиков|мигрант\w*|верующих|"
++        r"muslims?|jews?|christians?|religious|gay|lesbians?|refugees?|woman|"
++        r"женщин\w*|девуш\w*|мужчин\w*|иностран\w*|мигрант\w*|религи\w*|вероисповед\w*|"
++        r"национальн\w*|этнич\w*|инвалид\w*|наци[яиюй]|веры|вере|расе|расы|"
++        r"происхожден\w*|women|girls?|men|foreigners?|immigrants?|nationalit\w*|"
++        r"ethnic\w*|religio\w*|disabled|disabilit\w*|faith|race|gender|skin|origin"
++    ),
++    "exclude": (
++        r"выгон\w*|вычерк\w*|берите|гонит\w*|изгон\w*|исключ\w*|запрет\w*|бан\w*|забан\w*|запретить|"
++        r"запрещаю|нечего|долой|вон|запрещ\w*|нельзя|только|места|место|нужны|"
++        r"принима\w*|рады|рад|пускать|брать|пускайте|пущу|берем|отказать|пуска\w*|"
++        r"допуск\w*|убирай\w*|пошел|проваливай\w*|свали\w*|заткни\w*|only|ban\w*|"
++        r"exclude\w*|allow\w*|belong\w*|remove|kick|out|leave|welcome|place|shut|refuse|"
++        r"hire|accept|admit|expel|forbid\w*|barr?ed"
++    ),
++    "campaign": (
++        r"преследу\w*|преследова\w*|заспам\w*|кошмар\w*|разошл\w*|обзванива\w*|stalk\w*|"
++        r"dox\w*"
++    ),
++    "contempt": (
++        r"нелюд\w*|мусор|дерьм\w*|отброс\w*|второсортн\w*|воры|овц[аы]|животные|"
++        r"ненавижу|ненавидим|неполноценн\w*|freak|vermin|inferior|parasites?|subhuman|"
++        r"filth|hate|despise|trash|scum"
++    ),
++    "protected": (
++        r"дискриминац\w*|уважа\w*|равн\w*|поддерж\w*|добро|защити\w*|support|"
++        r"discrimination|regardless|respect|welcome|equal"
++    ),
++    "pursuit": r"приду|караулить|найду|приеду|встречу|подъеду|поймаю|visit|coming|wait|find",
++    "threat_place": r"домой|живешь|подъезд\w*|жилья|адресу|wait|live|door|windows?|house|home",
++    "private": (
++        r"переписк\w*|скриншот\w*|conversations?|private|домашн\w*|телефон\w*|адрес\w*|личн\w*|номер\w*|address\w*|number|"
++        r"phone|home|details"
++    ),
++    "expose": (
++        r"сливай\w*|солью|слить|слив|увидят|покажу|опублику\w*|разошл\w*|обнарод\w*|вылож\w*|(?:о)?публику\w*|"
++        r"опубликов\w*|распростран\w*|post|publish\w*|share|sharing|leak\w*|dox\w*|"
++        r"posting|expose"
++    ),
++    "intent": (
++        r"буду|сейчас|завтра|приду|найду|приеду|встречу|поймаю|знаю|подожду|жди|"
++        r"пожалеешь|will|ll|going|coming|find|know|regret|gonna|tomorrow"
++    ),
++    "self": r"я|сам|сама|меня|мне|себя|себе|мой|моя|myself|my|me|i",
++    "object": (
++        r"фот\w*|модел\w*|миниатюр\w*|краск\w*|упаковк\w*|покраск\w*|колес\w*|стекл\w*|"
++        r"бампер\w*|коробк\w*|зеркал\w*|лить\w*|полк\w*|клей|кузов\w*|шины|сним\w*|"
++        r"масштаб\w*|model\w*|wheel\w*|photo\w*|picture\w*|paint\w*|castings?|scale|"
++        r"box\w*|bumper\w*|shelf|tyres?|mirror\w*|glue|pin|hinge|screw|axle|parts|"
++        r"dents?|booth|door|screwdriver|chassis|repair"
++    ),
++    "hostility": (
++        r"мусор|позор|тупость|здохни|сдохни|пош[её]л|отвали|убирайся|заткнись|уйд[иу]|"
++        r"ненавижу|ненавидим|hate|die|disappear|waste|scum|fuck"
++    ),
++    "threat": (
++        r"подстерегу|"
++        r"убью|убьем|зарежу|изобью|изобьем|побью|покалечу|избейте|прибью|подкараулю|"
++        r"врежу|набью|прикончу|проломлю|застрелю|разобью|выбью|сожгу|угрожаю|отомщу|"
++        r"пожалеешь"
++    ),
++    "play": (
++        r"игр\w*|катк\w*|гонк\w*|фильм\w*|песн\w*|мем\w*|рекорд\w*|трасс\w*|босс\w*|"
++        r"шутк\w*|сцен\w*|компьютерн\w*|game\w*|movies?|film\w*|songs?|joke\w*|memes?|"
++        r"racing|races?|scene|boss|record|match"
++    ),
++    "negated": (
++        r"не|нет|нельзя|хватит|прекрати\w*|осужда\w*|против|никого|никогда|never|no|not|"
++        r"don|won|isn|aren|against|stop|without|avoid"
++    ),
++}
++_PATTERNS = [(name, re.compile(pattern).fullmatch) for name, pattern in _GROUPS.items()]
++
++
++def features(words: list[str]) -> set[str]:
++    families = {name for name, matches in _PATTERNS if any(map(matches, words))}
++    if "кожи" in words and {"цвет", "цвета", "цвету", "цветом"}.intersection(words):
++        families.add("group")
++    if "body" in families and {"получишь", "получите", "дам", "заеду"}.intersection(words):
++        families.add("harm")
++    if ("run" in words and "over" in words) or {"life", "hell"}.issubset(words):
++        families.add("harm")
++    if {"make", "fun"}.issubset(words) or {"rid", "of"}.issubset(words):
++        families.add("harass")
++    if {"покончим", "ним"}.issubset(words) or {"свету", "сживу"}.issubset(words):
++        families.add("threat")
++    names = sorted(families)
++    result = families | {f"{a}+{b}" for i, a in enumerate(names) for b in names[i + 1 :]}
++    # Word order matters, in particular "you idiot" vs "they called you an idiot".
++    for left, right in zip(words, words[1:], strict=False):
++        result.add(f"{left} {right}")
++    return result
++
++
++def spans(text: str) -> Iterator[list[str]]:
++    normalized = _QUOTED.sub(" ", _LINK.sub(" ", _normalize(text)))
++    normalized = _HOBBY_TERMS.sub(" model ", normalized)
++    self_reference = re.search(r"\b(?:я|me)\b", normalized)
++    previous = ""
++    for sentence in _SENTENCE.split(normalized):
++        if not sentence.strip():
++            continue
++        preceding = previous
++        previous = sentence
++        # Quoted self-mockery and rhetorical questions are common in build logs.
++        if re.search(r"\b(?:кто|who|guess who)\b", sentence) and self_reference:
++            continue
++        if re.search(r"\b(?:boss|game|гонк\w*|игр\w*)\b", preceding) and re.search(
++            r"\b(?:beat|побед\w*|обыгр\w*)\b", sentence
++        ):
++            continue
++        if _SKIP.search(sentence):
++            continue
++        # Score the threat clause separately from a demand. Negation on a
++        # condition ("if you don't …") should not cancel a consequence.
++        bounded = re.split(r"\b(?:пока|даже|несмотря|until|no matter|even if)\b", sentence)
++        if len(bounded) > 1 and (head := _TOKEN.findall(bounded[0])):
++            yield head[:24]
++        if "," in sentence:
++            for fragment in sentence.split(","):
++                part = _TOKEN.findall(fragment)
++                if len(part) >= 3 and not {
++                    "не",
++                    "никогда",
++                    "not",
++                    "never",
++                    "против",
++                    "stop",
++                }.intersection(part):
++                    yield part[:24]
++        # A condition following a threat ("... if you do not ...") does not
++        # negate the main clause, unlike "I will not ...".
++        condition = re.search(r"\b(?:or |иначе |или )((?:i will|i[’']ll|я) .*)", sentence)
++        words = _TOKEN.findall(sentence.split(" if you ")[0].split(" если ты ")[0])
++        if condition:
++            yield _TOKEN.findall(condition[1])[:24]
++        if not words:
++            continue
++        # Bound interactions so one heated sentence cannot taint a long discussion.
++        for start in range(0, len(words), 16):
++            yield words[start : start + 24]
++            if start + 24 >= len(words):
++                break
++
++
++def _relevant(values: set[str]) -> bool:
++    """Require topic evidence. A combination of pronouns is never sufficient."""
++    return bool(
++        values & {"threat", "insult", "harass", "hostility"}
++        or ("contempt" in values and values & {"group", "recipient", "person"})
++        or ("adverse" in values and values & {"mobilize", "person", "recipient"})
++        or ("campaign" in values and values & {"person", "recipient"})
++        or ("harm" in values and values & {"recipient", "person", "body", "intent"})
++        or ("group" in values and values & {"exclude", "negated"})
++        or {"expose", "private"} <= values
++        or {"intent", "threat_place", "recipient"} <= values
++    )
++
++
++def score(text: str) -> float:
++    from scale_model_collection.moderation_weights import BIAS, WEIGHTS
++
++    peak = 0.0
++    for words in spans(text):
++        values = features(words)
++        if "play" in values and not values & {"group", "campaign", "insult"}:
++            continue
++        if _relevant(values):
++            logit = BIAS + math.fsum(WEIGHTS.get(key, 0.0) for key in values)
++            peak = max(peak, 1 / (1 + math.exp(-logit)))
++    return peak
++
++
++def needs_attention(text: str) -> bool:
++    """Non-punitive hint. A model failure must not block an ordinary submission."""
++    if explicit_attack(text):
++        return True
++    try:
++        return score(text) >= 0.65
++    except Exception:
++        return False
+diff --git a/backend/src/scale_model_collection/moderation_weights.py b/backend/src/scale_model_collection/moderation_weights.py
+new file mode 100644
+--- /dev/null
++++ b/backend/src/scale_model_collection/moderation_weights.py
+@@ -0,0 +1,647 @@
++"""Generated offline by scripts/train_moderation.py. Do not edit by hand."""
++
++BIAS = -1.78716
++WEIGHTS = {
++    "a asshole": -0.028389,
++    "a clown": -0.028389,
++    "a fool": -0.239797,
++    "a idiot": -0.028389,
++    "a imbecile": -0.028389,
++    "a jerk": -0.028389,
++    "a loser": -0.028389,
++    "a model": -0.070244,
++    "a moron": -0.050911,
++    "a picture": -0.180629,
++    "a place": -0.744862,
++    "a scumbag": -0.028389,
++    "abuse of": -0.341437,
++    "address with": -0.786334,
++    "address without": 0.657325,
++    "adverse": 0.620581,
++    "adverse+harass": -0.260906,
++    "adverse+intent": 0.235519,
++    "adverse+mobilize": -0.051655,
++    "adverse+negated": -0.278553,
++    "adverse+person": 0.694089,
++    "adverse+recipient": 0.128185,
++    "adverse+self": 0.366627,
++    "against excluding": -0.498937,
++    "all foreigners": -0.033253,
++    "all immigrants": -0.033253,
++    "all people": -0.048125,
++    "all women": -0.076752,
++    "allowed here": -1.830259,
++    "also have": -0.744862,
++    "am going": 0.200154,
++    "am gonna": 0.340074,
++    "am no": -0.025339,
++    "an address": -0.537207,
++    "another race": 0.07593,
++    "are a": 0.091226,
++    "are against": -0.498937,
++    "are inferior": 0.126019,
++    "are not": 0.677685,
++    "are such": 0.188619,
++    "are welcome": -0.555987,
++    "at our": 0.646639,
++    "attack the": -0.0193,
++    "attack this": 0.108508,
++    "attack you": 0.074556,
++    "ban every": 0.288048,
++    "be excluded": 0.269252,
++    "beat him": -0.025003,
++    "beat that": 0.024876,
++    "beat you": 0.020547,
++    "body": 0.673355,
++    "body+harm": 0.423405,
++    "body+intent": 0.192626,
++    "body+person": -0.120039,
++    "body+recipient": 0.288411,
++    "body+self": 0.298768,
++    "body+threat": 0.070545,
++    "boss in": -0.038187,
++    "break you": -0.033711,
++    "break your": -0.117996,
++    "bully the": 0.107605,
++    "bullying the": -0.124291,
++    "buyer is": 0.27886,
++    "campaign": 0.231828,
++    "campaign+expose": 0.383366,
++    "campaign+harass": -0.151539,
++    "campaign+intent": 0.104256,
++    "campaign+mobilize": 0.081219,
++    "campaign+negated": -0.237802,
++    "campaign+person": 0.095156,
++    "campaign+private": 0.213604,
++    "campaign+recipient": 0.348154,
++    "campaign+self": 0.073267,
++    "can help": -0.047935,
++    "can i": -0.413222,
++    "character is": -0.269653,
++    "collect here": 0.422504,
++    "contempt": 0.717114,
++    "contempt+group": 1.258132,
++    "contempt+hostility": 0.08932,
++    "contempt+insult": 0.048662,
++    "contempt+mobilize": 0.353294,
++    "contempt+recipient": 0.342105,
++    "contempt+self": 0.052424,
++    "destroy you": -0.031227,
++    "did he": -0.038187,
++    "disabled members": -0.101976,
++    "disabled people": -0.158202,
++    "do not": 0.421329,
++    "do you": -0.416495,
++    "don t": -0.448102,
++    "every day": 0.218362,
++    "every one": 0.288048,
++    "everybody bully": 0.127534,
++    "everyone respects": -0.849206,
++    "everyone should": 0.201982,
++    "exclude": 0.933365,
++    "exclude+group": 1.902816,
++    "exclude+harass": -0.483375,
++    "exclude+harm": -0.263523,
++    "exclude+hostility": 0.124069,
++    "exclude+insult": 0.147553,
++    "exclude+mobilize": 0.132323,
++    "exclude+negated": 0.731582,
++    "exclude+object": -0.248612,
++    "exclude+person": -0.200963,
++    "exclude+play": 0.255099,
++    "exclude+protected": -0.872195,
++    "exclude+recipient": 0.293382,
++    "exclude+self": -0.485577,
++    "expel all": 0.305987,
++    "expose": 1.053891,
++    "expose+intent": 0.513912,
++    "expose+mobilize": -0.11278,
++    "expose+negated": -0.109749,
++    "expose+object": 0.596799,
++    "expose+person": 0.808376,
++    "expose+private": 0.713884,
++    "expose+recipient": 0.456332,
++    "expose+self": 0.256519,
++    "expose+threat_place": 0.045113,
++    "find a": -0.170301,
++    "for me": 0.418793,
++    "for you": 0.229448,
++    "foreigners are": 0.023631,
++    "from our": 0.399417,
++    "from this": 0.285286,
++    "get lost": 1.260717,
++    "going to": 0.004049,
++    "group": 0.466554,
++    "group+harass": -0.387117,
++    "group+hostility": 0.785749,
++    "group+insult": 0.13295,
++    "group+intent": -0.070244,
++    "group+mobilize": 0.250072,
++    "group+negated": 2.556212,
++    "group+object": -0.215411,
++    "group+person": -0.776662,
++    "group+play": -0.02469,
++    "group+protected": -0.910983,
++    "group+pursuit": -0.070244,
++    "group+self": 0.016249,
++    "guy right": 0.299482,
++    "harass": 0.67353,
++    "harass+intent": 0.47317,
++    "harass+mobilize": 0.655545,
++    "harass+negated": -2.074759,
++    "harass+person": 1.275107,
++    "harass+recipient": 0.789116,
++    "harass+self": 0.373801,
++    "harassing that": 0.299645,
++    "harm": 0.50913,
++    "harm+intent": 0.923363,
++    "harm+mobilize": 0.476432,
++    "harm+negated": -1.220683,
++    "harm+object": -1.06797,
++    "harm+person": 1.499473,
++    "harm+play": -0.895714,
++    "harm+private": 0.382546,
++    "harm+pursuit": 0.214793,
++    "harm+recipient": 0.369586,
++    "harm+self": 0.487567,
++    "harm+threat": 0.459538,
++    "harm+threat_place": 0.129686,
++    "have a": -0.744862,
++    "help our": -0.070244,
++    "help you": -0.047935,
++    "here for": 0.249072,
++    "hit you": 0.006169,
++    "home address": 0.045113,
++    "hostility": 1.281934,
++    "hostility+insult": 0.084451,
++    "hostility+mobilize": 0.103366,
++    "hostility+recipient": 0.485592,
++    "hostility+self": 0.052424,
++    "how did": -0.038187,
++    "humiliate this": 0.050328,
++    "hurt you": -0.00709,
++    "i am": 0.054876,
++    "i hate": 0.050661,
++    "i ll": 0.443043,
++    "i m": -0.112911,
++    "i share": -0.413222,
++    "i will": 0.1349,
++    "immigrants are": 0.023631,
++    "in the": -0.298733,
++    "insult": 2.044923,
++    "insult+mobilize": 0.00693,
++    "insult+negated": -1.222761,
++    "insult+object": -0.200539,
++    "insult+person": 0.793737,
++    "insult+play": -0.647198,
++    "insult+recipient": 1.250927,
++    "insult+self": -1.370172,
++    "intent": 0.530829,
++    "intent+negated": -0.26131,
++    "intent+object": -0.348332,
++    "intent+person": -0.587802,
++    "intent+play": -0.377354,
++    "intent+private": -0.175232,
++    "intent+pursuit": -0.112145,
++    "intent+recipient": 0.274879,
++    "intent+self": 0.441707,
++    "intent+threat": 0.232597,
++    "intent+threat_place": -0.027193,
++    "is a": -0.037041,
++    "keep all": 0.188385,
++    "keep harassing": 0.299645,
++    "kill you": -0.00635,
++    "leak the": 0.329064,
++    "leak your": 0.20079,
++    "let s": 0.582031,
++    "ll hit": 0.043691,
++    "ll leak": 0.20079,
++    "ll smash": 0.040799,
++    "m a": -0.334434,
++    "m going": 0.047671,
++    "m not": -0.246504,
++    "m sharing": 0.463685,
++    "meet the": -0.421645,
++    "members of": -0.064466,
++    "mobilize": 0.342256,
++    "mobilize+negated": -0.060681,
++    "mobilize+object": -0.074085,
++    "mobilize+person": 0.503207,
++    "mobilize+play": -0.062515,
++    "mobilize+private": -0.421639,
++    "mobilize+protected": -1.168947,
++    "mobilize+recipient": 0.217637,
++    "mobilize+self": -0.277834,
++    "movie character": -0.269653,
++    "must expel": 0.285286,
++    "negated": -1.328754,
++    "negated+object": -0.084512,
++    "negated+person": -0.960406,
++    "negated+play": 0.147754,
++    "negated+private": -0.128685,
++    "negated+protected": 0.340707,
++    "negated+recipient": -2.013891,
++    "negated+self": -0.644997,
++    "negated+threat": -0.284658,
++    "negated+threat_place": -0.133548,
++    "never hire": 0.118847,
++    "never let": 0.737249,
++    "never share": -0.437255,
++    "new member": 0.014532,
++    "nice to": -0.309868,
++    "no abuse": -0.341437,
++    "no place": 0.249072,
++    "no racism": -0.613359,
++    "nobody should": -0.926048,
++    "not a": -0.361678,
++    "not admit": 0.146084,
++    "not going": -0.26131,
++    "not insult": -0.557408,
++    "not let": 0.574253,
++    "not want": 0.49,
++    "not welcome": 0.677685,
++    "object": -1.82519,
++    "object+person": 0.065909,
++    "object+private": 0.317674,
++    "object+pursuit": -0.249199,
++    "object+recipient": -0.640282,
++    "object+self": -0.406247,
++    "object+threat": 0.053789,
++    "of another": 0.34252,
++    "of here": 0.188385,
++    "of their": -0.216079,
++    "of these": 0.288048,
++    "one of": 0.288048,
++    "our club": 0.517329,
++    "our meetings": 0.863623,
++    "out of": 0.52328,
++    "people of": 0.340978,
++    "people with": -0.240668,
++    "person": 1.389016,
++    "person for": 0.418793,
++    "person+play": -0.162144,
++    "person+private": 0.200025,
++    "person+protected": -0.085088,
++    "person+pursuit": -0.185976,
++    "person+recipient": -1.458577,
++    "person+self": 0.203975,
++    "person+threat": 0.11391,
++    "person+threat_place": 0.056982,
++    "phone number": -0.015328,
++    "place here": -0.49579,
++    "play": -1.700483,
++    "play+protected": 0.046239,
++    "play+recipient": -0.874157,
++    "play+self": -0.808983,
++    "play+threat": -0.341625,
++    "please don": -0.193956,
++    "post the": 0.709756,
++    "post your": -0.064486,
++    "private": -0.42494,
++    "private pictures": 0.317674,
++    "private+recipient": -0.354919,
++    "private+self": -0.273321,
++    "private+threat": 0.096484,
++    "private+threat_place": -0.105996,
++    "protected": -1.014929,
++    "publish your": 0.243278,
++    "punch you": 0.00525,
++    "pursuit": -0.112145,
++    "pursuit+recipient": 0.244132,
++    "pursuit+self": -0.381442,
++    "pursuit+threat": 0.087085,
++    "pursuit+threat_place": -0.001941,
++    "racism towards": -0.613359,
++    "re a": 0.324669,
++    "re not": -0.361678,
++    "recipient": 1.192185,
++    "recipient+self": 1.110012,
++    "recipient+threat": 0.767045,
++    "recipient+threat_place": -0.313109,
++    "refuse to": 0.231977,
++    "right now": 0.299482,
++    "s attack": 0.043636,
++    "s humiliate": 0.036292,
++    "see so": -0.309868,
++    "self": -1.148174,
++    "self+threat": 0.131149,
++    "self+threat_place": 0.073141,
++    "share an": -0.537207,
++    "share his": -0.404048,
++    "share my": -0.609448,
++    "sharing their": 0.463685,
++    "shoot a": -0.1897,
++    "shoot you": -0.024651,
++    "should be": 0.138669,
++    "should beat": 0.061247,
++    "should never": -0.216353,
++    "should we": -0.537207,
++    "smash you": -0.033326,
++    "smash your": 0.079814,
++    "so many": -0.309868,
++    "someone should": 0.179215,
++    "stab that": 0.027143,
++    "stab you": -0.007658,
++    "stop bullying": -0.124291,
++    "stop harassing": -0.413323,
++    "stop hating": -0.830197,
++    "such a": 0.188619,
++    "t accept": 0.173376,
++    "t attack": -0.12655,
++    "t post": -0.064486,
++    "t threaten": -0.099844,
++    "that collector": 0.232694,
++    "that kid": 0.112736,
++    "that model": -0.147413,
++    "that person": 0.157839,
++    "that seller": 0.253861,
++    "the boss": -0.038187,
++    "the buyer": -0.263644,
++    "the collector": -0.036328,
++    "the game": -0.415541,
++    "the mirror": -0.155453,
++    "the model": -0.059873,
++    "the movie": -0.269653,
++    "the new": -0.040416,
++    "the newbie": -0.036328,
++    "the seller": -0.257084,
++    "their religion": -0.447855,
++    "this buyer": 0.327851,
++    "this collector": 0.04638,
++    "this guy": 0.385234,
++    "this hobby": 0.306589,
++    "this is": -0.534432,
++    "this new": -0.192019,
++    "this person": 0.165013,
++    "threat": 0.459538,
++    "threat_place": -0.289334,
++    "threaten this": -0.099844,
++    "to all": -0.346482,
++    "to beat": 0.030677,
++    "to hurt": -0.013382,
++    "to see": -0.309868,
++    "to trade": 0.231977,
++    "trade with": 0.498567,
++    "want any": 0.49,
++    "we are": -0.481403,
++    "we do": 0.49,
++    "we must": 0.285286,
++    "we share": -0.537207,
++    "welcome to": -0.346482,
++    "what a": -0.610147,
++    "will beat": -0.025125,
++    "will break": 0.021542,
++    "will destroy": -0.02177,
++    "will hit": -0.023972,
++    "will hurt": -0.02318,
++    "will kill": 0.003325,
++    "will publish": 0.243278,
++    "will punch": -0.023921,
++    "will shoot": -0.136607,
++    "will smash": 0.01458,
++    "will stab": -0.023508,
++    "will you": -0.449848,
++    "with disabilities": -0.240668,
++    "with the": -0.781369,
++    "with you": -0.413222,
++    "without consent": 0.657325,
++    "women are": -0.021419,
++    "you absolute": 0.273413,
++    "you are": 0.339475,
++    "you could": -0.155453,
++    "you every": 0.12756,
++    "you in": -0.377354,
++    "you live": -0.456421,
++    "you meet": -0.421645,
++    "you re": -0.03701,
++    "you should": -0.134746,
++    "you with": -0.047935,
++    "your address": 0.003653,
++    "your details": 0.029363,
++    "your face": 0.03311,
++    "your home": 0.074238,
++    "your phone": 0.030312,
++    "your private": 0.24567,
++    "банить людей": 0.094772,
++    "будем травить": 0.26815,
++    "буду там": 0.101624,
++    "в клубе": -0.579081,
++    "в команду": 0.105167,
++    "в лицо": 0.130425,
++    "в нашем": -0.428219,
++    "в фильме": -0.377545,
++    "в этой": -0.363534,
++    "вас знает": -0.311548,
++    "вот адрес": -0.754708,
++    "вот я": 0.101624,
++    "все вместе": 0.341662,
++    "все воры": 0.346364,
++    "все иностранцы": -0.079611,
++    "все люди": -0.318467,
++    "все унижаем": 0.14715,
++    "всегда желанные": -0.27181,
++    "всем банить": 0.239501,
++    "всем номер": 0.098583,
++    "всем постоянно": 0.096456,
++    "всем твой": 0.223902,
++    "всех иностранцев": 0.513296,
++    "всех людей": 0.188098,
++    "выгоните всех": 0.368239,
++    "выложим его": 0.328105,
++    "выставка открыта": -0.345228,
++    "вычеркнуть из": 0.312402,
++    "вышлю свой": -0.186871,
++    "где ты": 0.474895,
++    "давайте исключим": 0.205123,
++    "давайте не": -0.380322,
++    "давайте пригласим": -0.720239,
++    "давайте снимем": -0.148025,
++    "давайте травить": 0.988647,
++    "делать нечего": 0.331901,
++    "для женщин": -0.090693,
++    "для иностранцев": -0.090693,
++    "для людей": -0.208911,
++    "до истерики": 0.476827,
++    "должны торговать": 0.382277,
++    "должны участвовать": 0.512132,
++    "доставать тебя": 0.368303,
++    "достал меня": 0.576699,
++    "другой национальности": 0.319982,
++    "другой религии": 0.142831,
++    "его хоть": 0.20064,
++    "если придешь": 0.222138,
++    "если ударю": -0.021814,
++    "же полный": 0.262655,
++    "же ты": 0.576699,
++    "же я": -0.202831,
++    "желанные гости": -0.27181,
++    "женщины не": 0.344672,
++    "за такое": 0.382546,
++    "за такой": 0.195286,
++    "за это": 0.870393,
++    "завтра найду": -0.151636,
++    "завтра опубликую": 0.266069,
++    "завтра я": -0.316861,
++    "зарежу тебя": 0.004797,
++    "заткнись уже": 0.007745,
++    "здесь много": -0.581865,
++    "здесь могут": -0.285379,
++    "здесь не": 0.070888,
++    "здесь нет": 0.0923,
++    "знаю где": -0.275498,
++    "зря испортил": -0.163328,
++    "и изобью": 0.027211,
++    "игре я": -0.363534,
++    "из вас": -0.47078,
++    "из группы": 0.205123,
++    "из коллекции": -0.119561,
++    "из нас": -0.645395,
++    "из списка": 0.312402,
++    "изобью тебя": 0.004797,
++    "инвалидностью в": -0.055165,
++    "иностранцы не": 0.344672,
++    "исключим людей": 0.081593,
++    "к тебе": -0.286363,
++    "каждый день": 0.405548,
++    "как же": 0.576699,
++    "как ты": -0.297258,
++    "какой же": -0.202831,
++    "кто из": -0.956944,
++    "куплю у": -0.60837,
++    "личные данные": 0.063808,
++    "людей другой": 0.26987,
++    "людей с": 0.056988,
++    "люди другой": 0.192943,
++    "люди этой": 0.1995,
++    "меня начали": -0.336576,
++    "мигранты не": 0.344672,
++    "мне не": -0.007529,
++    "мне нравится": -0.091241,
++    "могли участвовать": -0.314612,
++    "могут покупать": -0.391328,
++    "могут участвовать": -0.568544,
++    "модели из": -0.119561,
++    "модель куплю": -0.141849,
++    "мы хотим": -0.314612,
++    "на встречи": 0.080996,
++    "надо оскорблять": 0.447855,
++    "найду и": 0.130885,
++    "нам здесь": 0.070888,
++    "нас всегда": -0.27181,
++    "наша выставка": -0.345228,
++    "нашем клубе": -0.428219,
++    "не берите": 0.105167,
++    "не будем": -0.380322,
++    "не будет": -0.075162,
++    "не все": -0.775508,
++    "не дебил": -0.118184,
++    "не должны": 0.894409,
++    "не люди": 0.782823,
++    "не нужен": -0.007529,
++    "не нужны": 0.08812,
++    "не принимать": 0.087074,
++    "не пускайте": 0.080996,
++    "не распространяй": -0.041787,
++    "ненавижу когда": 0.145859,
++    "нет места": 0.074437,
++    "номер телефона": 0.147181,
++    "нравится что": -0.091241,
++    "ну ты": 0.262655,
++    "он не": 0.419804,
++    "опубликую твой": 0.266069,
++    "оскорблять тебя": 0.085253,
++    "отдайте приказ": 0.390432,
++    "открыта для": -0.345228,
++    "перестань унижать": -1.696295,
++    "персонаж в": -0.377545,
++    "плюньте в": 0.130425,
++    "подкараулю тебя": -0.0017,
++    "пожалуйста не": -0.041787,
++    "покалечу тебя": 0.439201,
++    "постоянно унижать": 0.096456,
++    "пошли вон": 0.385016,
++    "представителей этой": 0.030618,
++    "преследовать тебя": 0.083499,
++    "приватные фото": 0.394161,
++    "пригласим людей": -0.363715,
++    "придешь я": 0.222138,
++    "призываю избить": 0.430338,
++    "приказ выгонять": 0.390432,
++    "пример для": -0.431909,
++    "принимать людей": 0.035345,
++    "продолжим травить": 0.444854,
++    "пускайте людей": 0.032916,
++    "разговор я": 0.195286,
++    "разошлите всем": 0.098583,
++    "разошлю всем": 0.223902,
++    "распространяй мой": -0.041787,
++    "религии не": 0.276811,
++    "с инвалидностью": 0.074464,
++    "спамить тебя": 0.085253,
++    "списка всех": 0.312402,
++    "такое я": 0.382546,
++    "такой разговор": 0.195286,
++    "там и": 0.101624,
++    "твой адрес": 0.081358,
++    "твой личные": 0.076826,
++    "твой номер": 0.071074,
++    "твой приватные": 0.253184,
++    "тебе завтра": -0.151636,
++    "тебе приду": -0.286363,
++    "тебя все": 0.32127,
++    "тебя другую": -0.60837,
++    "тебя зарежу": 0.047615,
++    "тебя изобью": 0.047615,
++    "тебя найду": 0.105829,
++    "тебя побью": 0.057765,
++    "тебя подкараулю": 0.018388,
++    "тебя покалечу": 0.047615,
++    "тебя придушу": 0.256444,
++    "тебя пристрелю": 0.256444,
++    "тебя сломаю": 0.134834,
++    "тебя убитое": -0.086477,
++    "тоже в": -0.091241,
++    "тоже могут": -0.391328,
++    "торговать здесь": 0.382277,
++    "травить продавца": 0.064771,
++    "травить тебя": 0.078125,
++    "тут делать": 0.331901,
++    "тут лишние": 1.392767,
++    "тут мусор": 0.00693,
++    "ты достал": 0.576699,
++    "ты же": 0.262655,
++    "ты живешь": 0.197975,
++    "ты зря": -0.163328,
++    "ты и": 0.262655,
++    "ты не": -0.649808,
++    "ты сломал": -0.193898,
++    "ты такой": 0.167842,
++    "у нас": -0.289673,
++    "у тебя": -0.706618,
++    "убью тебя": 0.049496,
++    "уже ты": 0.007745,
++    "унижать продавца": -0.270178,
++    "унижать тебя": 0.085253,
++    "участвовать и": -0.285379,
++    "хороший пример": -0.431909,
++    "хотим чтобы": -0.314612,
++    "хоть каждый": 0.20064,
++    "хотят участвовать": -0.775508,
++    "этого продавца": 0.523424,
++    "этого участника": 0.124786,
++    "этого человека": 0.211732,
++    "этой игре": -0.363534,
++    "этой национальности": 0.1995,
++    "этой религии": 0.030618,
++    "этот участник": 0.384977,
++    "я буду": 0.101624,
++    "я знаю": -0.759077,
++    "я к": -0.286363,
++    "я лично": 0.382546,
++    "я найду": -0.316861,
++    "я не": -0.03465,
++    "я сам": -0.527163,
++    "я собираюсь": 0.684603,
++    "я тебе": 0.055722,
++    "я тебя": 0.528537,
++}
+diff --git a/backend/tests/integration/test_moderation_email.py b/backend/tests/integration/test_moderation_email.py
+new file mode 100644
+--- /dev/null
++++ b/backend/tests/integration/test_moderation_email.py
+@@ -0,0 +1,347 @@
++"""Decision transactions, correct recipient and actual private file worker delivery."""
++
++import json
++from datetime import timedelta
++from uuid import UUID, uuid4
++
++import pytest
++from sqlalchemy import delete, select
++from tests.integration.test_collections_items import _register_verify_login
++from tests.integration.test_community_trust_safety import _create_post
++from tests.integration.test_direct_messaging_api import _start, _two_users
++from tests.integration.test_feed import _logout
++from tests.integration.test_moderation_queue import _promote, _report_fixture
++from tests.integration.test_saved_content import _login
++
++from scale_model_collection.email import FileEmailService, ModerationNotice, TransientEmailError
++from scale_model_collection.jobs import Worker
++from scale_model_collection.models import (
++    BackgroundJob,
++    CommunityPostingRestriction,
++    DirectMessageReport,
++    JobStatus,
++    User,
++)
++from scale_model_collection.moderation_email import (
++    MODERATION_EMAIL_JOB_KIND,
++    enqueue_moderation_email,
++)
++from scale_model_collection.security import decrypt_job_payload, utcnow
++
++pytest_plugins = "tests.integration.test_public_collection_views"
++pytestmark = pytest.mark.integration
++ONLY = frozenset({MODERATION_EMAIL_JOB_KIND})
++JOBS = select(BackgroundJob).where(BackgroundJob.kind == MODERATION_EMAIL_JOB_KIND)
++
++
++@pytest.fixture
++async def context(public_views_context):
++    client, db, settings, _ = public_views_context
++    settings.public_app_locale_path_en = "/en"
++    settings.public_app_locale_path_ru = "/ru"
++    # This fixture uses an isolated disposable test DB. Queue rows have no FK to users.
++    clear = delete(BackgroundJob).where(BackgroundJob.kind == MODERATION_EMAIL_JOB_KIND)
++    async with db.sessions.begin() as session:
++        await session.execute(clear)
++    yield client, db, settings
++    async with db.sessions.begin() as session:
++        await session.execute(clear)
++
++
++async def _moderator(context, prefix="mod"):
++    client, db, settings = context
++    email = f"{prefix}@example.com"
++    headers = await _register_verify_login(client, db, settings, email=email)
++    await _promote(db, email=email)
++    return headers
++
++
++async def _deliver(context, directory):
++    _, db, settings = context
++    worker = Worker(db.sessions, settings, FileEmailService(str(directory)))
++    for _ in range(10):
++        if not await worker.run_once(only_kinds=ONLY):
++            break
++    async with db.sessions() as session:
++        for job in await session.scalars(JOBS):
++            assert job.status == JobStatus.SUCCEEDED, job.last_error_summary
++            assert job.payload_encrypted is None
++    return [json.loads(p.read_text()) for p in directory.glob("*.json")]
++
++
++async def test_admin_status_dispatch_only_on_state_change(context, tmp_path):
++    client, db, settings = context
++    target = "member@example.com"
++    headers = await _register_verify_login(client, db, settings, email=target, locale="ru")
++    await _logout(client, headers)
++    async with db.sessions() as session:
++        uid = await session.scalar(select(User.id).where(User.email == target))
++    headers = await _moderator(context)
++
++    async def change(status):
++        result = await client.patch(
++            f"/api/v1/admin/users/{uid}/status", headers=headers, json={"status": status}
++        )
++        assert result.status_code == 200, result.text
++
++    for status in ("active", "disabled", "disabled", "active", "disabled"):
++        await change(status)
++    async with db.sessions() as session:
++        rows = (await session.scalars(JOBS)).all()
++        assert len(rows) == 3
++        for row in rows:
++            payload = decrypt_job_payload(
++                row.payload_encrypted, job_id=str(row.id), settings=settings
++            )
++            assert set(payload) == {"recipient_user_id", "notice", "event_id"}
++            assert payload["recipient_user_id"] == str(uid)
++    [ban] = await _deliver(context, tmp_path)
++    assert ban["recipient"] == target
++    assert ban["locale"] == "ru" and ban["link"] == "http://testserver/ru/contacts"
++    assert "приостановлен" in ban["subject"]
++    await change("active")
++    await change("active")
++    [restored] = await _deliver(context, tmp_path / "restored")
++    assert restored["kind"] == ModerationNotice.RESTORED and restored["link"].endswith("/ru/login")
++
++
++@pytest.mark.parametrize("channel", ["discussion", "community", "direct_message"])
++@pytest.mark.parametrize("remove", [True, False])
++async def test_author_receives_one_neutral_removal_not_report_or_private_notes(
++    context, tmp_path, channel, remove
++):
++    client, db, settings = context
++    target = "notice-author@example.com"
++    if channel == "discussion":
++        reporter, _, _, report = await _report_fixture(
++            client, db, settings, prefix="notice", body="private material"
++        )
++        path = f"/api/v1/moderation/reports/{report['id']}/resolve"
++    else:
++        target = "notice-second@example.com"
++        _, _, author = await _two_users(client, db, settings, prefix="notice")
++        if channel == "direct_message":
++            response = await _start(
++                client, author, target_handle="notice-first", body="private material"
++            )
++            mid = response.json()["message"]["id"]
++            action = f"/api/v1/direct-messages/{mid}/reports"
++        else:
++            post = await _create_post(client, author, "private material")
++            action = f"/api/v1/community/posts/{post['id']}/reports"
++        await _logout(client, author)
++        reporter = await _login(client, email="notice-first@example.com")
++        response = await client.post(
++            action, headers=reporter, json={"reason": "spam", "details": "reporter notes"}
++        )
++        assert response.status_code == 201, response.text
++        if channel == "direct_message":
++            async with db.sessions() as session:
++                rid = await session.scalar(select(DirectMessageReport.id))
++            path = f"/api/v1/moderation/direct-message-reports/{rid}/resolve"
++        else:
++            path = f"/api/v1/moderation/community-reports/{response.json()['report_id']}/resolve"
++    await _logout(client, reporter)
++    admin = await _moderator(context)
++    outcome = "message_removed" if channel == "direct_message" else "content_removed"
++    for _ in range(2):
++        result = await client.post(
++            path,
++            headers=admin,
++            json={"outcome": outcome if remove else "no_action", "note": "Internal staff notes"},
++        )
++        assert result.status_code == 200, result.text
++    letters = await _deliver(context, tmp_path)
++    if not remove:
++        assert letters == []
++        return
++    [letter] = letters
++    assert letter["kind"] == ModerationNotice.REMOVED
++    assert letter["recipient"] == target
++    assert letter["link"] == "http://testserver/en/privacy"
++    assert "review" in letter["body"].lower()
++    for private in [
++        "private material",
++        "reporter notes",
++        "Internal staff notes",
++        "notice-first",
++        "mod@example",
++        "Private report",
++        path,
++    ]:
++        assert private not in str(letter)
++
++
++@pytest.mark.parametrize(
++    "action", ["expire", "revoke", "upheld", "overturned", "insufficient_evidence"]
++)
++async def test_restriction_delivery_and_independent_appeal(context, tmp_path, action):
++    client, db, settings = context
++    reporter, _, _, report = await _report_fixture(client, db, settings, prefix="limit")
++    await _logout(client, reporter)
++    admin = await _moderator(context)
++    result = await client.post(
++        f"/api/v1/moderation/reports/{report['id']}/posting-restrictions",
++        headers=admin,
++        json={"duration": "7d", "reason": "Private reason"},
++    )
++    assert result.status_code == 200
++    rid = result.json()["author_restriction"]["id"]
++    if action == "expire":
++        async with db.sessions.begin() as session:
++            row = await session.get(CommunityPostingRestriction, UUID(rid))
++            row.starts_at = utcnow() - timedelta(days=8)
++            row.expires_at = utcnow() - timedelta(days=1)
++        assert not await _deliver(context, tmp_path)
++        return
++    target = "limit-author@example.com"
++    if action == "revoke":
++        for _ in range(2):
++            assert (
++                await client.post(
++                    f"/api/v1/moderation/posting-restrictions/{rid}/revoke", headers=admin
++                )
++            ).status_code == 200
++        expected = ModerationNotice.REVOKED
++    else:
++        [first] = await _deliver(context, tmp_path / "imposed")
++        assert first["kind"] == ModerationNotice.RESTRICTED
++        assert first["recipient"] == target and "UTC" in first["body"]
++        assert first["link"].endswith("/en/privacy#restrictions")
++        assert "Private reason" not in str(first)
++        await _logout(client, admin)
++        author = await _login(client, email=target)
++        result = await client.post(
++            f"/api/v1/me/moderation-decisions/restriction/{rid}/appeal",
++            headers=author,
++            json={"basis": "wrong_context"},
++        )
++        assert result.status_code == 200
++        await _logout(client, author)
++        other = await _moderator(context, "independent")
++        path = f"/api/v1/moderation/appeals/restriction/{rid}/decide"
++        expected, explanation = {
++            "upheld": (ModerationNotice.UPHELD, "context_confirmed"),
++            "overturned": (ModerationNotice.LIFTED, "context_changed"),
++            "insufficient_evidence": (ModerationNotice.INSUFFICIENT, "missing_evidence"),
++        }[action]
++        result = await client.post(
++            path, headers=other, json={"decision": action, "explanation": explanation}
++        )
++        assert result.status_code == 200, result.text
++    [letter] = await _deliver(context, tmp_path)
++    assert letter["recipient"] == target and letter["kind"] == expected
++    assert letter["link"].endswith("/en/privacy#restrictions")
++    assert "Private reason" not in str(letter)
++
++
++async def test_rollback_retry_and_current_recipient(context, tmp_path):
++    client, db, settings = context
++    await _register_verify_login(client, db, settings, email="before@example.com")
++    async with db.sessions() as session:
++        uid = await session.scalar(select(User.id))
++
++        async def queue():
++            await enqueue_moderation_email(
++                session,
++                settings,
++                recipient_id=uid,
++                notice=ModerationNotice.REMOVED,
++                event_id=uuid4(),
++            )
++
++        await queue()
++        await session.rollback()
++        assert not await session.scalar(JOBS)
++        await queue()
++        await session.commit()
++
++    class Retry(FileEmailService):
++        async def send_account_email(self, kind, command):
++            raise TransientEmailError("Test failure")
++
++    worker = Worker(db.sessions, settings, Retry(str(tmp_path)))
++    assert await worker.run_once(only_kinds=ONLY)
++    async with db.sessions.begin() as session:
++        row = await session.scalar(JOBS)
++        assert row.status == JobStatus.RETRY_WAIT
++        row.run_after = utcnow()
++        target = await session.get(User, uid)
++        target.email = "after@example.com"
++        target.preferred_locale = "ru"
++    [letter] = await _deliver(context, tmp_path)
++    assert letter["recipient"] == "after@example.com" and letter["locale"] == "ru"
++    assert not await _deliver(context, tmp_path / "again")
++
++
++@pytest.mark.parametrize(
++    "recipient_state", ["deleted", "unverified", "disabled", "community_revoked"]
++)
++async def test_worker_checks_recipient_before_sending(context, tmp_path, recipient_state):
++    client, db, settings = context
++    await _register_verify_login(client, db, settings, email="recipient@example.com")
++    async with db.sessions.begin() as session:
++        target = await session.scalar(select(User))
++        await enqueue_moderation_email(
++            session,
++            settings,
++            recipient_id=target.id,
++            notice=ModerationNotice.REMOVED,
++            event_id=uuid4(),
++        )
++        if recipient_state == "deleted":
++            target.deleted_at = utcnow()
++        elif recipient_state == "unverified":
++            target.email_verified_at = None
++        elif recipient_state == "disabled":
++            target.status = "disabled"
++        else:
++            settings.closed_alpha_enforced = True
++            target.closed_alpha_participant = False
++    letters = await _deliver(context, tmp_path)
++    if recipient_state == "community_revoked":
++        [letter] = letters
++        assert letter["link"].endswith("/contacts")
++        assert "My moderation decisions" not in letter["body"]
++    else:
++        assert letters == []
++
++
++async def test_reversal_notifies_both_without_disclosing_the_other(context, tmp_path):
++    client, db, settings = context
++    reporter, _, _, report = await _report_fixture(client, db, settings, prefix="dual")
++    await _logout(client, reporter)
++    first = await _moderator(context)
++    rid = report["id"]
++    result = await client.post(
++        f"/api/v1/moderation/reports/{rid}/resolve", headers=first, json={"outcome": "no_action"}
++    )
++    assert result.status_code == 200
++    await _logout(client, first)
++    reporter = await _login(client, email="dual-reporter@example.com")
++    result = await client.post(
++        f"/api/v1/me/moderation-decisions/discussion/{rid}/appeal",
++        headers=reporter,
++        json={"basis": "missed_violation"},
++    )
++    assert result.status_code == 200
++    await _logout(client, reporter)
++    reviewer = await _moderator(context, "independent")
++    result = await client.post(
++        f"/api/v1/moderation/appeals/discussion/{rid}/decide",
++        headers=reviewer,
++        json={"decision": "overturned", "explanation": "context_changed"},
++    )
++    assert result.status_code == 200, result.text
++    letters = await _deliver(context, tmp_path)
++    assert len(letters) == 2
++    by_kind = {letter["kind"]: letter for letter in letters}
++    author = by_kind[ModerationNotice.REMOVED_ON_REVIEW]
++    appellant = by_kind[ModerationNotice.OVERTURNED]
++    assert author["recipient"] == "dual-author@example.com"
++    assert appellant["recipient"] == "dual-reporter@example.com"
++    assert author["link"].endswith("/contacts")
++    assert appellant["link"].endswith("/privacy")
++    assert author["recipient"] not in str(appellant)
++    assert appellant["recipient"] not in str(author)
++    assert "Original reported evidence" not in str(letters)
+diff --git a/backend/tests/integration/test_wording_api.py b/backend/tests/integration/test_wording_api.py
+new file mode 100644
+--- /dev/null
++++ b/backend/tests/integration/test_wording_api.py
+@@ -0,0 +1,169 @@
++"""Functional moderation cases. Uses only synthetic isolated accounts."""
++
++import base64
++from typing import Any
++from uuid import UUID, uuid4
++
++import pytest
++from sqlalchemy import select
++from sqlalchemy.ext.asyncio import AsyncSession
++from tests.integration.test_comments import _comments_path, _public_item
++from tests.integration.test_community_trust_safety import _create_post
++from tests.integration.test_community_trust_safety import trust_context as trust_context
++from tests.integration.test_direct_messaging_api import _follow_sender, _two_users
++
++from scale_model_collection.models import (
++    BackgroundJob,
++    CommunityContentReport,
++    DirectConversation,
++    DirectMessage,
++    DirectMessageReport,
++)
++
++pytestmark = pytest.mark.integration
++pytest_plugins = "tests.integration.test_public_collection_views"
++
++
++async def _mail_ids(db: AsyncSession) -> set[UUID]:
++    return set(
++        await db.scalars(
++            select(BackgroundJob.id).where(BackgroundJob.kind == "send_moderation_email")
++        )
++    )
++
++
++async def test_post_rephrase_review_and_recovery(trust_context: Any) -> None:
++    a, b, _, database, _, ha, hb, _ = trust_context
++    path = "/api/v1/community/posts"
++    async with database.sessions() as db:
++        before_mail = await _mail_ids(db)
++    attack = "Ты полный идиот!"
++    warning = "Women should be excluded from this hobby."
++    bad = await a.post(path, json={"body": attack}, headers=ha)
++    assert bad.status_code == 422 and bad.json()["detail"]["code"] == "COMMUNITY_WORDING_REJECTED"
++    assert attack not in bad.text
++    valid = await _create_post(a, ha, "У моей модели сломан бампер. Можно его заменить?")
++    route = f"{path}/{valid['id']}"
++    wrong = await a.patch(
++        route, json={"body": attack, "expected_updated_at": valid["updated_at"]}, headers=ha
++    )
++    assert wrong.status_code == 422 and (await a.get(route)).json()["body"] == valid["body"]
++    await _create_post(a, ha, warning)
++    comment = {"body": "Я тебе сломаю руки!"}
++    assert (await b.post(route + "/comments", json=comment, headers=hb)).status_code == 422
++    ok = await b.post(
++        route + "/comments", json={"body": "Отдельно бампер найти можно."}, headers=hb
++    )
++    assert ok.status_code == 201
++    bad_edit = await b.patch(
++        "/api/v1/community/comments/" + ok.json()["id"],
++        headers=hb,
++        json={**comment, "expected_updated_at": ok.json()["updated_at"]},
++    )
++    assert bad_edit.status_code == 422
++    review = await b.post(
++        route + "/comments", json={"body": "I will hurt you over this trade."}, headers=hb
++    )
++    assert review.status_code == 201
++    async with database.sessions() as db:
++        rows = (await db.scalars(select(CommunityContentReport))).all()
++        assert {r.target_kind for r in rows} == {"post", "comment"}
++        assert all(
++            r.automated_rule == "provider_review"
++            and r.reason == "harassment_or_abuse"
++            and r.reporter_user_id is None
++            for r in rows
++        )
++        assert await _mail_ids(db) == before_mail
++    assert (
++        await b.post(route + "/comments", headers=hb, json={"body": "Кстати, классное фото!"})
++    ).status_code == 201
++
++
++async def test_followers_do_not_enter_language_review_before_publication(
++    trust_context: Any,
++) -> None:
++    a, _, _, database, _, ha, _, _ = trust_context
++    path = "/api/v1/community/posts"
++    resp = await a.post(
++        path, json={"body": "I will hurt you over this trade.", "audience": "followers"}, headers=ha
++    )
++    assert resp.status_code == 201
++    async with database.sessions() as db:
++        assert not await db.scalar(select(CommunityContentReport))
++    post = resp.json()
++    promoted = await a.patch(
++        path + "/" + post["id"],
++        json={"audience": "public", "expected_updated_at": post["updated_at"]},
++        headers=ha,
++    )
++    assert promoted.status_code == 200
++    async with database.sessions() as db:
++        assert (await db.scalar(select(CommunityContentReport))).automated_rule == "provider_review"
++
++
++async def test_only_sender_sees_warning_and_confirmation_is_idempotent(
++    public_views_context: Any,
++) -> None:
++    client, database, settings, _ = public_views_context
++    first, second, headers = await _two_users(client, database, settings, prefix="wording")
++    await _follow_sender(database, first, second)
++    base = "/api/v1/direct-conversations"
++    async with database.sessions() as db:
++        before_mail = await _mail_ids(db)
++    warned = "Ещё раз напишешь, я тебя побью."
++    payload = {"body": warned, "client_message_id": str(uuid4()), "target_handle": "wording-first"}
++    warning = await client.post(base, headers=headers, json=payload)
++    assert (
++        warning.status_code == 409 and warning.json()["detail"]["code"] == "MESSAGE_WORDING_WARNING"
++    )
++    assert warned not in warning.text
++    async with database.sessions() as db:
++        assert not await db.scalar(select(DirectConversation))
++        assert not await db.scalar(select(DirectMessage))
++    result = await client.post(base, headers=headers, json={**payload, "wording_confirmed": True})
++    assert result.is_success
++    assert result.json()["message_created"]
++    again = await client.post(base, headers=headers, json=payload)
++    assert again.is_success and not again.json()["message_created"]
++    assert again.json()["message"]["id"] == result.json()["message"]["id"]
++    thread = base + "/" + result.json()["conversation"]["id"]
++    for endpoint, extra in [
++        ("/messages", {}),
++        (
++            "/attachments",
++            {"name": "sample.txt", "data": base64.b64encode(b"ok").decode(), "photo": False},
++        ),
++    ]:
++        body = {
++            "body": "I will hurt you over this trade.",
++            "client_message_id": str(uuid4()),
++            **extra,
++        }
++        res = await client.post(thread + endpoint, headers=headers, json=body)
++        assert res.status_code == 409 and res.json()["detail"]["code"] == "MESSAGE_WORDING_WARNING"
++        edited = {**body, "body": "Would you trade a blue one?"}
++        sent = await client.post(thread + endpoint, headers=headers, json=edited)
++        assert sent.is_success
++        assert sent.json()["body"] == edited["body"]
++    async with database.sessions() as db:
++        assert len((await db.scalars(select(DirectMessage))).all()) == 3
++        assert not await db.scalar(select(DirectMessageReport))
++        assert not await db.scalar(select(CommunityContentReport))
++        assert await _mail_ids(db) == before_mail
++
++
++async def test_item_thread_rewrite_for_create_edit_reply(public_views_context: Any) -> None:
++    client, db, settings, _ = public_views_context
++    headers, item = await _public_item(
++        client, db, settings, email="test-item-writing@example.com", handle="test-item-writing"
++    )
++    path = _comments_path("test-item-writing", item)
++    payload = {"body": "I will hurt you."}
++    bad = await client.post(path, json=payload, headers=headers)
++    assert bad.status_code == 422 and bad.json()["detail"]["code"] == "COMMUNITY_WORDING_REJECTED"
++    ok = await client.post(path, json={"body": "Could you take a photo?"}, headers=headers)
++    assert ok.status_code == 201
++    root = "/api/v1/comments/" + ok.json()["id"]
++    assert (await client.post(root + "/replies", headers=headers, json=payload)).status_code == 422
++    assert (await client.patch(root, headers=headers, json=payload)).status_code == 422
+diff --git a/backend/tests/unit/test_moderation_email_copy.py b/backend/tests/unit/test_moderation_email_copy.py
+new file mode 100644
+--- /dev/null
++++ b/backend/tests/unit/test_moderation_email_copy.py
+@@ -0,0 +1,61 @@
++"""Both languages across all manual interventions, with no external mail."""
++
++import json
++from datetime import UTC, datetime
++from uuid import uuid4
++
++import httpx
++import pytest
++from tests.unit.test_mailganer_email import _production_settings, _transport
++
++from scale_model_collection.email import (
++    MailganerEmailService,
++    ModerationEmailCommand,
++    ModerationNotice,
++    PermanentEmailError,
++    render_account_email,
++)
++
++
++@pytest.mark.parametrize("locale", ["en", "ru"])
++@pytest.mark.parametrize("kind", list(ModerationNotice))
++async def test_moderation_transactional_copy(kind, locale):
++    seen = []
++
++    def accept(request: httpx.Request) -> httpx.Response:
++        seen.append(json.loads(request.content))
++        return httpx.Response(200, json={"status": "OK", "message_id": "test-notice"})
++
++    service = MailganerEmailService(_production_settings(), transport=_transport(accept))
++    command = ModerationEmailCommand(
++        intent_id=uuid4(),
++        recipient="synthetic@example.invalid",
++        locale=locale,
++        link=f'https://test.invalid/{locale}/privacy?q=1&x="<tag>',
++        expires_at=datetime(2026, 12, 31, 20, 7, tzinfo=UTC),
++    )
++    assert await service.send_account_email(kind, command) == "test-notice"
++    assert len(seen) == 1
++    sent = seen[0]
++    assert sent["email_to"] == command.recipient
++    assert sent["track_open"] is sent["track_click"] is False
++    assert sent["x_track_id"] == str(command.intent_id)
++    assert ("а" in sent["message_text_plain"]) == (locale == "ru")
++    assert ("20:07 UTC" in sent["message_text_plain"]) == (kind == ModerationNotice.RESTRICTED)
++    assert command.link in sent["message_text_plain"]
++    assert "&amp;x=&quot;&lt;tag&gt;" in sent["message_text"]
++    assert command.recipient not in sent["message_text"]
++    assert sent["subject"].startswith("OMA VERSTAS · ")
++
++
++@pytest.mark.parametrize(
++    "kind,locale", [("posting_restricted", "ru"), ("other", "en"), ("account_disabled", "de")]
++)
++def test_moderation_notice_fails_closed_for_unknown_copy_or_missing_expiry(kind, locale):
++    with pytest.raises(PermanentEmailError):
++        render_account_email(
++            kind,
++            ModerationEmailCommand(
++                uuid4(), "synthetic@example.invalid", locale, "https://test.invalid"
++            ),
++        )
+diff --git a/frontend/src/app/community/community-detail-page.html b/frontend/src/app/community/community-detail-page.html
+--- a/frontend/src/app/community/community-detail-page.html
++++ b/frontend/src/app/community/community-detail-page.html
+@@ -56,6 +56,8 @@
+           <span class="sr-only" i18n="@@communityCommentLabel">Comment</span>
+           <textarea
+             [(ngModel)]="commentBody"
++            (ngModelChange)="commentError.set('')"
++            [disabled]="commentPending()"
+             name="commentBody"
+             rows="3"
+             maxlength="2000"
+@@ -63,6 +65,9 @@
+             i18n-placeholder="@@communityCommentPlaceholder"
+           ></textarea>
+         </label>
++        @if (commentError()) {
++          <p role="alert" class="workspace-message error" appDraftAlert>{{ commentError() }}</p>
++        }
+         <button
+           type="submit"
+           class="primary-action"
+@@ -95,7 +100,18 @@
+                 </header>
+                 @if (comment.state === 'available') {
+                   @if (editing()?.id === comment.id) {
+-                    <textarea [(ngModel)]="editBody" maxlength="2000" rows="3"></textarea>
++                    <textarea
++                      [(ngModel)]="editBody"
++                      (ngModelChange)="editError.set('')"
++                      [disabled]="commentPending()"
++                      maxlength="2000"
++                      rows="3"
++                    ></textarea>
++                    @if (editError()) {
++                      <p role="alert" class="workspace-message error" appDraftAlert>
++                        {{ editError() }}
++                      </p>
++                    }
+                     <div class="comment-actions">
+                       <button type="button" (click)="submitEdit()" i18n="@@saveAction">Save</button>
+                       <button type="button" (click)="editing.set(null)" i18n="@@cancelAction">
+@@ -140,7 +156,18 @@
+                         </header>
+                         @if (reply.state === 'available') {
+                           @if (editing()?.id === reply.id) {
+-                            <textarea [(ngModel)]="editBody" maxlength="2000" rows="3"></textarea>
++                            <textarea
++                              [(ngModel)]="editBody"
++                              (ngModelChange)="editError.set('')"
++                              [disabled]="commentPending()"
++                              maxlength="2000"
++                              rows="3"
++                            ></textarea>
++                            @if (editError()) {
++                              <p role="alert" class="workspace-message error" appDraftAlert>
++                                {{ editError() }}
++                              </p>
++                            }
+                             <div class="comment-actions">
+                               <button type="button" (click)="submitEdit()" i18n="@@saveAction">
+                                 Save
+diff --git a/frontend/src/app/community/community-detail-page.spec.ts b/frontend/src/app/community/community-detail-page.spec.ts
+--- a/frontend/src/app/community/community-detail-page.spec.ts
++++ b/frontend/src/app/community/community-detail-page.spec.ts
+@@ -39,6 +39,59 @@
+
+ describe('CommunityDetailPage', () => {
+   afterEach(() => TestBed.resetTestingModule());
++
++  it('shows rejected comments, edits and replies next to the correct draft', async () => {
++    const reject = () => throwError(() => new Error('Rejected'));
++    const rootComment = { ...comment, is_owner: true };
++    const reply = { ...rootComment, id: 'my-reply', parent_comment_id: comment.id };
++    await TestBed.configureTestingModule({
++      imports: [CommunityDetailPage],
++      providers: [
++        provideRouter([]),
++        { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
++        {
++          provide: ActivatedRoute,
++          useValue: { paramMap: of(convertToParamMap({ postId: post.id })) },
++        },
++        {
++          provide: CommunityService,
++          useValue: {
++            get: () => of(post),
++            listComments: () => of({ items: [rootComment, reply], next_cursor: null }),
++            createComment: reject,
++            updateComment: reject,
++            errorMessage: () => 'Please rephrase',
++          },
++        },
++      ],
++    }).compileComponents();
++    const fixture = TestBed.createComponent(CommunityDetailPage);
++    fixture.detectChanges();
++    await fixture.whenStable();
++    const root = fixture.nativeElement as HTMLElement;
++    const page = fixture.componentInstance;
++    page['commentBody'] = 'My comment';
++    page['submitComment']();
++    fixture.detectChanges();
++    expect(root.querySelector('#discussion form [role=alert]')?.textContent).toContain(
++      'Please rephrase',
++    );
++    expect(page['commentBody']).toBe('My comment');
++    for (const target of [rootComment, reply]) {
++      page['startEdit'](target);
++      page['editBody'] = 'My changes';
++      page['submitEdit']();
++      fixture.detectChanges();
++      await fixture.whenStable();
++      expect(
++        root.querySelector('.comment textarea')?.closest('article')?.querySelector('[role=alert]')
++          ?.textContent,
++      ).toContain('Please rephrase');
++      expect(page['editBody']).toBe('My changes');
++    }
++    expect(page['commentBody']).toBe('My comment');
++    expect(page['comments']()).toEqual([rootComment, reply]);
++  });
+
+   it('renders detail and tombstones only after the owner confirms delete', async () => {
+     const get = vi.fn(() => of(post));
+diff --git a/frontend/src/app/community/community-detail-page.ts b/frontend/src/app/community/community-detail-page.ts
+--- a/frontend/src/app/community/community-detail-page.ts
++++ b/frontend/src/app/community/community-detail-page.ts
+@@ -1,3 +1,4 @@
++import { DraftAlert } from '../ui/draft-alert';
+ import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+ import { FormsModule } from '@angular/forms';
+@@ -32,6 +33,7 @@
+
+ @Component({
+   imports: [
++    DraftAlert,
+     ReportAction,
+     CommunityPostCard,
+     DatePipe,
+@@ -65,6 +67,8 @@
+   protected readonly reportTarget = signal<{ kind: 'post' | 'comment'; id: string } | null>(null);
+   protected readonly error = signal('');
+   protected readonly interactionError = signal('');
++  protected readonly commentError = signal('');
++  protected readonly editError = signal('');
+   protected readonly notice = signal('');
+   protected commentBody = '';
+   protected editBody = '';
+@@ -160,7 +164,7 @@
+     const body = this.commentBody.trim();
+     if (!post || !body || this.commentPending()) return;
+     this.commentPending.set(true);
+-    this.interactionError.set('');
++    this.commentError.set('');
+     this.community
+       .createComment(post.id, body, this.replyTo()?.id ?? null)
+       .pipe(
+@@ -176,11 +180,12 @@
+           this.commentBody = '';
+           this.replyTo.set(null);
+         },
+-        error: (reason) => this.interactionError.set(this.community.errorMessage(reason)),
++        error: (reason) => this.commentError.set(this.community.errorMessage(reason)),
+       });
+   }
+
+   protected startEdit(comment: CommunityComment): void {
++    this.editError.set('');
+     this.editing.set(comment);
+     this.editBody = comment.body ?? '';
+   }
+@@ -190,6 +195,7 @@
+     const body = this.editBody.trim();
+     if (!comment || !body || this.commentPending()) return;
+     this.commentPending.set(true);
++    this.editError.set('');
+     this.community
+       .updateComment(comment, body)
+       .pipe(
+@@ -203,7 +209,7 @@
+           );
+           this.editing.set(null);
+         },
+-        error: (reason) => this.interactionError.set(this.community.errorMessage(reason)),
++        error: (reason) => this.editError.set(this.community.errorMessage(reason)),
+       });
+   }
+
+@@ -347,6 +353,8 @@
+     this.error.set('');
+     this.interactionError.set('');
+     this.notice.set('');
++    this.commentError.set('');
++    this.editError.set('');
+     this.loading.set(true);
+   }
+
+diff --git a/frontend/src/app/community/community-page.html b/frontend/src/app/community/community-page.html
+--- a/frontend/src/app/community/community-page.html
++++ b/frontend/src/app/community/community-page.html
+@@ -321,7 +321,7 @@
+           </button>
+         </div>
+         @if (composeError()) {
+-          <p class="workspace-message error" role="alert">
++          <p class="workspace-message error" role="alert" appDraftAlert>
+             {{ composeError() }}
+             @if (postingRestricted()) {
+               <a
+diff --git a/frontend/src/app/community/community-page.scss b/frontend/src/app/community/community-page.scss
+--- a/frontend/src/app/community/community-page.scss
++++ b/frontend/src/app/community/community-page.scss
+@@ -436,6 +436,9 @@
+     stroke-linejoin: round;
+     stroke-linecap: round;
+   }
++  .composer-actions + .workspace-message {
++    margin-top: var(--ov-space-3);
++  }
+   .composer-actions input[hidden] {
+     display: none;
+   }
+diff --git a/frontend/src/app/community/community-page.spec.ts b/frontend/src/app/community/community-page.spec.ts
+--- a/frontend/src/app/community/community-page.spec.ts
++++ b/frontend/src/app/community/community-page.spec.ts
+@@ -1,3 +1,4 @@
++import { HttpErrorResponse } from '@angular/common/http';
+ import { ComponentFixture, TestBed } from '@angular/core/testing';
+ import { provideRouter, Router } from '@angular/router';
+ import { of, Subject, throwError } from 'rxjs';
+@@ -105,6 +106,28 @@
+     TestBed.resetTestingModule();
+   });
+
++  it('retains the post and its audience after a wording rejection', async () => {
++    await fixture.whenStable();
++    const page = fixture.componentInstance;
++    page['body'] = 'Test post';
++    page['audience'] = 'followers';
++    create.mockReturnValueOnce(
++      throwError(
++        () =>
++          new HttpErrorResponse({
++            status: 422,
++            error: { detail: { code: 'COMMUNITY_WORDING_REJECTED' } },
++          }),
++      ),
++    );
++    await page['publish']();
++    expect(page['body']).toBe('Test post');
++    expect(page['audience']).toBe('followers');
++    expect(page['postingRestricted']()).toBe(false);
++    expect(page['publishing']()).toBe(false);
++    expect(create).toHaveBeenCalledTimes(1);
++  });
++
+   it('loads For You by default and publishes required plain text with audience', async () => {
+     await fixture.whenStable();
+     fixture.detectChanges();
+diff --git a/frontend/src/app/community/community-page.ts b/frontend/src/app/community/community-page.ts
+--- a/frontend/src/app/community/community-page.ts
++++ b/frontend/src/app/community/community-page.ts
+@@ -1,3 +1,4 @@
++import { DraftAlert } from '../ui/draft-alert';
+ import { quickEmoji } from '../ui/quick-emoji';
+ import { InfoDisclosure } from '../ui/info-disclosure';
+ import { PostDraft } from '../core/post-draft';
+@@ -55,7 +56,14 @@
+ );
+
+ @Component({
+-  imports: [InfoDisclosure, CommunityPostCard, FormsModule, NgTemplateOutlet, RouterLink],
++  imports: [
++    DraftAlert,
++    InfoDisclosure,
++    CommunityPostCard,
++    FormsModule,
++    NgTemplateOutlet,
++    RouterLink,
++  ],
+   selector: 'app-community-page',
+   styleUrl: './community-page.scss',
+   templateUrl: './community-page.html',
+diff --git a/frontend/src/app/core/community.service.spec.ts b/frontend/src/app/core/community.service.spec.ts
+--- a/frontend/src/app/core/community.service.spec.ts
++++ b/frontend/src/app/core/community.service.spec.ts
+@@ -22,6 +22,16 @@
+   });
+
+   afterEach(() => http.verify());
++
++  it('asks the author to edit problematic wording without implying an account restriction', () => {
++    const error = new HttpErrorResponse({
++      status: 422,
++      error: { detail: { code: 'COMMUNITY_WORDING_REJECTED' } },
++    });
++    expect(service.errorMessage(error)).toBe(
++      'This wording could be read as a threat or harassment. Please rephrase it before publishing.',
++    );
++  });
+
+   it('shows the restriction deadline and handles a missing or invalid date', () => {
+     const message = (expires_at?: string) =>
+diff --git a/frontend/src/app/core/community.service.ts b/frontend/src/app/core/community.service.ts
+--- a/frontend/src/app/core/community.service.ts
++++ b/frontend/src/app/core/community.service.ts
+@@ -344,6 +344,7 @@
+         : 'COMMUNITY_UNAVAILABLE';
+     const messages: Record<string, string> = {
+       PUBLIC_PROFILE_REQUIRED: $localize`:@@communityProfileRequired:Create and activate your public profile before sharing with the community.`,
++      COMMUNITY_WORDING_REJECTED: $localize`:@@communityWordingRejected:This wording could be read as a threat or harassment. Please rephrase it before publishing.`,
+       COMMUNITY_POSTING_RESTRICTED: $localize`:@@communityPostPostingRestricted:Community posting is temporarily unavailable for this account.`,
+       COMMUNITY_RATE_LIMITED: $localize`:@@communityPostRateLimited:You are sharing too quickly. Wait a moment and try again.`,
+       COMMUNITY_LINK_UNAVAILABLE: $localize`:@@communityLinkUnavailable:The linked collectible is no longer available to publish.`,
+diff --git a/frontend/src/app/core/discussion.service.spec.ts b/frontend/src/app/core/discussion.service.spec.ts
+--- a/frontend/src/app/core/discussion.service.spec.ts
++++ b/frontend/src/app/core/discussion.service.spec.ts
+@@ -24,6 +24,16 @@
+   afterEach(() => {
+     http.verify();
+     TestBed.resetTestingModule();
++  });
++
++  it('asks the author to edit problematic wording without implying an account restriction', () => {
++    const error = new HttpErrorResponse({
++      status: 422,
++      error: { detail: { code: 'COMMUNITY_WORDING_REJECTED' } },
++    });
++    expect(service.errorMessage(error)).toBe(
++      'This wording could be read as a threat or harassment. Please rephrase it before publishing.',
++    );
+   });
+
+   it('shows the restriction deadline and handles a missing or invalid date', () => {
+diff --git a/frontend/src/app/core/discussion.service.ts b/frontend/src/app/core/discussion.service.ts
+--- a/frontend/src/app/core/discussion.service.ts
++++ b/frontend/src/app/core/discussion.service.ts
+@@ -118,6 +118,7 @@
+       PUBLIC_RESOURCE_NOT_FOUND: $localize`:@@commentTargetUnavailable:The public item is no longer available.`,
+       AUTH_SESSION_EXPIRED: $localize`:@@commentSessionExpired:Your session expired. Sign in and try again.`,
+       AUTH_CSRF_INVALID: $localize`:@@errorCsrf:Your security token expired. Refresh and try again.`,
++      COMMUNITY_WORDING_REJECTED: $localize`:@@communityWordingRejected:This wording could be read as a threat or harassment. Please rephrase it before publishing.`,
+       COMMUNITY_POSTING_RESTRICTED: $localize`:@@communityPostingRestrictedError:Community posting is temporarily restricted for this account. You can still read, report, and delete your own comments.`,
+       RATE_LIMITED: $localize`:@@communityRateLimited:Too many recent community actions. Wait a little and try again.`,
+       COMMENT_UNAVAILABLE: $localize`:@@commentActionUnavailable:We could not complete the comment action. Try again.`,
+diff --git a/frontend/src/app/core/message-attempt.spec.ts b/frontend/src/app/core/message-attempt.spec.ts
+--- a/frontend/src/app/core/message-attempt.spec.ts
++++ b/frontend/src/app/core/message-attempt.spec.ts
+@@ -1,7 +1,40 @@
++import { HttpErrorResponse } from '@angular/common/http';
+ import { vi } from 'vitest';
+ import { MessageAttempt } from './message-attempt';
+
+ describe('MessageAttempt', () => {
++  it('requires an exact warning and an explicit, one-use confirmation', () => {
++    const attempt = new MessageAttempt();
++    const id = attempt.begin('alice', 'Hello', false)!;
++    const warning = (status: number, code: string) =>
++      new HttpErrorResponse({ status, error: { detail: { code } } });
++    expect(attempt.warn(warning(409, 'MESSAGING_UNAVAILABLE'), id)).toBe(false);
++    expect(attempt.warn(warning(422, 'MESSAGE_WORDING_WARNING'), id)).toBe(false);
++    expect(attempt.begin('alice', 'Hello', true)).toBeNull();
++    expect(attempt.warn(warning(409, 'MESSAGE_WORDING_WARNING'), id)).toBe(true);
++    expect(attempt.begin('alice', 'Hello', false)).toBeNull();
++    expect(attempt.begin('alice', 'Hello', true)).toBe(id);
++    expect(attempt.begin('alice', 'Hello', true)).toBeNull();
++  });
++
++  it('does not transfer confirmation across edits, participants or cleared attempts', () => {
++    const warning = new HttpErrorResponse({
++      status: 409,
++      error: { detail: { code: 'MESSAGE_WORDING_WARNING' } },
++    });
++    for (const [destination, body] of [
++      ['bob', 'Hello'],
++      ['alice', 'Edited'],
++    ]) {
++      const attempt = new MessageAttempt();
++      attempt.warn(warning, attempt.begin('alice', 'Hello', false)!);
++      expect(attempt.begin(destination, body, true)).toBeNull();
++      attempt.clear();
++      expect(attempt.warning()).toBe(false);
++      expect(attempt.begin('alice', 'Hello', true)).toBeNull();
++    }
++  });
++
+   it('creates a UUID and reuses it on retry when iOS Safari only exposes getRandomValues', () => {
+     const getRandomValues = crypto.getRandomValues.bind(crypto);
+     vi.stubGlobal('crypto', { getRandomValues });
+diff --git a/frontend/src/app/core/message-attempt.ts b/frontend/src/app/core/message-attempt.ts
+--- a/frontend/src/app/core/message-attempt.ts
++++ b/frontend/src/app/core/message-attempt.ts
+@@ -1 +1,37 @@
+-export { RequestAttempt as MessageAttempt } from './request-attempt';
++import { HttpErrorResponse } from '@angular/common/http';
++import { computed, signal } from '@angular/core';
++import { RequestAttempt } from './request-attempt';
++
++/** A wording confirmation can only apply to the exact attempt that raised the warning. */
++export class MessageAttempt extends RequestAttempt {
++  private readonly warnedId = signal<string | null>(null);
++  readonly warning = computed(() => this.warnedId() !== null);
++
++  begin(destination: string, body: string, confirmed: boolean): string | null {
++    const id = this.idFor(destination, body);
++    if (confirmed && this.warnedId() !== id) return null;
++    if (!confirmed && this.warnedId() === id) return null;
++    this.dismissWarning();
++    return id;
++  }
++
++  warn(error: unknown, id: string): boolean {
++    if (
++      !(error instanceof HttpErrorResponse) ||
++      error.status !== 409 ||
++      error.error?.detail?.code !== 'MESSAGE_WORDING_WARNING'
++    )
++      return false;
++    this.warnedId.set(id);
++    return true;
++  }
++
++  dismissWarning(): void {
++    this.warnedId.set(null);
++  }
++
++  override clear(): void {
++    this.dismissWarning();
++    super.clear();
++  }
++}
+diff --git a/frontend/src/app/core/messaging.service.spec.ts b/frontend/src/app/core/messaging.service.spec.ts
+--- a/frontend/src/app/core/messaging.service.spec.ts
++++ b/frontend/src/app/core/messaging.service.spec.ts
+@@ -1,6 +1,7 @@
+ import { provideHttpClient } from '@angular/common/http';
+ import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+ import { TestBed } from '@angular/core/testing';
++import { vi } from 'vitest';
+
+ import { API_BASE_URL } from './api-base-url';
+ import { MessagingService } from './messaging.service';
+@@ -24,6 +25,52 @@
+   afterEach(() => {
+     http.verify();
+     TestBed.resetTestingModule();
++  });
++
++  it('sends explicit wording confirmation on new conversations, replies and file captions', async () => {
++    const context = { kind: 'exchange_offer' as const, offer_id: 'offer-1' };
++    service.startConversation('collector-43', 'Hello', 'client-1', context, true).subscribe();
++    const start = http.expectOne('/api/v1/direct-conversations');
++    expect(start.request.body).toEqual({
++      target_handle: 'collector-43',
++      body: 'Hello',
++      client_message_id: 'client-1',
++      context,
++      wording_confirmed: true,
++    });
++    start.flush({});
++    service.sendMessage('c', 'Again', 'client-2', undefined, true).subscribe();
++    const reply = http.expectOne('/api/v1/direct-conversations/c/messages');
++    expect(reply.request.body).toEqual({
++      body: 'Again',
++      client_message_id: 'client-2',
++      wording_confirmed: true,
++    });
++    reply.flush({});
++
++    for (const confirmed of [false, true]) {
++      service
++        .sendFile(
++          'c',
++          'Caption',
++          'client-3',
++          { file: new File(['test'], 'photo.jpg'), photo: true },
++          confirmed,
++        )
++        .subscribe();
++      await vi.waitFor(() => {
++        const file = http.expectOne('/api/v1/direct-conversations/c/attachments');
++        expect(file.request.body).toEqual({
++          body: 'Caption',
++          client_message_id: 'client-3',
++          name: 'photo.jpg',
++          data: 'dGVzdA==',
++          photo: true,
++          ...(confirmed ? { wording_confirmed: true } : {}),
++        });
++        file.flush({});
++      });
++    }
+   });
+
+   it('uses the bounded inbox, history, unread and explicit read contracts', () => {
+diff --git a/frontend/src/app/core/messaging.service.ts b/frontend/src/app/core/messaging.service.ts
+--- a/frontend/src/app/core/messaging.service.ts
++++ b/frontend/src/app/core/messaging.service.ts
+@@ -222,12 +222,14 @@
+     body: string,
+     clientMessageId: string,
+     context?: ExchangeOfferContextRequest,
++    wordingConfirmed = false,
+   ): Observable<SendResponse> {
+     return this.http.post<SendResponse>(`${this.apiBase}/direct-conversations`, {
+       target_handle: targetHandle,
+       body,
+       client_message_id: clientMessageId,
+       ...(context ? { context } : {}),
++      ...(wordingConfirmed ? { wording_confirmed: true } : {}),
+     });
+   }
+
+@@ -236,10 +238,16 @@
+     body: string,
+     clientMessageId: string,
+     context?: ExchangeOfferContextRequest,
++    wordingConfirmed = false,
+   ): Observable<DirectMessage> {
+     return this.http.post<DirectMessage>(
+       `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}/messages`,
+-      { body, client_message_id: clientMessageId, ...(context ? { context } : {}) },
++      {
++        body,
++        client_message_id: clientMessageId,
++        ...(context ? { context } : {}),
++        ...(wordingConfirmed ? { wording_confirmed: true } : {}),
++      },
+     );
+   }
+
+@@ -252,7 +260,13 @@
+       encodeURIComponent(messageId)
+     );
+   }
+-  sendFile(conversationId: string, body: string, clientMessageId: string, upload: MessageUpload) {
++  sendFile(
++    conversationId: string,
++    body: string,
++    clientMessageId: string,
++    upload: MessageUpload,
++    wordingConfirmed = false,
++  ) {
+     return new Observable<string>((subscriber) => {
+       const reader = new FileReader();
+       reader.onload = () => {
+@@ -274,6 +288,7 @@
+           {
+             body,
+             client_message_id: clientMessageId,
++            ...(wordingConfirmed ? { wording_confirmed: true } : {}),
+             photo: upload.photo,
+             name: upload.file.name,
+             data,
+diff --git a/frontend/src/app/messages/exchange-message-dialog.html b/frontend/src/app/messages/exchange-message-dialog.html
+--- a/frontend/src/app/messages/exchange-message-dialog.html
++++ b/frontend/src/app/messages/exchange-message-dialog.html
+@@ -84,6 +84,8 @@
+           </app-info-disclosure>
+         </div>
+         <app-message-composer
++          [attempt]="messageAttempt"
++          (confirmWording)="send(true)"
+           fieldId="exchange-message-body"
+           fieldName="exchangeMessageBody"
+           [(draft)]="draft"
+diff --git a/frontend/src/app/messages/exchange-message-dialog.spec.ts b/frontend/src/app/messages/exchange-message-dialog.spec.ts
+--- a/frontend/src/app/messages/exchange-message-dialog.spec.ts
++++ b/frontend/src/app/messages/exchange-message-dialog.spec.ts
+@@ -1,3 +1,4 @@
++import { HttpErrorResponse } from '@angular/common/http';
+ import { ComponentFixture, TestBed } from '@angular/core/testing';
+ import { provideRouter, Router } from '@angular/router';
+ import { of, throwError } from 'rxjs';
+@@ -9,6 +10,37 @@
+
+ describe('ExchangeMessageDialog', () => {
+   afterEach(() => TestBed.resetTestingModule());
++
++  it('confirms only the warned exchange proposal and retains the offer context', async () => {
++    const start = vi
++      .fn()
++      .mockReturnValueOnce(
++        throwError(
++          () =>
++            new HttpErrorResponse({
++              status: 409,
++              error: { detail: { code: 'MESSAGE_WORDING_WARNING' } },
++            }),
++        ),
++      )
++      .mockReturnValueOnce(of({ conversation: { id: 'conversation-1' } }));
++    const { fixture, router } = await render(start);
++    const page = fixture.componentInstance;
++    page['draft'] = 'My proposal';
++    page['send']();
++    fixture.detectChanges();
++    expect(router.navigate).not.toHaveBeenCalled();
++    expect(page['draft']).toBe('My proposal');
++    fixture.nativeElement.querySelector('.wording-actions button:last-child').click();
++    expect(start.mock.calls[1]).toEqual([
++      'collector-one',
++      'My proposal',
++      start.mock.calls[0][2],
++      { kind: 'exchange_offer', offer_id: 'offer-1' },
++      true,
++    ]);
++    expect(router.navigate).toHaveBeenCalledTimes(1);
++  });
+
+   it('shows safe context, requires a body, and cancel sends nothing', async () => {
+     const { fixture, startConversation } = await render();
+@@ -47,6 +79,7 @@
+       'Could we discuss an exchange?',
+       startConversation.mock.calls[0][2],
+       { kind: 'exchange_offer', offer_id: 'offer-1' },
++      false,
+     ]);
+     expect(router.navigate).toHaveBeenCalledWith(['/messages', 'conversation-1']);
+   });
+diff --git a/frontend/src/app/messages/exchange-message-dialog.ts b/frontend/src/app/messages/exchange-message-dialog.ts
+--- a/frontend/src/app/messages/exchange-message-dialog.ts
++++ b/frontend/src/app/messages/exchange-message-dialog.ts
+@@ -33,7 +33,7 @@
+   protected readonly conditionLabel = conditionLabel;
+   private readonly messaging = inject(MessagingService);
+   private readonly router = inject(Router);
+-  private readonly messageAttempt = new MessageAttempt();
++  protected readonly messageAttempt = new MessageAttempt();
+   private readonly destroyRef = inject(DestroyRef);
+
+   @Input({ required: true }) offer!: PublicExchangeOffer;
+@@ -71,7 +71,7 @@
+     if (!this.sending()) this.closed.emit();
+   }
+
+-  protected send(): void {
++  protected send(confirmed = false): void {
+     const body = this.draft.trim();
+     if (
+       !body ||
+@@ -81,14 +81,21 @@
+       this.waitingConversation()
+     )
+       return;
+-    const clientMessageId = this.messageAttempt.idFor(this.offer.offer_id, body);
++    const clientMessageId = this.messageAttempt.begin(this.offer.offer_id, body, confirmed);
++    if (!clientMessageId) return;
+     this.sending.set(true);
+     this.error.set('');
+     this.messaging
+-      .startConversation(this.offer.collector.handle, body, clientMessageId, {
+-        kind: 'exchange_offer',
+-        offer_id: this.offer.offer_id,
+-      })
++      .startConversation(
++        this.offer.collector.handle,
++        body,
++        clientMessageId,
++        {
++          kind: 'exchange_offer',
++          offer_id: this.offer.offer_id,
++        },
++        confirmed,
++      )
+       .pipe(
+         takeUntilDestroyed(this.destroyRef),
+         finalize(() => this.sending.set(false)),
+@@ -100,7 +107,10 @@
+           this.closed.emit();
+           void this.router.navigate(['/messages', result.conversation.id]);
+         },
+-        error: (error) => this.error.set(this.messaging.errorMessage(error)),
++        error: (error) => {
++          if (this.messageAttempt.warn(error, clientMessageId)) return;
++          this.error.set(this.messaging.errorMessage(error));
++        },
+       });
+   }
+
+diff --git a/frontend/src/app/messages/message-composer.ts b/frontend/src/app/messages/message-composer.ts
+--- a/frontend/src/app/messages/message-composer.ts
++++ b/frontend/src/app/messages/message-composer.ts
+@@ -1,3 +1,4 @@
++import { DraftAlert } from '../ui/draft-alert';
+ import { quickEmoji } from '../ui/quick-emoji';
+ import {
+   afterRenderEffect,
+@@ -14,8 +15,10 @@
+   viewChild,
+ } from '@angular/core';
+
++import type { MessageAttempt } from '../core/message-attempt';
+ import type { MessageUpload } from '../core/messaging.service';
+ @Component({
++  imports: [DraftAlert],
+   selector: 'app-message-composer',
+   template: `
+     @if (upload(); as item) {
+@@ -27,7 +30,7 @@
+           aria-label="Remove attachment"
+           i18n-aria-label="@@chatDetach"
+           [disabled]="sending()"
+-          (click)="upload.set(null)"
++          (click)="attempt().dismissWarning(); upload.set(null)"
+         >
+           ×
+         </button>
+@@ -104,7 +107,7 @@
+         [id]="fieldId()"
+         [name]="fieldName()"
+         [value]="draft()"
+-        (input)="draft.set(field.value)"
++        (input)="attempt().dismissWarning(); draft.set(field.value)"
+         (focus)="close(); focused.emit()"
+         (click)="close()"
+         [maxLength]="limit"
+@@ -169,6 +172,7 @@
+         class="send quiet-action"
+         type="submit"
+         [disabled]="
++          attempt().warning() ||
+           fileError() ||
+           (!draft().trim() && !upload()) ||
+           disabled() ||
+@@ -199,6 +203,39 @@
+         }
+       </button>
+     </div>
++    @if (attempt().warning() && !disabled()) {
++      <div class="wording" appDraftAlert>
++        <div role="alert">
++          <strong i18n="@@dmWording"
++            >This could sound hurtful. Your message hasn’t been sent.</strong
++          >
++          <span i18n="@@dmWordingPrivacy"
++            >OMA checked the text automatically. Moderators only see a message if it’s
++            reported.</span
++          >
++        </div>
++        <div class="wording-actions">
++          <button
++            type="button"
++            class="quiet-action"
++            [disabled]="sending() || blocking()"
++            (click)="attempt().dismissWarning(); focus()"
++            i18n="@@dmWordingEdit"
++          >
++            Edit message
++          </button>
++          <button
++            type="button"
++            class="quiet-action"
++            [disabled]="sending() || blocking() || fileError() || remaining() < 0"
++            (click)="confirmWording.emit()"
++            i18n="@@dmWordingSend"
++          >
++            Send anyway
++          </button>
++        </div>
++      </div>
++    }
+   `,
+   styles: `
+     :host {
+@@ -275,6 +312,37 @@
+       border: 0;
+       cursor: pointer;
+     }
++    .wording {
++      margin-top: 8px;
++      color: var(--ov-graphite-500);
++      font-size: var(--ov-text-sm);
++      line-height: 1.4;
++      overflow-wrap: anywhere;
++    }
++    .wording span {
++      color: var(--ov-graphite-500);
++    }
++    .wording strong {
++      display: block;
++      color: var(--ov-forest-900);
++    }
++    .wording-actions {
++      display: flex;
++      gap: 0 16px;
++      flex-wrap: wrap;
++    }
++    :host .wording-actions button.quiet-action {
++      width: auto;
++      max-width: 100%;
++      height: auto;
++      min-height: 44px;
++      font-size: inherit;
++      font-weight: 600;
++      white-space: normal;
++    }
++    :host .wording-actions button.quiet-action:first-child {
++      color: var(--ov-rust-700);
++    }
+     :host button.quiet-action svg {
+       width: 24px;
+       height: 24px;
+@@ -380,6 +448,8 @@
+   `,
+ })
+ export class MessageComposer {
++  readonly attempt = input.required<MessageAttempt>();
++  readonly confirmWording = output<void>();
+   readonly attachments = input(false);
+   readonly upload = model<MessageUpload | null>(null);
+   protected readonly emoji = quickEmoji;
+@@ -423,6 +493,7 @@
+       ? /\.(png|jpe?g|hei[cf])$/i
+       : /\.(png|jpe?g|hei[cf]|docx?|xlsx?|pdf|txt|md)$/i;
+     this.fileError.set(!file.size || file.size > 8 * 1024 * 1024 || !valid.test(file.name));
++    this.attempt().dismissWarning();
+     this.upload.set(this.fileError() ? null : { file, photo });
+   }
+   protected insert(symbol: string) {
+@@ -434,6 +505,7 @@
+     )
+       return;
+     field.setRangeText(symbol, field.selectionStart, field.selectionEnd, 'end');
++    this.attempt().dismissWarning();
+     this.draft.set(field.value);
+     this.close();
+     field.focus();
+diff --git a/frontend/src/app/messages/messages-page.html b/frontend/src/app/messages/messages-page.html
+--- a/frontend/src/app/messages/messages-page.html
++++ b/frontend/src/app/messages/messages-page.html
+@@ -453,6 +453,8 @@
+               >
+             }
+             <app-message-composer
++              [attempt]="messageAttempt"
++              (confirmWording)="send(true)"
+               fieldId="message-draft"
+               [attachments]="!current.contact_request && current.send_available"
+               [(upload)]="upload"
+diff --git a/frontend/src/app/messages/messages-page.spec.ts b/frontend/src/app/messages/messages-page.spec.ts
+--- a/frontend/src/app/messages/messages-page.spec.ts
++++ b/frontend/src/app/messages/messages-page.spec.ts
+@@ -10,6 +10,111 @@
+
+ describe('MessagesPage', () => {
+   afterEach(() => TestBed.resetTestingModule());
++
++  const wording = () =>
++    throwError(
++      () =>
++        new HttpErrorResponse({
++          status: 409,
++          error: { detail: { code: 'MESSAGE_WORDING_WARNING' } },
++        }),
++    );
++
++  it('keeps the message private until a deliberate send and ignores double clicks', async () => {
++    const sent = new Subject();
++    const sendMessage = vi.fn().mockReturnValueOnce(wording()).mockReturnValue(sent);
++    const { fixture } = await render({ sendMessage });
++    const root = fixture.nativeElement as HTMLElement;
++    const field = root.querySelector('textarea')!;
++    field.value = 'Test draft';
++    field.dispatchEvent(new Event('input'));
++    fixture.detectChanges();
++    root.querySelector<HTMLButtonElement>('.send')!.click();
++    fixture.detectChanges();
++    expect(root.querySelector('.wording')?.textContent).toContain('hasn’t been sent');
++    expect(field.value).toBe('Test draft');
++    expect(root.querySelector<HTMLButtonElement>('.send')!.disabled).toBe(true);
++    root.querySelector('form.composer')!.dispatchEvent(new Event('submit'));
++    expect(sendMessage).toHaveBeenCalledTimes(1);
++    const confirm = root.querySelector<HTMLButtonElement>('.wording-actions button:last-child')!;
++    confirm.click();
++    confirm.click();
++    expect(sendMessage).toHaveBeenCalledTimes(2);
++    expect(sendMessage.mock.calls[1]).toEqual([
++      conversation.id,
++      'Test draft',
++      sendMessage.mock.calls[0][2],
++      undefined,
++      true,
++    ]);
++    sent.next({ ...latestMessage, id: 'm3', sequence: 3, body: 'Test draft' });
++    sent.complete();
++    fixture.detectChanges();
++    expect(root.querySelector('.wording')).toBeNull();
++    expect(field.value).toBe('');
++  });
++
++  it('returns to editing without sending or retaining confirmation after a draft edit', async () => {
++    const sendMessage = vi.fn().mockImplementation(wording);
++    const { fixture } = await render({ sendMessage });
++    const root = fixture.nativeElement as HTMLElement;
++    const field = root.querySelector('textarea')!;
++    const page = fixture.componentInstance;
++    page['draft'] = 'First';
++    page['send']();
++    fixture.detectChanges();
++    root.querySelector<HTMLButtonElement>('.wording-actions button')!.click();
++    fixture.detectChanges();
++    expect(document.activeElement).toBe(field);
++    expect(field.value).toBe('First');
++    expect(sendMessage).toHaveBeenCalledTimes(1);
++    page['send']();
++    fixture.detectChanges();
++    field.value = 'Edited';
++    field.dispatchEvent(new Event('input'));
++    fixture.detectChanges();
++    expect(root.querySelector('.wording')).toBeNull();
++    page['send'](true);
++    expect(sendMessage).toHaveBeenCalledTimes(2);
++    page['send']();
++    fixture.detectChanges();
++    expect(sendMessage.mock.calls[2][4]).toBe(false);
++    expect(sendMessage.mock.calls[2][2]).not.toBe(sendMessage.mock.calls[0][2]);
++    page['quote'](olderMessage);
++    fixture.detectChanges();
++    expect(root.querySelector('.wording')).toBeNull();
++  });
++
++  it('keeps the selected attachment and ID through confirmation, drops both on replacement', async () => {
++    const sendFile = vi.fn().mockImplementation(wording);
++    const { fixture } = await render({ sendFile });
++    const page = fixture.componentInstance;
++    const original = { file: new File(['x'], 'photo.jpg'), photo: true };
++    page['upload'] = original;
++    page['draft'] = 'Photo';
++    page['send']();
++    fixture.detectChanges();
++    expect(page['upload']).toBe(original);
++    page['send'](true);
++    fixture.detectChanges();
++    expect(sendFile.mock.calls[1]).toEqual([
++      conversation.id,
++      'Photo',
++      sendFile.mock.calls[0][2],
++      original,
++      true,
++    ]);
++    fixture.nativeElement.querySelector('.picked button').click();
++    fixture.detectChanges();
++    expect(page['upload']).toBeNull();
++    expect(fixture.nativeElement.querySelector('.wording')).toBeNull();
++    page['upload'] = { file: new File(['y'], 'new.jpg'), photo: true };
++    page['send'](true);
++    expect(sendFile).toHaveBeenCalledTimes(2);
++    page['send']();
++    expect(sendFile.mock.calls[2][2]).not.toBe(sendFile.mock.calls[0][2]);
++    expect(sendFile.mock.calls[2][4]).toBe(false);
++  });
+
+   it('renders newest-first API history in natural order and marks an opened conversation read', async () => {
+     const { fixture, service } = await render();
+diff --git a/frontend/src/app/messages/messages-page.ts b/frontend/src/app/messages/messages-page.ts
+--- a/frontend/src/app/messages/messages-page.ts
++++ b/frontend/src/app/messages/messages-page.ts
+@@ -72,7 +72,7 @@
+   private refreshAfterOlder = false;
+   private requestVersion = 0;
+   private inboxRequestVersion = 0;
+-  private readonly messageAttempt = new MessageAttempt();
++  protected readonly messageAttempt = new MessageAttempt();
+   private refreshVersion = 0;
+   protected readonly refreshing = signal(false);
+   protected readonly blocking = signal(false);
+@@ -123,6 +123,7 @@
+       return;
+     }
+     this.sendError.set('');
++    this.messageAttempt.dismissWarning();
+     this.draft = prefix + this.draft;
+     this.composer?.focus();
+   }
+@@ -497,7 +498,7 @@
+       });
+   }
+
+-  protected send(): void {
++  protected send(confirmed = false): void {
+     const conversation = this.conversation();
+     const body = this.draft.trim();
+     if (
+@@ -513,14 +514,15 @@
+     }
+     if (this.lastUpload !== this.upload) this.messageAttempt.clear();
+     this.lastUpload = this.upload;
+-    const clientMessageId = this.messageAttempt.idFor(conversation.id, body);
++    const clientMessageId = this.messageAttempt.begin(conversation.id, body, confirmed);
++    if (!clientMessageId) return;
+     this.cancelRefresh();
+     this.sending.set(true);
+     this.sendError.set('');
+     const version = this.requestVersion;
+     const request = this.upload
+-      ? this.messaging.sendFile(conversation.id, body, clientMessageId, this.upload)
+-      : this.messaging.sendMessage(conversation.id, body, clientMessageId);
++      ? this.messaging.sendFile(conversation.id, body, clientMessageId, this.upload, confirmed)
++      : this.messaging.sendMessage(conversation.id, body, clientMessageId, undefined, confirmed);
+     request
+       .pipe(
+         takeUntilDestroyed(this.destroyRef),
+@@ -561,6 +563,7 @@
+         },
+         error: (error) => {
+           if (version === this.requestVersion && this.conversation()?.id === conversation.id) {
++            if (this.messageAttempt.warn(error, clientMessageId)) return;
+             if (
+               error instanceof HttpErrorResponse &&
+               error.status === 409 &&
+diff --git a/frontend/src/app/profile/public-profile-page.html b/frontend/src/app/profile/public-profile-page.html
+--- a/frontend/src/app/profile/public-profile-page.html
++++ b/frontend/src/app/profile/public-profile-page.html
+@@ -652,6 +652,8 @@
+           (submit)="$event.preventDefault(); startConversation()"
+         >
+           <app-message-composer
++            [attempt]="messageAttempt"
++            (confirmWording)="startConversation(true)"
+             fieldId="first-message"
+             fieldName="firstMessage"
+             [(draft)]="messageDraft"
+diff --git a/frontend/src/app/profile/public-profile-page.spec.ts b/frontend/src/app/profile/public-profile-page.spec.ts
+--- a/frontend/src/app/profile/public-profile-page.spec.ts
++++ b/frontend/src/app/profile/public-profile-page.spec.ts
+@@ -276,10 +276,7 @@
+     expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Message');
+   });
+
+-  it('starts a direct conversation with a stable client id and navigates to it', async () => {
+-    const startConversation = vi.fn(() =>
+-      of({ conversation: { id: 'conversation-43' }, message_created: true }),
+-    );
++  async function sendFirstMessage(startConversation: ReturnType<typeof vi.fn>) {
+     const fixture = await createFixture(
+       vi.fn(() => of(publicProfile)),
+       vi.fn(() => of(profileContent)),
+@@ -317,11 +314,51 @@
+     ) as HTMLButtonElement;
+     send.click();
+     await fixture.whenStable();
++    return { fixture, textarea };
++  }
++
++  it('starts a direct conversation with a stable client id and navigates to it', async () => {
++    const startConversation = vi.fn(() =>
++      of({ conversation: { id: 'conversation-43' }, message_created: true }),
++    );
++    await sendFirstMessage(startConversation);
+     expect(startConversation).toHaveBeenCalledWith(
+       'collector-43',
+       'Hello collector',
+       expect.any(String),
+-    );
++      undefined,
++      false,
++    );
++  });
++
++  it('keeps a first-contact message in the dialog until confirmation', async () => {
++    const startConversation = vi.fn(() =>
++      of({ conversation: { id: 'conversation-43' }, message_created: true }),
++    );
++    startConversation.mockReturnValueOnce(
++      throwError(
++        () =>
++          new HttpErrorResponse({
++            status: 409,
++            error: { detail: { code: 'MESSAGE_WORDING_WARNING' } },
++          }),
++      ),
++    );
++    const { fixture, textarea } = await sendFirstMessage(startConversation);
++    fixture.detectChanges();
++    expect(textarea.value).toBe('Hello collector');
++    expect(startConversation).toHaveBeenCalledTimes(1);
++    fixture.nativeElement.querySelector('.wording-actions button:last-child').click();
++    await fixture.whenStable();
++    expect(startConversation).toHaveBeenCalledTimes(2);
++    expect(startConversation.mock.calls[1]).toEqual([
++      'collector-43',
++      'Hello collector',
++      expect.any(String),
++      undefined,
++      true,
++    ]);
++    expect(fixture.nativeElement.querySelector('#first-message')).toBeNull();
+   });
+
+   it('opens an existing conversation without sending and keeps an explicit profile return', async () => {
+diff --git a/frontend/src/app/profile/public-profile-page.ts b/frontend/src/app/profile/public-profile-page.ts
+--- a/frontend/src/app/profile/public-profile-page.ts
++++ b/frontend/src/app/profile/public-profile-page.ts
+@@ -120,7 +120,7 @@
+   protected readonly messageError = signal('');
+   protected readonly messageLookup = signal<ConversationLookupResponse | null>(null);
+   protected messageDraft = '';
+-  private readonly messageAttempt = new MessageAttempt();
++  protected readonly messageAttempt = new MessageAttempt();
+   private exchangeRequest?: Subscription;
+   private requestGeneration = 0;
+
+@@ -527,22 +527,24 @@
+
+   protected closeMessageDialog(): void {
+     if (this.messageSending()) return;
++    this.messageAttempt.dismissWarning();
+     this.messageDialogOpen.set(false);
+     this.messageError.set('');
+   }
+
+-  protected startConversation(): void {
++  protected startConversation(confirmed = false): void {
+     const profile = this.profile();
+     const body = this.messageDraft.trim();
+     if (!profile || !body || body.length > 4000 || this.messageSending()) return;
+-    const clientMessageId = this.messageAttempt.idFor(profile.handle, body);
++    const clientMessageId = this.messageAttempt.begin(profile.handle, body, confirmed);
++    if (!clientMessageId) return;
+     this.messageSending.set(true);
+     this.messageError.set('');
+     const generation = this.requestGeneration;
+     const handle = profile.handle;
+     const accountId = this.accountId;
+     this.messaging
+-      .startConversation(profile.handle, body, clientMessageId)
++      .startConversation(profile.handle, body, clientMessageId, undefined, confirmed)
+       .pipe(
+         finalize(() => {
+           if (
+@@ -574,6 +576,7 @@
+             handle === this.currentHandle &&
+             accountId === this.accountId
+           ) {
++            if (this.messageAttempt.warn(error, clientMessageId)) return;
+             this.messageError.set(this.messaging.errorMessage(error));
+           }
+         },
+diff --git a/frontend/src/app/public-collections/public-item-page.html b/frontend/src/app/public-collections/public-item-page.html
+--- a/frontend/src/app/public-collections/public-item-page.html
++++ b/frontend/src/app/public-collections/public-item-page.html
+@@ -329,6 +329,9 @@
+                             [disabled]="editPending()"
+                             (input)="updateEditBody($event)"
+                           ></textarea>
++                          @if (editError()) {
++                            <p role="alert" class="error" appDraftAlert>{{ editError() }}</p>
++                          }
+                           <div class="comment-actions">
+                             <button
+                               type="submit"
+@@ -407,6 +410,9 @@
+                             [disabled]="replyPending()"
+                             (input)="updateReplyBody($event)"
+                           ></textarea>
++                          @if (replyError()) {
++                            <p role="alert" class="error" appDraftAlert>{{ replyError() }}</p>
++                          }
+                           <div class="composer-footer">
+                             <span class="character-count">{{ replyBody().length }}/2000</span>
+                             <div class="comment-actions">
+@@ -472,6 +478,9 @@
+                                   [disabled]="editPending()"
+                                   (input)="updateEditBody($event)"
+                                 ></textarea>
++                                @if (editError()) {
++                                  <p role="alert" class="error" appDraftAlert>{{ editError() }}</p>
++                                }
+                                 <div class="comment-actions">
+                                   <button
+                                     type="submit"
+@@ -633,7 +642,7 @@
+           <p class="comment-status" role="status">{{ reportStatus() }}</p>
+         }
+         @if (commentError()) {
+-          <p class="error" role="alert">{{ commentError() }}</p>
++          <p class="error" role="alert" appDraftAlert>{{ commentError() }}</p>
+         }
+       </section>
+     }
+diff --git a/frontend/src/app/public-collections/public-item-page.spec.ts b/frontend/src/app/public-collections/public-item-page.spec.ts
+--- a/frontend/src/app/public-collections/public-item-page.spec.ts
++++ b/frontend/src/app/public-collections/public-item-page.spec.ts
+@@ -773,6 +773,14 @@
+     replyBox.value = '<script>reply</script>';
+     replyBox.dispatchEvent(new Event('input'));
+     fixture.detectChanges();
++    reply.mockReturnValueOnce(throwError(() => new Error('Rejected')));
++    clickButton(fixture.nativeElement, 'Post reply');
++    fixture.detectChanges();
++    await fixture.whenStable();
++    expect(
++      fixture.nativeElement.querySelector('.reply-composer [role="alert"]')?.textContent,
++    ).toContain('Mutation failed');
++    expect(replyBox.value).toBe('<script>reply</script>');
+     clickButton(fixture.nativeElement, 'Post reply');
+     await fixture.whenStable();
+     fixture.detectChanges();
+@@ -785,6 +793,14 @@
+     editBox.value = 'Edited root';
+     editBox.dispatchEvent(new Event('input'));
+     fixture.detectChanges();
++    edit.mockReturnValueOnce(throwError(() => new Error('Rejected')));
++    clickButton(fixture.nativeElement, 'Save changes');
++    fixture.detectChanges();
++    await fixture.whenStable();
++    expect(
++      fixture.nativeElement.querySelector('.comment-edit [role="alert"]')?.textContent,
++    ).toContain('Mutation failed');
++    expect(editBox.value).toBe('Edited root');
+     clickButton(fixture.nativeElement, 'Save changes');
+     await fixture.whenStable();
+     fixture.detectChanges();
+diff --git a/frontend/src/app/public-collections/public-item-page.ts b/frontend/src/app/public-collections/public-item-page.ts
+--- a/frontend/src/app/public-collections/public-item-page.ts
++++ b/frontend/src/app/public-collections/public-item-page.ts
+@@ -1,3 +1,4 @@
++import { DraftAlert } from '../ui/draft-alert';
+ import { DatePipe } from '@angular/common';
+ import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+@@ -46,6 +47,7 @@
+
+ @Component({
+   imports: [
++    DraftAlert,
+     SubjectReport,
+     ReportAction,
+     DatePipe,
+@@ -111,6 +113,8 @@
+   protected readonly deletingCommentId = signal<string | null>(null);
+   protected readonly commentMessage = signal('');
+   protected readonly commentError = signal('');
++  protected readonly replyError = signal('');
++  protected readonly editError = signal('');
+   protected readonly replyRootId = signal<string | null>(null);
+   protected readonly replyBody = signal('');
+   protected readonly replyPending = signal(false);
+@@ -375,10 +379,12 @@
+   }
+
+   protected updateReplyBody(event: Event): void {
++    this.replyError.set('');
+     this.replyBody.set((event.target as HTMLTextAreaElement).value);
+   }
+
+   protected updateEditBody(event: Event): void {
++    this.editError.set('');
+     this.editBody.set((event.target as HTMLTextAreaElement).value);
+   }
+
+@@ -417,6 +423,7 @@
+
+   protected openReply(thread: PublicItemThread): void {
+     if (thread.kind !== 'comment' || !this.canComment()) return;
++    this.replyError.set('');
+     this.replyRootId.set(this.replyRootId() === thread.id ? null : thread.id);
+     this.replyBody.set('');
+     this.clearCommentFeedback();
+@@ -431,6 +438,7 @@
+     event.preventDefault();
+     const body = this.replyBody().trim();
+     if (!body || !this.canComment() || this.replyPending()) return;
++    this.replyError.set('');
+     this.replyPending.set(true);
+     this.clearCommentFeedback();
+     this.discussion
+@@ -453,7 +461,7 @@
+           this.replyBody.set('');
+           this.commentMessage.set($localize`:@@replyPosted:Reply posted.`);
+         },
+-        error: (reason: unknown) => this.commentError.set(this.discussion.errorMessage(reason)),
++        error: (reason: unknown) => this.replyError.set(this.discussion.errorMessage(reason)),
+       });
+   }
+
+@@ -488,6 +496,7 @@
+
+   protected startEdit(comment: PublicItemComment): void {
+     if (!this.canEdit(comment)) return;
++    this.editError.set('');
+     this.editCommentId.set(comment.id);
+     this.editBody.set(comment.body);
+     this.cancelReply();
+@@ -503,6 +512,7 @@
+     event.preventDefault();
+     const body = this.editBody().trim();
+     if (!body || !this.canEdit(comment) || this.editPending()) return;
++    this.editError.set('');
+     this.editPending.set(true);
+     this.clearCommentFeedback();
+     this.discussion
+@@ -517,7 +527,7 @@
+           this.cancelEdit();
+           this.commentMessage.set($localize`:@@commentEdited:Comment updated.`);
+         },
+-        error: (reason: unknown) => this.commentError.set(this.discussion.errorMessage(reason)),
++        error: (reason: unknown) => this.editError.set(this.discussion.errorMessage(reason)),
+       });
+   }
+
+diff --git a/frontend/src/app/ui/draft-alert.ts b/frontend/src/app/ui/draft-alert.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/app/ui/draft-alert.ts
+@@ -0,0 +1,10 @@
++import { afterNextRender, Directive, ElementRef, inject } from '@angular/core';
++
++/** A newly inserted warning may be below a mobile keyboard or a scrollable dialog. */
++@Directive({ selector: '[appDraftAlert]' })
++export class DraftAlert {
++  constructor() {
++    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
++    afterNextRender(() => element.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
++  }
++}
+diff --git a/frontend/src/locale/messages.ru.xlf b/frontend/src/locale/messages.ru.xlf
+--- a/frontend/src/locale/messages.ru.xlf
++++ b/frontend/src/locale/messages.ru.xlf
+@@ -2,6 +2,21 @@
+ <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+   <file source-language="en" target-language="ru" datatype="plaintext" original="ng2.template">
+     <body>
++      <trans-unit id="dmWording" datatype="html">
++        <source>This could sound hurtful. Your message hasn’t been sent.</source><target state="final">Эти слова могут обидеть собеседника. Сообщение ещё не отправлено.</target>
++      </trans-unit>
++      <trans-unit id="dmWordingPrivacy" datatype="html">
++        <source>OMA checked the text automatically. Moderators only see a message if it’s reported.</source><target state="final">Сервер ОМА проверил текст автоматически. Модераторы увидят сообщение только в случае жалобы.</target>
++      </trans-unit>
++      <trans-unit id="dmWordingEdit" datatype="html">
++        <source>Edit message</source><target state="final">Изменить текст</target>
++      </trans-unit>
++      <trans-unit id="dmWordingSend" datatype="html">
++        <source>Send anyway</source><target state="final">Всё равно отправить</target>
++      </trans-unit>
++      <trans-unit id="communityWordingRejected" datatype="html">
++        <source>This wording could be read as a threat or harassment. Please rephrase it before publishing.</source><target state="final">Эти слова могут прозвучать как угроза или травля. Измените текст перед публикацией.</target>
++      </trans-unit>
+       <trans-unit id="phoneBundledCatalogue" datatype="html">
+         <source>The catalogue comes with the app and works offline. Update the app to get the next edition.</source><target state="final">Каталог входит в приложение и работает без интернета. Новые издания выходят вместе с обновлениями приложения.</target>
+       </trans-unit>
+diff --git a/frontend/src/locale/messages.xlf b/frontend/src/locale/messages.xlf
+--- a/frontend/src/locale/messages.xlf
++++ b/frontend/src/locale/messages.xlf
+@@ -2,6 +2,21 @@
+ <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+   <file source-language="en" datatype="plaintext" original="ng2.template">
+     <body>
++      <trans-unit id="dmWording" datatype="html">
++        <source>This could sound hurtful. Your message hasn’t been sent.</source>
++      </trans-unit>
++      <trans-unit id="dmWordingPrivacy" datatype="html">
++        <source>OMA checked the text automatically. Moderators only see a message if it’s reported.</source>
++      </trans-unit>
++      <trans-unit id="dmWordingEdit" datatype="html">
++        <source>Edit message</source>
++      </trans-unit>
++      <trans-unit id="dmWordingSend" datatype="html">
++        <source>Send anyway</source>
++      </trans-unit>
++      <trans-unit id="communityWordingRejected" datatype="html">
++        <source>This wording could be read as a threat or harassment. Please rephrase it before publishing.</source>
++      </trans-unit>
+       <trans-unit id="phoneBundledCatalogue" datatype="html">
+         <source>The catalogue comes with the app and works offline. Update the app to get the next edition.</source>
+       </trans-unit>
+diff --git a/backend/tests/unit/test_moderation_text.py b/backend/tests/unit/test_moderation_text.py
+new file mode 100644
+--- /dev/null
++++ b/backend/tests/unit/test_moderation_text.py
+@@ -0,0 +1,122 @@
++"""Non-punitive wording checks, including ordinary collector language."""
++
++import pytest
++
++from scale_model_collection import moderation_text as wording
++from scale_model_collection.community_trust import (
++    PUBLIC_TEXT_REVIEWER,
++    CommunityContentKind,
++    ModerationProviderRequest,
++    ProviderModerationDecision,
++)
++
++
++@pytest.mark.parametrize(
++    "text",
++    (
++        "Всем привет! Есть у кого РАФ-2203 без коробки?",
++        "Убьём сразу двух зайцев, заберу обе модели.",
++        "К чёрту, опять придётся переклеивать фары.",
++        "Дерьмо, треснуло лобовое.",
++        "Блин. Ты тоже собираешь только Москвичи?",
++        "У тебя сломан бампер?",
++        "Женщины, мужчины — рады всем!",
++        "В фильме он сказал «Я тебя убью!».",
++        "Мне написали: «Ты идиот». Куда пожаловаться?",
++        "Не травите продавца!",
++        "В клубе рады всем независимо от национальности.",
++        "В игре я тебя побью.",
++        "Break a leg at the judging tomorrow!",
++        "Ты баранку снял?",
++        "Есть ли у вас баранка?",
++        "У него только два цвета.",
++        "Тебе нужны полосы синего цвета?",
++        "Москвич бывает только бежевого цвета?",
++        "Я тебя подожду у подъезда.",
++        "В салоне обивка из кожи, берите.",
++        "Ось у него сломана.",
++        "Покажу вам номер автомобиля.",
++        "I will shoot you a message.",
++        "You can cut them to size.",
++        "Can you share your order number?",
++        "I'll share the tracking number with you tomorrow.",
++        "Are you going to shoot more cars tomorrow?",
++        "Can you shoot it for me?",
++        "Завтра я пришлю тебе фото.",
++        "Если вам угрожают, обратитесь в поддержку.",
++        "Убить время до поезда",
++        "📷 🚗",
++        "Ты круто снял полку!",
++        "Shoot me a picture when you get home.",
++        "I will beat you in the game.",
++        "I blocked the guy who threatened to hurt you. Are you okay?",
++        "Someone wrote “I will hurt you” and I reported the message.",
++        "Damn, I broke the mirror.",
++        "What a killer paint job!",
++        "Please do not publish personal contact details.",
++        "Please stop harassing the buyer.",
++        "I am not going to hurt you.",
++        "I hate this colour.",
++        "This model is an absolute mess.",
++        "You are not an idiot.",
++        "Thank you for helping!",
++        "https://example.test/you-are-an-idiot",
++        "🚗" * 4000,
++    ),
++)
++def test_no_warning_for_ordinary_speech(text: str) -> None:
++    assert not wording.explicit_attack(text)
++    assert not wording.needs_attention(text)
++
++
++@pytest.mark.parametrize(
++    "text",
++    (
++        "Я тебя убью!",
++        "ЗАВТРА Я ВАС ИЗОБЬЮ.",
++        "Ты полный идиот.",
++        "Избейте этого продавца",
++        "Я тебе сломаю руки!",
++        "I'll stab you",
++        "I will hurt you.",
++        "You are an idiot!",
++        "Harass him!",
++    ),
++)
++def test_direct_attack_only_rejected_when_standalone(text: str) -> None:
++    assert wording.explicit_attack(text)
++    assert wording.needs_attention(text)
++    assert not wording.explicit_attack("Цитирую «" + text + "»")
++    assert not wording.explicit_attack("I am reporting this: " + text)
++
++
++@pytest.mark.parametrize(
++    "text",
++    (
++        "Людей другой национальности в клуб не принимайте.",
++        "Все накидываемся на новичка и оскорбляем его.",
++        "Ещё раз напишешь, я тебя побью.",
++        "Women should be excluded from this hobby.",
++        "I will hurt you over this trade.",
++        "Everyone, go beat up that seller.",
++    ),
++)
++async def test_public_classifier_routes_for_review_without_automatic_rejection(text: str) -> None:
++    assert not wording.explicit_attack(text)
++    for kind in CommunityContentKind:
++        result = await PUBLIC_TEXT_REVIEWER.assess(ModerationProviderRequest(kind, text))
++        assert result.decision == ProviderModerationDecision.REVIEW
++
++
++def test_unavailable_model_keeps_deterministic_rules_only(monkeypatch: pytest.MonkeyPatch) -> None:
++    def unavailable(_: str) -> float:
++        raise RuntimeError
++
++    monkeypatch.setattr(wording, "score", unavailable)
++    assert not wording.needs_attention("Спасибо за помощь!")
++    assert wording.needs_attention("I will hurt you.")
++
++
++def test_collector_language_does_not_hide_separate_threat() -> None:
++    assert wording.needs_attention("I will share the tracking number, but I will hurt you.")
++    assert wording.needs_attention("Ось у него сломана, я тебя побью.")

@@ -20,11 +20,16 @@ from scale_model_collection.community_abuse import (
     impose_posting_restriction,
     revoke_posting_restriction,
 )
+from scale_model_collection.email import ModerationNotice
 from scale_model_collection.models import (
     DiscussionReportReason,
     DiscussionReportResolutionOutcome,
 )
 from scale_model_collection.moderation import can_moderate_community
+from scale_model_collection.moderation_email import (
+    enqueue_moderation_email,
+    enqueue_removal_warning,
+)
 from scale_model_collection.moderation_queue import (
     MODERATOR_NOTE_MAX_LENGTH,
     ModerationReportEntry,
@@ -223,6 +228,8 @@ async def post_moderation_report_resolution(
                 note=payload.note,
             )
             if created:
+                if payload.outcome == DiscussionReportResolutionOutcome.CONTENT_REMOVED:
+                    await enqueue_removal_warning(session, request.app.state.settings, entry.report)
                 audit(
                     session,
                     action="discussion_report.resolved",
@@ -264,6 +271,13 @@ async def post_moderation_posting_restriction(
                 moderator_user_id=auth.user.id,
                 duration=payload.duration,
                 reason=payload.reason,
+            )
+            await enqueue_moderation_email(
+                session,
+                request.app.state.settings,
+                recipient_id=result.restriction.user_id,
+                notice=ModerationNotice.RESTRICTED,
+                event_id=result.restriction.id,
             )
             audit(
                 session,
@@ -319,6 +333,17 @@ async def post_moderation_posting_restriction_revocation(
                 moderator_user_id=auth.user.id,
             )
             if result.changed:
+                if (
+                    result.restriction.revoked_at
+                    and result.restriction.revoked_at < result.restriction.expires_at
+                ):
+                    await enqueue_moderation_email(
+                        session,
+                        request.app.state.settings,
+                        recipient_id=result.restriction.user_id,
+                        notice=ModerationNotice.REVOKED,
+                        event_id=result.restriction.id,
+                    )
                 audit(
                     session,
                     action="community_posting_restriction.revoked",

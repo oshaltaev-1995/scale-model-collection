@@ -309,6 +309,9 @@
                             [disabled]="editPending()"
                             (input)="updateEditBody($event)"
                           ></textarea>
+                          @if (editError()) {
+                            <p role="alert" class="error" appDraftAlert>{{ editError() }}</p>
+                          }
                           <div class="comment-actions">
                             <button
                               type="submit"
@@ -394,6 +397,9 @@
                             [disabled]="replyPending()"
                             (input)="updateReplyBody($event)"
                           ></textarea>
+                          @if (replyError()) {
+                            <p role="alert" class="error" appDraftAlert>{{ replyError() }}</p>
+                          }
                           <div class="composer-footer">
                             <span class="character-count">{{ replyBody().length }}/2000</span>
                             <div class="comment-actions">
@@ -459,6 +465,9 @@
                                   [disabled]="editPending()"
                                   (input)="updateEditBody($event)"
                                 ></textarea>
+                                @if (editError()) {
+                                  <p role="alert" class="error" appDraftAlert>{{ editError() }}</p>
+                                }
                                 <div class="comment-actions">
                                   <button
                                     type="submit"
@@ -624,7 +633,7 @@
           <p class="comment-status" role="status">{{ reportStatus() }}</p>
         }
         @if (commentError()) {
-          <p class="error" role="alert">{{ commentError() }}</p>
+          <p class="error" role="alert" appDraftAlert>{{ commentError() }}</p>
         }
       </section>
     }

@@ -420,7 +420,11 @@
                       [routerLink]="['/u', publicProfile.handle, 'items', offer.item.public_id]"
                     >
                       @if (offer.item.catalogue.primary_image; as image) {
-                        <img [appCataloguePreview]="image" [src]="image.url" [alt]="image.alt_text" />
+                        <img
+                          [appCataloguePreview]="image"
+                          [src]="image.url"
+                          [alt]="image.alt_text"
+                        />
                       } @else {
                         <span
                           class="placeholder"
@@ -535,7 +539,9 @@
         <textarea
           id="first-message"
           name="firstMessage"
+          #messageField
           [(ngModel)]="messageDraft"
+          (ngModelChange)="messageAttempt.dismissWarning()"
           maxlength="4000"
           rows="6"
           [disabled]="messageSending()"
@@ -558,7 +564,7 @@
           <button
             class="primary"
             type="button"
-            [disabled]="messageSending() || !messageDraft.trim()"
+            [disabled]="messageSending() || !messageDraft.trim() || messageAttempt.warning()"
             (click)="startConversation()"
           >
             @if (messageSending()) {
@@ -568,6 +574,12 @@
             }
           </button>
         </div>
+        @if (messageAttempt.warning()) {
+          <app-message-wording
+            (edit)="messageAttempt.dismissWarning(); messageField.focus()"
+            (proceed)="startConversation(true)"
+          />
+        }
       </section>
     </div>
   }

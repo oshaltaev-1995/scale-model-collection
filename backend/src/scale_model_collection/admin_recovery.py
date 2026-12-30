@@ -22,6 +22,7 @@ from scale_model_collection.closed_alpha import invitation_email_digest
 from scale_model_collection.community_abuse import revoke_posting_restriction
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
+from scale_model_collection.email import ModerationNotice
 from scale_model_collection.models import (
     AuditEvent,
     BackgroundJob,
@@ -36,6 +37,7 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.moderation_email import enqueue_moderation_email
 from scale_model_collection.notification_email import NOTIFICATION_EMAIL_JOB_KIND
 from scale_model_collection.security import encrypt_job_payload, normalize_email, utcnow
 
@@ -484,6 +486,7 @@ async def revoke_restriction(
     session: AsyncSession,
     *,
     restriction_id: UUID,
+    settings: Settings | None = None,
     operator_label: str,
     reason: str,
     dry_run: bool,
@@ -512,6 +515,14 @@ async def revoke_restriction(
     )
     if not result.changed:
         raise RecoveryRefusedError("restriction was already revoked")
+    if settings is not None:
+        await enqueue_moderation_email(
+            session,
+            settings,
+            recipient_id=restriction.user_id,
+            notice=ModerationNotice.REVOKED,
+            event_id=restriction.id,
+        )
     event = await _record_audit(
         session,
         action="operator.restriction.revoked",
@@ -831,6 +842,7 @@ async def _run(arguments: argparse.Namespace, *, settings: Settings) -> dict[str
                 return await revoke_restriction(
                     session,
                     restriction_id=_uuid(arguments.restriction_id, name="restriction id"),
+                    settings=settings,
                     operator_label=operator,
                     reason=reason,
                     dry_run=arguments.dry_run,

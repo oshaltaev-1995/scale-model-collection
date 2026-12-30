@@ -126,7 +126,7 @@ async def create_automated_review(
             if comment is not None
             else post.author_public_profile_id
         ),
-        reason="spam",
+        reason="harassment_or_abuse" if rule == "provider_review" else "spam",
         details=None,
         evidence_body=evidence_body,
         evidence_created_at=now,

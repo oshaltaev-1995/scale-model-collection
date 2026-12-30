@@ -11,6 +11,42 @@ import { MessagesPage } from './messages-page';
 describe('MessagesPage', () => {
   afterEach(() => TestBed.resetTestingModule());
 
+  it('only confirms a warned message after explicit approval and keeps the original client ID', async () => {
+    const sendMessage = vi
+      .fn()
+      .mockReturnValueOnce(
+        throwError(
+          () =>
+            new HttpErrorResponse({
+              status: 409,
+              error: { detail: { code: 'MESSAGE_WORDING_WARNING' } },
+            }),
+        ),
+      )
+      .mockReturnValueOnce(of({ ...latestMessage, id: 'm3', sequence: 3 }));
+    const { fixture } = await render({ sendMessage });
+    const page = fixture.componentInstance;
+    page['draft'] = 'Draft';
+    page['send']();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(page['draft']).toBe('Draft');
+    expect(fixture.nativeElement.querySelector('.composer button[type=submit]').disabled).toBe(
+      true,
+    );
+    page['send']();
+    expect(sendMessage).toHaveBeenCalledTimes(1);
+    fixture.nativeElement.querySelector('.wording-actions button:last-child').click();
+    expect(sendMessage.mock.calls[1]).toEqual([
+      conversation.id,
+      'Draft',
+      sendMessage.mock.calls[0][2],
+      undefined,
+      true,
+    ]);
+    expect(page['draft']).toBe('');
+  });
+
   it('renders newest-first API history in natural order and marks an opened conversation read', async () => {
     const { fixture, service } = await render();
     const bubbles = [...fixture.nativeElement.querySelectorAll('.message-body')].map(

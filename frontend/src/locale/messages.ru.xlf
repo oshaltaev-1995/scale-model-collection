@@ -2,6 +2,21 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" target-language="ru" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="dmWording" datatype="html">
+        <source>This could sound hurtful. Your message hasn’t been sent.</source><target state="final">Эти слова могут обидеть собеседника. Сообщение ещё не отправлено.</target>
+      </trans-unit>
+      <trans-unit id="dmWordingPrivacy" datatype="html">
+        <source>OMA checked the text automatically. Moderators only see a message if it’s reported.</source><target state="final">Сервер ОМА проверил текст автоматически. Модераторы увидят сообщение только в случае жалобы.</target>
+      </trans-unit>
+      <trans-unit id="dmWordingEdit" datatype="html">
+        <source>Edit message</source><target state="final">Изменить текст</target>
+      </trans-unit>
+      <trans-unit id="dmWordingSend" datatype="html">
+        <source>Send anyway</source><target state="final">Всё равно отправить</target>
+      </trans-unit>
+      <trans-unit id="communityWordingRejected" datatype="html">
+        <source>This wording could be read as a threat or harassment. Please rephrase it before publishing.</source><target state="final">Эти слова могут прозвучать как угроза или травля. Измените текст перед публикацией.</target>
+      </trans-unit>
       <trans-unit id="adminEyebrow" datatype="html">
         <source>Closed Alpha operations</source>
         <target state="final">Управление закрытой альфа-версией</target>

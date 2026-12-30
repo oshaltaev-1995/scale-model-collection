@@ -1,3 +1,4 @@
+import { MessageWording } from '../messages/message-composer';
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -33,7 +34,15 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { SocialReturnLink } from '../ui/social-return-link';
 
 @Component({
-  imports: [CataloguePreview, DatePipe, DialogFocusDirective, FormsModule, RouterLink, SocialReturnLink],
+  imports: [
+    MessageWording,
+    CataloguePreview,
+    DatePipe,
+    DialogFocusDirective,
+    FormsModule,
+    RouterLink,
+    SocialReturnLink,
+  ],
   selector: 'app-messages-page',
   styleUrl: './messages-page.scss',
   templateUrl: './messages-page.html',
@@ -48,7 +57,7 @@ export class MessagesPage implements OnInit {
   private refreshAfterOlder = false;
   private requestVersion = 0;
   private inboxRequestVersion = 0;
-  private readonly messageAttempt = new MessageAttempt();
+  protected readonly messageAttempt = new MessageAttempt();
   private refreshVersion = 0;
   protected readonly refreshing = signal(false);
   protected readonly blocking = signal(false);
@@ -340,7 +349,7 @@ export class MessagesPage implements OnInit {
       });
   }
 
-  protected send(): void {
+  protected send(confirmed = false): void {
     const conversation = this.conversation();
     const body = this.draft.trim();
     if (
@@ -353,13 +362,14 @@ export class MessagesPage implements OnInit {
     ) {
       return;
     }
-    const clientMessageId = this.messageAttempt.idFor(conversation.id, body);
+    const clientMessageId = this.messageAttempt.begin(conversation.id, body, confirmed);
+    if (!clientMessageId) return;
     this.cancelRefresh();
     this.sending.set(true);
     this.sendError.set('');
     const version = this.requestVersion;
     this.messaging
-      .sendMessage(conversation.id, body, clientMessageId)
+      .sendMessage(conversation.id, body, clientMessageId, undefined, confirmed)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
@@ -393,6 +403,7 @@ export class MessagesPage implements OnInit {
         },
         error: (error) => {
           if (version === this.requestVersion && this.conversation()?.id === conversation.id) {
+            if (this.messageAttempt.warn(error, clientMessageId)) return;
             if (
               error instanceof HttpErrorResponse &&
               error.status === 409 &&

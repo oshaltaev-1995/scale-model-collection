@@ -1,3 +1,4 @@
+import { DraftAlert } from '../ui/draft-alert';
 import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -42,6 +43,7 @@ import { showcasePreview } from './showcase-preview';
 
 @Component({
   imports: [
+    DraftAlert,
     DatePipe,
     PhotoViewer,
     PublicShowcaseImage,
@@ -104,6 +106,8 @@ export class PublicItemPage implements OnInit {
   protected readonly deletingCommentId = signal<string | null>(null);
   protected readonly commentMessage = signal('');
   protected readonly commentError = signal('');
+  protected readonly replyError = signal('');
+  protected readonly editError = signal('');
   protected readonly replyRootId = signal<string | null>(null);
   protected readonly replyBody = signal('');
   protected readonly replyPending = signal(false);
@@ -328,10 +332,12 @@ export class PublicItemPage implements OnInit {
   }
 
   protected updateReplyBody(event: Event): void {
+    this.replyError.set('');
     this.replyBody.set((event.target as HTMLTextAreaElement).value);
   }
 
   protected updateEditBody(event: Event): void {
+    this.editError.set('');
     this.editBody.set((event.target as HTMLTextAreaElement).value);
   }
 
@@ -370,6 +376,7 @@ export class PublicItemPage implements OnInit {
 
   protected openReply(thread: PublicItemThread): void {
     if (thread.kind !== 'comment' || !this.canComment()) return;
+    this.replyError.set('');
     this.replyRootId.set(this.replyRootId() === thread.id ? null : thread.id);
     this.replyBody.set('');
     this.clearCommentFeedback();
@@ -384,6 +391,7 @@ export class PublicItemPage implements OnInit {
     event.preventDefault();
     const body = this.replyBody().trim();
     if (!body || !this.canComment() || this.replyPending()) return;
+    this.replyError.set('');
     this.replyPending.set(true);
     this.clearCommentFeedback();
     this.discussion
@@ -406,7 +414,7 @@ export class PublicItemPage implements OnInit {
           this.replyBody.set('');
           this.commentMessage.set($localize`:@@replyPosted:Reply posted.`);
         },
-        error: (reason: unknown) => this.commentError.set(this.discussion.errorMessage(reason)),
+        error: (reason: unknown) => this.replyError.set(this.discussion.errorMessage(reason)),
       });
   }
 
@@ -441,6 +449,7 @@ export class PublicItemPage implements OnInit {
 
   protected startEdit(comment: PublicItemComment): void {
     if (!this.canEdit(comment)) return;
+    this.editError.set('');
     this.editCommentId.set(comment.id);
     this.editBody.set(comment.body);
     this.cancelReply();
@@ -456,6 +465,7 @@ export class PublicItemPage implements OnInit {
     event.preventDefault();
     const body = this.editBody().trim();
     if (!body || !this.canEdit(comment) || this.editPending()) return;
+    this.editError.set('');
     this.editPending.set(true);
     this.clearCommentFeedback();
     this.discussion
@@ -470,7 +480,7 @@ export class PublicItemPage implements OnInit {
           this.cancelEdit();
           this.commentMessage.set($localize`:@@commentEdited:Comment updated.`);
         },
-        error: (reason: unknown) => this.commentError.set(this.discussion.errorMessage(reason)),
+        error: (reason: unknown) => this.editError.set(this.discussion.errorMessage(reason)),
       });
   }
 

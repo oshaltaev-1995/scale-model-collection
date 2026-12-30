@@ -20,6 +20,7 @@ from scale_model_collection.models import (
     Post,
     PostComment,
 )
+from scale_model_collection.moderation_text import explicit_attack, needs_attention
 from scale_model_collection.security import utcnow
 
 RECENT_CONTENT_LIMIT = 20
@@ -42,6 +43,7 @@ class CommunityContentKind(StrEnum):
 class CommunityModerationDecision(StrEnum):
     ALLOW = "allow"
     REVIEW = "review"
+    REJECT_DIRECT_ATTACK = "reject_direct_attack"
     REJECT_OBVIOUS_SPAM = "reject_obvious_spam"
 
 
@@ -66,6 +68,20 @@ class ModerationAssessmentProvider(Protocol):
     """Optional provider seam; providers may request review but never punish accounts."""
 
     async def assess(self, request: ModerationProviderRequest) -> ModerationProviderResult: ...
+
+
+class LocalTextReviewer:
+    """Only receives a public text. No external API or transcript."""
+
+    async def assess(self, request: ModerationProviderRequest) -> ModerationProviderResult:
+        return ModerationProviderResult(
+            ProviderModerationDecision.REVIEW
+            if needs_attention(request.body)
+            else ProviderModerationDecision.ALLOW
+        )
+
+
+PUBLIC_TEXT_REVIEWER = LocalTextReviewer()
 
 
 @dataclass(frozen=True)
@@ -203,6 +219,11 @@ async def assess_community_submission(
             fingerprint,
         )
 
+    if explicit_attack(body):
+        return CommunityModerationAssessment(
+            CommunityModerationDecision.REJECT_DIRECT_ATTACK, "direct_attack", fingerprint
+        )
+
     recent = await _recent_bodies(
         session,
         user_id=user_id,
@@ -240,7 +261,7 @@ async def assess_community_submission(
     ):
         review_rule = "delete_recreate_loop"
 
-    if provider is not None:
+    if provider is not None and review_rule is None:
         try:
             provider_result = await provider.assess(
                 ModerationProviderRequest(content_kind=content_kind, body=body)

@@ -1,3 +1,4 @@
+import { MessageWording } from '../messages/message-composer';
 import { PublicShowcaseImage } from '../public-collections/public-showcase-image';
 import { DatePipe, Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -46,6 +47,7 @@ import { SocialReturnLink } from '../ui/social-return-link';
 
 @Component({
   imports: [
+    MessageWording,
     CataloguePreview,
     PublicShowcaseImage,
     CommunityPostCard,
@@ -92,7 +94,7 @@ export class PublicProfilePage implements OnInit {
   protected readonly messageError = signal('');
   protected readonly messageLookup = signal<ConversationLookupResponse | null>(null);
   protected messageDraft = '';
-  private readonly messageAttempt = new MessageAttempt();
+  protected readonly messageAttempt = new MessageAttempt();
   private exchangeRequest?: Subscription;
   private requestGeneration = 0;
 
@@ -462,22 +464,24 @@ export class PublicProfilePage implements OnInit {
 
   protected closeMessageDialog(): void {
     if (this.messageSending()) return;
+    this.messageAttempt.dismissWarning();
     this.messageDialogOpen.set(false);
     this.messageError.set('');
   }
 
-  protected startConversation(): void {
+  protected startConversation(confirmed = false): void {
     const profile = this.profile();
     const body = this.messageDraft.trim();
     if (!profile || !body || body.length > 4000 || this.messageSending()) return;
-    const clientMessageId = this.messageAttempt.idFor(profile.handle, body);
+    const clientMessageId = this.messageAttempt.begin(profile.handle, body, confirmed);
+    if (!clientMessageId) return;
     this.messageSending.set(true);
     this.messageError.set('');
     const generation = this.requestGeneration;
     const handle = profile.handle;
     const accountId = this.accountId;
     this.messaging
-      .startConversation(profile.handle, body, clientMessageId)
+      .startConversation(profile.handle, body, clientMessageId, undefined, confirmed)
       .pipe(
         finalize(() => {
           if (
@@ -509,6 +513,7 @@ export class PublicProfilePage implements OnInit {
             handle === this.currentHandle &&
             accountId === this.accountId
           ) {
+            if (this.messageAttempt.warn(error, clientMessageId)) return;
             this.messageError.set(this.messaging.errorMessage(error));
           }
         },

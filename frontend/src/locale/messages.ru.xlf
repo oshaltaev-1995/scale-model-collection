@@ -38556,6 +38556,54 @@
         <source>Use built-in catalogue</source>
         <target state="final">Вернуться к встроенному каталогу</target>
       </trans-unit>
+      <trans-unit id="blockedCollectors" datatype="html">
+        <source>Blocked collectors</source>
+        <target state="final">Заблокированные</target>
+      </trans-unit>
+      <trans-unit id="blockedCollectorsHelp" datatype="html">
+        <source> Blocking hides each other’s posts and stops new messages. You keep your chat history. Existing follows resume when neither of you has the other blocked. </source>
+        <target state="final">Во время блокировки вы не видите публикации друг друга и не можете переписываться. История чата сохраняется. Прежние подписки возобновятся, когда между вами не останется блокировок.</target>
+      </trans-unit>
+      <trans-unit id="blockedCollectorActionError" datatype="html">
+        <source> Could not unblock this collector. Try again. </source>
+        <target state="final">Не удалось снять блокировку. Попробуйте ещё раз.</target>
+      </trans-unit>
+      <trans-unit id="blockedCollectorsLoadError" datatype="html">
+        <source> Could not load blocked collectors. </source>
+        <target state="final">Не удалось загрузить список заблокированных.</target>
+      </trans-unit>
+      <trans-unit id="blockedCollectorsEmpty" datatype="html">
+        <source>You haven’t blocked anyone.</source>
+        <target state="final">Вы пока никого не заблокировали.</target>
+      </trans-unit>
+      <trans-unit id="blockedContactRestored" datatype="html">
+        <source>Unblocked. You can message each other again.</source>
+        <target state="final">Блокировка снята. Вы снова можете переписываться.</target>
+      </trans-unit>
+      <trans-unit id="blockedContactUnavailable" datatype="html">
+        <source>Unblocked. Messaging is still unavailable.</source>
+        <target state="final">Блокировка снята. Переписка пока недоступна.</target>
+      </trans-unit>
+      <trans-unit id="accountRestrictedHeading" datatype="html">
+        <source>Access restricted</source>
+        <target state="final">Доступ ограничен</target>
+      </trans-unit>
+      <trans-unit id="accountRestrictedHelp" datatype="html">
+        <source> Sign-in is disabled for this account. If you think this is a mistake, contact support and ask for a review. </source>
+        <target state="final">Вход в этот аккаунт отключён. Если вы считаете, что произошла ошибка, обратитесь в поддержку и попросите пересмотреть решение.</target>
+      </trans-unit>
+      <trans-unit id="accountReviewSafety" datatype="html">
+        <source> Send your request from the email address linked to the account. Never include your password or sign-in codes. </source>
+        <target state="final">Напишите с почты, указанной в аккаунте. Не отправляйте пароль и коды входа.</target>
+      </trans-unit>
+      <trans-unit id="accountReviewContact" datatype="html">
+        <source> Contact support </source>
+        <target state="final">Связаться с поддержкой</target>
+      </trans-unit>
+      <trans-unit id="adminCommunityAccess" datatype="html">
+        <source>Community access</source>
+        <target state="final">Доступ к сообществу</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -121,6 +121,18 @@ async def test_registration_is_generic_invite_only_and_cannot_self_escalate(
 
 
 @pytest.mark.integration
+async def test_registration_metadata_distinguishes_ungated_community(
+    alpha_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, _, settings = alpha_context
+    settings.registration_invite_only = False
+    settings.closed_alpha_enforced = False
+    configuration = await client.get("/api/v1/legal/configuration")
+    assert configuration.json()["registration_invite_only"] is False
+    assert configuration.json()["closed_alpha_enforced"] is False
+
+
+@pytest.mark.integration
 async def test_open_admission_preserves_account_protections_and_invite_only_rollback(
     alpha_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
@@ -128,6 +140,7 @@ async def test_open_admission_preserves_account_protections_and_invite_only_roll
     settings.registration_invite_only = False
     configuration = await client.get("/api/v1/legal/configuration")
     assert configuration.json()["registration_invite_only"] is False
+    assert configuration.json()["closed_alpha_enforced"] is True
     assert configuration.json()["rkn_notification_status"] == "registry_included"
 
     email = "not-invited@example.com"

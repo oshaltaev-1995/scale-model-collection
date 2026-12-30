@@ -36,7 +36,10 @@ import {
 } from '../core/social-journey-context.service';
 import { CommunityPostCard } from './community-post-card';
 
-type RemovedPost = { id: string; index: number };
+interface RemovedPost {
+  id: string;
+  index: number;
+}
 
 type RecommendationUndo = { removed: RemovedPost[] } & (
   | { kind: 'post'; postId: string; message: string }
@@ -138,10 +141,18 @@ export class CommunityPage implements OnInit {
       this.routeLoadPending = true;
       if (this.prerequisitesReady) this.loadRouteFeed();
     });
-    forkJoin({ profile: this.profiles.getOwn(), collections: this.collections.listCollections() })
+    // Reading the feed never requires publishing a profile.
+    const profile = this.profiles.getOwn().pipe(
+      catchError((reason) => {
+        if (this.profiles.isNotFound(reason)) return of(null);
+        throw reason;
+      }),
+    );
+    forkJoin({ profile, collections: this.collections.listCollections() })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ({ collections }) => {
+        next: ({ collections, profile }) => {
+          this.profileMissing.set(!profile || profile.status === 'inactive');
           this.publicCollections.set(
             collections.filter((row) => row.visibility === 'public' && !row.archived_at),
           );
@@ -150,8 +161,7 @@ export class CommunityPage implements OnInit {
         },
         error: (reason) => {
           this.loading.set(false);
-          if (this.profiles.isNotFound(reason)) this.profileMissing.set(true);
-          else this.error.set(this.community.errorMessage(reason));
+          this.error.set(this.community.errorMessage(reason));
         },
       });
   }

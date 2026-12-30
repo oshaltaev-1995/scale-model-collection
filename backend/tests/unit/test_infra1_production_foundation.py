@@ -161,3 +161,115 @@ def test_postgres_healthcheck_runs_as_database_owner() -> None:
 
     assert '"gosu",\n          "postgres",\n          "pg_isready"' in compose
     assert '"setpriv"' not in compose
+
+
+@pytest.mark.skipif(shutil.which("docker") is None, reason="Docker CLI is required")
+def test_registration_switch_reaches_both_production_services(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    functions = _functions()
+    error = cast(type[Exception], functions["PreflightError"])
+    environment_file = functions["_write_synthetic_environment"](tmp_path)
+    template = environment_file.read_text(encoding="utf-8")
+    for invite_only in (None, "false", "true"):
+        if invite_only is not None:
+            environment_file.write_text(
+                template + f"SMC_REGISTRATION_INVITE_ONLY={invite_only}\n", encoding="utf-8"
+            )
+        monkeypatch.setenv(
+            "SMC_REGISTRATION_INVITE_ONLY", "true" if invite_only == "false" else "false"
+        )
+        configuration = functions["_compose_configuration"](environment_file)
+        result = functions["validate_configuration"](configuration)
+        assert result["registration_invite_only"] is (invite_only != "false")
+        assert result["feature_enabled"] is False
+        for service in ("backend", "worker"):
+            env = configuration["services"][service]["environment"]
+            assert env["SMC_CLOSED_ALPHA_ENFORCED"] == "true"
+            assert env["SMC_REGISTRATION_INVITE_ONLY"] == (invite_only or "true")
+        if invite_only == "false":
+            worker = configuration["services"]["worker"]["environment"]
+            worker["SMC_REGISTRATION_INVITE_ONLY"] = "true"
+            with pytest.raises(error, match="registration gates must match"):
+                functions["validate_configuration"](configuration)
+            del worker["SMC_REGISTRATION_INVITE_ONLY"]
+            with pytest.raises(error, match="registration gate must be explicitly"):
+                functions["validate_configuration"](configuration)
+            worker["SMC_REGISTRATION_INVITE_ONLY"] = "false"
+            worker["SMC_CLOSED_ALPHA_ENFORCED"] = "false"
+            with pytest.raises(error, match="Closed Alpha enforcement"):
+                functions["validate_configuration"](configuration)
+
+
+@pytest.mark.parametrize(
+    ("declarations", "expected"),
+    [
+        ("", "true"),
+        ("SMC_REGISTRATION_INVITE_ONLY=true", "true"),
+        ("SMC_REGISTRATION_INVITE_ONLY=false", "false"),
+        ("SMC_REGISTRATION_INVITE_ONLY=", None),
+        ("SMC_REGISTRATION_INVITE_ONLY=open", None),
+        ("SMC_REGISTRATION_INVITE_ONLY=true\nSMC_REGISTRATION_INVITE_ONLY=false", None),
+        ("SMC_REGISTRATION_INVITE_ONLY=false\nSMC_CLOSED_ALPHA_ENFORCED=false", None),
+        ("SMC_COMMUNITY_NETWORK_ENABLED=true", None),
+        ("SMC_MESSAGING_EXCHANGE_ENABLED=true", None),
+    ],
+)
+def test_production_wrapper_uses_only_protected_admission_setting(
+    tmp_path: Path, declarations: str, expected: str | None
+) -> None:
+    # Simulate the Linux file owners and report only the four fixture switches.
+    # This never runs Docker or inspects a real server configuration.
+    env_file = tmp_path / "synthetic.env"
+    env_file.write_text(
+        "SMC_CLOSED_ALPHA_ENFORCED=true\n"
+        "SMC_COMMUNITY_NETWORK_ENABLED=false\n"
+        "SMC_MESSAGING_EXCHANGE_ENABLED=false\n"
+        f"{declarations}\n",
+        encoding="utf-8",
+    )
+    secrets = tmp_path / "empty"
+    secrets.mkdir(mode=0o700)
+    stat = tmp_path / "stat"
+    stat.write_text(
+        """#!/bin/sh
+if [ "$3" = "$SMC_PRODUCTION_ENV_FILE" ]; then
+  if [ "$2" = "%a" ]; then echo 600; else echo root:omaverstas; fi
+elif [ "$3" = "$SMC_PRODUCTION_SECRET_ROOT" ]; then
+  if [ "$2" = "%a" ]; then echo 700; else echo root:root; fi
+else exit 2
+fi
+""",
+        encoding="utf-8",
+    )
+    docker = tmp_path / "docker"
+    docker.write_text(
+        """#!/bin/sh
+echo "$SMC_CLOSED_ALPHA_ENFORCED $SMC_REGISTRATION_INVITE_ONLY" \
+  "$SMC_COMMUNITY_NETWORK_ENABLED $SMC_MESSAGING_EXCHANGE_ENABLED"
+""",
+        encoding="utf-8",
+    )
+    for command in (docker, stat):
+        command.chmod(0o700)
+    result = subprocess.run(  # noqa: S603 - fixed repository wrapper and inert CLI
+        ["/bin/bash", str(PRODUCTION / "compose.sh"), "config", "--quiet"],
+        env={
+            "PATH": f"{tmp_path}:/bin:/usr/bin",
+            "SMC_PRODUCTION_ENV_FILE": str(env_file),
+            "SMC_PRODUCTION_SECRET_ROOT": str(secrets),
+            "SMC_CLOSED_ALPHA_ENFORCED": "false",
+            "SMC_REGISTRATION_INVITE_ONLY": "true" if expected == "false" else "false",
+            "SMC_COMMUNITY_NETWORK_ENABLED": "true",
+            "SMC_MESSAGING_EXCHANGE_ENABLED": "true",
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if expected is None:
+        assert result.returncode == 2
+        assert not result.stdout
+    else:
+        assert result.returncode == 0
+        assert result.stdout.strip() == f"true {expected} false false"

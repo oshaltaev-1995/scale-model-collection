@@ -155,6 +155,7 @@ def _render_environment(
         "SMC_MESSAGING_EXCHANGE_ENABLED": str(social_enabled).lower(),
         "SMC_COMMUNITY_NETWORK_ENABLED": str(social_enabled).lower(),
         "SMC_CLOSED_ALPHA_ENFORCED": "true",
+        "SMC_REGISTRATION_INVITE_ONLY": "true",
         "SMC_TRUSTED_PROXY_IP": "172.29.77.2",
         "SMC_DB_HOST": "postgres",
         "SMC_POSTGRES_DB": "omaverstas_production",

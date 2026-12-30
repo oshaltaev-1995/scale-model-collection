@@ -116,66 +116,83 @@
                 </div>
               </dl>
 
-              <fieldset [disabled]="accountProtected(user)">
-                <legend i18n="@@adminCapabilities">Capabilities</legend>
-                @if (user.is_owner_admin) {
-                  <p class="owner-note" i18n="@@siteOwnerNote">
-                    The owner has full access to the catalogue and accounts, including administrator
-                    appointments.
-                  </p>
-                } @else if (auth.user()?.is_owner_admin) {
-                  <label>
-                    <input
-                      type="checkbox"
-                      name="site-admin"
-                      [(ngModel)]="user.is_site_admin"
-                      [disabled]="
-                        !siteAdminGranted(user) &&
-                        (user.status !== 'active' || !user.email_verified_at)
-                      "
-                      [ngModelOptions]="{ standalone: true }"
-                    />
-                    <span i18n="@@siteAdministrator">Site administrator</span>
-                  </label>
-                  @if (
-                    !siteAdminGranted(user) && (user.status !== 'active' || !user.email_verified_at)
-                  ) {
-                    <p class="owner-note" i18n="@@siteRoleVerified">
-                      Choose an active account with a verified email address.
+              @if (
+                user.is_owner_admin ||
+                user.is_site_admin ||
+                auth.user()?.is_owner_admin ||
+                registration().participation
+              ) {
+                <fieldset [disabled]="accountProtected(user)">
+                  <legend i18n="@@adminCapabilities">Capabilities</legend>
+                  @if (user.is_owner_admin) {
+                    <p class="owner-note" i18n="@@siteOwnerNote">
+                      The owner has full access to the catalogue and accounts, including
+                      administrator appointments.
                     </p>
-                  } @else {
-                    <p class="owner-note" i18n="@@siteAdminNote">
-                      Manages the catalogue and user accounts. Only the owner can appoint
-                      administrators.
+                  } @else if (auth.user()?.is_owner_admin) {
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="site-admin"
+                        [(ngModel)]="user.is_site_admin"
+                        [disabled]="
+                          !siteAdminGranted(user) &&
+                          (user.status !== 'active' || !user.email_verified_at)
+                        "
+                        [ngModelOptions]="{ standalone: true }"
+                      />
+                      <span i18n="@@siteAdministrator">Site administrator</span>
+                    </label>
+                    @if (
+                      !siteAdminGranted(user) &&
+                      (user.status !== 'active' || !user.email_verified_at)
+                    ) {
+                      <p class="owner-note" i18n="@@siteRoleVerified">
+                        Choose an active account with a verified email address.
+                      </p>
+                    } @else {
+                      <p class="owner-note" i18n="@@siteAdminNote">
+                        Manages the catalogue and user accounts. Only the owner can appoint
+                        administrators.
+                      </p>
+                    }
+                  } @else if (user.is_site_admin) {
+                    <p class="owner-note" i18n="@@siteRoleProtected">
+                      Only the owner can manage site administrators.
                     </p>
                   }
-                } @else if (user.is_site_admin) {
-                  <p class="owner-note" i18n="@@siteRoleProtected">
-                    Only the owner can manage site administrators.
-                  </p>
-                }
-                @if (!user.is_owner_admin) {
-                  <label>
-                    <input
-                      type="checkbox"
-                      [(ngModel)]="user.closed_alpha_participant"
-                      [ngModelOptions]="{ standalone: true }"
-                    />
-                    <span i18n="@@adminAlphaParticipant">Closed Alpha participant</span>
-                  </label>
-                }
-              </fieldset>
+                  @if (!user.is_owner_admin && registration().participation) {
+                    <label>
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="user.closed_alpha_participant"
+                        [ngModelOptions]="{ standalone: true }"
+                      />
+                      @if (registration().inviteOnly) {
+                        <span i18n="@@adminAlphaParticipant">Closed Alpha participant</span>
+                      } @else {
+                        <span i18n="@@adminCommunityAccess">Community access</span>
+                      }
+                    </label>
+                  }
+                </fieldset>
+              }
 
               <div class="card-actions">
-                <button
-                  class="primary"
-                  type="button"
-                  (click)="saveRoles(user)"
-                  [disabled]="busy() || accountProtected(user) || !rolesChanged(user)"
-                  i18n="@@adminSaveCapabilities"
-                >
-                  Save capabilities
-                </button>
+                @if (
+                  !accountProtected(user) &&
+                  (auth.user()?.is_owner_admin || registration().participation)
+                ) {
+                  <button
+                    class="primary"
+                    type="button"
+                    (click)="saveRoles(user)"
+                    [disabled]="busy() || accountProtected(user) || !rolesChanged(user)"
+                    i18n="@@adminSaveCapabilities"
+                  >
+                    Save capabilities
+                  </button>
+                }
                 <button
                   class="secondary"
                   [class.danger]="user.status !== 'disabled'"
@@ -223,97 +240,98 @@
     }
   </section>
 
-  <section class="admin-section" aria-labelledby="admin-invitations-heading">
-    <div class="section-heading">
-      <div>
-        <div class="title-with-info">
-          <h2 id="admin-invitations-heading" i18n="@@adminInvitationsTitle">Invitations</h2>
-          <app-info-disclosure label="Invitations" i18n-label="@@adminInvitationsTitle">
-            <p i18n="@@adminInvitationPrivacy">
-              Invitation addresses are not stored. For accepted invitations, the current account
-              email appears when that account is in the user list.
-            </p>
-          </app-info-disclosure>
-        </div>
-        <p i18n="@@adminInvitationsSummary">{{ invitationTotal() }} invitation records</p>
-      </div>
-      <form class="invitation-form" (ngSubmit)="createInvitation()">
-        <label for="admin-invitation-email" i18n="@@adminInvitationEmail">Invite email</label>
+  @if (registration().inviteOnly) {
+    <section class="admin-section" aria-labelledby="admin-invitations-heading">
+      <div class="section-heading">
         <div>
-          <input
-            id="admin-invitation-email"
-            name="admin-invitation-email"
-            type="email"
-            [(ngModel)]="invitationEmail"
-            maxlength="320"
-            autocomplete="off"
-            required
-          />
-          <button
-            class="primary"
-            type="submit"
-            [disabled]="pendingInvitationId() === 'new'"
-            i18n="@@adminInvite"
-          >
-            Invite
-          </button>
+          <div class="title-with-info">
+            <h2 id="admin-invitations-heading" i18n="@@adminInvitationsTitle">Invitations</h2>
+            <app-info-disclosure label="Invitations" i18n-label="@@adminInvitationsTitle">
+              <p i18n="@@adminInvitationPrivacy">
+                Invitation addresses are not stored. For accepted invitations, the current account
+                email appears when that account is in the user list.
+              </p>
+            </app-info-disclosure>
+          </div>
+          <p i18n="@@adminInvitationsSummary">{{ invitationTotal() }} invitation records</p>
         </div>
-      </form>
-    </div>
-    <div class="record-list">
-      @for (invitation of invitations(); track invitation.id) {
-        <details class="invitation-record">
-          <summary>
-            <span class="record-label">
-              @if (acceptedAccountEmail(invitation); as email) {
-                <strong>{{ email }}</strong>
-              } @else {
-                <span i18n="@@adminInvitationAddressUnavailable">Address unavailable</span>
-              }
-              · {{ invitationStateLabel(invitation.state) }}
-            </span>
-            <time [attr.datetime]="invitation.created_at">{{
-              invitation.created_at | date: 'mediumDate'
-            }}</time>
-          </summary>
-          <div class="record-content">
-            <dl>
-              <div>
-                <dt i18n="@@adminInvitationId">Invitation ID</dt>
-                <dd>
-                  <code>{{ invitation.id }}</code>
-                </dd>
-              </div>
-              @if (invitation.accepted_user_id) {
+        <form class="invitation-form" (ngSubmit)="createInvitation()">
+          <label for="admin-invitation-email" i18n="@@adminInvitationEmail">Invite email</label>
+          <div>
+            <input
+              id="admin-invitation-email"
+              name="admin-invitation-email"
+              type="email"
+              [(ngModel)]="invitationEmail"
+              maxlength="320"
+              autocomplete="off"
+              required
+            />
+            <button
+              class="primary"
+              type="submit"
+              [disabled]="pendingInvitationId() === 'new'"
+              i18n="@@adminInvite"
+            >
+              Invite
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="record-list">
+        @for (invitation of invitations(); track invitation.id) {
+          <details class="invitation-record">
+            <summary>
+              <span class="record-label">
+                @if (acceptedAccountEmail(invitation); as email) {
+                  <strong>{{ email }}</strong>
+                } @else {
+                  <span i18n="@@adminInvitationAddressUnavailable">Address unavailable</span>
+                }
+                · {{ invitationStateLabel(invitation.state) }}
+              </span>
+              <time [attr.datetime]="invitation.created_at">{{
+                invitation.created_at | date: 'mediumDate'
+              }}</time>
+            </summary>
+            <div class="record-content">
+              <dl>
                 <div>
-                  <dt i18n="@@adminInvitationAccount">Accepted account</dt>
+                  <dt i18n="@@adminInvitationId">Invitation ID</dt>
                   <dd>
-                    <code>{{ invitation.accepted_user_id }}</code>
+                    <code>{{ invitation.id }}</code>
                   </dd>
                 </div>
+                @if (invitation.accepted_user_id) {
+                  <div>
+                    <dt i18n="@@adminInvitationAccount">Accepted account</dt>
+                    <dd>
+                      <code>{{ invitation.accepted_user_id }}</code>
+                    </dd>
+                  </div>
+                }
+              </dl>
+              @if (invitation.state === 'active') {
+                <button
+                  class="danger"
+                  type="button"
+                  (click)="revokeInvitation(invitation)"
+                  [disabled]="pendingInvitationId() === invitation.id"
+                  i18n="@@adminRevokeInvitation"
+                >
+                  Revoke
+                </button>
               }
-            </dl>
-            @if (invitation.state === 'active') {
-              <button
-                class="danger"
-                type="button"
-                (click)="revokeInvitation(invitation)"
-                [disabled]="pendingInvitationId() === invitation.id"
-                i18n="@@adminRevokeInvitation"
-              >
-                Revoke
-              </button>
-            }
-          </div>
-        </details>
-      } @empty {
-        @if (!loading()) {
-          <p class="empty" i18n="@@adminNoInvitations">No invitations yet.</p>
+            </div>
+          </details>
+        } @empty {
+          @if (!loading()) {
+            <p class="empty" i18n="@@adminNoInvitations">No invitations yet.</p>
+          }
         }
-      }
-    </div>
-  </section>
-
+      </div>
+    </section>
+  }
   <section class="admin-section" aria-labelledby="admin-audit-heading">
     <div class="section-heading">
       <div>

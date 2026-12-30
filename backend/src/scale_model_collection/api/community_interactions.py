@@ -627,19 +627,20 @@ async def update_comment(
                         comment=row,
                         rule=assessment.rule or "low_information",
                     )
-                    audit(
-                        session,
-                        action="community.automated_review_created",
-                        actor_user_id=None,
-                        target_user_id=auth.user.id,
-                        resource_type="community_content_report",
-                        resource_id=automated.report.id,
-                        request_id=getattr(request.state, "request_id", None),
-                        metadata={
-                            "rule": assessment.rule or "review",
-                            "target_kind": "comment",
-                        },
-                    )
+                    if automated.created:
+                        audit(
+                            session,
+                            action="community.automated_review_created",
+                            actor_user_id=None,
+                            target_user_id=auth.user.id,
+                            resource_type="community_content_report",
+                            resource_id=automated.report.id,
+                            request_id=getattr(request.state, "request_id", None),
+                            metadata={
+                                "rule": assessment.rule or "review",
+                                "target_kind": "comment",
+                            },
+                        )
         return _comment_response(row, profile, viewer_user_id=auth.user.id)
     except (CommunityPostingRestrictedError, CommunityRateLimitedError) as exc:
         raise _interaction_error(exc) from exc

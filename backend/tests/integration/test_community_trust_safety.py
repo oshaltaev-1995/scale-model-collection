@@ -14,7 +14,7 @@ from tests.integration.test_private_media import MemoryStorage
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
-from scale_model_collection.models import CommunityContentReport, User
+from scale_model_collection.models import AuditEvent, CommunityContentReport, User
 
 ORIGIN = "http://testserver"
 pytestmark = pytest.mark.integration
@@ -183,6 +183,46 @@ async def test_review_signal_is_distinct_visible_and_requires_human_action(
     assert resolved.status_code == 200, resolved.text
     assert resolved.json()["outcome"] == "no_action"
     assert (await visitor.get(f"/api/v1/community/posts/{post['id']}")).status_code == 200
+
+
+@pytest.mark.parametrize("kind", ["post", "comment"])
+async def test_editing_flagged_content_does_not_duplicate_creation_audit(
+    trust_context, kind: str
+) -> None:
+    owner, visitor, _, database, _, owner_headers, visitor_headers, _ = trust_context
+    if kind == "post":
+        resource = await _create_post(owner, owner_headers, "!!!!!!!!")
+        client, headers, route = owner, owner_headers, "posts"
+    else:
+        post = await _create_post(owner, owner_headers, "Which year was this model released?")
+        response = await visitor.post(
+            f"/api/v1/community/posts/{post['id']}/comments",
+            headers=visitor_headers,
+            json={"body": "!!!!!!!!"},
+        )
+        assert response.status_code == 201, response.text
+        resource = response.json()
+        client, headers, route = visitor, visitor_headers, "comments"
+
+    edited = await client.patch(
+        f"/api/v1/community/{route}/{resource['id']}",
+        headers=headers,
+        json={
+            "body": "References https://a.test https://b.test https://c.test https://d.test",
+            "expected_updated_at": resource["updated_at"],
+        },
+    )
+    assert edited.status_code == 200, edited.text
+    async with database.sessions() as session:
+        report = (await session.scalars(select(CommunityContentReport))).one()
+        assert report.automated_rule == "low_information"
+        events = await session.scalars(
+            select(AuditEvent).where(
+                AuditEvent.action == "community.automated_review_created",
+                AuditEvent.resource_id == report.id,
+            )
+        )
+        assert events.one().metadata_json == {"rule": "low_information", "target_kind": kind}
 
 
 async def test_delete_recreate_loop_routes_to_review_without_blocking_deletion(

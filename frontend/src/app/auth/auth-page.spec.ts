@@ -281,8 +281,8 @@ describe('AuthPage mode-specific submission', () => {
       'brand/oma-verstas-auth-car-grey-red-v1.png',
     );
     expect(fixture.nativeElement.querySelector('.auth-card')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).toContain(
-      'Open testing',
+    expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).not.toMatch(
+      /Open testing|invitation|alpha/i,
     );
     expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).toContain(
       'After you register, we will send an email to verify your address.',
@@ -334,6 +334,56 @@ describe('AuthPage mode-specific submission', () => {
     expect(note?.textContent).toContain('Registration by invitation');
     expect(note?.textContent).toContain('Use the email address from your invitation');
     expect(note?.textContent).not.toContain('Open testing');
+  });
+
+  it('shows a private review path after a disabled login and returns to a clean form', async () => {
+    const fixture = await render('login');
+    const root = fixture.nativeElement as HTMLElement;
+    vi.mocked(TestBed.inject(AuthService).login).mockReturnValueOnce(
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 403,
+            error: { detail: { code: 'AUTH_ACCOUNT_DISABLED', reason: 'internal reason' } },
+          }),
+      ),
+    );
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', 'synthetic sign-in password');
+    submit(fixture);
+    await fixture.whenStable();
+    expect(root.querySelector('h1')?.textContent).toContain('Access restricted');
+    expect(root.textContent).not.toContain('internal reason');
+    expect(root.textContent).not.toContain('collector@example.test');
+    expect(root.querySelector('form')).toBeNull();
+    expect(root.querySelector('.auth-switch')).toBeNull();
+    expect(root.querySelector('.access-restricted a')?.getAttribute('href')).toBe('/contacts');
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+    root.querySelector<HTMLButtonElement>('.back-to-login')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector<HTMLInputElement>('#password')?.value).toBe('');
+    expect(root.querySelector<HTMLInputElement>('#email')?.value).toBe('');
+    expect(root.querySelector('.access-restricted')).toBeNull();
+    expect(submitButton(fixture).disabled).toBe(true);
+  });
+
+  it('keeps ordinary sign-in failures on the login form', async () => {
+    const fixture = await render('login');
+    vi.mocked(TestBed.inject(AuthService).login).mockReturnValueOnce(
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 403,
+            error: { detail: { code: 'AUTH_INVALID_CREDENTIALS' } },
+          }),
+      ),
+    );
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', 'synthetic sign-in password');
+    submit(fixture);
+    expect(fixture.nativeElement.querySelector('form')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.access-restricted')).toBeNull();
   });
 
   it('requires complete valid credentials for login', async () => {

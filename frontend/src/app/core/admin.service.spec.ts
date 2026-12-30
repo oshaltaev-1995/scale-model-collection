@@ -23,6 +23,29 @@ describe('AdminService', () => {
 
   afterEach(() => http.verify());
 
+  it('keeps community access independent of invitations on current and older servers', () => {
+    for (const [settings, expected] of [
+      [{ registration_invite_only: true }, { inviteOnly: true, participation: true }],
+      [{ registration_invite_only: false }, { inviteOnly: false, participation: true }],
+      [
+        { registration_invite_only: false, closed_alpha_enforced: false },
+        { inviteOnly: false, participation: false },
+      ],
+    ] as const) {
+      service.registrationControls().subscribe((value) => expect(value).toEqual(expected));
+      http.expectOne('/api/v1/legal/configuration').flush(settings);
+    }
+  });
+
+  it('does not advertise invitation controls when configuration is unavailable', () => {
+    service
+      .registrationControls()
+      .subscribe((value) => expect(value).toEqual({ inviteOnly: false, participation: false }));
+    http
+      .expectOne('/api/v1/legal/configuration')
+      .flush({}, { status: 503, statusText: 'Unavailable' });
+  });
+
   it('revokes an invitation with the required explicit empty JSON request', () => {
     service.revokeInvitation('invite/a').subscribe();
     const request = http.expectOne('/api/v1/admin/invitations/invite%2Fa');

@@ -14,8 +14,11 @@ import {
 } from '../core/privacy-overview.service';
 import type { ShareLinkCreated, ShareTarget } from '../core/share-link.service';
 
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
+import { BlockedCollectors } from './blocked-collectors';
+
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, BlockedCollectors],
   selector: 'app-privacy-page',
   styleUrl: './privacy-page.scss',
   templateUrl: './privacy-page.html',
@@ -24,6 +27,7 @@ export class PrivacyPage implements OnInit {
   private readonly overviewApi = inject(PrivacyOverviewService);
   private readonly collectionApi = inject(CollectionService);
 
+  protected readonly messagingEnabled = inject(RuntimeCapabilityService).messagingExchangeEnabled;
   protected readonly overview = signal<PrivacyOverview | null>(null);
   protected readonly loading = signal(true);
   protected readonly pendingKey = signal('');

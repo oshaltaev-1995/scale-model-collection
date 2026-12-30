@@ -9,10 +9,7 @@
 
   @if (profileMissing()) {
     <section class="state-card profile-gate ui-surface">
-      <div>
-        <h2 i18n="@@communityProfileHeading">A public profile is needed</h2>
-        <p i18n="@@communityProfileBody">Create a public profile to post and reply.</p>
-      </div>
+      <p i18n="@@communityProfileBody">Create a public profile to post and reply.</p>
       <a class="primary-action" routerLink="/profile" i18n="@@communityOpenProfile">Open profile</a>
     </section>
   } @else {
@@ -171,166 +168,162 @@
         }
       </div>
     </details>
-
-    <section class="posts-section feed-section" aria-labelledby="community-posts-heading">
-      <div class="feed-heading">
-        <div>
-          <p class="ui-eyebrow" i18n="@@communityFeedEyebrow">Collector publication</p>
-          <h2 id="community-posts-heading" tabindex="-1" i18n="@@communityFeedHeading">
-            Community posts
-          </h2>
-        </div>
-        <div
-          class="feed-tabs"
-          role="tablist"
-          aria-label="Community feed"
-          i18n-aria-label="@@communityFeedTabsLabel"
-        >
-          <button
-            type="button"
-            role="tab"
-            [attr.aria-selected]="activeFeed() === 'for_you'"
-            [class.active]="activeFeed() === 'for_you'"
-            (click)="selectFeed('for_you')"
-            i18n="@@communityForYouTab"
-          >
-            For You
-          </button>
-          <button
-            type="button"
-            role="tab"
-            [attr.aria-selected]="activeFeed() === 'latest'"
-            [class.active]="activeFeed() === 'latest'"
-            (click)="selectFeed('latest')"
-            i18n="@@communityLatestTab"
-          >
-            Latest
-          </button>
-          <button
-            type="button"
-            role="tab"
-            [attr.aria-selected]="activeFeed() === 'following'"
-            [class.active]="activeFeed() === 'following'"
-            (click)="selectFeed('following')"
-            i18n="@@communityFollowingTab"
-          >
-            Following
-          </button>
-        </div>
-      </div>
-      @if (recommendationUndo(); as undo) {
-        <div class="workspace-message" role="status">
-          <span>{{ undo.message }}</span>
-          <button
-            type="button"
-            class="secondary-action"
-            [disabled]="recommendationPending()"
-            (click)="undoRecommendation()"
-            i18n="@@communityRecommendationUndo"
-          >
-            Undo
-          </button>
-        </div>
-      }
-      @if (loading()) {
-        <p class="state-card ui-surface" role="status" i18n="@@communityLoading">Loading posts…</p>
-      } @else if (error()) {
-        <div class="state-card ui-surface" role="alert">
-          <p>{{ error() }}</p>
-          <button
-            type="button"
-            class="secondary-action"
-            (click)="selectFeed(activeFeed())"
-            i18n="@@retryAction"
-          >
-            Retry
-          </button>
-        </div>
-      } @else if (!posts().length) {
-        @if (activeFeed() === 'following') {
-          <div class="quiet-state ui-surface">
-            <h3 i18n="@@communityFollowingEmptyHeading">Your Following timeline is quiet</h3>
-            <p i18n="@@communityFollowingEmptyBody">
-              Follow collectors to see their public and followers-only posts here.
-            </p>
-            <button
-              type="button"
-              class="secondary-action"
-              (click)="selectFeed('latest')"
-              i18n="@@communityExploreLatest"
-            >
-              Explore Latest
-            </button>
-          </div>
-        } @else if (activeFeed() === 'for_you') {
-          <p class="quiet-state" i18n="@@communityForYouEmpty">
-            No recommendations are available yet. Recent community posts will appear here as they
-            are shared.
-          </p>
-        } @else {
-          <p class="quiet-state" i18n="@@communityLatestEmpty">No public posts yet.</p>
-        }
-      } @else {
-        <ol class="post-list">
-          @for (post of posts(); track post.id) {
-            <li [attr.data-community-post]="post.id">
-              <app-community-post-card
-                [post]="post"
-                [detailQueryParams]="postReturnQuery(post)"
-                [authorQueryParams]="postReturnQuery(post)"
-                [recommendationMode]="activeFeed() === 'for_you'"
-                [recommendationActionsPending]="recommendationPending()"
-                [impressionToken]="impressionTokens()[post.id] ?? null"
-                (reactionRequested)="toggleReaction(post)"
-                (saveRequested)="toggleSave(post)"
-                (impressionObserved)="observeRecommendation($event)"
-                (notInterestedRequested)="setPostRecommendation(post, 'not_interested')"
-                (hideRequested)="setPostRecommendation(post, 'hide')"
-                (suppressAuthorRequested)="suppressRecommendationAuthor(post)"
-                (detailNavigation)="rememberPostReturn(post)"
-                (authorNavigation)="rememberPostReturn(post)"
-              />
-            </li>
-          }
-        </ol>
-        @if (nextCursor()) {
-          <button
-            type="button"
-            class="secondary-action load-more"
-            [disabled]="loadingMore()"
-            (click)="loadMore()"
-          >
-            @if (loadingMore()) {
-              <span i18n="@@communityLoadingMore">Loading…</span>
-            } @else {
-              <span i18n="@@communityLoadMore">Load more</span>
-            }
-          </button>
-        }
-      }
-    </section>
-
-    <section
-      class="posts-section saved-section ui-surface"
-      aria-labelledby="community-saved-heading"
-    >
-      <div class="saved-destination">
-        <div>
-          <p class="ui-eyebrow" i18n="@@communitySavedEyebrow">Private to you</p>
-          <h2 id="community-saved-heading" i18n="@@communitySavedHeading">Saved posts</h2>
-          <p i18n="@@communitySavedMoved">
-            All saved Items, Collections and Posts now live together.
-          </p>
-        </div>
-        <a
-          class="secondary-action"
-          routerLink="/saved"
-          [queryParams]="{ kind: 'posts' }"
-          i18n="@@communityOpenSavedPosts"
-        >
-          Open Saved Posts
-        </a>
-      </div>
-    </section>
   }
+  <section class="posts-section feed-section" aria-labelledby="community-posts-heading">
+    <div class="feed-heading">
+      <div>
+        <p class="ui-eyebrow" i18n="@@communityFeedEyebrow">Collector publication</p>
+        <h2 id="community-posts-heading" tabindex="-1" i18n="@@communityFeedHeading">
+          Community posts
+        </h2>
+      </div>
+      <div
+        class="feed-tabs"
+        role="tablist"
+        aria-label="Community feed"
+        i18n-aria-label="@@communityFeedTabsLabel"
+      >
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeFeed() === 'for_you'"
+          [class.active]="activeFeed() === 'for_you'"
+          (click)="selectFeed('for_you')"
+          i18n="@@communityForYouTab"
+        >
+          For You
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeFeed() === 'latest'"
+          [class.active]="activeFeed() === 'latest'"
+          (click)="selectFeed('latest')"
+          i18n="@@communityLatestTab"
+        >
+          Latest
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeFeed() === 'following'"
+          [class.active]="activeFeed() === 'following'"
+          (click)="selectFeed('following')"
+          i18n="@@communityFollowingTab"
+        >
+          Following
+        </button>
+      </div>
+    </div>
+    @if (recommendationUndo(); as undo) {
+      <div class="workspace-message" role="status">
+        <span>{{ undo.message }}</span>
+        <button
+          type="button"
+          class="secondary-action"
+          [disabled]="recommendationPending()"
+          (click)="undoRecommendation()"
+          i18n="@@communityRecommendationUndo"
+        >
+          Undo
+        </button>
+      </div>
+    }
+    @if (loading()) {
+      <p class="state-card ui-surface" role="status" i18n="@@communityLoading">Loading posts…</p>
+    } @else if (error()) {
+      <div class="state-card ui-surface" role="alert">
+        <p>{{ error() }}</p>
+        <button
+          type="button"
+          class="secondary-action"
+          (click)="selectFeed(activeFeed())"
+          i18n="@@retryAction"
+        >
+          Retry
+        </button>
+      </div>
+    } @else if (!posts().length) {
+      @if (activeFeed() === 'following') {
+        <div class="quiet-state ui-surface">
+          <h3 i18n="@@communityFollowingEmptyHeading">Your Following timeline is quiet</h3>
+          <p i18n="@@communityFollowingEmptyBody">
+            Follow collectors to see their public and followers-only posts here.
+          </p>
+          <button
+            type="button"
+            class="secondary-action"
+            (click)="selectFeed('latest')"
+            i18n="@@communityExploreLatest"
+          >
+            Explore Latest
+          </button>
+        </div>
+      } @else if (activeFeed() === 'for_you') {
+        <p class="quiet-state" i18n="@@communityForYouEmpty">
+          No recommendations are available yet. Recent community posts will appear here as they are
+          shared.
+        </p>
+      } @else {
+        <p class="quiet-state" i18n="@@communityLatestEmpty">No public posts yet.</p>
+      }
+    } @else {
+      <ol class="post-list">
+        @for (post of posts(); track post.id) {
+          <li [attr.data-community-post]="post.id">
+            <app-community-post-card
+              [post]="post"
+              [detailQueryParams]="postReturnQuery(post)"
+              [authorQueryParams]="postReturnQuery(post)"
+              [recommendationMode]="activeFeed() === 'for_you'"
+              [recommendationActionsPending]="recommendationPending()"
+              [impressionToken]="impressionTokens()[post.id] ?? null"
+              (reactionRequested)="toggleReaction(post)"
+              (saveRequested)="toggleSave(post)"
+              (impressionObserved)="observeRecommendation($event)"
+              (notInterestedRequested)="setPostRecommendation(post, 'not_interested')"
+              (hideRequested)="setPostRecommendation(post, 'hide')"
+              (suppressAuthorRequested)="suppressRecommendationAuthor(post)"
+              (detailNavigation)="rememberPostReturn(post)"
+              (authorNavigation)="rememberPostReturn(post)"
+            />
+          </li>
+        }
+      </ol>
+      @if (nextCursor()) {
+        <button
+          type="button"
+          class="secondary-action load-more"
+          [disabled]="loadingMore()"
+          (click)="loadMore()"
+        >
+          @if (loadingMore()) {
+            <span i18n="@@communityLoadingMore">Loading…</span>
+          } @else {
+            <span i18n="@@communityLoadMore">Load more</span>
+          }
+        </button>
+      }
+    }
+  </section>
+
+  <section class="posts-section saved-section ui-surface" aria-labelledby="community-saved-heading">
+    <div class="saved-destination">
+      <div>
+        <p class="ui-eyebrow" i18n="@@communitySavedEyebrow">Private to you</p>
+        <h2 id="community-saved-heading" i18n="@@communitySavedHeading">Saved posts</h2>
+        <p i18n="@@communitySavedMoved">
+          All saved Items, Collections and Posts now live together.
+        </p>
+      </div>
+      <a
+        class="secondary-action"
+        routerLink="/saved"
+        [queryParams]="{ kind: 'posts' }"
+        i18n="@@communityOpenSavedPosts"
+      >
+        Open Saved Posts
+      </a>
+    </div>
+  </section>
 </section>

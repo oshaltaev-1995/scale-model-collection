@@ -403,6 +403,9 @@
       </p>
     </section>
 
+    @if (messagingEnabled()) {
+      <app-blocked-collectors />
+    }
     <section class="privacy-section ui-surface" aria-labelledby="privacy-help-heading">
       <h2 id="privacy-help-heading" i18n="@@privacyHelpHeading">How access works</h2>
       <dl class="access-explanations">

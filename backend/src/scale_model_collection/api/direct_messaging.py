@@ -294,8 +294,12 @@ def _parse_uuid(value: str, *, code: str) -> UUID:
 
 
 def _encode_inbox_cursor(conversation: DirectConversation) -> str:
+    return _encode_conversation_cursor(conversation.last_message_at, conversation.id)
+
+
+def _encode_conversation_cursor(stamp: datetime, conversation_id: UUID) -> str:
     payload = json.dumps(
-        [conversation.last_message_at.isoformat(), str(conversation.id)],
+        [stamp.isoformat(), str(conversation_id)],
         separators=(",", ":"),
     ).encode()
     return base64.urlsafe_b64encode(payload).decode().rstrip("=")
@@ -741,6 +745,79 @@ async def get_inbox(
         )
     next_cursor = _encode_inbox_cursor(conversations[-1]) if has_more and conversations else None
     return InboxResponse(conversations=response_rows, next_cursor=next_cursor)
+
+
+class BlockedCollectorResponse(BaseModel):
+    conversation_id: UUID
+    blocked_at: datetime
+    other_participant: ParticipantResponse
+
+
+class BlockedCollectorsResponse(BaseModel):
+    items: list[BlockedCollectorResponse]
+    next_cursor: str | None
+
+
+@conversation_router.get("/blocked", response_model=BlockedCollectorsResponse)
+async def get_blocked_collectors(
+    auth: CurrentAuth,
+    session: DBSession,
+    cursor: Annotated[str | None, Query(max_length=512)] = None,
+    limit: Annotated[int, Query(ge=1, le=50)] = 20,
+) -> BlockedCollectorsResponse:
+    """List only blocks placed by this account. Never load message bodies or incoming edges."""
+    try:
+        before_at, before_id = _decode_inbox_cursor(cursor)
+    except InvalidMessagingCursorError as error:
+        raise auth_error(
+            "MESSAGING_CURSOR_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+        ) from error
+
+    # A block is always placed through a conversation. Its ID is the participant-scoped
+    # handle for the existing unblock action even if the other profile is inactive.
+    first = DirectConversation.participant_1_user_id
+    second = DirectConversation.participant_2_user_id
+    statement = (
+        select(DirectConversation.id, UserBlock.created_at, UserBlock.blocked_user_id)
+        .select_from(UserBlock)
+        .join(
+            DirectConversation,
+            or_(
+                and_(first == auth.user.id, second == UserBlock.blocked_user_id),
+                and_(second == auth.user.id, first == UserBlock.blocked_user_id),
+            ),
+        )
+        .where(UserBlock.blocker_user_id == auth.user.id)
+    )
+    if before_at is not None and before_id is not None:
+        statement = statement.where(
+            or_(
+                UserBlock.created_at < before_at,
+                and_(UserBlock.created_at == before_at, DirectConversation.id < before_id),
+            )
+        )
+    rows = (
+        await session.execute(
+            statement.order_by(UserBlock.created_at.desc(), DirectConversation.id.desc()).limit(
+                limit + 1
+            )
+        )
+    ).all()
+    page = rows[:limit]
+    profiles = await _active_profiles(session, {other for _, _, other in page})
+    return BlockedCollectorsResponse(
+        items=[
+            BlockedCollectorResponse(
+                conversation_id=conversation_id,
+                blocked_at=blocked_at,
+                other_participant=_participant_projection(other, profiles),
+            )
+            for conversation_id, blocked_at, other in page
+        ],
+        next_cursor=(
+            _encode_conversation_cursor(page[-1][1], page[-1][0]) if len(rows) > limit else None
+        ),
+    )
 
 
 @conversation_router.get("/unread-count", response_model=UnreadCountResponse)

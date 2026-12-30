@@ -10,6 +10,7 @@ from uuid import UUID
 from sqlalchemy import and_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from scale_model_collection.catalogue_display_names import catalogue_item_display_name
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
@@ -164,6 +165,8 @@ class CommunityLinkResolverRegistry:
         storage: ObjectStorage,
         settings: Settings,
         links: list[PostLinkedObject],
+        *,
+        locale: str = "en",
     ) -> dict[UUID, LinkedObjectProjection]:
         """Resolve every target kind in bounded set-wise queries."""
 
@@ -228,7 +231,7 @@ class CommunityLinkResolverRegistry:
             )
         )
         images = await self._catalogue_images(
-            session, storage, settings, image_catalogue_ids, catalogue
+            session, storage, settings, image_catalogue_ids, catalogue, locale
         )
 
         result: dict[UUID, LinkedObjectProjection] = {}
@@ -245,7 +248,7 @@ class CommunityLinkResolverRegistry:
                 result[link.id] = LinkedObjectProjection(
                     kind="catalogue_item",
                     state="available",
-                    title=item.name,
+                    title=catalogue_item_display_name(item, locale),
                     subtitle=maker.name,
                     route=f"/catalogue/items/{item.id}",
                     image=images.get(item.id),
@@ -349,6 +352,7 @@ class CommunityLinkResolverRegistry:
         settings: Settings,
         catalogue_ids: list[UUID],
         known: dict[UUID, tuple[CatalogueItem, CatalogueManufacturer]],
+        locale: str,
     ) -> dict[UUID, LinkedObjectImageProjection]:
         if not catalogue_ids:
             return {}
@@ -397,7 +401,7 @@ class CommunityLinkResolverRegistry:
                 media_type=derivative.media_type,
                 width=derivative.width,
                 height=derivative.height,
-                alt_text=f"{context[1].name} {context[0].name}",
+                alt_text=f"{context[1].name} {catalogue_item_display_name(context[0], locale)}",
             )
             for (item_id, context, (_media, derivative)), grant in zip(ordered, grants, strict=True)
         }

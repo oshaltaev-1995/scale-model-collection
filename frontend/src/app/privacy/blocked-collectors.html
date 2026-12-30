@@ -1,0 +1,65 @@
+<details class="ui-surface" #panel (toggle)="toggle(panel.open)">
+  <summary #heading i18n="@@blockedCollectors">Blocked collectors</summary>
+  <p class="hint" i18n="@@blockedCollectorsHelp">
+    Blocking hides each other’s posts and stops new messages. You keep your chat history. Existing
+    follows resume when neither of you has the other blocked.
+  </p>
+  @if (notice()) {
+    <p class="success" role="status">{{ notice() }}</p>
+  }
+  @if (actionError()) {
+    <p class="error" role="alert" i18n="@@blockedCollectorActionError">
+      Could not unblock this collector. Try again.
+    </p>
+  }
+  @if (rows().length) {
+    <ul>
+      @for (row of rows(); track row.conversation_id; let i = $index) {
+        <li>
+          <div [id]="'blocked-collector-' + i">
+            <strong
+              ><bdi>{{ messaging.participantLabel(row.other_participant) }}</bdi></strong
+            >
+            @if (row.other_participant.handle; as handle) {
+              <bdi>{{ '@' + handle }}</bdi>
+            }
+            <time [attr.datetime]="row.blocked_at">{{ row.blocked_at | date: 'medium' }}</time>
+          </div>
+          <button
+            #unblockButton
+            type="button"
+            class="secondary-action"
+            [attr.aria-describedby]="'blocked-collector-' + i"
+            [disabled]="pending() || loading()"
+            (click)="unblock(row, i)"
+            i18n="@@messagesUnblockAction"
+          >
+            Unblock
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  @if (loading()) {
+    <p role="status" i18n="@@loading">Loading…</p>
+  } @else if (listError()) {
+    <p class="error" role="alert" i18n="@@blockedCollectorsLoadError">
+      Could not load blocked collectors.
+    </p>
+    <button type="button" class="secondary-action" (click)="load()" i18n="@@retryAction">
+      Retry
+    </button>
+  } @else if (cursor()) {
+    <button
+      type="button"
+      class="secondary-action"
+      [disabled]="pending()"
+      (click)="load()"
+      i18n="@@loadMore"
+    >
+      Load more
+    </button>
+  } @else if (!rows().length) {
+    <p i18n="@@blockedCollectorsEmpty">You haven’t blocked anyone.</p>
+  }
+</details>

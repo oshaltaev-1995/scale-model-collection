@@ -5,6 +5,7 @@ import { vi } from 'vitest';
 
 import { CollectionService } from '../core/collection.service';
 import { PrivacyOverview, PrivacyOverviewService } from '../core/privacy-overview.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { PrivacyPage } from './privacy-page';
 
 const timestamp = '2026-09-19T10:00:00Z';
@@ -130,6 +131,7 @@ describe('PrivacyPage', () => {
       imports: [PrivacyPage],
       providers: [
         provideRouter([]),
+        { provide: RuntimeCapabilityService, useValue: { messagingExchangeEnabled: () => false } },
         { provide: PrivacyOverviewService, useValue: overviewApi },
         { provide: CollectionService, useValue: collectionApi },
       ],
@@ -149,6 +151,7 @@ describe('PrivacyPage', () => {
     expect(text).toContain('active share links continue to work');
     expect(text).toContain('original address is shown only');
     expect(text).not.toContain('Make all');
+    expect(fixture.nativeElement.querySelector('app-blocked-collectors')).toBeNull();
   });
 
   it('uses stale-safe existing visibility mutation and warns that a share link survives', () => {

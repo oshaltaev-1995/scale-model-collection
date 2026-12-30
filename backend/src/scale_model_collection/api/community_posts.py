@@ -21,6 +21,7 @@ from scale_model_collection.api.closed_alpha_auth import (
     ParticipantUnsafeAuth,
 )
 from scale_model_collection.auth import DBSession, audit, auth_error
+from scale_model_collection.catalogue_display_names import requested_locale
 from scale_model_collection.community_abuse import (
     CommunityPostingRestrictedError,
     CommunityRateLimitedError,
@@ -425,7 +426,7 @@ async def _project_posts(
         )
     )
     link_projections = await community_link_resolvers.project_links(
-        session, storage, _settings(request), links
+        session, storage, _settings(request), links, locale=requested_locale(request)
     )
     media_rows = (
         await session.execute(
@@ -794,15 +795,16 @@ async def update_post(
                     comment=None,
                     rule=assessment.rule or "low_information",
                 )
-                audit(
-                    session,
-                    action="community.automated_review_created",
-                    target_user_id=auth.user.id,
-                    resource_type="community_content_report",
-                    resource_id=automated.report.id,
-                    request_id=_request_id(request),
-                    metadata={"rule": assessment.rule or "review", "target_kind": "post"},
-                )
+                if automated.created:
+                    audit(
+                        session,
+                        action="community.automated_review_created",
+                        target_user_id=auth.user.id,
+                        resource_type="community_content_report",
+                        resource_id=automated.report.id,
+                        request_id=_request_id(request),
+                        metadata={"rule": assessment.rule or "review", "target_kind": "post"},
+                    )
             profile = await session.get(PublicProfile, row.author_public_profile_id)
             audit(
                 session,

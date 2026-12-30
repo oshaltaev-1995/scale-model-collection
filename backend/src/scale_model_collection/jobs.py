@@ -229,7 +229,11 @@ async def prune_operational_history(session: AsyncSession, *, settings: Settings
 
 
 async def claim_job(
-    session: AsyncSession, *, worker_id: str, lease_seconds: int
+    session: AsyncSession,
+    *,
+    worker_id: str,
+    lease_seconds: int,
+    only_kinds: frozenset[str] | None = None,
 ) -> ClaimedJob | None:
     """Claim one due/reclaimable job without holding a lock during processing."""
 
@@ -252,6 +256,8 @@ async def claim_job(
         .with_for_update(skip_locked=True)
         .limit(1)
     )
+    if only_kinds is not None:
+        statement = statement.where(BackgroundJob.kind.in_(only_kinds))
     job = (await session.execute(statement)).scalar_one_or_none()
     if job is None:
         return None
@@ -391,12 +397,13 @@ class Worker:
         label = settings.worker_id.rstrip(":")
         self.worker_id = worker_id or f"{label}:{uuid4().hex[:12]}"
 
-    async def run_once(self) -> bool:
+    async def run_once(self, *, only_kinds: frozenset[str] | None = None) -> bool:
         async with self.sessions.begin() as session:
             job = await claim_job(
                 session,
                 worker_id=self.worker_id,
                 lease_seconds=self.settings.worker_lease_seconds,
+                only_kinds=only_kinds,
             )
         if job is None:
             return False

@@ -29,7 +29,7 @@ const post: CommunityPost = {
 
 describe('CommunityPage', () => {
   let fixture: ComponentFixture<CommunityPage>;
-  const get = vi.fn((_id: string) => of(post));
+  const get = vi.fn(() => of(post));
   const create = vi.fn(() => of(post));
   const acknowledgeImpressions = vi.fn(() => of({ accepted: 1 }));
   const setPostRecommendationPreference = vi.fn(() =>
@@ -65,7 +65,10 @@ describe('CommunityPage', () => {
       imports: [CommunityPage],
       providers: [
         provideRouter([]),
-        { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
+        {
+          provide: AuthService,
+          useValue: { user: () => ({ id: 'viewer-a' }) },
+        },
         {
           provide: CommunityService,
           useValue: {
@@ -88,8 +91,14 @@ describe('CommunityPage', () => {
             isNotFound: () => false,
           },
         },
-        { provide: CollectionService, useValue: { listCollections: () => of([]) } },
-        { provide: CatalogueService, useValue: { listItems: () => of({ items: [] }) } },
+        {
+          provide: CollectionService,
+          useValue: { listCollections: () => of([]) },
+        },
+        {
+          provide: CatalogueService,
+          useValue: { listItems: () => of({ items: [] }) },
+        },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(CommunityPage);
@@ -99,6 +108,26 @@ describe('CommunityPage', () => {
   afterEach(() => {
     sessionStorage.clear();
     TestBed.resetTestingModule();
+  });
+
+  it.each(['missing', 'inactive'])('keeps a readable feed when a profile is %s', async (state) => {
+    fixture.destroy();
+    Object.assign(TestBed.inject(PublicProfileService), {
+      getOwn: () =>
+        state === 'missing' ? throwError(() => ({ status: 404 })) : of({ status: 'inactive' }),
+      isNotFound: (error: { status: number }) => error.status === 404,
+    });
+    listFeed.mockClear();
+    fixture = TestBed.createComponent(CommunityPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('.compose-toggle')).toBeNull();
+    expect(root.querySelector('#feed-composer')).toBeNull();
+    expect(root.querySelector('.profile-gate a')).not.toBeNull();
+    expect(root.querySelector('.feed-section')?.textContent).toContain(post.body);
+    expect(listFeed).toHaveBeenCalledOnce();
   });
 
   it('loads For You by default and publishes required plain text with audience', async () => {

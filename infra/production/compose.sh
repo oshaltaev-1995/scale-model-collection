@@ -18,21 +18,35 @@ if [[ "$(stat -c '%U:%G' "$environment_file")" != "root:omaverstas" ]]; then
   echo "production environment file must be owned by root:omaverstas" >&2
   exit 2
 fi
-feature_gate_lines="$(grep -c '^SMC_MESSAGING_EXCHANGE_ENABLED=false$' "$environment_file" || true)"
-if [[ "$feature_gate_lines" -ne 1 ]]; then
+# Accept one canonical declaration per switch in the protected file. Compose
+# would otherwise prefer a same-named variable inherited from the shell.
+gate_declaration() {
+  grep -E "^[[:space:]]*(export[[:space:]]+)?$1([[:space:]=]|$)" "$environment_file" || [[ $? -eq 1 ]]
+}
+if [[ "$(gate_declaration SMC_MESSAGING_EXCHANGE_ENABLED)" != "SMC_MESSAGING_EXCHANGE_ENABLED=false" ]]; then
   echo "INFRA-1 requires exactly SMC_MESSAGING_EXCHANGE_ENABLED=false" >&2
   exit 2
 fi
-community_gate_lines="$(grep -c '^SMC_COMMUNITY_NETWORK_ENABLED=false$' "$environment_file" || true)"
-if [[ "$community_gate_lines" -ne 1 ]]; then
+if [[ "$(gate_declaration SMC_COMMUNITY_NETWORK_ENABLED)" != "SMC_COMMUNITY_NETWORK_ENABLED=false" ]]; then
   echo "COMMUNITY-1 requires exactly SMC_COMMUNITY_NETWORK_ENABLED=false" >&2
   exit 2
 fi
-alpha_gate_lines="$(grep -c '^SMC_CLOSED_ALPHA_ENFORCED=true$' "$environment_file" || true)"
-if [[ "$alpha_gate_lines" -ne 1 ]]; then
+if [[ "$(gate_declaration SMC_CLOSED_ALPHA_ENFORCED)" != "SMC_CLOSED_ALPHA_ENFORCED=true" ]]; then
   echo "ALPHA-1 requires exactly SMC_CLOSED_ALPHA_ENFORCED=true" >&2
   exit 2
 fi
+# Older files omit the admission switch. Only an explicit false opens signup.
+case "$(gate_declaration SMC_REGISTRATION_INVITE_ONLY)" in
+  ""|SMC_REGISTRATION_INVITE_ONLY=true) export SMC_REGISTRATION_INVITE_ONLY=true ;;
+  SMC_REGISTRATION_INVITE_ONLY=false) export SMC_REGISTRATION_INVITE_ONLY=false ;;
+  *)
+    echo "Expected at most one SMC_REGISTRATION_INVITE_ONLY=true or false" >&2
+    exit 2
+    ;;
+esac
+export SMC_CLOSED_ALPHA_ENFORCED=true
+export SMC_MESSAGING_EXCHANGE_ENABLED=false
+export SMC_COMMUNITY_NETWORK_ENABLED=false
 if [[ ! -d "$secret_root" || "$(stat -c '%a' "$secret_root")" != "700" ]]; then
   echo "production secret root must exist with mode 0700" >&2
   exit 2

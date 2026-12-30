@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { finalize, forkJoin } from 'rxjs';
+import { finalize, forkJoin, of, switchMap, tap } from 'rxjs';
 
 import {
   AdminAuditEvent,
@@ -41,6 +41,7 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 })
 export class AdminPage implements OnInit, OnDestroy {
   private readonly admin = inject(AdminService);
+  protected readonly registration = signal({ inviteOnly: false, participation: false });
   protected readonly auth = inject(AuthService);
   protected readonly release = inject(ReleaseFeatures);
   protected readonly localeNavigation = inject(PendingLocaleNavigationService);
@@ -128,6 +129,7 @@ export class AdminPage implements OnInit, OnDestroy {
     const changes: Partial<typeof current> = {};
     if (!baseline) return changes;
     for (const role of Object.keys(current) as (keyof typeof current)[]) {
+      if (role === 'closed_alpha_participant' && !this.registration().participation) continue;
       if (role === 'is_site_admin' && !this.auth.user()?.is_owner_admin) continue;
       if (current[role] !== baseline[role]) changes[role] = current[role];
     }
@@ -150,7 +152,12 @@ export class AdminPage implements OnInit, OnDestroy {
     this.error.set('');
     forkJoin({
       users: this.admin.listUsers(this.search),
-      invitations: this.admin.listInvitations(),
+      invitations: this.admin.registrationControls().pipe(
+        tap((settings) => this.registration.set(settings)),
+        switchMap((settings) =>
+          settings.inviteOnly ? this.admin.listInvitations() : of({ invitations: [], total: 0 }),
+        ),
+      ),
       audit: this.admin.listAudit(),
     })
       .pipe(finalize(() => this.loading.set(false)))

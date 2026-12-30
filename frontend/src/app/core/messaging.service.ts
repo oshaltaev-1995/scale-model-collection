@@ -54,6 +54,17 @@ export interface InboxConversation extends DirectConversation {
   latest_message: DirectMessage;
 }
 
+export interface BlockedCollector {
+  conversation_id: string;
+  other_participant: MessagingParticipant;
+  blocked_at: string;
+}
+
+export interface BlockedCollectorsPage {
+  items: BlockedCollector[];
+  next_cursor: string | null;
+}
+
 export interface InboxResponse {
   conversations: InboxConversation[];
   next_cursor: string | null;
@@ -142,6 +153,14 @@ export class MessagingService {
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
   readonly unreadConversationCount = signal(0);
+
+  listBlocked(cursor?: string): Observable<BlockedCollectorsPage> {
+    let params = new HttpParams().set('limit', 20);
+    if (cursor) params = params.set('cursor', cursor);
+    return this.http.get<BlockedCollectorsPage>(`${this.apiBase}/direct-conversations/blocked`, {
+      params,
+    });
+  }
 
   listInbox(cursor?: string): Observable<InboxResponse> {
     let params = new HttpParams().set('limit', 20);

@@ -131,6 +131,7 @@ async def test_post_lifecycle_audience_and_typed_link_privacy(
             manufacturer_id=maker.id,
             name="Neutral linked model",
         )
+        catalogue.display_name_ru = "Модель из каталога"
         submitter_id = await session.scalar(
             select(User.id).where(User.email == "community-owner@example.com")
         )
@@ -225,6 +226,12 @@ async def test_post_lifecycle_audience_and_typed_link_privacy(
     public_detail = await anonymous.get(f"/api/v1/community/posts/{post['id']}")
     assert public_detail.status_code == 200
     assert public_detail.json()["author"]["handle"] == "community-owner"
+    for locale, title in [("ru", "Модель из каталога"), ("en", "Neutral linked model")]:
+        localized = await anonymous.get(
+            f"/api/v1/community/posts/{post['id']}", headers={"X-OMA-Locale": locale}
+        )
+        assert localized.json()["linked_objects"][0]["title"] == title
+        assert localized.json()["body"] == post["body"]
 
     async with database.sessions() as session, session.begin():
         with pytest.raises(IntegrityError) as constraint_error:

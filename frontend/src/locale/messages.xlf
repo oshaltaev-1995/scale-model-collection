@@ -34033,6 +34033,42 @@
       <trans-unit id="offlineBundled" datatype="html">
         <source>Use built-in catalogue</source>
       </trans-unit>
+      <trans-unit id="blockedCollectors" datatype="html">
+        <source>Blocked collectors</source>
+      </trans-unit>
+      <trans-unit id="blockedCollectorsHelp" datatype="html">
+        <source> Blocking hides each other’s posts and stops new messages. You keep your chat history. Existing follows resume when neither of you has the other blocked. </source>
+      </trans-unit>
+      <trans-unit id="blockedCollectorActionError" datatype="html">
+        <source> Could not unblock this collector. Try again. </source>
+      </trans-unit>
+      <trans-unit id="blockedCollectorsLoadError" datatype="html">
+        <source> Could not load blocked collectors. </source>
+      </trans-unit>
+      <trans-unit id="blockedCollectorsEmpty" datatype="html">
+        <source>You haven’t blocked anyone.</source>
+      </trans-unit>
+      <trans-unit id="blockedContactRestored" datatype="html">
+        <source>Unblocked. You can message each other again.</source>
+      </trans-unit>
+      <trans-unit id="blockedContactUnavailable" datatype="html">
+        <source>Unblocked. Messaging is still unavailable.</source>
+      </trans-unit>
+      <trans-unit id="accountRestrictedHeading" datatype="html">
+        <source>Access restricted</source>
+      </trans-unit>
+      <trans-unit id="accountRestrictedHelp" datatype="html">
+        <source> Sign-in is disabled for this account. If you think this is a mistake, contact support and ask for a review. </source>
+      </trans-unit>
+      <trans-unit id="accountReviewSafety" datatype="html">
+        <source> Send your request from the email address linked to the account. Never include your password or sign-in codes. </source>
+      </trans-unit>
+      <trans-unit id="accountReviewContact" datatype="html">
+        <source> Contact support </source>
+      </trans-unit>
+      <trans-unit id="adminCommunityAccess" datatype="html">
+        <source>Community access</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

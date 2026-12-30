@@ -57,6 +57,8 @@ export class AuthPage implements OnInit {
   protected readonly resendStatus = signal('');
   protected readonly resendError = signal('');
   protected readonly loginNeedsVerification = signal(false);
+  protected readonly accountDisabled = signal(false);
+  private readonly signInTarget = viewChild<ElementRef<HTMLElement>>('signInTarget');
   protected readonly termsVersion = TERMS_VERSION;
   protected readonly privacyPolicyVersion = PRIVACY_POLICY_VERSION;
   protected readonly sessionUnavailable = signal(
@@ -200,7 +202,15 @@ export class AuthPage implements OnInit {
               void this.router.navigateByUrl(this.returnUrl());
             },
             error: (error: unknown) => {
-              this.loginNeedsVerification.set(this.errorCode(error) === 'AUTH_EMAIL_NOT_VERIFIED');
+              const code = this.errorCode(error);
+              if (code === 'AUTH_ACCOUNT_DISABLED') {
+                this.form.reset();
+                this.localeBaseline = this.formSnapshot();
+                this.sessionUnavailable.set(false);
+                this.showAccountRestriction(true);
+                return;
+              }
+              this.loginNeedsVerification.set(code === 'AUTH_EMAIL_NOT_VERIFIED');
               this.error.set(this.auth.handleError(error));
             },
           });
@@ -213,6 +223,11 @@ export class AuthPage implements OnInit {
       },
       error: (error: unknown) => this.error.set(this.auth.handleError(error)),
     });
+  }
+
+  protected showAccountRestriction(disabled: boolean): void {
+    this.accountDisabled.set(disabled);
+    afterNextRender(() => this.signInTarget()?.nativeElement.focus(), { injector: this.injector });
   }
 
   private confirmAddress(token: string): void {

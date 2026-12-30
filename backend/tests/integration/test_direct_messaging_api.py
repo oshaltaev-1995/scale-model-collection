@@ -1416,6 +1416,92 @@ async def test_start_retry_plaintext_and_private_dto_contract(
 
 
 @pytest.mark.integration
+async def test_private_block_list_can_restore_contact_without_exposing_other_blocks(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    first_id, second_id, second_headers = await _two_users(
+        client, database, settings, prefix="block-list"
+    )
+    root = "/api/v1/direct-conversations"
+    listing = f"{root}/blocked"
+    started = await _start(
+        client, second_headers, target_handle="block-list-first", body="Private history"
+    )
+    conversation = started.json()["conversation"]["id"]
+    action = f"{root}/{conversation}/block-other"
+    assert (await client.put(action, headers=second_headers, json={})).status_code == 200
+    own = (await client.get(listing)).json()
+    assert own["next_cursor"] is None
+    assert len(own["items"]) == 1
+    row = own["items"][0]
+    assert set(row) == {"conversation_id", "blocked_at", "other_participant"}
+    assert row["conversation_id"] == conversation
+    assert row["other_participant"] == {
+        "state": "available",
+        "handle": "block-list-first",
+        "display_name": "Display block-list-first",
+        "label_code": None,
+    }
+    await _logout(client, second_headers)
+
+    first_headers = await _login(client, email="block-list-first@example.com")
+    empty = {"items": [], "next_cursor": None}
+    assert (await client.get(listing)).json() == empty
+    assert (await client.put(action, headers=first_headers, json={})).status_code == 200
+    assert (await client.get(listing)).json()["items"][0]["other_participant"][
+        "handle"
+    ] == "block-list-second"
+    reciprocal = await client.delete(action, headers=first_headers)
+    assert reciprocal.json() == {"viewer_blocked_other": False, "send_available": False}
+    assert (await client.get(listing)).json() == empty
+    await _logout(client, first_headers)
+
+    third_headers, _ = await _register_profile(
+        client,
+        database,
+        settings,
+        email="block-list-third@example.com",
+        handle="block-list-third",
+    )
+    assert (await client.get(listing)).json() == empty
+    started = await _start(
+        client, third_headers, target_handle="block-list-second", body="Another private chat"
+    )
+    another = started.json()["conversation"]["id"]
+    await _logout(client, third_headers)
+    second_headers = await _login(client, email="block-list-second@example.com")
+    another_action = f"{root}/{another}/block-other"
+    assert (await client.put(another_action, headers=second_headers, json={})).status_code == 200
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == first_id)
+        )
+        assert profile is not None
+        profile.status = PublicProfileStatus.INACTIVE
+
+    page = (await client.get(listing, params={"limit": 1})).json()
+    assert len(page["items"]) == 1
+    assert page["items"][0]["conversation_id"] == another
+    assert page["next_cursor"]
+    assert (await client.delete(another_action, headers=second_headers)).status_code == 200
+    last = (await client.get(listing, params={"limit": 1, "cursor": page["next_cursor"]})).json()
+    assert last["next_cursor"] is None
+    assert len(last["items"]) == 1
+    assert last["items"][0]["conversation_id"] == conversation
+    assert last["items"][0]["other_participant"] == {
+        "state": "inactive",
+        "handle": None,
+        "display_name": None,
+        "label_code": "COLLECTOR_UNAVAILABLE",
+    }
+    assert str(first_id) not in json.dumps(last)
+    assert str(second_id) not in json.dumps(last)
+    assert (await client.delete(action, headers=second_headers)).status_code == 200
+    assert (await client.get(listing)).json() == empty
+
+
+@pytest.mark.integration
 async def test_inbox_history_read_block_and_lifecycle_authorization(
     public_views_context: tuple[AsyncClient, Database, Settings, object],
 ) -> None:

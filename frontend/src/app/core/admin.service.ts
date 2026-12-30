@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
@@ -69,6 +69,21 @@ export interface AdminAuditPage {
 export class AdminService {
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
+
+  registrationControls() {
+    return this.http
+      .get<{ registration_invite_only: boolean; closed_alpha_enforced?: boolean }>(
+        `${this.apiBase}/legal/configuration`,
+      )
+      .pipe(
+        map((settings) => ({
+          inviteOnly: settings.registration_invite_only,
+          // Older deployments do not publish their community access setting.
+          participation: settings.closed_alpha_enforced ?? true,
+        })),
+        catchError(() => of({ inviteOnly: false, participation: false })),
+      );
+  }
 
   listUsers(q = '', page = 1): Observable<AdminUserPage> {
     let params = new HttpParams().set('page', page).set('page_size', 25);

@@ -608,3 +608,21 @@ async def test_real_worker_process_sigterm_and_hard_kill_are_visible(
         )
     status = await queue_status(database.sessions, stale_seconds=5)
     assert status["workers"] == {"healthy": 0, "stale": 1, "stopped": 1}
+
+
+async def test_scoped_worker_only_claims_selected_jobs(
+    worker_context: tuple[Database, Settings],
+) -> None:
+    database, settings = worker_context
+    other = _email_job(settings, kind="send_password_reset_email")
+    verification = _email_job(settings)
+    async with database.sessions.begin() as session:
+        session.add_all([other, verification])
+    worker = Worker(database.sessions, settings, RecordingEmailService())
+    assert not await worker.run_once(only_kinds=frozenset())
+    assert await worker.run_once(only_kinds=frozenset({"send_verification_email"}))
+    assert not await worker.run_once(only_kinds=frozenset({"send_verification_email"}))
+    async with database.sessions() as session:
+        pending = await session.get(BackgroundJob, other.id)
+        assert pending and pending.attempts == 0
+    assert await worker.run_once()

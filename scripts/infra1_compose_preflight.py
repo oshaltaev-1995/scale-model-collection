@@ -213,6 +213,7 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
     if IMAGE_DIGEST_PATTERN.fullmatch(str(services["edge"].get("image", ""))) is None:
         raise PreflightError("digest-pinned image is required: edge")
 
+    invite_only: bool | None = None
     for name in ("backend", "worker"):
         environment = services[name].get("environment", {})
         messaging_enabled = environment.get("SMC_MESSAGING_EXCHANGE_ENABLED") in (
@@ -227,6 +228,13 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
             raise PreflightError(f"social feature gates must change together: {name}")
         if environment.get("SMC_CLOSED_ALPHA_ENFORCED") not in (True, "true"):
             raise PreflightError(f"Closed Alpha enforcement must remain true: {name}")
+        admission = environment.get("SMC_REGISTRATION_INVITE_ONLY")
+        if not isinstance(admission, bool) and admission not in ("true", "false"):
+            raise PreflightError(f"registration gate must be explicitly true or false: {name}")
+        current = admission in (True, "true")
+        if invite_only is not None and current != invite_only:
+            raise PreflightError("backend and worker registration gates must match")
+        invite_only = current
         if messaging_enabled and not environment.get("SMC_PRIVACY_CONTACT_EMAIL"):
             raise PreflightError(
                 f"social activation requires a privacy contact: {name}"
@@ -299,6 +307,7 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
         raise PreflightError("backend and worker social feature gates must match")
     return {
         "feature_enabled": feature_enabled,
+        "registration_invite_only": invite_only,
         "profiles": {
             "edge": "public",
             "migration": "maintenance",

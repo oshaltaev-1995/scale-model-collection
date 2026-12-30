@@ -29,6 +29,7 @@ describe('AdminPage', () => {
     is_owner_admin: false,
   };
   const admin = {
+    registrationControls: vi.fn(() => of({ inviteOnly: true, participation: true })),
     listUsers: vi.fn(() => of({ users: [owner, participant], page: 1, page_size: 25, total: 2 })),
     listInvitations: vi.fn(() =>
       of({ invitations: [] as AdminInvitation[], page: 1, page_size: 25, total: 0 }),
@@ -82,6 +83,27 @@ describe('AdminPage', () => {
     expect(text).toContain('No invitations yet.');
     expect(text).not.toContain('Community moderator');
     expect(root.querySelectorAll('.user-card:not(.owner) input[type=checkbox]')).toHaveLength(1);
+  });
+
+  it('uses community language for open sign-up and hides the role when participation is unrestricted', () => {
+    for (const participation of [true, false]) {
+      admin.registrationControls.mockReturnValueOnce(of({ inviteOnly: false, participation }));
+      admin.listInvitations.mockClear();
+      fixture.destroy();
+      fixture = TestBed.createComponent(AdminPage);
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.textContent).not.toContain('Closed Alpha');
+      expect(root.textContent?.includes('Community access')).toBe(participation);
+      const card = root.querySelector('.user-card:not(.owner)')!;
+      expect(card.querySelectorAll('input[type=checkbox]')).toHaveLength(participation ? 1 : 0);
+      expect(card.querySelector('button.secondary')).not.toBeNull();
+      if (!participation) {
+        expect(card.querySelector('fieldset')).toBeNull();
+        expect(card.querySelector('button.primary')).toBeNull();
+      }
+      expect(admin.listInvitations).not.toHaveBeenCalled();
+    }
   });
 
   it('paginates the submitted search and protects a role draft before changing pages', async () => {

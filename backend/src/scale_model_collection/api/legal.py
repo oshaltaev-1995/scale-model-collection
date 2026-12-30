@@ -28,6 +28,7 @@ class LegalConfigurationResponse(BaseModel):
     privacy_contact_email: str | None
     rkn_notification_status: str
     registration_invite_only: bool
+    closed_alpha_enforced: bool
 
 
 class LegalAcceptanceRequest(BaseModel):
@@ -73,6 +74,7 @@ async def legal_configuration(request: Request) -> LegalConfigurationResponse:
         privacy_contact_email=request.app.state.settings.privacy_contact_email,
         rkn_notification_status="registry_included",
         registration_invite_only=request.app.state.settings.registration_invite_only,
+        closed_alpha_enforced=request.app.state.settings.closed_alpha_enforced,
     )
 
 

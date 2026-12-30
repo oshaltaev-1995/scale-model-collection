@@ -204,6 +204,22 @@ def render_account_email(kind: str, command: EmailCommand) -> RenderedEmail:
         subject, action = copy[(kind, command.locale)]
     except KeyError as exc:
         raise PermanentEmailError("unsupported account email type or locale") from exc
+    if kind == "verification":
+        instructions = (
+            "Чтобы завершить создание аккаунта OMA VERSTAS, перейдите по ссылке "
+            "и подтвердите адрес электронной почты."
+            if command.locale == "ru"
+            else "To finish creating your OMA VERSTAS account, follow the link "
+            "and confirm your email address."
+        )
+        return RenderedEmail(
+            subject=subject,
+            text=f"{instructions}\n\n{command.link}\n",
+            html=(
+                f"<p>{html.escape(instructions)}</p>"
+                f'<p><a href="{html.escape(command.link, quote=True)}">{html.escape(action)}</a></p>'
+            ),
+        )
     return RenderedEmail(
         subject=subject,
         text=f"{action}:\n\n{command.link}\n",

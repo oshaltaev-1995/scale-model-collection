@@ -34096,6 +34096,18 @@
       <trans-unit id="adminCommunityAccess" datatype="html">
         <source>Community access</source>
       </trans-unit>
+      <trans-unit id="authNewPasswordHint" datatype="html">
+        <source>Use 15–128 characters. Uppercase letters, numbers and symbols are optional.</source>
+      </trans-unit>
+      <trans-unit id="guideModelInfo" datatype="html">
+        <source>Model information</source>
+      </trans-unit>
+      <trans-unit id="catalogueRemoveFavourite" datatype="html">
+        <source>Remove from Favourites</source>
+      </trans-unit>
+      <trans-unit id="guidePackagingVariants" datatype="html">
+        <source>Packaging variants</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

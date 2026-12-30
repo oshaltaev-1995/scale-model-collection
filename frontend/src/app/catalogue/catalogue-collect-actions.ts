@@ -102,7 +102,7 @@ export class CatalogueCollectActions {
   protected readonly wishlistError = this.scoped('');
   protected readonly wishlistLabel = computed(() =>
     this.wishlistActive()
-      ? $localize`:@@catalogueInWishlist:In Favourites`
+      ? $localize`:@@catalogueRemoveFavourite:Remove from Favourites`
       : $localize`:@@catalogueAddWishlist:Add to Favourites`,
   );
 

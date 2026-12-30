@@ -1,12 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   afterNextRender,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   ElementRef,
   HostListener,
   inject,
   Injector,
+  NgZone,
   OnInit,
   signal,
   viewChild,
@@ -50,6 +52,8 @@ function passwordLength(signIn: boolean): ValidatorFn {
 })
 export class AuthPage implements OnInit {
   private readonly auth = inject(AuthService);
+  private readonly changes = inject(ChangeDetectorRef);
+  private readonly entryForm = viewChild<ElementRef<HTMLFormElement>>('entryForm');
   private readonly locale = inject(LocaleService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -83,7 +87,7 @@ export class AuthPage implements OnInit {
   protected readonly form = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [Validators.required, Validators.email, Validators.pattern(/@[^@]+\.[^.]+$/u)],
     }),
     password: new FormControl('', {
       nonNullable: true,
@@ -106,6 +110,18 @@ export class AuthPage implements OnInit {
   );
 
   constructor() {
+    // iOS Keychain and password managers may fill or clear both inputs without
+    // events. Watch only the mounted credential form, outside change detection.
+    if (this.mode === 'login' || this.mode === 'register') {
+      const zone = inject(NgZone);
+      afterNextRender(() => {
+        this.refreshCredentials();
+        const timer = zone.runOutsideAngular(() =>
+          window.setInterval(() => this.refreshCredentials(), 250),
+        );
+        this.destroyRef.onDestroy(() => window.clearInterval(timer));
+      });
+    }
     this.destroyRef.onDestroy(() => {
       this.localeGuard.destroy();
       this.leaveState.destroy();
@@ -178,6 +194,13 @@ export class AuthPage implements OnInit {
     );
   }
 
+  @HostListener('window:pageshow')
+  @HostListener('document:visibilitychange')
+  protected refreshCredentials(): void {
+    const form = this.entryForm()?.nativeElement;
+    if (form && !document.hidden && !this.busy()) this.syncCredentials(form);
+  }
+
   // Autofill and restored pages can change native inputs without sending
   // Angular an input event. Read only the fields of the current form.
   protected syncCredentials(form: HTMLFormElement): void {
@@ -188,6 +211,7 @@ export class AuthPage implements OnInit {
       if (field instanceof HTMLInputElement && field.value !== control.value) {
         control.setValue(field.value, { emitModelToViewChange: false });
         control.markAsDirty();
+        this.changes.markForCheck();
       }
     }
   }

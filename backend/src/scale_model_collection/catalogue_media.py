@@ -388,7 +388,7 @@ async def process_catalogue_media(
             row.processing_status = CatalogueMediaStatus.PROCESSING
             quarantine_key = row.quarantine_storage_key
             declared_media_type = row.declared_media_type
-            illustration = row.content_kind == "prototype_illustration"
+            is_illustration = row.content_kind == "prototype_illustration"
             target_id = row.catalogue_item_id
     quarantine, original_key, derivative_keys = catalogue_media_keys(media_id, namespace_id)
     if cleanup_only:
@@ -398,7 +398,11 @@ async def process_catalogue_media(
     data = await storage.get(key=quarantine_key)
     try:
         processed = await asyncio.to_thread(
-            process_image, data, declared_media_type, settings, catalogue_illustration=illustration
+            process_image,
+            data,
+            declared_media_type,
+            settings,
+            catalogue_illustration=is_illustration,
         )
     except ImageRejected as exc:
         await storage.delete(key=quarantine_key)

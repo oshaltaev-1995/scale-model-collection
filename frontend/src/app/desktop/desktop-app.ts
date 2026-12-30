@@ -4,7 +4,10 @@ import { LocaleService } from '../core/locale.service';
 
 import { DesktopWorkspace } from './workspace';
 
+import { ActionHintsDirective } from '../ui/action-hints.directive';
+
 @Component({
+  hostDirectives: [ActionHintsDirective],
   selector: 'app-root',
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
   styleUrls: ['../ui/public-shell.scss', './desktop-app.scss'],

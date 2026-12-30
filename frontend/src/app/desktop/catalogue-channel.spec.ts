@@ -28,6 +28,14 @@ describe('Offline catalogue editions', () => {
   };
   const data = (params: object) =>
     new TextEncoder().encode(JSON.stringify({ ...doc, ...params })).buffer;
+  it('updates legacy package headings at display time without changing the saved document', () => {
+    for (const title of ['Packaging', 'Упаковка', 'Factory gift boxes']) {
+      const bytes = data({ items: [{ packaging: { title, editions: [] } }] });
+      const expected = title === 'Factory gift boxes' ? title : 'Packaging variants';
+      expect(galleryDocument(bytes).items[0].packaging.title).toBe(expected);
+      expect(JSON.parse(new TextDecoder().decode(bytes)).items[0].packaging.title).toBe(title);
+    }
+  });
   it('resolves both cover and colour enlargements and keeps their bindings distinct', () => {
     const zoom = '1'.repeat(64) + '.webp';
     const other = '2'.repeat(64) + '.webp';

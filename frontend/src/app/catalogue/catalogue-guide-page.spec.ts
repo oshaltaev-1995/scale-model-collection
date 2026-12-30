@@ -114,8 +114,8 @@ describe('CatalogueGuidePage', () => {
   it('switches both winter views without changing another box or the model', () => {
     const { root, click, authoring } = render({ id: 'b5cab3c2-412e-460e-accf-e8378aa629f2' });
     const chapter = root.querySelector('#packaging')!;
-    expect(chapter.querySelector('h2')?.textContent).toBe('Упаковка');
-    expect(root.querySelector('.chapter:last-child')?.textContent?.trim()).toBe('Упаковка');
+    expect(chapter.querySelector('h2')?.textContent).toBe('Варианты упаковки');
+    expect(root.querySelector('.chapter:last-child')?.textContent?.trim()).toBe('Варианты упаковки');
     const views = () =>
       Array.from(chapter.querySelectorAll('img'), (el) => el.getAttribute('src')?.split('/').pop());
     const prior = views();
@@ -140,7 +140,7 @@ describe('CatalogueGuidePage', () => {
   it('uses the 412 markings and shares later artwork in English', () => {
     const { root, click } = render({ locale: 'en', id: '3aed2932-abcf-4024-9c92-7ea9457eac96' });
     const chapter = root.querySelector('#packaging')!;
-    expect(chapter.querySelector('h2')?.textContent).toBe('Packaging');
+    expect(chapter.querySelector('h2')?.textContent).toBe('Packaging variants');
     expect(chapter.querySelector('.options')).toBeNull();
     expect(chapter.querySelector('img[src$="six-412-window.webp"]')).toBeTruthy();
     expect(chapter.querySelector('img[src$="412-red-art.webp"]')).toBeTruthy();

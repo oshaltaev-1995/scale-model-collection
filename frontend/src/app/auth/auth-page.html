@@ -227,6 +227,7 @@
         #entryForm
         [formGroup]="form"
         (change)="syncCredentials(entryForm)"
+        (focusin)="syncCredentials(entryForm)"
         (ngSubmit)="submit(entryForm)"
       >
         @if (mode === 'login' || mode === 'register' || mode === 'forgot') {
@@ -275,7 +276,9 @@
               [class.field-error]="passwordInvalid"
               aria-live="polite"
             >
-              <span i18n="@@errorPasswordLength">Use 15 to 128 characters.</span>
+              <span i18n="@@authNewPasswordHint"
+                >Use 15–128 characters. Uppercase letters, numbers and symbols are optional.</span
+              >
               @if (form.controls.password.getError('remaining'); as remaining) {
                 <span i18n="@@authAddMoreCharacters">Add {{ remaining }} more.</span>
               }
@@ -327,9 +330,10 @@
               "
               required
             />
-            <span i18n="@@registrationPrivacyAcknowledgement">
-              I have read the <a routerLink="/privacy-policy">Privacy Policy</a> (version
-              {{ privacyPolicyVersion }}). Publishing my profile requires separate consent.
+            <span i18n="@@accountAcknowledgePrivacy">
+              I have read the
+              <a routerLink="/privacy-policy">Personal Data Processing Policy</a> (version
+              {{ privacyPolicyVersion }}).
             </span>
           </label>
           @if (consentMissing) {
@@ -351,10 +355,7 @@
           <p class="message success" role="status">{{ success() }}</p>
         }
 
-        <button
-          type="submit"
-          [disabled]="busy() || (mode !== 'login' && mode !== 'register' && !canSubmit())"
-        >
+        <button type="submit" [disabled]="busy() || !canSubmit()">
           @switch (mode) {
             @case ('register') {
               <span i18n="@@registerAction">Create account</span>

@@ -158,7 +158,7 @@ export function packagingFor(itemId: string | undefined, russian: boolean) {
     },
   ];
   return {
-    title: t('Упаковка', 'Packaging'),
+    title: t('Варианты упаковки', 'Packaging variants'),
     contents: t('Содержание', 'Contents'),
     reduce: t('Уменьшить', 'Zoom out'),
     note: !editions.some((e) => e.variants.length)

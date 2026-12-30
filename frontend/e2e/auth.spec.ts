@@ -283,9 +283,18 @@ test(
       }),
     );
     await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible();
-    await page.getByLabel('Email').fill('collector@example.com');
-    await page.getByLabel('Password', { exact: true }).fill('a secure password for browser tests');
     const signIn = page.getByRole('button', { name: 'Sign in' });
+    await expect(signIn).toBeDisabled();
+    await page.getByLabel('Email').fill('collector@example.com');
+    await expect(signIn).toBeDisabled();
+    const password = page.getByLabel('Password', { exact: true });
+    await password.fill('x');
+    await expect(signIn).toBeEnabled();
+    await password.fill('');
+    await expect(signIn).toBeDisabled();
+    await password.evaluate((input: HTMLInputElement) => {
+      input.value = 'a secure password for browser tests';
+    });
     await expect(signIn).toBeEnabled();
     await signIn.click();
     await expect.poll(() => csrfHeader).toBe('browser-csrf');
@@ -293,19 +302,18 @@ test(
     await expect(page.getByRole('heading', { level: 1, name: 'OMA VERSTAS' })).toBeVisible();
     const mobileMenu = page.getByRole('button', { name: 'Open navigation' });
     await expect(mobileMenu).toBeVisible();
-    await mobileMenu.click();
+    // WebKit does not focus a button on touch. Exercise keyboard focus restoration.
+    await mobileMenu.press('Enter');
     const navigation = page.getByRole('dialog', { name: 'Navigate' });
     await expect(navigation.getByRole('link', { name: 'Favourites' })).toBeVisible();
-    await expect(navigation.getByRole('link', { name: 'Account' })).toHaveAttribute(
-      'href',
-      '/en/account',
-    );
+    await expect(navigation.getByRole('link', { name: 'Account' })).toHaveCount(0);
     await expect(navigation.getByRole('link', { name: 'Collections' })).toHaveCount(0);
     await expect(navigation.getByRole('link', { name: 'Management' })).toHaveCount(0);
     expect(deferredRequests).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(navigation).toBeHidden();
     await expect(mobileMenu).toBeFocused();
+    await expect(page.locator('.utility-account')).toHaveAttribute('href', '/en/account');
     await expectNoHorizontalOverflow(page);
     expect(
       await page.evaluate(() => ({
@@ -313,6 +321,33 @@ test(
         sessionKeys: Object.keys(sessionStorage).sort(),
       })),
     ).toEqual({ localKeys: ['oma-verstas.locale', 'oma-verstas.theme'], sessionKeys: [] });
+  },
+);
+
+test(
+  'desktop login shows one language globe and preserves the current route',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const [origin, label] of [
+      [englishOrigin, 'Language'],
+      [russianOrigin, 'Язык'],
+    ]) {
+      await mockAnonymousSession(page, origin);
+      await page.goto(origin + '/login');
+      const trigger = page.getByRole('button', { name: label, exact: true });
+      await expect(trigger).toBeVisible();
+      await expect(page.locator('.utility-account + .language-zone button')).toBeVisible();
+      const choices = page.locator('#header-languages');
+      await expect(choices).toBeHidden();
+      await trigger.click();
+      await expect(choices.locator('a')).toHaveText(['EN', 'RU']);
+      await expect(choices.locator('a[lang="ru"]')).toHaveAttribute('href', '/ru/login');
+      await page.keyboard.press('Escape');
+      await expect(choices).toBeHidden();
+      await expect(trigger).toBeFocused();
+      await expectNoHorizontalOverflow(page);
+    }
   },
 );
 
@@ -549,11 +584,20 @@ test(
     );
     await expect(mailNote).toBeVisible();
     await expect(submitted).toHaveCount(0);
+    const register = page.getByRole('button', { name: 'Создать аккаунт' });
+    await expect(register).toBeDisabled();
     await page.getByLabel('Электронная почта').fill('new-collector@example.test');
-    await page.getByLabel('Пароль', { exact: true }).fill('a secure password for registration');
+    const password = page.getByLabel('Пароль', { exact: true });
+    await password.fill('a secure password for registration');
+    await expect(register).toBeDisabled();
     await page.locator('#accept-terms').check();
+    await expect(register).toBeDisabled();
     await page.locator('#acknowledge-privacy').check();
-    await page.getByRole('button', { name: 'Создать аккаунт' }).click();
+    await expect(register).toBeEnabled();
+    await password.fill('a'.repeat(13) + 'e\u0301');
+    await expect(register).toBeDisabled();
+    await password.fill('a secure password for registration');
+    await register.click();
     await expect(submitted).toBeVisible();
     await expect(mailNote).toHaveCount(0);
     expect(registrationPayload).toEqual({
@@ -842,12 +886,6 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   const origin = englishOrigin;
   const collectionId = 'ba30ef72-aa56-44d9-8573-6eb634ff9743';
   const itemId = 'item-phase-3';
-  const historicalDate = {
-    start: '2026-08-23',
-    end: '2026-08-23',
-    precision: 'exact_day',
-    display_text: '23 August 2026',
-  };
   const item = {
     id: itemId,
     collection_id: collectionId,

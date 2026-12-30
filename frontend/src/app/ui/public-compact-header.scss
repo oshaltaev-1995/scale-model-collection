@@ -1,7 +1,33 @@
-// Use the same three columns before and after login. The desktop app has its own header.
-.language-toggle {
-  display: none;
+.language-zone {
+  position: relative;
 }
+.mila-header .languages {
+  position: absolute;
+  z-index: 60;
+  top: 100%;
+  right: 0;
+  display: none;
+  padding: 2px;
+  background: #fbf8f4;
+  color: var(--mila-secondary);
+  border: 1px solid #e1ddd6;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(25 36 49 / 18%);
+  a {
+    min-width: 48px;
+    min-height: 44px;
+    border-radius: 12px;
+    outline-color: currentColor;
+  }
+  a[aria-current='true'] {
+    color: var(--mila-accent);
+    background: var(--mila-primary);
+  }
+}
+.language-toggle[aria-expanded='true'] + .languages {
+  display: flex;
+}
+// Use the same three columns before and after login. The desktop app has its own header.
 @media (max-width: 980px) {
   .mila-header {
     --edge: clamp(8px, 3vw, 24px);
@@ -86,9 +112,6 @@
     mask-size: 100% auto;
     mask-position: center 25%;
   }
-  .language-zone {
-    position: relative;
-  }
   .mila-header
     :is(.menu-toggle, .utility-account, .utility-search, .language-toggle):is(
       :active,
@@ -100,31 +123,6 @@
     .mila-header :is(.menu-toggle, .utility-account, .utility-search, .language-toggle):hover {
       color: #da5458;
     }
-  }
-  .mila-header .languages {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    display: none;
-    padding: 2px;
-    background: #fbf8f4;
-    color: var(--mila-secondary);
-    border: 1px solid #e1ddd6;
-    border-radius: 16px;
-    box-shadow: 0 12px 32px rgb(25 36 49 / 18%);
-    a {
-      min-width: 48px;
-      min-height: 44px;
-      border-radius: 12px;
-      outline-color: currentColor;
-    }
-    a[aria-current='true'] {
-      color: var(--mila-accent);
-      background: var(--mila-primary);
-    }
-  }
-  .language-toggle[aria-expanded='true'] + .languages {
-    display: flex;
   }
   .user-menu {
     top: calc(100% + 10px);

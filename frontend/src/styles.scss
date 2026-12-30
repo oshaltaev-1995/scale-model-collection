@@ -924,3 +924,22 @@ app-public-shell
   outline-offset: 2px;
   box-shadow: none;
 }
+
+/* Shared by web, mobile and desktop. Keep the same colours on both themes. */
+body .action-hint {
+  position: fixed;
+  inset: auto;
+  z-index: 10000;
+  max-width: min(22rem, 100vw - 16px);
+  margin: 0;
+  padding: 7px 12px;
+  pointer-events: none;
+  border: 1px solid rgb(36 52 71 / 16%);
+  border-radius: 9px;
+  background: #f5efe8;
+  color: #192431;
+  box-shadow: 0 3px 14px rgb(25 36 49 / 18%);
+  font: 600 14px / 1.35 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

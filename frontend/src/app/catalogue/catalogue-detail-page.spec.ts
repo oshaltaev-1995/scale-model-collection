@@ -370,6 +370,7 @@ describe('CatalogueDetailPage', () => {
     const root = await render();
     const generation = root.querySelector<HTMLSelectElement>('#catalogue-generation')!;
     const select = root.querySelector<HTMLSelectElement>('#catalogue-execution')!;
+    expect(root.querySelector('.guide-link')?.getAttribute('aria-label')).toBe('Model information');
     expect(root.querySelector('.guide-link')?.getAttribute('href')).toContain(
       '/catalogue/items/catalogue-a/guide',
     );
@@ -1460,7 +1461,7 @@ describe('CatalogueDetailPage', () => {
     fixture.detectChanges();
 
     expect(button.querySelector('svg.wishlist-heart')?.getAttribute('fill')).toBe('currentColor');
-    expect(button.textContent).toContain('In Favourites');
+    expect(button.textContent).toContain('Remove from Favourites');
     expect(button.classList.contains('active')).toBe(true);
     expect(button.getAttribute('aria-pressed')).toBe('true');
   });

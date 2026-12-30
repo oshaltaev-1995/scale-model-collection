@@ -36,7 +36,10 @@ import { ThemeService } from './core/theme.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
 import { PublicShell } from './ui/public-shell';
 
+import { ActionHintsDirective } from './ui/action-hints.directive';
+
 @Component({
+  hostDirectives: [ActionHintsDirective],
   imports: [
     DialogFocusDirective,
     NgTemplateOutlet,

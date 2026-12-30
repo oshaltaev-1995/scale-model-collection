@@ -3736,7 +3736,7 @@
       </trans-unit>
       <trans-unit id="catalogueAddWishlist" datatype="html">
         <source>Add to Favourites</source>
-        <target state="final">В избранное</target>
+        <target state="final">Добавить в избранное</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
           <context context-type="linenumber">115,117</context>
@@ -38634,6 +38634,22 @@
       <trans-unit id="adminCommunityAccess" datatype="html">
         <source>Community access</source>
         <target state="final">Доступ к сообществу</target>
+      </trans-unit>
+      <trans-unit id="authNewPasswordHint" datatype="html">
+        <source>Use 15–128 characters. Uppercase letters, numbers and symbols are optional.</source>
+        <target state="final">От 15 до 128 символов. Заглавные буквы, цифры и спецсимволы необязательны.</target>
+      </trans-unit>
+      <trans-unit id="guideModelInfo" datatype="html">
+        <source>Model information</source>
+        <target state="final">Информация о модели</target>
+      </trans-unit>
+      <trans-unit id="catalogueRemoveFavourite" datatype="html">
+        <source>Remove from Favourites</source>
+        <target state="final">Убрать из избранного</target>
+      </trans-unit>
+      <trans-unit id="guidePackagingVariants" datatype="html">
+        <source>Packaging variants</source>
+        <target state="final">Варианты упаковки</target>
       </trans-unit>
     </body>
   </file>

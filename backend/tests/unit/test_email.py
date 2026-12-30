@@ -10,7 +10,12 @@ from pydantic import SecretStr
 from tests.unit.test_config import deployed_settings
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
-from scale_model_collection.email import EmailCommand, NotificationEmailCommand, SMTPEmailService
+from scale_model_collection.email import (
+    EmailCommand,
+    NotificationEmailCommand,
+    SMTPEmailService,
+    render_account_email,
+)
 
 
 class RecordingSMTP:
@@ -120,3 +125,23 @@ def test_non_local_configuration_rejects_local_smtp() -> None:
             email_smtp_host="mailpit",
             email_sender_address="no-reply@example.test",
         )
+
+
+@pytest.mark.parametrize(
+    ("locale", "copy"),
+    [
+        ("ru", "завершить создание аккаунта OMA VERSTAS, перейдите по ссылке"),
+        ("en", "finish creating your OMA VERSTAS account, follow the link"),
+    ],
+)
+def test_registration_instructions_in_plain_and_html_email(locale: str, copy: str) -> None:
+    command = EmailCommand(
+        intent_id=uuid4(),
+        recipient="collector@example.test",
+        locale=locale,
+        link=f"https://example.test/{locale}/verify-email?token=synthetic&safe=1",
+    )
+    email = render_account_email("verification", command)
+    assert copy in email.text and copy in email.html
+    assert command.link in email.text
+    assert 'href="' + command.link.replace("&", "&amp;") + '"' in email.html

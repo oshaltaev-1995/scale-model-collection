@@ -275,6 +275,44 @@ describe('AuthPage mode-specific submission', () => {
     expect(navigate).toHaveBeenCalledExactlyOnceWith('/');
   });
 
+  it('enables sign-in on the first password character only for a complete email', async () => {
+    const fixture = await render('login');
+    expect(submitButton(fixture).disabled).toBe(true);
+    fill(fixture, '#email', 'collector@example.test');
+    expect(submitButton(fixture).disabled).toBe(true);
+    fill(fixture, '#password', 'x');
+    expect(submitButton(fixture).disabled).toBe(false);
+    fill(fixture, '#email', 'collector@example');
+    expect(submitButton(fixture).disabled).toBe(true);
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', '');
+    expect(submitButton(fixture).disabled).toBe(true);
+  });
+
+  it.each(['login', 'register'] as const)(
+    'enables %s on silent autofill before a click and disables on clear',
+    async (mode) => {
+      vi.useFakeTimers();
+      const fixture = await render(mode);
+      const root = fixture.nativeElement as HTMLElement;
+      if (mode === 'register') {
+        root.querySelector<HTMLInputElement>('#accept-terms')!.click();
+        root.querySelector<HTMLInputElement>('#acknowledge-privacy')!.click();
+      }
+      const password = root.querySelector<HTMLInputElement>('#password')!;
+      root.querySelector<HTMLInputElement>('#email')!.value = 'collector@example.test';
+      password.value = mode === 'register' ? 'a'.repeat(14) + 'e\u0301' : 'x';
+      await vi.advanceTimersByTimeAsync(300);
+      fixture.detectChanges();
+      expect(submitButton(fixture).disabled).toBe(false);
+      password.value = '';
+      window.dispatchEvent(new Event('pageshow'));
+      fixture.detectChanges();
+      expect(submitButton(fixture).disabled).toBe(true);
+      fixture.destroy();
+    },
+  );
+
   it('requires credentials and two separate unchecked legal acknowledgements', async () => {
     const fixture = await render('register');
     const register = vi.spyOn(TestBed.inject(AuthService), 'register');
@@ -292,11 +330,11 @@ describe('AuthPage mode-specific submission', () => {
     expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
     expect(fixture.nativeElement.querySelector('#locale')).toBeNull();
     expect(fixture.nativeElement.querySelector('#currency')).toBeNull();
-    expect(submitButton(fixture).disabled).toBe(false);
+    expect(submitButton(fixture).disabled).toBe(true);
 
     fill(fixture, '#email', 'collector@example.com');
     fill(fixture, '#password', 'correct horse battery staple');
-    expect(submitButton(fixture).disabled).toBe(false);
+    expect(submitButton(fixture).disabled).toBe(true);
 
     const terms = fixture.nativeElement.querySelector('#accept-terms') as HTMLInputElement;
     const privacy = fixture.nativeElement.querySelector('#acknowledge-privacy') as HTMLInputElement;
@@ -306,7 +344,7 @@ describe('AuthPage mode-specific submission', () => {
     expect(privacy.required).toBe(true);
     terms.click();
     fixture.detectChanges();
-    expect(submitButton(fixture).disabled).toBe(false);
+    expect(submitButton(fixture).disabled).toBe(true);
     submit(fixture);
     expect(register).not.toHaveBeenCalled();
     expect(privacy.getAttribute('aria-invalid')).toBe('true');
@@ -371,7 +409,7 @@ describe('AuthPage mode-specific submission', () => {
     expect(root.querySelector<HTMLInputElement>('#password')?.value).toBe('');
     expect(root.querySelector<HTMLInputElement>('#email')?.value).toBe('');
     expect(root.querySelector('.access-restricted')).toBeNull();
-    expect(submitButton(fixture).disabled).toBe(false);
+    expect(submitButton(fixture).disabled).toBe(true);
   });
 
   it('keeps ordinary sign-in failures on the login form', async () => {
@@ -651,7 +689,7 @@ describe('AuthPage mode-specific submission', () => {
       fixture.nativeElement.querySelector('#accept-terms').click();
       fixture.nativeElement.querySelector('#acknowledge-privacy').click();
       fixture.detectChanges();
-      expect(submitButton(fixture).disabled).toBe(false);
+      expect(submitButton(fixture).disabled).toBe(true);
       submit(fixture);
       expect(register).not.toHaveBeenCalled();
       expect(fixture.nativeElement.querySelector('#password').getAttribute('aria-invalid')).toBe(

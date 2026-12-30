@@ -84,6 +84,10 @@ export function galleryDocument(data: ArrayBuffer, urls?: Map<string, string>) {
       return urls?.get(value.slice(prefix.length)) ?? value;
     }
     if (key === 'packaging' && value) {
+      // Older signed packs carry the former generic heading. Keep editorial titles intact.
+      if (value.title === 'Упаковка' || value.title === 'Packaging') {
+        value.title = $localize`:@@guidePackagingVariants:Packaging variants`;
+      }
       for (const box of value.editions) {
         for (const pair of box.variants) {
           pair.art = pair.art?.url ?? '';

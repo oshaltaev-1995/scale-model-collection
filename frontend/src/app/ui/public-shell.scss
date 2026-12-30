@@ -101,6 +101,7 @@ img {
   color: #da5458;
 }
 .utility-navigation > a,
+.utility-navigation .language-toggle,
 .utility-navigation .utility-search {
   display: grid;
   min-width: 44px;
@@ -110,10 +111,12 @@ img {
   padding: 0;
   background: transparent;
 }
+.utility-navigation .language-toggle,
 .utility-navigation .utility-search {
   color: inherit;
   cursor: pointer;
 }
+.utility-navigation .language-toggle:is(:hover, [aria-expanded='true']),
 .utility-navigation .utility-search:hover {
   color: var(--mila-accent);
 }

@@ -111,6 +111,7 @@ export interface OwnerDisplayImage {
   media_id: string;
   content_kind: OwnerDisplayImageContentKind;
   url: string | null;
+  zoom_url?: string | null;
   url_expires_at: string | null;
   media_type: string | null;
   width: number | null;

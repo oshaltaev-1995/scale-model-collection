@@ -9,6 +9,26 @@ import {
 import { CatalogueGalleryImage } from './catalogue-gallery-image';
 
 describe('CatalogueGalleryImage discovery grants', () => {
+  it('keeps the clean illustration on the tile and releases browser actions when replaced by a photo', () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: CatalogueService, useValue: {} }],
+    });
+    const fixture = TestBed.createComponent(CatalogueGalleryImage);
+    fixture.componentRef.setInput('itemId', 'model');
+    fixture.componentRef.setInput('query', {});
+    for (const content_kind of ['prototype_illustration', 'photograph']) {
+      const url = '/' + content_kind + '.webp';
+      fixture.componentRef.setInput('initialImage', { content_kind, url, zoom_url: '/zoom.webp' });
+      fixture.detectChanges();
+      const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+      expect(img.getAttribute('src')).toBe(url);
+      const event = new Event('contextmenu', { cancelable: true, bubbles: true });
+      img.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(content_kind === 'prototype_illustration');
+    }
+    fixture.destroy();
+  });
+
   it('renews late curated models through their own feed and coalesces concurrent expired URLs', () => {
     const listItems = vi.fn();
     const response = new Subject<CatalogueItemPage>();

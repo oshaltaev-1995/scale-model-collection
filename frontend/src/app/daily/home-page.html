@@ -107,6 +107,7 @@
           <a [routerLink]="['/items', item.id]">
             @if (imageUrl(item, 'recent'); as image) {
               <img
+                [appCataloguePreview]="item.display_image"
                 [src]="image"
                 [alt]="item.display_image?.alt_text || item.name"
                 (error)="recoverImage(item, 'recent')"
@@ -384,6 +385,7 @@
         <a class="result" [routerLink]="['/items', item.id]">
           @if (imageUrl(item, 'results'); as image) {
             <img
+              [appCataloguePreview]="item.display_image"
               [src]="image"
               [alt]="item.display_image?.alt_text || item.name"
               (error)="recoverImage(item, 'results')"

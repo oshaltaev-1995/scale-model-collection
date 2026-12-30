@@ -26,11 +26,12 @@ import {
   MessagingParticipant,
   MessagingService,
 } from '../core/messaging.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { SocialReturnLink } from '../ui/social-return-link';
 
 @Component({
-  imports: [DatePipe, DialogFocusDirective, FormsModule, RouterLink, SocialReturnLink],
+  imports: [CataloguePreview, DatePipe, DialogFocusDirective, FormsModule, RouterLink, SocialReturnLink],
   selector: 'app-messages-page',
   styleUrl: './messages-page.scss',
   templateUrl: './messages-page.html',

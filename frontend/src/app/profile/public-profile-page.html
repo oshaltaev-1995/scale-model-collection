@@ -219,7 +219,7 @@
                 >
                   <div class="image-frame collection-image">
                     @if (collection.hero_image; as hero) {
-                      <img [src]="hero.url" [alt]="hero.alt_text" />
+                      <img [appCataloguePreview]="hero" [src]="hero.url" [alt]="hero.alt_text" />
                     } @else {
                       <span
                         class="placeholder"
@@ -420,7 +420,7 @@
                       [routerLink]="['/u', publicProfile.handle, 'items', offer.item.public_id]"
                     >
                       @if (offer.item.catalogue.primary_image; as image) {
-                        <img [src]="image.url" [alt]="image.alt_text" />
+                        <img [appCataloguePreview]="image" [src]="image.url" [alt]="image.alt_text" />
                       } @else {
                         <span
                           class="placeholder"

@@ -29,6 +29,7 @@ import { OwnerPublicProfile, PublicProfileService } from '../core/public-profile
 import { SavedContentService, SavedState } from '../core/saved-content.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import type { HistoricalDate } from '../core/collection.service';
+import { catalogueViewerUrl } from '../ui/catalogue-preview';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
@@ -168,7 +169,7 @@ export class PublicItemPage implements OnInit {
     return [
       {
         id: catalogue.url,
-        src: catalogue.url,
+        src: catalogueViewerUrl(catalogue),
         alt: catalogue.alt_text || item.name,
         caption: catalogue.attribution_required
           ? (catalogue.public_attribution ?? undefined)

@@ -1,4 +1,4 @@
-import { inspectDocument, verifyEdition } from './catalogue-channel';
+import { galleryDocument, inspectDocument, verifyEdition } from './catalogue-channel';
 
 describe('Offline catalogue editions', () => {
   const name = 'a'.repeat(64) + '.webp';
@@ -28,6 +28,62 @@ describe('Offline catalogue editions', () => {
   };
   const data = (params: object) =>
     new TextEncoder().encode(JSON.stringify({ ...doc, ...params })).buffer;
+  it('resolves both cover and colour enlargements and keeps their bindings distinct', () => {
+    const zoom = '1'.repeat(64) + '.webp';
+    const other = '2'.repeat(64) + '.webp';
+    const cover = {
+      content_kind: 'prototype_illustration',
+      width: 900,
+      height: 600,
+      url: item.cover.url,
+      zoom_url: '../offline/' + zoom,
+    };
+    const colour = { ...cover, zoom_url: '../offline/' + other };
+    const snapshot = (image: object) =>
+      data({
+        items: [{ ...item, primary_image: cover }],
+        executions: {
+          one: [
+            {
+              id: 'release',
+              catalogue_item_id: 'one',
+              colours: [{ id: 'blue', execution_id: 'release', image }],
+            },
+          ],
+        },
+      });
+    const release = {
+      ...edition,
+      illustrationRenditions: true,
+      sizes: { ...edition.sizes, [zoom]: 1, [other]: 1 },
+    };
+    const bytes = snapshot(colour);
+    const checked = inspectDocument(bytes, release);
+    expect(checked.images).toEqual(new Set([name, zoom, other]));
+    expect(checked.bindings).not.toBe(inspectDocument(snapshot(cover), release).bindings);
+    const loaded = galleryDocument(
+      bytes,
+      new Map([
+        [name, 'blob:clean'],
+        [zoom, 'blob:zoom'],
+        [other, 'blob:other'],
+      ]),
+    );
+    expect(loaded.items[0].primary_image.url).toBe('blob:clean');
+    expect(loaded.items[0].primary_image.zoom_url).toBe('blob:zoom');
+    expect(loaded.executions.one[0].colours[0].image.zoom_url).toBe('blob:other');
+    expect(galleryDocument(bytes).items[0].primary_image.zoom_url).toBe(cover.zoom_url);
+    for (const invalid of [
+      { zoom_url: null },
+      { zoom_url: cover.url },
+      { zoom_url: 'https://example.org/a.webp' },
+      { zoom_url: '../offline/' + '3'.repeat(64) + '.webp' },
+      { width: 1536 },
+      { content_kind: 'photograph' },
+    ]) {
+      expect(() => inspectDocument(snapshot({ ...colour, ...invalid }), release)).toThrow();
+    }
+  });
   it('accepts self-contained images and rejects foreign images and dangling links', () => {
     expect(inspectDocument(data({}), edition).images.has(name)).toBe(true);
     for (const url of [

@@ -72,6 +72,7 @@
           <div class="detail-image-frame">
             @if (!imageUnavailable() && !imageRefreshing() && displayedImage(); as image) {
               <img
+                [appCataloguePreview]="image"
                 [src]="image.url"
                 [alt]="displayedImageAlt()"
                 [attr.width]="image.width"
@@ -87,6 +88,7 @@
                 (error)="imageLoadFailed(image.url)"
               />
               <app-catalogue-image-actions
+                [appCataloguePreview]="image"
                 [expanded]="imageViewerOpen()"
                 (zoomed)="openImageViewer($event)"
               />

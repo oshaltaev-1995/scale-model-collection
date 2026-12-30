@@ -65,7 +65,7 @@
             <article class="item-card ui-surface">
               <div class="image-frame">
                 @if (image(item); as imageUrl) {
-                  <img [src]="imageUrl" [alt]="imageAlt(item)" />
+                  <img [appCataloguePreview]="item.catalogue?.primary_image" [src]="imageUrl" [alt]="imageAlt(item)" />
                 } @else {
                   <span
                     class="placeholder"
@@ -129,7 +129,7 @@
       <article class="shared-item ui-surface">
         <div class="image-frame item-image">
           @if (image(item); as imageUrl) {
-            <img [src]="imageUrl" [alt]="imageAlt(item)" />
+            <img [appCataloguePreview]="item.catalogue?.primary_image" [src]="imageUrl" [alt]="imageAlt(item)" />
           } @else {
             <span
               class="placeholder"

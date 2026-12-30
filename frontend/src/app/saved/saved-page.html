@@ -116,6 +116,7 @@
               @if (imageAvailable(entry)) {
                 <div class="image-frame">
                   <img
+                    [appCataloguePreview]="entry.item?.catalogue?.primary_image"
                     [src]="image(entry) ?? ''"
                     [alt]="imageAlt(entry)"
                     (error)="imageFailed(entry)"

@@ -36,6 +36,7 @@
               <div class="card-image">
                 @if (preview) {
                   <img
+                    [appCataloguePreview]="preview"
                     [src]="preview.url"
                     [alt]="imageAlt(item, preview)"
                     [attr.width]="preview.width"

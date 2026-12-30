@@ -14,6 +14,7 @@ import {
   sectionTitles,
 } from './shelf-sections';
 import { CatalogueFilterToolbar } from '../catalogue/catalogue-filter-toolbar';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { SearchablePicker } from '../ui/searchable-picker';
 import { ShelfCover } from './shelf-cover';
 import { ShelfTrash } from './shelf-trash';
@@ -48,6 +49,7 @@ export function groupShelf(items: ShelfCard[]) {
 @Component({
   selector: 'app-shelf-page',
   imports: [
+    CataloguePreview,
     RouterLink,
     SectionIcon,
     CataloguePagination,

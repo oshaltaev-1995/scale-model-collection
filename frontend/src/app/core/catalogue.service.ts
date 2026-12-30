@@ -87,6 +87,7 @@ export interface CatalogueScale {
 export interface CataloguePrimaryImage {
   media_id: string;
   url: string;
+  zoom_url?: string | null;
   url_expires_at: string;
   media_type: string;
   width: number;

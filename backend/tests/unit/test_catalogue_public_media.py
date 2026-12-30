@@ -5,11 +5,13 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, cast
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 
+from scale_model_collection import personal_image_projection as owner_api
 from scale_model_collection.api import catalogue as catalogue_api
+from scale_model_collection.catalogue_display_images import display_derivative
 from scale_model_collection.catalogue_media import (
     PUBLIC_MEDIA_POLICY_VERSION,
     approved_primary_rows,
@@ -19,6 +21,8 @@ from scale_model_collection.catalogue_public_media_registry import (
     PUBLIC_SARATOV_COHORT_VERSION,
     PUBLIC_SARATOV_MEDIA_CHECKSUMS,
 )
+from scale_model_collection.models import CatalogueMedia, CatalogueMediaDerivative
+from scale_model_collection.storage import ReadGrant, StorageNotFound
 
 REPOSITORY = Path(__file__).parents[3]
 MANIFEST = REPOSITORY / "reference/catalogue/saratov-complete-reviewed-cohort-v1.json"
@@ -76,7 +80,10 @@ async def test_public_projection_delegates_to_dynamic_cohort_publication_gate(
     exact_media = SimpleNamespace(id=uuid4(), duplicate_of_id=None, content_sha256=checksum)
     calls: list[tuple[list[object], str]] = []
 
-    async def dynamic_gate(_session: object, item_ids: list[object], *, derivative_kind: str):
+    async def dynamic_gate(
+        _session: object, item_ids: list[object], *, derivative_kind: str, zoom_keys
+    ):
+        assert zoom_keys is None
         calls.append((item_ids, derivative_kind))
         return {item_id: (exact_media, derivative)}
 
@@ -94,7 +101,10 @@ async def test_public_projection_is_fail_closed_without_an_active_dynamic_public
 ) -> None:
     item_id = next(iter(PUBLIC_SARATOV_MEDIA_CHECKSUMS))
 
-    async def dynamic_gate(_session: object, _item_ids: list[object], *, derivative_kind: str):
+    async def dynamic_gate(
+        _session: object, _item_ids: list[object], *, derivative_kind: str, zoom_keys
+    ):
+        assert zoom_keys is None
         del derivative_kind
         return {}
 
@@ -133,7 +143,9 @@ async def test_catalogue_image_projection_requests_and_returns_the_selected_deri
         _item_ids: list[object],
         *,
         derivative_kind: str,
+        zoom_keys: dict[UUID, str],
     ) -> dict[object, tuple[object, object]]:
+        assert zoom_keys == {}
         requested_kinds.append(derivative_kind)
         return {item_id: (media, derivative)}
 
@@ -162,3 +174,113 @@ async def test_catalogue_image_projection_requests_and_returns_the_selected_deri
     assert projected[item_id].attribution_required is True
     assert projected[item_id].public_attribution == "Fixture Author — CC BY 4.0"
     assert "storage_key" not in projected[item_id].model_dump()
+    assert "zoom_url" not in projected[item_id].model_dump()
+
+
+def _rendition(kind: str, width: int, height: int) -> CatalogueMediaDerivative:
+    return CatalogueMediaDerivative(
+        kind=kind, storage_key=kind, width=width, height=height, media_type="image/webp"
+    )
+
+
+def test_illustration_zoom_requires_a_bounded_reviewed_pair() -> None:
+    image = CatalogueMedia(id=uuid4(), content_kind="prototype_illustration")
+    thumb = _rendition("thumbnail", 320, 213)
+    card = _rendition("gallery", 900, 600)
+    zoom = _rendition("detail", 1200, 800)
+    versions = [thumb, card, zoom]
+    keys: dict[UUID, str] = {}
+    assert display_derivative(image, versions, "thumbnail", keys) is thumb
+    assert display_derivative(image, versions, "gallery", keys) is card
+    assert display_derivative(image, versions, "detail", None) is zoom
+    assert display_derivative(image, [thumb, zoom], "detail", keys) is thumb
+    assert display_derivative(image, [thumb, card], "detail", keys) is card
+    legacy_card = _rendition("gallery", 960, 640)
+    for kind in ("gallery", "detail"):
+        assert display_derivative(image, [thumb, legacy_card, zoom], kind, keys) is thumb
+    for dimensions in [(1536, 1024), (1200, 801), (1201, 800), (900, 600)]:
+        legacy = _rendition("detail", *dimensions)
+        assert display_derivative(image, [card, legacy], "detail", keys) is card
+    photo = CatalogueMedia(id=uuid4(), content_kind="photograph")
+    assert display_derivative(photo, versions, "detail", keys) is zoom
+    assert keys == {}
+    assert display_derivative(image, versions, "detail", keys) is card
+    assert keys == {image.id: zoom.storage_key}
+
+
+@pytest.mark.parametrize("zoom_available", [True, False])
+async def test_display_grants_keep_illustrations_and_own_photos_separate(
+    monkeypatch: pytest.MonkeyPatch, zoom_available: bool
+) -> None:
+    item_id = uuid4()
+    model = CatalogueMedia(
+        id=uuid4(), content_kind="prototype_illustration", attribution_required=False
+    )
+    catalogue = SimpleNamespace(id=item_id, name="РАФ-2203 ГАИ")
+    card = _rendition("gallery", 900, 600)
+    zoom = _rendition("detail", 1200, 800)
+    private = SimpleNamespace(id=uuid4(), name="Мой РАФ", catalogue_item_id=item_id)
+    other_copy = SimpleNamespace(
+        id=uuid4(), name="Дубль", catalogue_item_id=item_id, catalogue_selection=None
+    )
+    personal = SimpleNamespace(
+        id=uuid4(),
+        collection_item_id=private.id,
+        processing_status="ready",
+        is_primary=True,
+        frame=None,
+    )
+    requests = []
+
+    async def projection(_session, ids, *, derivative_kind, zoom_keys):
+        assert ids == [item_id]
+        selected = display_derivative(model, [card, zoom], derivative_kind, zoom_keys)
+        return {item_id: (model, selected)}
+
+    class Session(_Session):
+        async def scalars(self, _query):
+            return []
+
+    class Storage:
+        async def create_read_grant(self, *, key: str, expires_seconds: int) -> ReadGrant:
+            requests.append(key)
+            if not zoom_available and key == "detail":
+                raise StorageNotFound()
+            return ReadGrant(
+                url="signed/" + key,
+                expires_at=datetime.now(UTC) + timedelta(seconds=expires_seconds),
+            )
+
+    monkeypatch.setattr(catalogue_api, "approved_primary_rows", projection)
+    monkeypatch.setattr(owner_api, "approved_primary_rows", projection)
+    session = cast(Any, Session([(personal, _rendition("personal", 1600, 1100))]))
+    settings = cast(Any, SimpleNamespace(s3_read_grant_seconds=60))
+    storage = cast(Any, Storage())
+    primary = await catalogue_api.primary_image_projections(
+        session,
+        storage,
+        settings,
+        cast(Any, [(catalogue, SimpleNamespace(name="Радон"))]),
+        derivative_kind="detail",
+    )
+    expected = "signed/detail" if zoom_available else None
+    assert primary[item_id].url == "signed/gallery"
+    assert primary[item_id].zoom_url == expected
+    assert (primary[item_id].width, primary[item_id].height) == (900, 600)
+    assert sorted(requests) == ["detail", "gallery"]
+    requests.clear()
+    shelf = await owner_api.owner_image_projections(
+        session,
+        storage,
+        settings,
+        owner_user_id=uuid4(),
+        items=cast(Any, [private, other_copy]),
+        derivative_kind="detail",
+    )
+    own = shelf[private.id].display_image
+    assert own and own.source == "personal" and own.url == "signed/personal"
+    assert own.width == 1600 and "zoom_url" not in own.model_dump()
+    fallback = shelf[other_copy.id].display_image
+    assert fallback and fallback.source == "catalogue" and fallback.url == "signed/gallery"
+    assert fallback.zoom_url == expected
+    assert sorted(requests) == ["detail", "gallery", "personal"]

@@ -35,6 +35,7 @@ import {
   PublicProfileItemSummary,
   PublicProfileService,
 } from '../core/public-profile.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { CommunityPostCard } from '../community/community-post-card';
@@ -44,6 +45,7 @@ import { SocialReturnLink } from '../ui/social-return-link';
 
 @Component({
   imports: [
+    CataloguePreview,
     PublicShowcaseImage,
     CommunityPostCard,
     CollectorDirectoryReturnLink,

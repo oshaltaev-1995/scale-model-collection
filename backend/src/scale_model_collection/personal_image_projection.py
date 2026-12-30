@@ -35,6 +35,7 @@ class OwnerDisplayImageResponse(BaseModel):
     media_id: UUID
     content_kind: DisplayImageContentKind
     url: str | None
+    zoom_url: str | None = Field(default=None, exclude_if=lambda value: value is None)
     url_expires_at: datetime | None
     media_type: str | None
     width: int | None
@@ -183,10 +184,12 @@ async def owner_image_projections(
         if linked_catalogue_ids
         else set()
     )
+    zoom_keys: dict[UUID, str] = {}
     catalogue_rows = await approved_primary_rows(
         session,
         list(set(base_by_copy.values()) - deleted_catalogue_ids),
         derivative_kind=derivative_kind,
+        zoom_keys=zoom_keys,
     )
     catalogue_by_copy = {
         copy_id: catalogue_rows[base_id]
@@ -194,7 +197,7 @@ async def owner_image_projections(
         if base_id in catalogue_rows
     }
     colours = await public_selected_colours(
-        session, {c for _, c, _ in exact_by_copy.values()}, derivative_kind
+        session, {c for _, c, _ in exact_by_copy.values()}, derivative_kind, zoom_keys=zoom_keys
     )
     for copy_id, (base_id, colour_id, media_id) in exact_by_copy.items():
         child = colours.get(colour_id)
@@ -220,6 +223,8 @@ async def owner_image_projections(
         if catalogue is not None:
             media, derivative = catalogue
             grant_requests.add(("catalogue", media.id, derivative.storage_key))
+            if zoom_key := zoom_keys.get(media.id):
+                grant_requests.add(("catalogue", media.id, zoom_key))
 
     grant_keys = sorted(grant_requests)
     grant_results = await asyncio.gather(
@@ -272,6 +277,7 @@ async def owner_image_projections(
         if catalogue is not None:
             media, derivative = catalogue
             grant = grants.get(("catalogue", media.id, derivative.storage_key))
+            zoom = grants.get(("catalogue", media.id, zoom_keys.get(media.id, "")))
             result[item.id] = OwnerImageProjectionResponse(
                 catalogue_link_state=link_state,
                 display_image=OwnerDisplayImageResponse(
@@ -279,6 +285,7 @@ async def owner_image_projections(
                     media_id=media.id,
                     content_kind=cast(DisplayImageContentKind, media.content_kind),
                     url=grant.url if grant else None,
+                    zoom_url=zoom.url if grant and zoom else None,
                     url_expires_at=grant.expires_at if grant else None,
                     media_type=derivative.media_type,
                     width=derivative.width,

@@ -13,6 +13,7 @@ from scale_model_collection.api.catalogue_historical_facts import (
     HistoricalTradeArticleResponse,
 )
 from scale_model_collection.auth import DBSession, OptionalAuth, auth_error
+from scale_model_collection.catalogue_display_images import optional_zoom_url
 from scale_model_collection.catalogue_display_names import requested_locale
 from scale_model_collection.catalogue_executions import ExecutionReviewError, public_execution_rows
 from scale_model_collection.catalogue_guides import (
@@ -37,6 +38,7 @@ Storage = Annotated[ObjectStorage, Depends(_storage)]
 class ExecutionImageResponse(BaseModel):
     media_id: UUID
     url: str
+    zoom_url: str | None = Field(default=None, exclude_if=lambda value: value is None)
     url_expires_at: datetime
     media_type: str
     width: int
@@ -104,11 +106,13 @@ async def list_catalogue_executions(
 ) -> CatalogueExecutionPage:
     locale = requested_locale(request, auth.user.preferred_locale if auth else "en")
     settings = cast(Settings, request.app.state.settings)
+    zoom_keys: dict[UUID, str] = {}
     try:
         rows, more = await public_execution_rows(
             session,
             catalogue_item_id,
             derivative_kind=image_size,
+            zoom_keys=zoom_keys,
             offset=(page - 1) * page_size,
             limit=page_size,
         )
@@ -138,6 +142,9 @@ async def list_catalogue_executions(
                     image = ExecutionImageResponse(
                         media_id=media.id,
                         url=grant.url,
+                        zoom_url=await optional_zoom_url(
+                            storage, zoom_keys.get(media.id), settings.s3_read_grant_seconds
+                        ),
                         url_expires_at=grant.expires_at,
                         media_type=derivative.media_type,
                         width=derivative.width,

@@ -19,13 +19,14 @@ import { canAdministerSite } from '../core/catalogue-access';
 import { AuthoringRecord, CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import { CatalogueReportContext } from '../core/catalogue-report';
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
 import { CataloguePackaging } from './catalogue-packaging';
 import { Packaging, packagingFor } from './catalogue-packaging-data';
 
 @Component({
   selector: 'app-catalogue-guide-page',
-  imports: [RouterLink, EditorUnsavedChangesDialog, CataloguePackaging],
+  imports: [CataloguePreview, RouterLink, EditorUnsavedChangesDialog, CataloguePackaging],
   templateUrl: './catalogue-guide-page.html',
   styleUrl: './catalogue-guide-page.scss',
 })

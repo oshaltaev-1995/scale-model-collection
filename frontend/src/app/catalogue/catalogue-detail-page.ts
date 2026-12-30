@@ -35,6 +35,7 @@ import {
 import { PublicProfileService } from '../core/public-profile.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
+import { CataloguePreview, catalogueViewerUrl } from '../ui/catalogue-preview';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { CatalogueImageActions } from '../ui/catalogue-image-actions';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
@@ -46,6 +47,7 @@ import { ReleaseFeatures } from '../core/release-features';
 
 @Component({
   imports: [
+    CataloguePreview,
     GarageAction,
     CatalogueCollectActions,
     CatalogueExecutionSelector,
@@ -192,7 +194,9 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     ]
       .filter(Boolean)
       .join(' · ');
-    return [{ id: image.media_id, src: image.url, alt: this.displayedImageAlt(), caption }];
+    return [
+      { id: image.media_id, src: catalogueViewerUrl(image), alt: this.displayedImageAlt(), caption },
+    ];
   });
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);

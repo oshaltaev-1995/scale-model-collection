@@ -1,3 +1,4 @@
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { Component, computed, input, output, signal } from '@angular/core';
 
 import type { CataloguePrimaryImage } from '../core/catalogue.service';
@@ -6,9 +7,11 @@ import type { PublicSelectedPhoto } from '../core/public-collection.service';
 /** A failed or revoked public photo may only fall back to the legal Catalogue projection. */
 @Component({
   selector: 'app-public-showcase-image',
+  imports: [CataloguePreview],
   template: `
     @if (current(); as image) {
       <img
+        [appCataloguePreview]="image.catalogue"
         [src]="image.url"
         [alt]="image.alt"
         [attr.width]="image.width"
@@ -56,10 +59,10 @@ export class PublicShowcaseImage {
   protected readonly current = computed(() => {
     const unavailable = this.unavailable();
     const photo = this.photo();
-    if (photo && !unavailable.has(photo.url)) return { ...photo, alt: this.name() };
+    if (photo && !unavailable.has(photo.url)) return { ...photo, alt: this.name(), catalogue: null };
     const catalogue = this.catalogue();
     if (catalogue && !unavailable.has(catalogue.url)) {
-      return { ...catalogue, alt: catalogue.alt_text || this.name() };
+      return { ...catalogue, alt: catalogue.alt_text || this.name(), catalogue };
     }
     return null;
   });

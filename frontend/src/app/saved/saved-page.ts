@@ -1,3 +1,4 @@
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -26,7 +27,7 @@ interface SavedRouteState {
 }
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [CataloguePreview, DatePipe, RouterLink],
   selector: 'app-saved-page',
   styleUrl: './saved-page.scss',
   templateUrl: './saved-page.html',

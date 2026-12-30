@@ -36,7 +36,7 @@
       i18n-aria-label="@@exchangeAboutItem"
     >
       @if (offer.item.catalogue.primary_image; as image) {
-        <img [src]="image.url" [alt]="image.alt_text" />
+        <img [appCataloguePreview]="image" [src]="image.url" [alt]="image.alt_text" />
       } @else {
         <span class="context-placeholder" aria-hidden="true">↔</span>
       }

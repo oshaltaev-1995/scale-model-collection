@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { catalogueKey } from './catalogue-key';
+import { illustrationPairs, isCatalogueAssetKey } from './catalogue-images';
 
 const root = 'https://omaverstas.com/desktop-catalogue/v1/';
 const pattern = /^[0-9a-f]{64}\.(webp|jpg|png)$/;
@@ -17,6 +18,7 @@ interface Edition {
   items: number;
   packagingGuides?: number;
   packagingImages?: number;
+  illustrationRenditions?: boolean;
   languages: Record<Lang, string>;
   sizes: Record<string, number>;
 }
@@ -74,11 +76,11 @@ export async function verifyEdition(
   return e;
 }
 
-// The signed v1 document stores all images as { url }. The gallery expects plain
-// URLs and an empty string for a missing face. Resolve blobs before projecting it.
-function galleryDocument(data: ArrayBuffer, urls?: Map<string, string>) {
+// Resolve cached card and zoom assets independently. The packaging gallery
+// expects plain URLs and an empty string for a missing face.
+export function galleryDocument(data: ArrayBuffer, urls?: Map<string, string>) {
   return JSON.parse(new TextDecoder().decode(data), (key, value) => {
-    if ((key === 'url' || key === 'logo_url') && typeof value === 'string') {
+    if (isCatalogueAssetKey(key) && typeof value === 'string') {
       return urls?.get(value.slice(prefix.length)) ?? value;
     }
     if (key === 'packaging' && value) {
@@ -108,7 +110,7 @@ export function inspectDocument(data: ArrayBuffer, edition: Edition) {
   const walk = (value: unknown) => {
     if (!value || typeof value !== 'object') return;
     for (const [key, x] of Object.entries(value)) {
-      if ((key === 'url' || key === 'logo_url') && x) {
+      if (isCatalogueAssetKey(key) && x) {
         ensure(typeof x === 'string' && x.startsWith(prefix));
         const name = x.slice(prefix.length);
         ensure(pattern.test(name) && edition.sizes[name]);
@@ -179,7 +181,7 @@ export function inspectDocument(data: ArrayBuffer, edition: Edition) {
   return {
     ids: Array.from(ids).sort().join(','),
     images,
-    bindings: JSON.stringify(bindings.sort()),
+    bindings: JSON.stringify([bindings.sort(), illustrationPairs(doc)]),
   };
 }
 
@@ -249,6 +251,7 @@ export class CatalogueChannel {
     items: number;
     packagingGuides?: number;
     packagingImages?: number;
+    illustrationRenditions?: boolean;
     languages: Record<Lang, string>;
     files: string[];
   }>;
@@ -310,7 +313,7 @@ export class CatalogueChannel {
         if (!signed) continue;
         try {
           const e = await verifyEdition(signed);
-          if (e.revision < meta.revision || !coversBundledGuides(e, meta)) continue;
+          if (e.revision < meta.revision || !coversBundledAssets(e, meta)) continue;
           const bytes = await this.get<ArrayBuffer>(e.languages[lang] + '.json');
           ensure(bytes && (await digest(bytes)) === e.languages[lang]);
           const { images } = inspectDocument(bytes, e);
@@ -352,7 +355,7 @@ export class CatalogueChannel {
       const state = await this.state();
       if (
         e.revision < local.revision ||
-        !coversBundledGuides(e, local) ||
+        !coversBundledAssets(e, local) ||
         e.serial < (state.highest ?? 0)
       )
         throw Error('CATALOGUE_ROLLBACK');
@@ -469,11 +472,12 @@ export class CatalogueChannel {
     }
   }
 }
-function coversBundledGuides(
+function coversBundledAssets(
   edition: Edition,
-  local: Pick<Edition, 'packagingGuides' | 'packagingImages'>,
+  local: Pick<Edition, 'packagingGuides' | 'packagingImages' | 'illustrationRenditions'>,
 ) {
   return (
+    (!local.illustrationRenditions || edition.illustrationRenditions === true) &&
     (edition.packagingGuides ?? 0) >= (local.packagingGuides ?? 0) &&
     (edition.packagingImages ?? 0) >= (local.packagingImages ?? 0)
   );

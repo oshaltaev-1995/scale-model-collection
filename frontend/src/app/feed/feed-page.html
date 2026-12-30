@@ -61,7 +61,7 @@
             <div class="subject-layout">
               <div class="image-frame">
                 @if (item.subject.catalogue?.primary_image; as image) {
-                  <img [src]="image.url" [alt]="image.alt_text" />
+                  <img [appCataloguePreview]="image" [src]="image.url" [alt]="image.alt_text" />
                 } @else {
                   <span
                     class="placeholder"

@@ -10,6 +10,7 @@
 <div
   class="image"
   [appPhotoFrame]="active()?.id ?? ''"
+  [appCataloguePreview]="active() || !main() ? null : item()?.display_image"
   [frameEditable]="manage() && canManage()"
   [class.framed]="!!active()"
 >

@@ -6,6 +6,27 @@
 
 **Distribution status:** local development only; no push, deployment, TestFlight or App Store work
 
+## Catalogue illustrations in native builds
+
+The desktop and mobile packers require a separate clean card and watermarked enlargement
+for every generated catalogue cover and execution colour. New snapshots can use the
+catalogue export with both rendition grants. To convert a reviewed, assembled edition
+of 1536 × 1024 illustrations, pass the derived WebP directory and a new output directory
+to the following command from `frontend/`. The directory contains `map.json`, which
+maps each source filename to the `url` and `zoom_url` filenames produced by the
+catalogue processor. All three filenames use the SHA-256 digest of their respective bytes.
+
+```sh
+node tools/prepare-catalogue-renditions.mjs "$SOURCE_PACK" "$RENDITIONS" "$NEW_PACK" YYYY-MM-DD
+export OMA_CATALOGUE_DIR="$NEW_PACK"
+node --test tools/prepare-catalogue-renditions.test.mjs
+```
+
+Verify the two locales and one model with multiple colours. Check that the selected colour
+persists when enlarged. Personal collection photos retain their own framing and unmarked
+viewer. Neither the old illustration files nor the conversion map belongs in the app.
+The installed edition takes precedence over cached releases that lack separate enlargements.
+
 ## Prerequisites
 
 The JavaScript toolchain is pinned by the repository to Node 24.19.0 and npm 11.17.0. The native

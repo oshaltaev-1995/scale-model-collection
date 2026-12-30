@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { CollectionItem, CollectionService, ItemMedia } from '../core/collection.service';
+import { CataloguePreview, catalogueViewerUrl } from '../ui/catalogue-preview';
 import { CatalogueImageActions } from '../ui/catalogue-image-actions';
 import { PhotoFrame, PhotoPositions } from '../ui/photo-frame';
 import { GarageIcon } from '../ui/garage-icon';
@@ -36,7 +37,7 @@ function derivative(row: ItemMedia, kind: 'thumbnail' | 'detail') {
 @Component({
   selector: 'app-shelf-gallery',
   providers: [PhotoPositions],
-  imports: [PhotoFrame, CatalogueImageActions, GarageIcon, PhotoViewer, ShelfPhotoOrder],
+  imports: [CataloguePreview, PhotoFrame, CatalogueImageActions, GarageIcon, PhotoViewer, ShelfPhotoOrder],
   templateUrl: './shelf-gallery.html',
   styleUrl: './shelf-gallery.scss',
 })
@@ -136,9 +137,10 @@ export class ShelfGallery implements OnInit {
   });
   protected readonly large = computed(() => {
     const list = this.photos().filter((p) => !!p.src);
-    return list.length
-      ? list
-      : [{ id: 'catalogue', src: this.main(), alt: this.item()?.name ?? '' }];
+    if (list.length) return list;
+    const image = this.item()?.display_image;
+    const src = !this.active() && this.main() && image ? catalogueViewerUrl(image) : this.main();
+    return [{ id: 'catalogue', src, alt: this.item()?.name ?? '' }];
   });
   protected readonly atLimit = computed(() => this.photos().length >= this.limit);
   protected readonly processing = computed(() => this.photos().some((p) => !p.ready));

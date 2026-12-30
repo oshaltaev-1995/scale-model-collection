@@ -1336,6 +1336,7 @@
           <article class="mobile-item-row ui-surface">
             @if (itemImageUrl(item); as imageUrl) {
               <img
+                [appCataloguePreview]="item.display_image"
                 [src]="imageUrl"
                 [alt]="item.display_image?.alt_text || item.name"
                 (error)="recoverItemImage(item)"
@@ -1462,6 +1463,7 @@
               @if (section() === 'deleted' || item.display_image?.source !== 'personal') {
                 <div class="card-photo">
                   <img
+                    [appCataloguePreview]="item.display_image"
                     [src]="imageUrl"
                     [alt]="item.display_image?.alt_text || item.name"
                     (error)="recoverItemImage(item)"

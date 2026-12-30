@@ -139,6 +139,7 @@
           } @else if (ownerHeroImage(); as displayImage) {
             <img
               class="prototype-hero-image"
+              [appCataloguePreview]="displayImage"
               [src]="displayImage.url"
               [alt]="displayImage.alt_text"
               (error)="recoverOwnerImage()"
@@ -823,7 +824,7 @@
       } @else if (catalogueReference(); as reference) {
         <div class="catalogue-identity">
           @if (reference.primary_image; as primary) {
-            <img [src]="primary.url" [alt]="primary.alt_text" />
+            <img [appCataloguePreview]="primary" [src]="primary.url" [alt]="primary.alt_text" />
             @if (primary.content_kind === 'prototype_illustration') {
               <span
                 class="prototype-image-label"
@@ -934,7 +935,7 @@
               @for (suggestion of catalogueSuggestions(); track suggestion.catalogue_item.id) {
                 <li>
                   @if (suggestion.catalogue_item.primary_image; as primary) {
-                    <img class="catalogue-thumbnail" [src]="primary.url" [alt]="primary.alt_text" />
+                    <img class="catalogue-thumbnail" [appCataloguePreview]="primary" [src]="primary.url" [alt]="primary.alt_text" />
                   } @else {
                     <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true">◇</span>
                   }
@@ -1044,7 +1045,7 @@
               <li>
                 <div class="catalogue-result-identity">
                   @if (result.primary_image; as primary) {
-                    <img class="catalogue-thumbnail" [src]="primary.url" [alt]="primary.alt_text" />
+                    <img class="catalogue-thumbnail" [appCataloguePreview]="primary" [src]="primary.url" [alt]="primary.alt_text" />
                   }
                   <div>
                     <strong>{{ catalogueReferenceLabel(result) }}</strong>

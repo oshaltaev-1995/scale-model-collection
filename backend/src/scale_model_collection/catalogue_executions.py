@@ -12,6 +12,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from scale_model_collection.catalogue_display_images import display_derivative
 from scale_model_collection.catalogue_ingestion import sha256_json
 from scale_model_collection.catalogue_media import review_fingerprint
 from scale_model_collection.catalogue_media_review import (
@@ -314,6 +315,7 @@ async def public_execution_rows(
     offset: int = 0,
     limit: int = 50,
     execution_id: UUID | None = None,
+    zoom_keys: dict[UUID, str] | None = None,
 ) -> tuple[list[ExecutionProjection], bool]:
     """Published base only; paginate execution records, never synthesize child colours."""
     item = await session.scalar(
@@ -355,7 +357,7 @@ async def public_execution_rows(
         )
     )
     return await _project_executions(
-        session, {item.id: item}, executions, colours, derivative_kind
+        session, {item.id: item}, executions, colours, derivative_kind, zoom_keys
     ), more
 
 
@@ -363,6 +365,8 @@ async def public_selected_colours(
     session: AsyncSession,
     colour_ids: set[UUID],
     derivative_kind: Literal["thumbnail", "gallery", "detail"],
+    *,
+    zoom_keys: dict[UUID, str] | None = None,
 ) -> dict[UUID, ColourProjection]:
     """Resolve the shelf in one batch under exactly the public selector's approval rules."""
     if not colour_ids:
@@ -395,6 +399,7 @@ async def public_selected_colours(
         list({execution.id: execution for _, execution, _ in rows}.values()),
         [colour for _, _, colour in rows],
         derivative_kind,
+        zoom_keys,
     )
     return {child.colour.id: child for row in projections for child in row.colours}
 
@@ -405,6 +410,7 @@ async def _project_executions(
     executions: list[CatalogueVariant],
     colours: list[CatalogueColourVariant],
     derivative_kind: Literal["thumbnail", "gallery", "detail"],
+    zoom_keys: dict[UUID, str] | None,
 ) -> list[ExecutionProjection]:
     source_ids = {row.source_record_id for row in executions} | {
         row.source_record_id for row in colours
@@ -469,8 +475,8 @@ async def _project_executions(
                     and review.review_fingerprint == sha256_json(review.snapshot_json)
                     and review.review_fingerprint == sha256_json(snapshot)
                 ):
-                    derivative = next(
-                        (row for row in all_derivatives if row.kind == derivative_kind), None
+                    derivative = display_derivative(
+                        media, all_derivatives, derivative_kind, zoom_keys
                     )
                 if derivative is None:
                     media = None

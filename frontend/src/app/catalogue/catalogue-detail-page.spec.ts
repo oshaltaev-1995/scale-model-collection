@@ -842,6 +842,7 @@ describe('CatalogueDetailPage', () => {
     'shows localized %s execution/colour names and uses only the exact selected image and credit',
     async (locale) => {
       const choices = executionFixtures(locale);
+      choices[0].colours[0].image!.zoom_url = '/standard-red-zoom.webp';
       await configure(saratovRecord(), undefined, of(executionPage(choices)));
       Object.assign(TestBed.inject(ReleaseFeatures), {
         personalCollectionsEnabled: false,
@@ -882,7 +883,7 @@ describe('CatalogueDetailPage', () => {
       root.querySelector<HTMLButtonElement>('.detail-image-zoom')!.click();
       await render();
       expect(root.querySelector('.photo-viewer img')?.getAttribute('src')).toBe(
-        '/standard-red.webp',
+        '/standard-red-zoom.webp',
       );
       expect(root.querySelector('.photo-viewer img')?.getAttribute('alt')).toBe(
         image.getAttribute('alt'),
@@ -1237,6 +1238,34 @@ describe('CatalogueDetailPage', () => {
     ).toBeNull();
     expect((fixture.nativeElement as HTMLElement).querySelector('app-info-disclosure')).toBeNull();
   });
+
+  it.each(['prototype_illustration', 'photograph'] as const)(
+    'limits preview actions and uses the zoom rendition only for catalogue illustrations (%s)',
+    async (kind) => {
+      const image = { ...detailImage, content_kind: kind, zoom_url: '/catalogue-zoom.webp' };
+      await configure({ ...record, primary_image: image });
+      const root = await render();
+      const illustration = kind === 'prototype_illustration';
+      const preview = root.querySelector<HTMLImageElement>('.detail-image-frame img')!;
+      const trigger = root.querySelector<HTMLButtonElement>('.detail-image-zoom')!;
+      expect(preview.getAttribute('src')).toBe(image.url);
+      for (const element of [preview, trigger]) {
+        for (const type of ['contextmenu', 'dragstart']) {
+          const event = new Event(type, { bubbles: true, cancelable: true });
+          element.dispatchEvent(event);
+          expect(event.defaultPrevented).toBe(illustration);
+        }
+      }
+      trigger.click();
+      await render();
+      const enlarged = root.querySelector<HTMLImageElement>('.photo-viewer img')!;
+      expect(enlarged.getAttribute('src')).toBe(illustration ? image.zoom_url : image.url);
+      expect(
+        enlarged.dispatchEvent(new Event('contextmenu', { cancelable: true, bubbles: true })),
+      ).toBe(true);
+      expect(preview.getAttribute('src')).toBe(image.url);
+    },
+  );
 
   it('crops the inset Progress illustration only in the card frame', async () => {
     await configure({

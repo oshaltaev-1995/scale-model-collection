@@ -66,6 +66,7 @@ import {
   CatalogueTimelinePage,
   CatalogueTimelineService,
 } from '../core/catalogue-timeline.service';
+import { CataloguePreview, catalogueViewerUrl } from '../ui/catalogue-preview';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
@@ -118,6 +119,7 @@ const MAX_PROCESSING_POLLS = 18;
 
 @Component({
   imports: [
+    CataloguePreview,
     CatalogueItemGroupMemberships,
     EditorUnsavedChangesDialog,
     CatalogueMediaPlaceholder,
@@ -801,12 +803,13 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected viewerImages(): PhotoViewerImage[] {
     const images: PhotoViewerImage[] = [];
+    const published = this.publicItem()?.primary_image;
     const publicUrl = this.publicImageUrl();
     const candidateUrl = this.candidateImageUrl();
-    if (publicUrl) {
+    if (publicUrl && published) {
       images.push({
         id: 'public',
-        src: publicUrl,
+        src: catalogueViewerUrl(published),
         alt: this.title(),
         caption: $localize`:@@catalogueWorkspaceVisibleInCatalogue:Visible in Catalogue`,
       });

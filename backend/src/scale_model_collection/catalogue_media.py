@@ -305,7 +305,11 @@ async def reviewed_primary_rows(
 
 
 async def approved_primary_rows(
-    session: AsyncSession, item_ids: list[UUID], *, derivative_kind: str = "thumbnail"
+    session: AsyncSession,
+    item_ids: list[UUID],
+    *,
+    derivative_kind: str = "thumbnail",
+    zoom_keys: dict[UUID, str] | None = None,
 ) -> dict[UUID, tuple[CatalogueMedia, CatalogueMediaDerivative]]:
     """Resolve media permitted by the public complete-cohort policy.
 
@@ -323,7 +327,7 @@ async def approved_primary_rows(
     )
 
     return await public_rows_from_cohort_publications(
-        session, item_ids, derivative_kind=derivative_kind
+        session, item_ids, derivative_kind=derivative_kind, zoom_keys=zoom_keys
     )
 
 
@@ -384,6 +388,7 @@ async def process_catalogue_media(
             row.processing_status = CatalogueMediaStatus.PROCESSING
             quarantine_key = row.quarantine_storage_key
             declared_media_type = row.declared_media_type
+            illustration = row.content_kind == "prototype_illustration"
             target_id = row.catalogue_item_id
     quarantine, original_key, derivative_keys = catalogue_media_keys(media_id, namespace_id)
     if cleanup_only:
@@ -392,7 +397,9 @@ async def process_catalogue_media(
 
     data = await storage.get(key=quarantine_key)
     try:
-        processed = await asyncio.to_thread(process_image, data, declared_media_type, settings)
+        processed = await asyncio.to_thread(
+            process_image, data, declared_media_type, settings, catalogue_illustration=illustration
+        )
     except ImageRejected as exc:
         await storage.delete(key=quarantine_key)
         async with sessions.begin() as session:

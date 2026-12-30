@@ -1201,6 +1201,7 @@
               <button
                 class="image-frame image-open"
                 type="button"
+                [appCataloguePreview]="publicItem()?.primary_image"
                 (click)="openViewer('public')"
                 aria-label="Enlarge the image visible in the Catalogue"
                 i18n-aria-label="@@catalogueWorkspaceEnlargePublic"

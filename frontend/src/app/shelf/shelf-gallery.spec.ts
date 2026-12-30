@@ -78,6 +78,59 @@ describe('Personal photo gallery', () => {
     vi.unstubAllGlobals();
     TestBed.resetTestingModule();
   });
+  it('changes preview actions with the actual photo on a linked model, including unsaved edits', async () => {
+    const { f, el, click, add } = await setup();
+    f.componentRef.setInput('item', {
+      id: 'item',
+      catalogue_item_id: 'linked',
+      display_image: {
+        source: 'catalogue',
+        content_kind: 'prototype_illustration',
+        url: '/catalogue.webp',
+        zoom_url: '/zoom.webp',
+      },
+    });
+    f.componentRef.setInput('editing', true);
+    f.detectChanges();
+    const browserActionsAllowed = (selector: string) =>
+      el
+        .querySelector(selector)!
+        .dispatchEvent(new Event('contextmenu', { bubbles: true, cancelable: true }));
+    expect(browserActionsAllowed('.image img')).toBe(false);
+    expect(browserActionsAllowed('.detail-image-zoom')).toBe(false);
+    await click('.detail-image-zoom');
+    expect(el.querySelector('.photo-viewer img')?.getAttribute('src')).toBe('/zoom.webp');
+    expect(browserActionsAllowed('.photo-viewer img')).toBe(true);
+    await click('.viewer-close');
+    vi.stubGlobal('URL', { createObjectURL: () => 'blob:personal', revokeObjectURL: vi.fn() });
+    const input = el.querySelector('input[multiple]')!;
+    Object.defineProperty(input, 'files', {
+      value: [new File(['jpeg'], 'personal.jpg', { type: 'image/jpeg' })],
+      configurable: true,
+    });
+    input.dispatchEvent(new Event('change'));
+    f.detectChanges();
+    const draft = el.querySelector('.image img')?.getAttribute('src');
+    expect(draft).toBe('blob:personal');
+    expect(browserActionsAllowed('.image img')).toBe(true);
+    expect(browserActionsAllowed('.detail-image-zoom')).toBe(true);
+    await click('.detail-image-zoom');
+    expect(el.querySelector('.photo-viewer img')?.getAttribute('src')).toBe(draft);
+    expect(browserActionsAllowed('.photo-viewer img')).toBe(true);
+    await click('.viewer-close');
+    await click('.trash');
+    expect(browserActionsAllowed('.image img')).toBe(false);
+    add('persisted');
+    expect(await f.componentInstance.upload('item')).toBe(true);
+    f.detectChanges();
+    expect(browserActionsAllowed('.image img')).toBe(true);
+    await click('.detail-image-zoom');
+    expect(el.querySelector('.photo-viewer img')?.getAttribute('src')).toBe(
+      '/detail/persisted.heic',
+    );
+    expect(browserActionsAllowed('.photo-viewer img')).toBe(true);
+  });
+
   it.each([true, false])(
     'opens the manager before the file chooser with no personal photos (editing=%s)',
     async (editing) => {

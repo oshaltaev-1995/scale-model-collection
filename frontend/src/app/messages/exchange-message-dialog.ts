@@ -17,10 +17,11 @@ import { PublicExchangeOffer } from '../core/exchange.service';
 import { MessageAttempt } from '../core/message-attempt';
 import { conditionLabel } from '../core/condition-label';
 import { MessagingService } from '../core/messaging.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 @Component({
-  imports: [DialogFocusDirective, FormsModule],
+  imports: [CataloguePreview, DialogFocusDirective, FormsModule],
   selector: 'app-exchange-message-dialog',
   styleUrl: './exchange-message-dialog.scss',
   templateUrl: './exchange-message-dialog.html',

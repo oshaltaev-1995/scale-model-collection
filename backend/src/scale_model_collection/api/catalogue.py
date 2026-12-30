@@ -22,6 +22,7 @@ from scale_model_collection.api.catalogue_historical_facts import (
 from scale_model_collection.api.catalogue_logos import LogoResponse, active_logo_projection
 from scale_model_collection.auth import CurrentAuth, DBSession, OptionalAuth, auth_error
 from scale_model_collection.catalogue_discovery import CURATED_MODEL_IDS, DISCOVERY_MODEL_LIMIT
+from scale_model_collection.catalogue_display_images import optional_zoom_url
 from scale_model_collection.catalogue_display_names import (
     catalogue_brand_display_name,
     catalogue_item_display_name,
@@ -96,6 +97,7 @@ def _viewer_locale(request: Request, auth: OptionalAuth) -> str:
 class CataloguePrimaryImageResponse(BaseModel):
     media_id: UUID
     url: str
+    zoom_url: str | None = Field(default=None, exclude_if=lambda value: value is None)
     url_expires_at: datetime
     media_type: str
     width: int
@@ -787,10 +789,12 @@ async def primary_image_projections(
     locale: str = "en",
     skip_unavailable: bool = False,
 ) -> dict[UUID, CataloguePrimaryImageResponse]:
+    zoom_keys: dict[UUID, str] = {}
     primary_rows = await approved_primary_rows(
         session,
         [item.id for item, _maker in item_rows],
         derivative_kind=derivative_kind,
+        zoom_keys=zoom_keys,
     )
     ordered = [
         (item, maker, *primary_rows[item.id])
@@ -811,6 +815,13 @@ async def primary_image_projections(
     except StorageError as exc:
         raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
     result: dict[UUID, CataloguePrimaryImageResponse] = {}
+    zoom_urls = await asyncio.gather(
+        *(
+            optional_zoom_url(storage, key, settings.s3_read_grant_seconds)
+            for key in zoom_keys.values()
+        )
+    )
+    zoom_by_media = dict(zip(zoom_keys, zoom_urls, strict=True))
     for (item, maker, media, derivative), grant in zip(ordered, grants, strict=True):
         if isinstance(grant, StorageError):
             continue
@@ -819,6 +830,7 @@ async def primary_image_projections(
         result[item.id] = CataloguePrimaryImageResponse(
             media_id=media.id,
             url=grant.url,
+            zoom_url=zoom_by_media.get(media.id),
             url_expires_at=grant.expires_at,
             media_type=derivative.media_type,
             width=derivative.width,

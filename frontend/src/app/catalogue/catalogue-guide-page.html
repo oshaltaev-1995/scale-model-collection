@@ -28,6 +28,7 @@
               @if (!imageFailed()) {
                 <figure>
                   <img
+                    [appCataloguePreview]="image"
                     [src]="image.url"
                     [alt]="image.alt_text"
                     [width]="image.width"

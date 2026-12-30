@@ -72,6 +72,7 @@ import {
 import { OwnerPublicProfile } from '../core/public-profile.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
@@ -110,6 +111,7 @@ const CATALOGUE_SEARCH_PAGE_SIZE = 8;
 
 @Component({
   imports: [
+    CataloguePreview,
     DialogFocusDirective,
     FormsModule,
     InfoDisclosure,

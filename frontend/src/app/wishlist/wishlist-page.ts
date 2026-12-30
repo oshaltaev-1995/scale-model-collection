@@ -17,12 +17,14 @@ import { finalize, of, Subscription, switchMap } from 'rxjs';
 import { CataloguePagination } from '../catalogue/catalogue-pagination';
 import { CataloguePrimaryImage } from '../core/catalogue.service';
 import { CollectionService, WishlistItem } from '../core/collection.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { WishlistDialog } from './wishlist-dialog';
 
 @Component({
   imports: [
+    CataloguePreview,
     CatalogueMediaPlaceholder,
     CataloguePagination,
     DialogFocusDirective,

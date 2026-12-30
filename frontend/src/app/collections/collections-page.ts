@@ -40,6 +40,7 @@ import {
 import { OnboardingService } from '../core/onboarding.service';
 import { NavigationScrollService } from '../core/navigation-scroll.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
@@ -51,6 +52,7 @@ type NavigatorScope =
 
 @Component({
   imports: [
+    CataloguePreview,
     CollectionShowcaseSettings,
     DialogFocusDirective,
     FormsModule,

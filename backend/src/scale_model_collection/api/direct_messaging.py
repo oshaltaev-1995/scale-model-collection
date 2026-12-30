@@ -2,21 +2,24 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import binascii
 import json
 from datetime import datetime
 from typing import Annotated, Literal, cast
+from urllib.parse import quote
 from uuid import UUID
 
-from fastapi import APIRouter, Path, Query, Request, status
+from fastapi import APIRouter, Path, Query, Request, Response, status
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import and_, func, or_, select
 
 from scale_model_collection.api.catalogue import Storage
+from scale_model_collection.api.community_text import require_community_text
 from scale_model_collection.api.moderation_auth import (
-    CommunityModeratorAuth,
-    CommunityModeratorUnsafeAuth,
+    ModerationAuth,
+    ModerationUnsafeAuth,
 )
 from scale_model_collection.api.public_exchange import (
     PublicExchangeOfferSummary,
@@ -35,6 +38,7 @@ from scale_model_collection.direct_message_reports import (
     report_direct_message,
     resolve_direct_message_report,
 )
+from scale_model_collection.message_attachments import MAX_UPLOAD, PrivateFile, decode_file
 from scale_model_collection.message_exchange_context import (
     EXCHANGE_CONTEXT_KIND,
     ExchangeMessageContextUnavailableError,
@@ -42,13 +46,16 @@ from scale_model_collection.message_exchange_context import (
     load_available_message_exchange_contexts,
 )
 from scale_model_collection.messaging import (
+    DIRECT_MESSAGE_BODY_MAX_LENGTH,
     MessagePersistenceResult,
+    MessagingAwaitingReplyError,
     MessagingBlockedError,
     MessagingConversationUnavailableError,
     MessagingParticipantError,
     MessagingParticipantsUnavailableError,
     MessagingSequenceError,
     MessagingValidationError,
+    MessagingWordingWarning,
     advance_read_marker,
     append_message,
     create_conversation_with_first_message,
@@ -79,6 +86,8 @@ from scale_model_collection.models import (
     UserBlock,
     UserStatus,
 )
+from scale_model_collection.moderation_email import enqueue_removal_warning
+from scale_model_collection.moderation_queue import ModerationQueueStatus
 from scale_model_collection.public_exchange import EligibleExchangeOffer
 from scale_model_collection.public_profile_consent import (
     current_public_profile_consent_predicate,
@@ -135,7 +144,14 @@ MessageContextResponse = Annotated[
 ]
 
 
+class AttachmentInfo(BaseModel):
+    name: str
+    size: int
+    photo: bool
+
+
 class MessageResponse(BaseModel):
+    attachment: AttachmentInfo | None = Field(default=None, exclude_if=lambda value: value is None)
     id: UUID
     sequence: int
     sender: Literal["self", "other"]
@@ -150,7 +166,13 @@ class LatestMessageResponse(MessageResponse):
     pass
 
 
+class Receipts(BaseModel):
+    read: int
+    delivered: int
+
+
 class ConversationResponse(BaseModel):
+    receipts: Receipts | None = Field(default=None, exclude_if=lambda value: value is None)
     id: UUID
     other_participant: ParticipantResponse
     last_message_at: datetime
@@ -158,8 +180,10 @@ class ConversationResponse(BaseModel):
     last_read_sequence: int
     last_incoming_sequence: int
     unread: bool
+    contact_request: Literal["incoming", "outgoing"] | None
     send_available: bool
     viewer_blocked_other: bool
+    can_report_other: bool
 
 
 class InboxConversationResponse(ConversationResponse):
@@ -183,6 +207,7 @@ class MessageHistoryResponse(BaseModel):
 
 
 class StartConversationRequest(StrictRequest):
+    wording_confirmed: bool = Field(default=False, strict=True)
     target_handle: str
     body: str
     client_message_id: UUID
@@ -190,9 +215,19 @@ class StartConversationRequest(StrictRequest):
 
 
 class SendMessageRequest(StrictRequest):
+    wording_confirmed: bool = Field(default=False, strict=True)
     body: str
     client_message_id: UUID
     context: ExchangeOfferContextRequest | None = None
+
+
+class AttachmentRequest(StrictRequest):
+    wording_confirmed: bool = Field(default=False, strict=True)
+    name: str = Field(min_length=1, max_length=160)
+    data: str = Field(min_length=1, max_length=MAX_UPLOAD)
+    photo: bool = Field(strict=True)
+    body: str = Field(max_length=4000)
+    client_message_id: UUID
 
 
 class SendResponse(BaseModel):
@@ -294,8 +329,12 @@ def _parse_uuid(value: str, *, code: str) -> UUID:
 
 
 def _encode_inbox_cursor(conversation: DirectConversation) -> str:
+    return _encode_conversation_cursor(conversation.last_message_at, conversation.id)
+
+
+def _encode_conversation_cursor(stamp: datetime, conversation_id: UUID) -> str:
     payload = json.dumps(
-        [conversation.last_message_at.isoformat(), str(conversation.id)],
+        [stamp.isoformat(), str(conversation_id)],
         separators=(",", ":"),
     ).encode()
     return base64.urlsafe_b64encode(payload).decode().rstrip("=")
@@ -463,8 +502,16 @@ def _message_projection(
             if context_offer is not None
             else UnavailableExchangeContextResponse()
         )
+    attachment = None
+    if not removed and message.attachment_name:
+        attachment = AttachmentInfo(
+            name=message.attachment_name,
+            size=message.attachment_size or 0,
+            photo=bool(message.attachment_photo),
+        )
     return response_type(
         id=message.id,
+        attachment=attachment,
         sequence=message.sequence_no,
         sender="self" if message.sender_slot == viewer_slot else "other",
         state="removed" if removed else "available",
@@ -505,6 +552,16 @@ async def _message_context_projections(
     }
 
 
+async def _protected_ids(session: DBSession, user_ids: set[UUID]) -> set[UUID]:
+    if not user_ids:
+        return set()
+    return set(
+        await session.scalars(
+            select(User.id).where(User.id.in_(user_ids), User.is_owner_admin.is_(True))
+        )
+    )
+
+
 def _conversation_projection(
     conversation: DirectConversation,
     *,
@@ -512,25 +569,48 @@ def _conversation_projection(
     profiles: dict[UUID, PublicProfile],
     viewer_blocked: set[UUID],
     pair_blocked: set[UUID],
+    protected_ids: set[UUID],
 ) -> ConversationResponse:
     other_id = _other_user_id(conversation, viewer_user_id)
     last_read, last_incoming = _read_sequences(conversation, viewer_user_id)
     other_available = other_id is not None and other_id in profiles
     current_available = viewer_user_id in profiles
+    contact: Literal["incoming", "outgoing"] | None = None
+    if conversation.contact_request and current_available and other_available:
+        contact = "incoming" if last_incoming else "outgoing"
+    receipts = None
+    if (
+        other_id is not None
+        and current_available
+        and other_available
+        and not conversation.contact_request
+        and other_id not in pair_blocked
+    ):
+        read, _ = _read_sequences(conversation, other_id)
+        delivered = (
+            conversation.participant_1_delivered_sequence
+            if participant_slot(conversation, other_id) == 1
+            else conversation.participant_2_delivered_sequence
+        )
+        receipts = Receipts(read=read, delivered=max(delivered, read))
     return ConversationResponse(
         id=conversation.id,
+        receipts=receipts,
         other_participant=_participant_projection(other_id, profiles),
         last_message_at=conversation.last_message_at,
         last_sequence=conversation.last_sequence,
         last_read_sequence=last_read,
         last_incoming_sequence=last_incoming,
         unread=last_incoming > last_read,
+        contact_request=contact,
         send_available=(
             other_id is not None
             and current_available
             and other_available
+            and contact != "outgoing"
             and other_id not in pair_blocked
         ),
+        can_report_other=other_id is not None and other_id not in protected_ids,
         viewer_blocked_other=other_id is not None and other_id in viewer_blocked,
     )
 
@@ -556,6 +636,7 @@ async def _conversation_state(
         viewer_user_id=viewer_user_id,
         profiles=profiles,
         viewer_blocked=viewer_blocked,
+        protected_ids=await _protected_ids(session, user_ids),
         pair_blocked=pair_blocked,
     )
 
@@ -577,13 +658,34 @@ async def _require_send_profiles(
     return profiles
 
 
+async def _recipient_follows(
+    session: DBSession,
+    *,
+    recipient_user_id: UUID,
+    sender_profile: PublicProfile,
+    lock_follow: bool,
+) -> bool:
+    statement = select(PublicProfileFollow.id).where(
+        PublicProfileFollow.follower_user_id == recipient_user_id,
+        PublicProfileFollow.followed_public_profile_id == sender_profile.id,
+    )
+    if lock_follow:
+        statement = statement.with_for_update()
+    return await session.scalar(statement) is not None
+
+
+def _permits_ordinary_start(policy: IncomingMessagePolicy, follows: bool) -> bool:
+    return policy == IncomingMessagePolicy.ANY_ACTIVE_PROFILE or (
+        policy == IncomingMessagePolicy.PEOPLE_I_FOLLOW and follows
+    )
+
+
 async def _ordinary_initiation_available(
     session: DBSession,
     *,
     sender_user_id: UUID,
     recipient_user_id: UUID,
     profiles: dict[UUID, PublicProfile],
-    lock_follow: bool = False,
 ) -> tuple[bool, Literal["available", "viewer_profile_required", "unavailable"]]:
     sender_profile = profiles.get(sender_user_id)
     recipient_profile = profiles.get(recipient_user_id)
@@ -596,18 +698,15 @@ async def _ordinary_initiation_available(
     ):
         return False, "unavailable"
     policy = IncomingMessagePolicy(recipient_profile.incoming_message_policy)
-    if policy == IncomingMessagePolicy.ANY_ACTIVE_PROFILE:
-        return True, "available"
-    if policy == IncomingMessagePolicy.NOBODY:
-        return False, "unavailable"
-    statement = select(PublicProfileFollow.id).where(
-        PublicProfileFollow.follower_user_id == recipient_user_id,
-        PublicProfileFollow.followed_public_profile_id == sender_profile.id,
+    follows = policy == IncomingMessagePolicy.PEOPLE_I_FOLLOW and await _recipient_follows(
+        session,
+        recipient_user_id=recipient_user_id,
+        sender_profile=sender_profile,
+        lock_follow=False,
     )
-    if lock_follow:
-        statement = statement.with_for_update()
-    follows_sender = await session.scalar(statement)
-    return (True, "available") if follows_sender is not None else (False, "unavailable")
+    return (
+        (True, "available") if _permits_ordinary_start(policy, follows) else (False, "unavailable")
+    )
 
 
 async def _reserve_send(
@@ -633,6 +732,10 @@ def _raise_send_error(error: Exception) -> None:
             status.HTTP_429_TOO_MANY_REQUESTS,
             retry_after_seconds=error.retry_after_seconds,
         ) from error
+    if isinstance(error, MessagingAwaitingReplyError):
+        raise auth_error("MESSAGING_AWAITING_REPLY", status.HTTP_409_CONFLICT) from error
+    if isinstance(error, MessagingWordingWarning):
+        raise auth_error("MESSAGE_WORDING_WARNING", status.HTTP_409_CONFLICT) from error
     if isinstance(error, MessagingValidationError):
         raise auth_error("MESSAGE_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
     if isinstance(error, ExchangeMessageContextUnavailableError):
@@ -659,10 +762,22 @@ async def get_inbox(
         raise auth_error(
             "MESSAGING_CURSOR_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
         ) from error
-    statement = select(DirectConversation).where(
-        or_(
-            DirectConversation.participant_1_user_id == auth.user.id,
-            DirectConversation.participant_2_user_id == auth.user.id,
+    # Resolve each preview and its read markers in the same PostgreSQL snapshot.
+    # A reply between separate reads used to pair newer text with an older cursor.
+    statement = (
+        select(DirectConversation, DirectMessage)
+        .join(
+            DirectMessage,
+            and_(
+                DirectMessage.conversation_id == DirectConversation.id,
+                DirectMessage.sequence_no == DirectConversation.last_sequence,
+            ),
+        )
+        .where(
+            or_(
+                DirectConversation.participant_1_user_id == auth.user.id,
+                DirectConversation.participant_2_user_id == auth.user.id,
+            )
         )
     )
     if before_at is not None and before_id is not None:
@@ -675,35 +790,23 @@ async def get_inbox(
                 ),
             )
         )
-    rows = list(
-        await session.scalars(
+    rows = (
+        await session.execute(
             statement.order_by(
                 DirectConversation.last_message_at.desc(),
                 DirectConversation.id.desc(),
             ).limit(limit + 1)
         )
-    )
+    ).all()
     has_more = len(rows) > limit
-    conversations = rows[:limit]
-    conversation_ids = [row.id for row in conversations]
-    latest = {
-        message.conversation_id: message
-        for message in await session.scalars(
-            select(DirectMessage).where(
-                DirectMessage.conversation_id.in_(conversation_ids),
-                DirectMessage.sequence_no
-                == select(DirectConversation.last_sequence)
-                .where(DirectConversation.id == DirectMessage.conversation_id)
-                .scalar_subquery(),
-            )
-        )
-    }
+    page = rows[:limit]
     other_ids = {
         other_id
-        for conversation in conversations
+        for conversation, _ in page
         if (other_id := _other_user_id(conversation, auth.user.id)) is not None
     }
     profiles = await _active_profiles(session, other_ids | {auth.user.id})
+    protected_ids = await _protected_ids(session, other_ids)
     viewer_blocked, pair_blocked = await _pair_block_state(
         session,
         viewer_user_id=auth.user.id,
@@ -713,19 +816,17 @@ async def get_inbox(
         request,
         session,
         storage,
-        messages=list(latest.values()),
-        conversations={row.id: row for row in conversations},
+        messages=[message for _, message in page],
+        conversations={row.id: row for row, _ in page},
     )
     response_rows: list[InboxConversationResponse] = []
-    for conversation in conversations:
-        message = latest.get(conversation.id)
-        if message is None:
-            continue
+    for conversation, message in page:
         base = _conversation_projection(
             conversation,
             viewer_user_id=auth.user.id,
             profiles=profiles,
             viewer_blocked=viewer_blocked,
+            protected_ids=protected_ids,
             pair_blocked=pair_blocked,
         )
         response_rows.append(
@@ -739,8 +840,81 @@ async def get_inbox(
                 ),
             )
         )
-    next_cursor = _encode_inbox_cursor(conversations[-1]) if has_more and conversations else None
+    next_cursor = _encode_inbox_cursor(page[-1][0]) if has_more and page else None
     return InboxResponse(conversations=response_rows, next_cursor=next_cursor)
+
+
+class BlockedCollectorResponse(BaseModel):
+    conversation_id: UUID
+    blocked_at: datetime
+    other_participant: ParticipantResponse
+
+
+class BlockedCollectorsResponse(BaseModel):
+    items: list[BlockedCollectorResponse]
+    next_cursor: str | None
+
+
+@conversation_router.get("/blocked", response_model=BlockedCollectorsResponse)
+async def get_blocked_collectors(
+    auth: CurrentAuth,
+    session: DBSession,
+    cursor: Annotated[str | None, Query(max_length=512)] = None,
+    limit: Annotated[int, Query(ge=1, le=50)] = 20,
+) -> BlockedCollectorsResponse:
+    """List only blocks placed by this account. Never load message bodies or incoming edges."""
+    try:
+        before_at, before_id = _decode_inbox_cursor(cursor)
+    except InvalidMessagingCursorError as error:
+        raise auth_error(
+            "MESSAGING_CURSOR_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+        ) from error
+
+    # A block is always placed through a conversation. Its ID is the participant-scoped
+    # handle for the existing unblock action even if the other profile is inactive.
+    first = DirectConversation.participant_1_user_id
+    second = DirectConversation.participant_2_user_id
+    statement = (
+        select(DirectConversation.id, UserBlock.created_at, UserBlock.blocked_user_id)
+        .select_from(UserBlock)
+        .join(
+            DirectConversation,
+            or_(
+                and_(first == auth.user.id, second == UserBlock.blocked_user_id),
+                and_(second == auth.user.id, first == UserBlock.blocked_user_id),
+            ),
+        )
+        .where(UserBlock.blocker_user_id == auth.user.id)
+    )
+    if before_at is not None and before_id is not None:
+        statement = statement.where(
+            or_(
+                UserBlock.created_at < before_at,
+                and_(UserBlock.created_at == before_at, DirectConversation.id < before_id),
+            )
+        )
+    rows = (
+        await session.execute(
+            statement.order_by(UserBlock.created_at.desc(), DirectConversation.id.desc()).limit(
+                limit + 1
+            )
+        )
+    ).all()
+    page = rows[:limit]
+    profiles = await _active_profiles(session, {other for _, _, other in page})
+    return BlockedCollectorsResponse(
+        items=[
+            BlockedCollectorResponse(
+                conversation_id=conversation_id,
+                blocked_at=blocked_at,
+                other_participant=_participant_projection(other, profiles),
+            )
+            for conversation_id, blocked_at, other in page
+        ],
+        next_cursor=(
+            _encode_conversation_cursor(page[-1][1], page[-1][0]) if len(rows) > limit else None
+        ),
+    )
 
 
 @conversation_router.get("/unread-count", response_model=UnreadCountResponse)
@@ -839,6 +1013,9 @@ async def start_conversation(
     session: DBSession,
     storage: Storage,
 ) -> SendResponse:
+    if len(payload.body) > DIRECT_MESSAGE_BODY_MAX_LENGTH:
+        raise auth_error("MESSAGE_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
+    require_community_text(payload.body)
     try:
         _, normalized_handle = normalize_public_handle(payload.target_handle)
     except ValueError as error:
@@ -873,6 +1050,7 @@ async def start_conversation(
                 recipient_user_id=target.owner_user_id,
                 client_message_id=payload.client_message_id,
                 body=payload.body,
+                wording_confirmed=payload.wording_confirmed,
             )
             await attach_exchange_context_to_new_message(
                 session,
@@ -887,16 +1065,21 @@ async def start_conversation(
                 second_user_id=target.owner_user_id,
                 lock=True,
             )
-            if result.conversation_created and payload.context is None:
-                ordinary_allowed, _ = await _ordinary_initiation_available(
+            if result.conversation_created:
+                # The pair and live profiles are locked, and an exact Exchange
+                # invitation (if present) has already been checked above.
+                follows = await _recipient_follows(
                     session,
-                    sender_user_id=auth.user.id,
                     recipient_user_id=target.owner_user_id,
-                    profiles=profiles,
+                    sender_profile=profiles[auth.user.id],
                     lock_follow=True,
                 )
-                if not ordinary_allowed:
+                policy = IncomingMessagePolicy(
+                    profiles[target.owner_user_id].incoming_message_policy
+                )
+                if payload.context is None and not _permits_ordinary_start(policy, follows):
                     raise auth_error("MESSAGING_UNAVAILABLE", status.HTTP_409_CONFLICT)
+                result.conversation.contact_request = not follows
             await _reserve_send(session, sender_user_id=auth.user.id, result=result)
     except Exception as error:
         _raise_send_error(error)
@@ -995,6 +1178,99 @@ async def post_message(
     session: DBSession,
     storage: Storage,
 ) -> MessageResponse:
+    return await _send(request, payload, conversation_id, auth, session, storage)
+
+
+@conversation_router.post("/{conversation_id}/attachments", response_model=MessageResponse)
+async def post_attachment(
+    request: Request,
+    conversation_id: UUID,
+    auth: UnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> MessageResponse:
+    # Validate the sender before allocating memory for a binary payload. Recheck
+    # the relationship under the ordinary send locks before storing any data.
+    async with session.begin():
+        conversation = await _participant_conversation(
+            session, conversation_id=conversation_id, viewer_user_id=auth.user.id
+        )
+        state = await _conversation_state(
+            session, conversation=conversation, viewer_user_id=auth.user.id
+        )
+        if not state.send_available or state.contact_request:
+            raise auth_error("MESSAGING_UNAVAILABLE", status.HTTP_409_CONFLICT)
+    raw = bytearray()
+    async for chunk in request.stream():
+        if len(raw) + len(chunk) > MAX_UPLOAD:
+            raise auth_error("MESSAGE_FILE_INVALID", status.HTTP_413_CONTENT_TOO_LARGE)
+        raw.extend(chunk)
+    try:
+        upload = AttachmentRequest.model_validate_json(raw)
+        file = await asyncio.to_thread(
+            decode_file, upload.name, upload.data, upload.photo, request.app.state.settings
+        )
+    except Exception:
+        # Never echo validation inputs or decoder errors containing private data.
+        raise auth_error("MESSAGE_FILE_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from None
+    payload = SendMessageRequest(
+        body=upload.body.strip() or file.name,
+        client_message_id=upload.client_message_id,
+        wording_confirmed=upload.wording_confirmed,
+    )
+    return await _send(request, payload, str(conversation_id), auth, session, storage, file)
+
+
+@conversation_router.get("/{conversation_id}/attachments/{message_id}")
+async def get_attachment(
+    conversation_id: UUID,
+    message_id: UUID,
+    auth: CurrentAuth,
+    session: DBSession,
+    preview: bool = False,
+) -> Response:
+    await _participant_conversation(
+        session, conversation_id=conversation_id, viewer_user_id=auth.user.id
+    )
+    data = DirectMessage.attachment_preview if preview else DirectMessage.attachment_data
+    row = (
+        await session.execute(
+            select(DirectMessage.attachment_name, data).where(
+                DirectMessage.id == message_id,
+                DirectMessage.conversation_id == conversation_id,
+                DirectMessage.moderation_removed_at.is_(None),
+                DirectMessage.attachment_name.is_not(None),
+            )
+        )
+    ).one_or_none()
+    if not row or not row[1]:
+        raise auth_error("MESSAGE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return Response(
+        content=row[1],
+        media_type="image/webp" if preview else "application/octet-stream",
+        headers={
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": "default-src 'none'; sandbox",
+            "Content-Disposition": "inline"
+            if preview
+            else "attachment; filename*=UTF-8''" + quote(row[0], safe=""),
+        },
+    )
+
+
+async def _send(
+    request: Request,
+    payload: SendMessageRequest,
+    conversation_id: str,
+    auth: UnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+    file: PrivateFile | None = None,
+) -> MessageResponse:
+    if len(payload.body) > DIRECT_MESSAGE_BODY_MAX_LENGTH:
+        raise auth_error("MESSAGE_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
+    require_community_text(payload.body, file.name if file else None)
     parsed_id = _parse_uuid(conversation_id, code="CONVERSATION_NOT_FOUND")
     try:
         async with session.begin():
@@ -1018,6 +1294,7 @@ async def post_message(
                 sender_user_id=auth.user.id,
                 client_message_id=payload.client_message_id,
                 body=payload.body,
+                wording_confirmed=payload.wording_confirmed,
             )
             await attach_exchange_context_to_new_message(
                 session,
@@ -1032,6 +1309,12 @@ async def post_message(
                 second_user_id=other_id,
                 lock=True,
             )
+            if file is not None and result.message_created:
+                result.message.attachment_name = file.name
+                result.message.attachment_size = len(file.data)
+                result.message.attachment_photo = file.preview is not None
+                result.message.attachment_preview = file.preview
+                result.message.attachment_data = file.data
             await _reserve_send(session, sender_user_id=auth.user.id, result=result)
     except Exception as error:
         _raise_send_error(error)
@@ -1048,6 +1331,33 @@ async def post_message(
         viewer_slot=participant_slot(result.conversation, auth.user.id),
         context_offer=context_offers.get(result.message.id),
     )
+
+
+@conversation_router.put("/{conversation_id}/delivered", status_code=204)
+async def put_delivered(
+    payload: ReadRequest,
+    conversation_id: UUID,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> Response:
+    async with session.begin():
+        conversation = await _participant_conversation(
+            session, conversation_id=conversation_id, viewer_user_id=auth.user.id
+        )
+        await session.refresh(conversation, with_for_update=True)
+        _, incoming = _read_sequences(conversation, auth.user.id)
+        through = payload.through_sequence
+        if through <= 0 or through > incoming:
+            raise auth_error("MESSAGING_READ_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
+        if participant_slot(conversation, auth.user.id) == 1:
+            conversation.participant_1_delivered_sequence = max(
+                through, conversation.participant_1_delivered_sequence
+            )
+        else:
+            conversation.participant_2_delivered_sequence = max(
+                through, conversation.participant_2_delivered_sequence
+            )
+    return Response(status_code=204)
 
 
 @conversation_router.put("/{conversation_id}/read", response_model=ReadResponse)
@@ -1266,9 +1576,9 @@ def _moderator_detail(entry: DirectMessageModerationEntry) -> ModeratorReportDet
 
 @moderation_router.get("", response_model=ModeratorReportPageResponse)
 async def get_moderator_reports(
-    auth: CommunityModeratorAuth,
+    auth: ModerationAuth,
     session: DBSession,
-    queue_status: Annotated[Literal["open", "resolved", "all"], Query(alias="status")] = "open",
+    queue_status: Annotated[ModerationQueueStatus, Query(alias="status")] = "open",
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 25,
 ) -> ModeratorReportPageResponse:
@@ -1293,7 +1603,7 @@ async def get_moderator_reports(
 @moderation_router.get("/{report_id}", response_model=ModeratorReportDetailResponse)
 async def get_moderator_report(
     report_id: Annotated[str, Path(min_length=1, max_length=64)],
-    auth: CommunityModeratorAuth,
+    auth: ModerationAuth,
     session: DBSession,
 ) -> ModeratorReportDetailResponse:
     try:
@@ -1312,7 +1622,7 @@ async def post_moderator_report_resolution(
     payload: ModeratorResolveRequest,
     request: Request,
     report_id: Annotated[str, Path(min_length=1, max_length=64)],
-    auth: CommunityModeratorUnsafeAuth,
+    auth: ModerationUnsafeAuth,
     session: DBSession,
 ) -> ModeratorReportDetailResponse:
     try:
@@ -1325,6 +1635,10 @@ async def post_moderator_report_resolution(
                 note=payload.note,
                 request_id=getattr(request.state, "request_id", None),
             )
+            if created and payload.outcome == DirectMessageReportResolutionOutcome.MESSAGE_REMOVED:
+                report = await session.get(DirectMessageReport, entry.report_id)
+                if report is not None:
+                    await enqueue_removal_warning(session, request.app.state.settings, report)
             if not created and entry.resolution is not None:
                 if entry.resolution.outcome != payload.outcome:
                     raise auth_error("MODERATION_CONFLICT", status.HTTP_409_CONFLICT)

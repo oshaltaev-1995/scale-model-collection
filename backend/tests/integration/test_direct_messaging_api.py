@@ -6,6 +6,7 @@ import zipfile
 from datetime import timedelta
 from decimal import Decimal
 from io import BytesIO
+from typing import Any
 from uuid import UUID, uuid4
 
 import pytest
@@ -26,6 +27,7 @@ from scale_model_collection.database import Database
 from scale_model_collection.direct_message_reports import (
     purge_due_direct_message_report_evidence,
 )
+from scale_model_collection.messaging import append_message
 from scale_model_collection.models import (
     CollectionItem,
     CollectionItemExchangeOffer,
@@ -40,6 +42,7 @@ from scale_model_collection.models import (
     InterestTerm,
     LifecycleStatus,
     PublicProfile,
+    PublicProfileFollow,
     PublicProfileStatus,
     ResourceVisibility,
     User,
@@ -72,11 +75,11 @@ async def _register_profile(
             "bio": "PRIVATE BIO",
             "location": "PRIVATE LOCATION",
             "interests": ["PRIVATE INTEREST"],
-            "links": [{"label": "PRIVATE LINK", "url": "https://example.test/private"}],
+            "links": [],
             "publication_consent": {
                 "version": "2026-10-17",
                 "confirmed": True,
-                "fields": ["handle", "display_name", "bio", "location", "interests", "links"],
+                "fields": ["handle", "display_name", "bio", "location", "interests"],
             },
         },
     )
@@ -84,13 +87,24 @@ async def _register_profile(
     async with database.sessions.begin() as session:
         user = await session.scalar(select(User).where(User.email == email))
         assert user is not None
-        user.is_community_moderator = moderator
+        user.is_site_admin = moderator
         profile = await session.scalar(
             select(PublicProfile).where(PublicProfile.owner_user_id == user.id)
         )
         assert profile is not None
         profile.incoming_message_policy = incoming_message_policy
         return headers, user.id
+
+
+async def _follow_sender(database: Database, recipient: UUID, sender: UUID) -> None:
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile.id).where(PublicProfile.owner_user_id == sender)
+        )
+        assert profile is not None
+        session.add(
+            PublicProfileFollow(follower_user_id=recipient, followed_public_profile_id=profile)
+        )
 
 
 async def _two_users(
@@ -545,20 +559,16 @@ async def test_preflight_explains_only_the_viewers_missing_public_profile(
         email="r5d-no-profile@example.com",
     )
     preflight = await client.get("/api/v1/direct-conversations/by-participant/r5d-preflight-target")
-    assert preflight.status_code == 200
-    assert preflight.json() == {
-        "conversation": None,
-        "new_conversation_available": False,
-        "reason": "viewer_profile_required",
-    }
+    assert preflight.status_code == 403
+    assert preflight.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
     rejected = await _start(
         client,
         no_profile_headers,
         target_handle="r5d-preflight-target",
         body="No public identity must still fail server-side.",
     )
-    assert rejected.status_code == 409
-    assert rejected.json()["detail"]["code"] == "MESSAGING_UNAVAILABLE"
+    assert rejected.status_code == 403
+    assert rejected.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
 
 
 @pytest.mark.integration
@@ -980,6 +990,7 @@ async def test_contextual_exchange_message_is_authorized_live_retry_safe_and_set
         email="i1-sender@example.com",
         handle="i1-sender",
     )
+    await _follow_sender(database, owner_id, sender_id)
     client_message_id = uuid4()
     request_body = {
         "target_handle": "i1-owner",
@@ -1224,6 +1235,20 @@ async def test_exchange_context_constraints_report_evidence_and_moderation_redac
     )
     message_id = sent.json()["message"]["id"]
     conversation_id = sent.json()["conversation"]["id"]
+    assert sent.json()["conversation"]["contact_request"] == "outgoing"
+    for context in [None, {"kind": "exchange_offer", "offer_id": str(offer_id)}]:
+        extra = await client.post(
+            "/api/v1/direct-conversations",
+            headers=sender_headers,
+            json={
+                "target_handle": "i1-report-owner",
+                "body": "Another offer",
+                "client_message_id": str(uuid4()),
+                "context": context,
+            },
+        )
+        assert extra.status_code == 409
+        assert extra.json()["detail"]["code"] == "MESSAGING_AWAITING_REPLY"
     await _logout(client, sender_headers)
     owner_headers = await _login(client, email="i1-report-owner@example.com")
     reported = await client.post(
@@ -1307,6 +1332,7 @@ async def test_start_retry_plaintext_and_private_dto_contract(
     _first_id, second_id, second_headers = await _two_users(
         client, database, settings, prefix="dm-start"
     )
+    await _follow_sender(database, _first_id, second_id)
     body = '<script>alert("x")</script>\nA & "B"\nПривет'
     client_id = uuid4()
     missing_csrf = await client.post(
@@ -1413,6 +1439,92 @@ async def test_start_retry_plaintext_and_private_dto_contract(
         CommunityAbuseEventType.DIRECT_MESSAGE_SENT.value: 2,
         CommunityAbuseEventType.NEW_DIRECT_CONVERSATION.value: 1,
     }
+
+
+@pytest.mark.integration
+async def test_private_block_list_can_restore_contact_without_exposing_other_blocks(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    first_id, second_id, second_headers = await _two_users(
+        client, database, settings, prefix="block-list"
+    )
+    root = "/api/v1/direct-conversations"
+    listing = f"{root}/blocked"
+    started = await _start(
+        client, second_headers, target_handle="block-list-first", body="Private history"
+    )
+    conversation = started.json()["conversation"]["id"]
+    action = f"{root}/{conversation}/block-other"
+    assert (await client.put(action, headers=second_headers, json={})).status_code == 200
+    own = (await client.get(listing)).json()
+    assert own["next_cursor"] is None
+    assert len(own["items"]) == 1
+    row = own["items"][0]
+    assert set(row) == {"conversation_id", "blocked_at", "other_participant"}
+    assert row["conversation_id"] == conversation
+    assert row["other_participant"] == {
+        "state": "available",
+        "handle": "block-list-first",
+        "display_name": "Display block-list-first",
+        "label_code": None,
+    }
+    await _logout(client, second_headers)
+
+    first_headers = await _login(client, email="block-list-first@example.com")
+    empty = {"items": [], "next_cursor": None}
+    assert (await client.get(listing)).json() == empty
+    assert (await client.put(action, headers=first_headers, json={})).status_code == 200
+    assert (await client.get(listing)).json()["items"][0]["other_participant"][
+        "handle"
+    ] == "block-list-second"
+    reciprocal = await client.delete(action, headers=first_headers)
+    assert reciprocal.json() == {"viewer_blocked_other": False, "send_available": False}
+    assert (await client.get(listing)).json() == empty
+    await _logout(client, first_headers)
+
+    third_headers, _ = await _register_profile(
+        client,
+        database,
+        settings,
+        email="block-list-third@example.com",
+        handle="block-list-third",
+    )
+    assert (await client.get(listing)).json() == empty
+    started = await _start(
+        client, third_headers, target_handle="block-list-second", body="Another private chat"
+    )
+    another = started.json()["conversation"]["id"]
+    await _logout(client, third_headers)
+    second_headers = await _login(client, email="block-list-second@example.com")
+    another_action = f"{root}/{another}/block-other"
+    assert (await client.put(another_action, headers=second_headers, json={})).status_code == 200
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == first_id)
+        )
+        assert profile is not None
+        profile.status = PublicProfileStatus.INACTIVE
+
+    page = (await client.get(listing, params={"limit": 1})).json()
+    assert len(page["items"]) == 1
+    assert page["items"][0]["conversation_id"] == another
+    assert page["next_cursor"]
+    assert (await client.delete(another_action, headers=second_headers)).status_code == 200
+    last = (await client.get(listing, params={"limit": 1, "cursor": page["next_cursor"]})).json()
+    assert last["next_cursor"] is None
+    assert len(last["items"]) == 1
+    assert last["items"][0]["conversation_id"] == conversation
+    assert last["items"][0]["other_participant"] == {
+        "state": "inactive",
+        "handle": None,
+        "display_name": None,
+        "label_code": "COLLECTOR_UNAVAILABLE",
+    }
+    assert str(first_id) not in json.dumps(last)
+    assert str(second_id) not in json.dumps(last)
+    assert (await client.delete(action, headers=second_headers)).status_code == 200
+    assert (await client.get(listing)).json() == empty
 
 
 @pytest.mark.integration
@@ -1678,6 +1790,8 @@ async def test_report_state_moderation_tombstone_and_evidence_purge(
     assert queue.json()["total"] == 1
     assert evidence not in queue.text
     assert "Private reporter details" not in queue.text
+    priority = "/api/v1/moderation/direct-message-reports?status=priority"
+    assert (await client.get(priority)).json() == queue.json()
     detail = await client.get(f"/api/v1/moderation/direct-message-reports/{report_id}")
     assert detail.status_code == 200
     assert detail.json()["evidence_message_body"] == evidence
@@ -1689,6 +1803,7 @@ async def test_report_state_moderation_tombstone_and_evidence_purge(
         json={"outcome": "message_removed", "note": "Private moderator note"},
     )
     assert resolved.status_code == 200
+    assert (await client.get(priority)).json()["total"] == 0
     conflict = await client.post(
         f"/api/v1/moderation/direct-message-reports/{report_id}/resolve",
         headers=moderator_headers,
@@ -1736,6 +1851,38 @@ async def test_report_state_moderation_tombstone_and_evidence_purge(
     assert purged_detail.json()["evidence_message_body"] is None
     assert purged_detail.json()["details"] is None
     assert purged_detail.json()["resolution"]["note"] is None
+    await _logout(client, moderator_headers)
+    sender_headers = await _login(client, email="dm-report-second@example.com")
+    cases = await client.get("/api/v1/me/moderation-decisions")
+    assert cases.json()[0]["kind"] == "direct_message"
+    assert evidence not in cases.text and "Private reporter details" not in cases.text
+    appeal = await client.post(
+        f"/api/v1/me/moderation-decisions/direct_message/{report_id}/appeal",
+        headers=sender_headers,
+        json={"basis": "wrong_context"},
+    )
+    assert appeal.status_code == 200, appeal.text
+    await _logout(client, sender_headers)
+    other, _ = await _register_profile(
+        client,
+        database,
+        settings,
+        email="dm-appeal@example.com",
+        handle="dm-appeal",
+        moderator=True,
+    )
+    endpoint = f"/api/v1/moderation/appeals/direct_message/{report_id}/decide"
+    refused = await client.post(
+        endpoint, headers=other, json={"decision": "overturned", "explanation": "context_changed"}
+    )
+    assert refused.status_code == 409
+    done = await client.post(
+        endpoint,
+        headers=other,
+        json={"decision": "insufficient_evidence", "explanation": "missing_evidence"},
+    )
+    assert done.status_code == 200
+    assert done.json()["explanation"] == "missing_evidence"
 
 
 @pytest.mark.integration
@@ -1789,6 +1936,7 @@ async def test_simultaneous_start_preserves_one_conversation(
     _first_id, _second_id, second_headers = await _two_users(
         client, database, settings, prefix="dm-race"
     )
+    await _follow_sender(database, _first_id, _second_id)
     first, second = await asyncio.gather(
         _start(
             client,
@@ -1833,6 +1981,7 @@ async def test_inbox_and_history_keyset_pagination_are_deterministic(
         email="dm-page-second@example.com",
         handle="dm-page-second",
     )
+    await _follow_sender(database, _first_id, _second_id)
     first_conversation = await _start(
         client,
         second_headers,
@@ -1894,3 +2043,135 @@ async def test_inbox_and_history_keyset_pagination_are_deterministic(
     assert inbox_second.status_code == 200
     assert inbox_second.json()["conversations"][0]["id"] == conversation_id
     assert inbox_second.json()["next_cursor"] is None
+
+
+@pytest.mark.integration
+async def test_inbox_preview_and_unread_share_the_same_snapshot_during_a_reply(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, database, settings, _storage = public_views_context
+    recipient, _, headers = await _two_users(client, database, settings, prefix="dm-snapshot")
+    created = await _start(client, headers, target_handle="dm-snapshot-first", body="question")
+    conversation_id = UUID(created.json()["conversation"]["id"])
+    execute = AsyncSession.execute
+    replied = False
+
+    async def reply_after_page_read(
+        session: AsyncSession, statement: Any, *args: Any, **kwargs: Any
+    ) -> Any:
+        nonlocal replied
+        result = await execute(session, statement, *args, **kwargs)
+        if not replied and any(
+            column.get("entity") is DirectConversation
+            for column in getattr(statement, "column_descriptions", ())
+        ):
+            # Commit a reply in a different connection after PostgreSQL returns the page.
+            replied = True
+            async with database.sessions.begin() as writer:
+                await append_message(
+                    writer,
+                    conversation_id=conversation_id,
+                    sender_user_id=recipient,
+                    client_message_id=uuid4(),
+                    body="reply",
+                )
+        return result
+
+    with monkeypatch.context() as patch:
+        patch.setattr(AsyncSession, "execute", reply_after_page_read)
+        response = await client.get("/api/v1/direct-conversations")
+    assert replied and response.status_code == 200
+    (before,) = response.json()["conversations"]
+    assert before["latest_message"]["sequence"] == before["last_sequence"] == 1
+    assert before["latest_message"]["body"] == "question"
+    assert not before["unread"]
+    (after,) = (await client.get("/api/v1/direct-conversations")).json()["conversations"]
+    assert after["latest_message"]["sequence"] == after["last_sequence"] == 2
+    assert after["latest_message"]["body"] == "reply"
+    assert after["unread"]
+
+
+@pytest.mark.integration
+async def test_stranger_race_retry_read_block_then_reply(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    recipient, sender, headers = await _two_users(client, database, settings, prefix="guard")
+    # Following the recipient must not let a stranger authorise their own contact.
+    await _follow_sender(database, sender, recipient)
+    ids = [uuid4() for _ in range(5)]
+    responses = await asyncio.gather(
+        *[
+            _start(
+                client,
+                headers,
+                target_handle="guard-first",
+                body=f"Message {n}",
+                client_message_id=key,
+            )
+            for n, key in enumerate(ids)
+        ]
+    )
+    assert sorted(row.status_code for row in responses) == [201, 409, 409, 409, 409]
+    n = next(i for i, row in enumerate(responses) if row.status_code == 201)
+    payload = responses[n].json()
+    detail = payload["conversation"]
+    assert detail["contact_request"] == "outgoing" and not detail["send_available"]
+    base = "/api/v1/direct-conversations/" + detail["id"]
+    replay = await _start(
+        client, headers, target_handle="guard-first", body=f"Message {n}", client_message_id=ids[n]
+    )
+    assert replay.status_code == 201 and not replay.json()["message_created"]
+    assert replay.json()["message"]["id"] == payload["message"]["id"]
+    await _logout(client, headers)
+    owner = await _login(client, email="guard-first@example.com")
+    inbox = (await client.get("/api/v1/direct-conversations")).json()["conversations"]
+    assert (
+        len(inbox) == 1 and inbox[0]["contact_request"] == "incoming" and inbox[0]["send_available"]
+    )
+    assert (
+        await client.put(base + "/read", headers=owner, json={"through_sequence": 1})
+    ).status_code == 200
+    assert (await client.put(base + "/block-other", headers=owner, json={})).status_code == 200
+    assert (await client.delete(base + "/block-other", headers=owner)).status_code == 200
+    await _logout(client, owner)
+    headers = await _login(client, email="guard-second@example.com")
+    for _ in range(2):
+        second = await client.post(
+            base + "/messages",
+            headers=headers,
+            json={"body": "still waiting", "client_message_id": str(uuid4())},
+        )
+        assert second.status_code == 409
+        assert second.json()["detail"]["code"] == "MESSAGING_AWAITING_REPLY"
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 1
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(CommunityAbuseEvent)
+                .where(
+                    CommunityAbuseEvent.user_id == sender,
+                    CommunityAbuseEvent.event_type == CommunityAbuseEventType.DIRECT_MESSAGE_SENT,
+                )
+            )
+            == 1
+        )
+    await _logout(client, headers)
+    owner = await _login(client, email="guard-first@example.com")
+    reply = await client.post(
+        base + "/messages", headers=owner, json={"body": "Hello", "client_message_id": str(uuid4())}
+    )
+    assert reply.status_code == 200
+    assert (await client.get(base)).json()["contact_request"] is None
+    await _logout(client, owner)
+    headers = await _login(client, email="guard-second@example.com")
+    assert (await client.get(base)).json()["send_available"]
+    for seq in (3, 4):
+        sent = await client.post(
+            base + "/messages",
+            headers=headers,
+            json={"body": "Continued", "client_message_id": str(uuid4())},
+        )
+        assert sent.status_code == 200 and sent.json()["sequence"] == seq

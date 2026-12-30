@@ -62,6 +62,64 @@ describe('CollectorDirectoryPageComponent', () => {
     expect(router.url).toBe('/collectors?q=collector');
   });
 
+  it('submits using the magnifier and clears both the field and the result URL in place', async () => {
+    const search = vi.fn(() => of(page));
+    const harness = await renderWithRouter('/collectors', search);
+    const container = harness.routeNativeElement!;
+    const input = container.querySelector<HTMLInputElement>('#collector-search')!;
+    const submit = container.querySelector<HTMLButtonElement>('.search-row button')!;
+    expect(submit.type).toBe('submit');
+    expect(submit.getAttribute('aria-label')).toBe('Search');
+    expect(submit.querySelector('svg')).not.toBeNull();
+    input.value = 'Collector';
+    input.dispatchEvent(new Event('input'));
+    await waitForNavigation(() => submit.click());
+    harness.detectChanges();
+    expect(search).toHaveBeenCalledExactlyOnceWith('collector', null);
+    expect(container.querySelector('button[aria-label="Refresh"]')).toBeNull();
+    const clear = container.querySelector<HTMLButtonElement>('.search-row button[type="button"]')!;
+    expect(clear.getAttribute('aria-label')).toBe('Clear search');
+    await waitForNavigation(() => clear.click());
+    harness.detectChanges();
+    expect(TestBed.inject(Router).url).toBe('/collectors');
+    expect(document.activeElement).toBe(input);
+    expect(container.querySelector('.collector-list')).toBeNull();
+    expect(search).toHaveBeenCalledOnce();
+  });
+
+  it('clears inline validation even when the initial directory URL stays unchanged', async () => {
+    const search = vi.fn(() => of(page));
+    const fixture = await render(new BehaviorSubject(convertToParamMap({})), search);
+    const input = fixture.nativeElement.querySelector('#collector-search') as HTMLInputElement;
+    input.value = 'a';
+    input.dispatchEvent(new Event('input'));
+    fixture.nativeElement.querySelector('[type="submit"]').click();
+    fixture.detectChanges();
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(fixture.nativeElement.querySelector('[role="alert"]')).not.toBeNull();
+    fixture.nativeElement.querySelector('.search-row button[type="button"]').click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(input.value).toBe('');
+    expect(fixture.nativeElement.querySelector('[role="alert"]')).toBeNull();
+    expect(search).not.toHaveBeenCalled();
+  });
+
+  it('does not request directory data without an authenticated viewer', async () => {
+    const search = vi.fn(() => of(page));
+    const user = signal<{ id: string } | null>(null);
+    const fixture = await render(
+      new BehaviorSubject(convertToParamMap({ q: 'collector' })),
+      search,
+      {},
+      user,
+    );
+    expect(search).not.toHaveBeenCalled();
+    user.set({ id: 'viewer-a' });
+    fixture.detectChanges();
+    expect(search).toHaveBeenCalledExactlyOnceWith('collector', null);
+  });
+
   it('uses the same dotted-I and Greek-sigma search identity as the API cursor', async () => {
     const query = new BehaviorSubject(convertToParamMap({}));
     const fixture = await render(
@@ -183,7 +241,7 @@ describe('CollectorDirectoryPageComponent', () => {
     );
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('No opted-in profiles found');
-    expect(text).toContain('Refresh');
+    expect(fixture.nativeElement.querySelector('button[aria-label="Refresh"]')).not.toBeNull();
     expect(text).toContain('Previous');
   });
 

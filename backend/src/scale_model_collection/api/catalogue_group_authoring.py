@@ -1,25 +1,28 @@
-"""Owner-only edits to persisted Catalogue presentation-group membership."""
+"""Site administrator edits to persisted Catalogue presentation-group membership."""
 
-from typing import Annotated, cast
-from uuid import UUID
+from typing import Annotated, Literal, cast
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import Table, bindparam, delete, func, select, update
+from sqlalchemy import Table, bindparam, delete, func, select, true, update
 from sqlalchemy.sql.selectable import Subquery
 
-from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
+from scale_model_collection.api.owner_admin_auth import SiteAdminAuth, SiteAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_content_revisions import publish_scope_revision
 from scale_model_collection.catalogue_display_names import (
     catalogue_item_display_name,
     requested_locale,
 )
+from scale_model_collection.create_receipts import claim_creation
 from scale_model_collection.models import (
+    CatalogueContentRevision,
     CatalogueItem,
     CataloguePresentationGroup,
     CataloguePresentationGroupItem,
 )
+from scale_model_collection.security import utcnow
 
 router = APIRouter(
     prefix="/api/v1/catalogue/authoring/presentation-groups", tags=["catalogue-authoring"]
@@ -30,9 +33,35 @@ class GroupResponse(BaseModel):
     key: str
     display_name_en: str
     display_name_ru: str
+    description_en: str | None
+    description_ru: str | None
     lock_version: int
     item_count: int
     member_position: int | None
+    editorial_state: str
+
+
+class GroupLifecycle(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    action: Literal["archive", "restore", "delete"]
+    expected_lock_version: int = Field(ge=1)
+
+
+class GroupDetails(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    display_name_en: str = Field(min_length=1, max_length=200)
+    display_name_ru: str = Field(min_length=1, max_length=200)
+    description_en: str | None = Field(default=None, max_length=4000)
+    description_ru: str | None = Field(default=None, max_length=4000)
+
+
+class GroupCreate(GroupDetails):
+    client_request_id: UUID | None = Field(default=None, exclude=True)
+
+
+class GroupUpdate(GroupDetails):
+    expected_lock_version: int = Field(ge=1)
 
 
 class GroupMemberResponse(BaseModel):
@@ -61,8 +90,11 @@ def _response(
 ) -> GroupResponse:
     return GroupResponse(
         key=group.key,
+        editorial_state=group.editorial_state,
         display_name_en=group.display_name_en,
         display_name_ru=group.display_name_ru,
+        description_en=group.description_en,
+        description_ru=group.description_ru,
         lock_version=group.lock_version,
         item_count=count,
         member_position=position,
@@ -87,7 +119,9 @@ def _editable_members() -> Subquery:
     )
 
 
-async def _group(session: DBSession, key: str, *, read: bool = False) -> CataloguePresentationGroup:
+async def _group(
+    session: DBSession, key: str, *, read: bool = False, include_archived: bool = False
+) -> CataloguePresentationGroup:
     group = await session.scalar(
         select(CataloguePresentationGroup)
         .where(CataloguePresentationGroup.key == key)
@@ -95,7 +129,7 @@ async def _group(session: DBSession, key: str, *, read: bool = False) -> Catalog
     )
     if (
         group is None
-        or group.editorial_state == "archived"
+        or (not include_archived and group.editorial_state == "archived")
         or group.navigation_kind != "item_cohort"
     ):
         raise auth_error("CATALOGUE_GROUP_NOT_FOUND", status.HTTP_404_NOT_FOUND)
@@ -111,9 +145,154 @@ async def _editable_item(session: DBSession, item_id: UUID) -> CatalogueItem:
     return item
 
 
+def _record_change(
+    session: DBSession,
+    request: Request,
+    auth: SiteAdminUnsafeAuth,
+    group: CataloguePresentationGroup,
+    action: str,
+) -> None:
+    audit(
+        session,
+        action=action,
+        actor_user_id=auth.user.id,
+        target_user_id=None,
+        resource_type="CataloguePresentationGroup",
+        resource_id=group.id,
+        request_id=getattr(request.state, "request_id", None),
+        metadata={"lock_version": group.lock_version},
+    )
+
+
+async def _current_response(session: DBSession, group: CataloguePresentationGroup) -> GroupResponse:
+    members = _editable_members()
+    count = await session.scalar(
+        select(func.count()).select_from(members).where(members.c.presentation_group_id == group.id)
+    )
+    return _response(group, count or 0)
+
+
+@router.post("", response_model=GroupResponse, status_code=status.HTTP_201_CREATED)
+async def create_group(
+    payload: GroupCreate,
+    request: Request,
+    auth: SiteAdminUnsafeAuth,
+    session: DBSession,
+) -> GroupResponse:
+    async with session.begin():
+        creation = await claim_creation(
+            session,
+            actor_user_id=auth.user.id,
+            operation="presentation_group",
+            client_request_id=payload.client_request_id,
+            payload=payload,
+        )
+        if creation.replay:
+            existing = await session.get(
+                CataloguePresentationGroup, creation.resource_id, with_for_update={"read": True}
+            )
+            if existing is None or existing.navigation_kind != "item_cohort":
+                raise auth_error("CATALOGUE_GROUP_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+            return await _current_response(session, existing)
+
+        last = await session.scalar(select(func.max(CataloguePresentationGroup.display_order)))
+        group = CataloguePresentationGroup(
+            id=creation.resource_id,
+            **payload.model_dump(),
+            key=f"set-{uuid4().hex}",
+            navigation_kind="item_cohort",
+            display_order=(last or 0) + 1,
+            editorial_state="published",
+            published_at=utcnow(),
+        )
+        session.add(group)
+        await session.flush()
+        _record_change(session, request, auth, group, "catalogue.authoring.group_created")
+        return _response(group, 0)
+
+
+@router.put("/{key}", response_model=GroupResponse)
+async def update_group(
+    key: str,
+    payload: GroupUpdate,
+    request: Request,
+    auth: SiteAdminUnsafeAuth,
+    session: DBSession,
+) -> GroupResponse:
+    async with session.begin():
+        group = await _group(session, key)
+        if payload.expected_lock_version != group.lock_version:
+            raise auth_error(
+                "CATALOGUE_GROUP_VERSION_STALE",
+                status.HTTP_409_CONFLICT,
+                current_lock_version=group.lock_version,
+            )
+        group.display_name_en = payload.display_name_en
+        group.display_name_ru = payload.display_name_ru
+        group.description_en = payload.description_en
+        group.description_ru = payload.description_ru
+        group.lock_version += 1
+        _record_change(session, request, auth, group, "catalogue.authoring.group_updated")
+        return await _current_response(session, group)
+
+
+@router.post("/{key}/lifecycle", status_code=status.HTTP_204_NO_CONTENT)
+async def change_group_state(
+    key: str,
+    payload: GroupLifecycle,
+    request: Request,
+    auth: SiteAdminUnsafeAuth,
+    session: DBSession,
+) -> None:
+    async with session.begin():
+        group = await _group(session, key, include_archived=True)
+        if payload.expected_lock_version != group.lock_version:
+            raise auth_error(
+                "CATALOGUE_GROUP_VERSION_STALE",
+                status.HTTP_409_CONFLICT,
+                current_lock_version=group.lock_version,
+            )
+        now = utcnow()
+        group.lock_version += 1
+        if payload.action == "delete":
+            # Only the membership links cascade. Keep historical revision snapshots.
+            await session.execute(
+                update(CatalogueContentRevision)
+                .where(
+                    CatalogueContentRevision.scope_kind == "presentation_group",
+                    CatalogueContentRevision.scope_key == key,
+                    CatalogueContentRevision.status == "published",
+                )
+                .values(status="superseded", superseded_at=now)
+            )
+            _record_change(session, request, auth, group, "catalogue.authoring.group_deleted")
+            await session.delete(group)
+            return
+        if payload.action == "archive":
+            if group.editorial_state == "archived":
+                raise auth_error("CATALOGUE_GROUP_ALREADY_ARCHIVED", status.HTTP_409_CONFLICT)
+            if group.editorial_state == "published" and not group.published_at:
+                group.published_at = now
+            group.editorial_state = "archived"
+            group.archived_at = now
+            _record_change(session, request, auth, group, "catalogue.authoring.group_archived")
+        else:
+            if group.editorial_state != "archived":
+                raise auth_error("CATALOGUE_GROUP_NOT_ARCHIVED", status.HTTP_409_CONFLICT)
+            group.editorial_state = "published" if group.published_at else "draft"
+            group.archived_at = None
+            if group.editorial_state == "published":
+                await session.flush()
+                await publish_scope_revision(session, "presentation_group", key, auth.user.id)
+            _record_change(session, request, auth, group, "catalogue.authoring.group_restored")
+
+
 @router.get("", response_model=list[GroupResponse])
 async def list_groups(
-    _auth: OwnerAdminAuth, session: DBSession, item_id: UUID | None = None
+    _auth: SiteAdminAuth,
+    session: DBSession,
+    item_id: UUID | None = None,
+    include_archived: bool = False,
 ) -> list[GroupResponse]:
     members = _editable_members()
     counted = (
@@ -135,7 +314,9 @@ async def list_groups(
         )
         .outerjoin(counted, counted.c.presentation_group_id == CataloguePresentationGroup.id)
         .where(
-            CataloguePresentationGroup.editorial_state != "archived",
+            true()
+            if include_archived
+            else CataloguePresentationGroup.editorial_state != "archived",
             CataloguePresentationGroup.navigation_kind == "item_cohort",
         )
         .order_by(CataloguePresentationGroup.display_order, CataloguePresentationGroup.key)
@@ -147,12 +328,12 @@ async def list_groups(
 async def list_group_members(
     key: str,
     request: Request,
-    auth: OwnerAdminAuth,
+    auth: SiteAdminAuth,
     session: DBSession,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> GroupMembersPage:
-    group = await _group(session, key, read=True)
+    group = await _group(session, key, read=True, include_archived=True)
     members = _editable_members()
     predicate = members.c.presentation_group_id == group.id
     total = await session.scalar(select(func.count()).select_from(members).where(predicate)) or 0
@@ -240,7 +421,7 @@ async def change_group_member(
     key: str,
     item: CatalogueItem,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     expected_version: int | None = None,
     position: int | None = None,
     remove: bool = False,
@@ -332,7 +513,7 @@ async def place_group_member(
     item_id: UUID,
     payload: GroupMemberPlacement,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> GroupResponse:
     async with session.begin():
@@ -353,7 +534,7 @@ async def remove_group_member(
     item_id: UUID,
     expected_lock_version: Annotated[int, Query(ge=1)],
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> GroupResponse:
     async with session.begin():

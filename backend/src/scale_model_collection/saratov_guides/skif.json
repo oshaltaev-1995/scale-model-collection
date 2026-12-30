@@ -1,0 +1,78 @@
+{
+  "item_id": "3a597ae5-7e35-457c-b7c8-d28bab814b80",
+  "number": "П1",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "У «Скифа» под крышкой спрятан целый походный дом. У миниатюры обратите внимание на углы кузова, ручки на крышке и расположение запаски. Особенно полезно перевернуть прицеп, если он достался без машины, с которой когда-то продавался.",
+    "en": "A folded camping trailer hides beneath the lid. Compare the rounded body corners, lid handles and spare wheel. Check underneath if the towing car is missing."
+  },
+  "generations": [
+    {
+      "key": "soviet",
+      "period": "",
+      "label": {
+        "ru": "Советские комплекты",
+        "en": "Soviet sets"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "«Скиф» встречался в комплекте с «Нивой» под артикулом 167Д. Осмотрите дышло и вкладыш с местами для обеих моделей. По цвету тягача восстановить окраску потерянного прицепа нельзя.",
+        "en": "The Skif accompanied the Niva in set 167Д. Check the drawbar and two-part insert. The towing car’s colour cannot establish a missing trailer’s finish."
+      }
+    },
+    {
+      "key": "russia",
+      "period": "",
+      "label": {
+        "ru": "Российский выпуск «Агата»",
+        "en": "Russian Agat release"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На синем прицепе с кремовой крышкой видна надпись Made in Russia. Сверху идут две продольные чёрные ручки. Точный год по этой надписи определить пока нельзя.",
+        "en": "A blue trailer with a cream lid bears Made in Russia. Two black handles run along the top. The inscription cannot establish an exact year."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "a9dbbd67-aed9-5243-ac65-c53d101a749f",
+      "generation": "russia",
+      "colour_id": "8f2527aa-44c0-585d-b042-5e11d6af0f7f",
+      "colour_key": "blue-cream",
+      "evidence": "Досье экземпляра 14.12"
+    }
+  ],
+  "options": [
+    {
+      "id": "a9dbbd67-aed9-5243-ac65-c53d101a749f",
+      "generations": [
+        "russia"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · П1"
+    },
+    {
+      "id": "guide-set",
+      "generations": [
+        "soviet"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · skif · В комплекте с «Нивой»",
+      "name": {
+        "ru": "В комплекте с «Нивой»",
+        "en": "Niva set"
+      },
+      "note": {
+        "ru": "Известен комплект с зелёной «Нивой» в коробке со штампом за октябрь 1986 года. Цвет самого прицепа пока не установлен.",
+        "en": "One set with a green Niva has a box stamped October 1986. The trailer colour is still unknown."
+      }
+    }
+  ]
+}

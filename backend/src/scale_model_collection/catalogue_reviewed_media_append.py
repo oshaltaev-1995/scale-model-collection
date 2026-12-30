@@ -32,6 +32,8 @@ from scale_model_collection.catalogue_selective_append import (
     ACTOR_FIELDS,
     AppendObject,
     AppendPlan,
+    AppendSourceRevision,
+    AppendTargetRevision,
     SelectiveAppendError,
     StrictModel,
     _install_reserved_objects,
@@ -95,8 +97,8 @@ class PreservedPublicMedia(StrictModel):
 
 class ReviewedMediaScope(StrictModel):
     schema_version: Literal["technopark-bauer-media-append-v1"]
-    source_revision: Literal["20261213_0086"]
-    target_revision: Literal["20261117_0080", "20261213_0086"]
+    source_revision: AppendSourceRevision
+    target_revision: AppendTargetRevision
     records_root_review_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     records_scope_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     root_review_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")

@@ -31,6 +31,33 @@ describe('CollectionService', () => {
 
   afterEach(() => http.verify());
 
+  it('can select only copies without a manufacturer on a paged shelf', () => {
+    service
+      .shelf(
+        2,
+        48,
+        'duplicates',
+        { q: '426', sort: 'catalogue', manufacturer: '', missingManufacturer: true },
+        true,
+      )
+      .subscribe();
+    const req = http.expectOne((request) => request.url === '/api/v1/search/shelf');
+    expect(req.request.params.get('missing_manufacturer')).toBe('true');
+    expect(req.request.params.has('manufacturer')).toBe(false);
+    expect(req.request.params.get('page')).toBe('2');
+    expect(req.request.params.get('section')).toBe('duplicates');
+    expect(req.request.params.get('q')).toBe('426');
+    req.flush({ items: [], total: 0 });
+  });
+
+  it('checks the original version when saving a collection card', () => {
+    const version = '2026-12-22T12:15:00.123456Z';
+    service.updateItem('item-a', { name: '426' }, version).subscribe();
+    const req = http.expectOne('/api/v1/items/item-a');
+    expect(req.request.body).toEqual({ name: '426', expected_updated_at: version });
+    req.flush({});
+  });
+
   it('uses the selected holding role and collection for list requests', () => {
     service
       .listItems('collection-a', {
@@ -437,6 +464,12 @@ describe('CollectionService', () => {
     const primary = http.expectOne('/api/v1/media/media-b/primary');
     expect(primary.request.method).toBe('POST');
     primary.flush({});
+
+    service.setMediaFrame('media-b', { x: 0, y: 100 }).subscribe();
+    const frame = http.expectOne('/api/v1/media/media-b/frame');
+    expect(frame.request.method).toBe('PATCH');
+    expect(frame.request.body).toEqual({ x: 0, y: 100 });
+    frame.flush({});
 
     service.updateMediaType('media-b', null).subscribe();
     const untyped = http.expectOne('/api/v1/media/media-b/type');

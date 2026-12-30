@@ -58,7 +58,7 @@ async def _set_user_authority(
         await connection.execute(
             text(
                 "UPDATE users SET status = :status, is_owner_admin = :owner, "
-                "is_catalogue_reviewer = :reviewer WHERE id = :user_id"
+                "is_site_admin = :reviewer WHERE id = :user_id"
             ),
             {
                 "status": status,

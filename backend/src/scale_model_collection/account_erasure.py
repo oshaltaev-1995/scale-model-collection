@@ -48,6 +48,7 @@ from scale_model_collection.models import (
 )
 from scale_model_collection.security import decrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage, build_object_storage
+from scale_model_collection.sync_uploads import unclaimed_keys
 
 
 class AccountErasureRefusedError(RuntimeError):
@@ -141,6 +142,7 @@ async def _private_object_keys(session: AsyncSession, *, user_id: UUID) -> list[
         )
         if key is not None
     )
+    keys.update(await unclaimed_keys(session, user_id))
     return sorted(keys)
 
 

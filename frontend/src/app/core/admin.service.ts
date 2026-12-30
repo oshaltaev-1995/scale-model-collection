@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
@@ -11,9 +11,8 @@ export interface AdminUser {
   status: 'pending_verification' | 'active' | 'disabled';
   email_verified_at: string | null;
   is_owner_admin: boolean;
+  is_site_admin?: boolean;
   closed_alpha_participant: boolean;
-  is_catalogue_reviewer: boolean;
-  is_community_moderator: boolean;
   created_at: string;
   deleted_at: string | null;
 }
@@ -26,10 +25,9 @@ export interface AdminUserPage {
 }
 
 export interface DelegatedRoles {
+  is_site_admin?: boolean;
   user_id: string;
   closed_alpha_participant: boolean;
-  is_catalogue_reviewer: boolean;
-  is_community_moderator: boolean;
 }
 
 export interface AdminInvitation {
@@ -72,8 +70,23 @@ export class AdminService {
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
 
-  listUsers(q = '', page = 1): Observable<AdminUserPage> {
-    let params = new HttpParams().set('page', page).set('page_size', 25);
+  registrationControls() {
+    return this.http
+      .get<{ registration_invite_only: boolean; closed_alpha_enforced?: boolean }>(
+        `${this.apiBase}/legal/configuration`,
+      )
+      .pipe(
+        map((settings) => ({
+          inviteOnly: settings.registration_invite_only,
+          // Older deployments do not publish their community access setting.
+          participation: settings.closed_alpha_enforced ?? true,
+        })),
+        catchError(() => of({ inviteOnly: false, participation: false })),
+      );
+  }
+
+  listUsers(q = '', page = 1, pageSize = 25): Observable<AdminUserPage> {
+    let params = new HttpParams().set('page', page).set('page_size', pageSize);
     if (q.trim()) params = params.set('q', q.trim());
     return this.http.get<AdminUserPage>(`${this.apiBase}/admin/users`, { params });
   }
@@ -97,7 +110,7 @@ export class AdminService {
 
   listInvitations(page = 1): Observable<AdminInvitationPage> {
     return this.http.get<AdminInvitationPage>(`${this.apiBase}/admin/invitations`, {
-      params: new HttpParams().set('page', page).set('page_size', 25),
+      params: new HttpParams().set('page', page).set('page_size', 10),
     });
   }
 
@@ -124,6 +137,8 @@ export class AdminService {
         ? error.error.detail.code
         : '';
     const messages: Record<string, string> = {
+      ADMIN_SITE_ROLE_PROTECTED: $localize`:@@siteRoleProtected:Only the owner can manage site administrators.`,
+      ADMIN_ACTIVE_VERIFIED_REQUIRED: $localize`:@@siteRoleVerified:Choose an active account with a verified email address.`,
       ADMIN_FORBIDDEN: $localize`:@@adminErrorForbidden:Owner/Admin access is required.`,
       ADMIN_INVITATION_ACCEPTED: $localize`:@@adminErrorInvitationAccepted:An accepted invitation cannot be changed.`,
       ADMIN_INVITATION_ACCOUNT_EXISTS: $localize`:@@adminErrorAccountExists:That email already belongs to an account.`,

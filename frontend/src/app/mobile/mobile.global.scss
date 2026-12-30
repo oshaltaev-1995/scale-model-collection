@@ -1,0 +1,637 @@
+@use 'tablet';
+@use 'phone-dark';
+@use 'catalogue-dark';
+@use 'shelf-dark';
+
+// The native header is navy in either appearance. Cover the initial frame before Angular boots.
+html:has(app-root:empty),
+html:has(app-root:empty) body {
+  background: #192431;
+}
+
+// Loaded only by the mobile target. Keep the web and desktop widths independent.
+html.oma-handheld {
+  --phone-paper: #f5efe8;
+  --phone-panel: #fffcf8;
+  --phone-ink: #192431;
+  --phone-muted: #526170;
+  --phone-red: #aa373b;
+  --phone-line: #d4d1cb;
+  --phone-bottom: calc(68px + env(safe-area-inset-bottom));
+  --phone-top: calc(62px + env(safe-area-inset-top));
+  &[data-theme='dark'] {
+    --phone-paper: #192431;
+    --phone-panel: #243447;
+    --phone-ink: #faf3ea;
+    --phone-muted: #c6d1de;
+    --phone-red: #ff8f8c;
+    --phone-line: #506074;
+
+    app-shelf-page .shelves {
+      h3 small {
+        color: var(--phone-muted);
+      }
+      .maker + .maker {
+        border-top-color: var(--phone-line);
+      }
+    }
+  }
+  background: #192431;
+  scroll-padding-block: calc(var(--phone-top) + 10px) calc(var(--phone-bottom) + 12px);
+  body,
+  app-root {
+    display: block;
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--phone-paper);
+    color: var(--phone-ink);
+    font-family: 'IBM Plex Sans Variable', sans-serif;
+  }
+  .phone-bar,
+  .phone-tabs,
+  .phone-menu,
+  .phone-settings,
+  .phone-search {
+    button,
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+      color: inherit;
+      text-decoration: none;
+      font: inherit;
+    }
+    svg {
+      display: block;
+      width: 23px;
+      height: 23px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+  .phone-bar {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right)) 0
+      max(10px, env(safe-area-inset-left));
+    height: var(--phone-top);
+    background: #192431;
+    color: #fff9f3;
+    > :first-child {
+      justify-self: start;
+    }
+    > :last-child {
+      justify-self: end;
+    }
+    img {
+      width: 76px;
+      height: 46px;
+      object-fit: contain;
+    }
+    .current {
+      color: #ff8f8c;
+    }
+  }
+  .phone-tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-content: center;
+    border-top: 1px solid var(--phone-line);
+    background: var(--phone-panel);
+    color: var(--phone-muted);
+    padding: 4px env(safe-area-inset-right) calc(4px + env(safe-area-inset-bottom))
+      env(safe-area-inset-left);
+    min-height: var(--phone-bottom);
+    a {
+      flex-direction: column;
+      gap: 4px;
+      min-height: 56px;
+      font-size: clamp(11px, 3vw, 14px);
+      line-height: 1.25;
+      font-weight: 650;
+    }
+    a.current {
+      color: var(--phone-red);
+    }
+  }
+  main.phone-main {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    max-width: none;
+    min-height: calc(100dvh - var(--phone-top));
+    place-items: normal;
+    padding: 0 env(safe-area-inset-right) var(--phone-bottom) env(safe-area-inset-left);
+    input,
+    select,
+    textarea {
+      font-size: max(16px, 1rem);
+    }
+    :is(input, textarea, select, button, a) {
+      scroll-margin-block: 8px;
+    }
+  }
+  .phone-menu {
+    margin: auto auto env(safe-area-inset-bottom);
+    width: min(100%, 520px);
+    max-width: 100%;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
+    padding: 0;
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    background: var(--phone-panel);
+    color: var(--phone-ink);
+    > div {
+      padding: 14px 22px 24px;
+    }
+    &::backdrop {
+      background: #121f30a6;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #phone-menu-title:focus {
+      outline: none;
+      box-shadow: none;
+    }
+    header button {
+      position: relative;
+      border-radius: 50%;
+      margin-right: -6px;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 5px;
+        border: 1px solid color-mix(in srgb, currentColor 48%, transparent);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--phone-red);
+        outline-offset: -5px;
+        box-shadow: none;
+      }
+      &:focus-visible::before {
+        border-color: transparent;
+      }
+      &:active {
+        background: var(--phone-line);
+      }
+    }
+    p {
+      color: var(--phone-muted);
+      overflow-wrap: anywhere;
+      margin: 2px 0 16px;
+    }
+    a {
+      font-weight: 600;
+      justify-content: flex-start;
+      min-height: 51px;
+      border-top: 1px solid var(--phone-line);
+    }
+  }
+  .phone-menu h2,
+  .phone-settings h2,
+  .phone-settings h1 {
+    font:
+      400 21px/1.2 'Russo One',
+      sans-serif;
+    color: inherit;
+    margin: 0;
+  }
+  .phone-retry,
+  .phone-settings {
+    max-width: 620px;
+    margin: auto;
+    padding: 24px 16px;
+    overflow-wrap: anywhere;
+  }
+  .phone-settings {
+    h1 {
+      font-size: 30px;
+    }
+    h2 {
+      margin-bottom: 14px;
+    }
+    section {
+      padding: 20px;
+      margin-block: 16px;
+      background: var(--phone-panel);
+      border: 1px solid var(--phone-line);
+      border-radius: 16px;
+    }
+    p {
+      font-size: 16px;
+      line-height: 1.4;
+      margin: 8px 0 14px;
+      color: var(--phone-muted);
+    }
+    div[role='group'] {
+      display: flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 25px;
+      border: 1px solid var(--phone-line);
+      + h2 {
+        margin-top: 24px;
+      }
+      button {
+        font-size: clamp(13px, 3.8vw, 16px);
+        font-weight: 600;
+        flex: 1 0 auto;
+        padding-inline: 3px;
+        border-radius: 23px;
+      }
+      button[aria-pressed='true'] {
+        background: var(--phone-ink);
+        color: var(--phone-panel);
+      }
+    }
+    summary {
+      padding-block: 12px 4px;
+      min-height: 44px;
+    }
+    .mobile-help {
+      details {
+        border-top: 1px solid var(--phone-line);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding-bottom: 12px;
+      }
+      span[dir='ltr'] {
+        min-width: 0;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      > p:last-child {
+        margin-bottom: 0;
+      }
+    }
+    .phone-link.account-entry {
+      border-top: 0;
+      padding-top: 0;
+      font:
+        400 21px/1.2 'Russo One',
+        sans-serif;
+      color: var(--phone-ink);
+    }
+    .phone-link {
+      width: 100%;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 650;
+      border-top: 1px solid var(--phone-line);
+      text-align: left;
+      color: var(--phone-red);
+      padding-block: 10px;
+    }
+  }
+  app-shelf-page {
+    &,
+    .shelves {
+      background: var(--phone-paper);
+      color: var(--phone-ink);
+    }
+    .shelf-hero[data-section] {
+      padding: 20px 10px;
+      min-height: 136px;
+      gap: 13px;
+      h1 {
+        font-size: clamp(23px, 6.6vw, 36px);
+        line-height: 1.2;
+        margin: 0;
+      }
+      &:not([data-section='trash']) p {
+        display: none;
+      }
+      p {
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      .shelf-actions {
+        margin: 0;
+        display: flex;
+        gap: 8px;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+      .shelf-button {
+        width: auto;
+        min-width: 0;
+        min-height: 44px;
+        padding: 6px clamp(9px, 3vw, 16px);
+        font-size: clamp(13px, 3.65vw, 16px);
+        gap: 6px;
+      }
+      svg {
+        width: 17px;
+        height: 17px;
+      }
+    }
+    .shelves {
+      padding: 0 16px 26px;
+    }
+    .shelves .tabs {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      margin: 0 0 14px;
+      padding: 0;
+      border-color: var(--phone-line);
+    }
+    .shelves .tabs a {
+      font-size: clamp(13px, 3.6vw, 16px);
+      min-height: 52px;
+      padding: 8px 0;
+      color: var(--phone-muted);
+      width: auto;
+    }
+    .shelves .tabs a[aria-current] {
+      color: var(--phone-red);
+    }
+    .tabs app-section-icon {
+      display: none;
+    }
+    .shelves .maker {
+      text-align: left;
+      margin: 16px 0 0;
+    }
+    .shelves h3,
+    .shelves h3 a,
+    .shelves h3 span {
+      margin: 0 0 10px;
+      font-size: clamp(17px, 4.2vw, 22px);
+      color: var(--phone-red);
+    }
+    .shelves ul:not(.list) {
+      grid-template-columns: repeat(auto-fill, minmax(min(44%, 174px), 1fr));
+      gap: 14px 12px;
+    }
+    .shelves ul:not(.list) .model {
+      border-radius: 15px;
+    }
+    .shelves ul:not(.list) .body {
+      padding: 10px 11px;
+      gap: 5px;
+      font-size: 13px;
+    }
+    .shelves ul:not(.list) h4 {
+      font-size: clamp(14px, 3.6vw, 18px);
+      line-height: 1.24;
+    }
+    .shelves .summary {
+      margin: 12px auto 16px;
+      justify-content: center;
+      gap: 10px;
+    }
+    .shelves .summary h2 {
+      padding: 0;
+      font-size: 17px;
+    }
+    .shelves:not(:has(#phone-filters[open])) .summary {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      margin: 0;
+      .tools {
+        display: none;
+      }
+    }
+    .shelves .empty {
+      padding: 24px 4px;
+      gap: 14px;
+    }
+    .shelves .empty h2,
+    .shelves h2.deleted {
+      font-size: 22px;
+    }
+    .shelves h2.deleted {
+      margin-top: 16px;
+    }
+    .shelves .empty p {
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--phone-muted);
+    }
+    .shelves app-catalogue-filter-toolbar {
+      margin: 0;
+      padding: 0;
+    }
+    #phone-filters {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    #phone-filters > summary {
+      display: none;
+    }
+    #phone-filters[open] {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--phone-paper);
+      color: var(--phone-ink);
+      border-radius: 12px;
+    }
+  }
+  .phone-main form.phone-search {
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px 54px;
+    gap: 0;
+    align-items: center;
+    margin: 0;
+    input {
+      grid-row: 1;
+      grid-column: 1/3;
+      width: 100%;
+      min-width: 0;
+      padding: 6px 44px 6px 13px;
+      color: var(--phone-ink);
+      background: var(--phone-panel);
+      height: 46px;
+      border: 1px solid var(--phone-line);
+      border-radius: 11px;
+      font-size: 16px;
+    }
+    input::placeholder {
+      color: var(--phone-muted);
+    }
+    button {
+      color: var(--phone-muted);
+      width: 44px;
+      height: 44px;
+    }
+    button[type='submit'] {
+      grid-row: 1;
+      grid-column: 2;
+    }
+    button[type='button'] {
+      margin-left: 10px;
+      border: 1px solid var(--phone-muted);
+      border-radius: 50%;
+    }
+    button[aria-expanded='true'],
+    button.applied {
+      background: var(--phone-ink);
+      color: var(--phone-panel);
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  .phone-main .wishlist-hero,
+  .phone-main .catalogue-header {
+    min-height: 132px;
+    padding: 24px 16px;
+    gap: 12px;
+  }
+  .phone-main :is(.wishlist-hero, .catalogue-header) h1 {
+    font-size: clamp(25px, 6vw, 40px);
+  }
+  .phone-main :is(.wishlist-hero, .catalogue-header) p {
+    font-size: 16px;
+  }
+  &.phone-keyboard:has(:is(input, textarea):focus) .phone-tabs {
+    display: none;
+  }
+  @media (max-height: 480px) {
+    --phone-top: calc(46px + env(safe-area-inset-top));
+    --phone-bottom: calc(51px + env(safe-area-inset-bottom));
+    .phone-bar img {
+      height: 35px;
+    }
+    .phone-tabs a {
+      flex-direction: row;
+      min-height: 44px;
+    }
+    .phone-tabs {
+      padding-top: 2px;
+      padding-bottom: calc(2px + env(safe-area-inset-bottom));
+    }
+    .phone-tabs svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+html.oma-handheld main.phone-main {
+  .catalogue-header .catalogue-hero-cars img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 75%;
+  }
+  .catalogue-header .catalogue-hero-copy {
+    width: 100%;
+  }
+  .catalogue-header h1 {
+    margin: 0;
+  }
+  .catalogue-header .phone-find {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #192431;
+    background: #f5efe8;
+    min-height: 44px;
+    padding: 8px 18px;
+    font-size: 15px;
+    font-weight: 650;
+    text-decoration: none;
+    border: 0;
+    border-radius: 25px;
+    margin-top: 12px;
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+  }
+  .catalogue-header .catalogue-search-intro {
+    margin: 8px auto 0;
+  }
+  .catalogue-results-heading h2,
+  .saved-models h2 {
+    font-size: clamp(20px, 5vw, 27px);
+    overflow-wrap: anywhere;
+  }
+  .panels,
+  .phone-remove,
+  .phone-chosen {
+    overflow-wrap: anywhere;
+  }
+  .phone-remove {
+    margin: 22px 0;
+    color: #a8393c;
+  }
+  .phone-remove summary {
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 650;
+  }
+  .phone-remove input {
+    width: 100%;
+    margin-bottom: 14px;
+  }
+  .phone-remove button:not(:disabled) {
+    background: #a8393c;
+    color: white;
+  }
+  :has(> .panels) {
+    padding: 20px 16px 42px;
+  }
+  :has(> .panels) > h1 {
+    font-size: clamp(24px, 6.6vw, 32px);
+    margin: 18px 0;
+  }
+  .panels h2 {
+    font-size: 21px;
+  }
+  .panels section {
+    min-width: 0;
+  }
+  .panels .library {
+    text-align: left;
+    gap: 10px;
+  }
+  .panels .library span {
+    min-width: 0;
+  }
+  .panels .library span[aria-hidden] {
+    flex-shrink: 0;
+  }
+  .panels .library span:first-child {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,148 @@
+// The administrative lists share the catalogue's typography and input rhythm.
+@mixin page {
+  :host {
+    display: block;
+    color: var(--ov-forest-950);
+    background: var(--ov-ivory-100);
+    font: 400 var(--ov-text-md)/1.5 var(--ov-font-ui);
+  }
+  .management-back {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: var(--ov-space-3);
+    color: var(--ov-forest-800);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .management-back span:first-child {
+    font-size: 22px;
+  }
+  .management-back:hover {
+    color: var(--ov-rust-700);
+  }
+  h1 {
+    margin: 0;
+    font: 400 var(--ov-text-title)/1.15 var(--ov-font-editorial);
+    overflow-wrap: anywhere;
+  }
+  :is(a, button, summary, input):focus-visible {
+    outline: 2px solid var(--ov-rust-700);
+    outline-offset: 3px;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+@mixin search {
+  .search-form {
+    display: flex;
+    align-items: center;
+    width: min(100%, 400px);
+    min-width: 0;
+    background: var(--ov-ivory-50);
+    border: 1px solid #b5bec8;
+    border-radius: var(--ov-radius-md);
+    padding-inline: 14px 2px;
+    &:focus-within {
+      border-color: var(--ov-forest-900);
+    }
+  }
+  .search-form input[type='search'] {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ov-forest-950);
+    font: inherit;
+    min-height: 46px;
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+    &::placeholder {
+      color: var(--ov-graphite-500);
+    }
+  }
+  .search-form:has(input:focus-visible) {
+    outline: 2px solid var(--ov-forest-900);
+    outline-offset: 2px;
+    input {
+      outline: none;
+    }
+  }
+  .search-form button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--ov-forest-900);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: none;
+    &:enabled:hover {
+      color: var(--ov-rust-700);
+    }
+  }
+  .search-submit {
+    order: 1;
+  }
+  .search-form svg {
+    width: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+}
+
+@mixin controls {
+  button.action,
+  .dialog-actions button,
+  .record-content button,
+  .message button,
+  .invitation-form button,
+  .user-pages button,
+  .audit-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: var(--ov-forest-900);
+    font: 600 16px/1.35 var(--ov-font-ui);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    &.primary {
+      color: var(--ov-ivory-100);
+      background: var(--ov-forest-900);
+      border-color: var(--ov-forest-900);
+    }
+    &.danger {
+      color: var(--ov-rust-700);
+    }
+    &:enabled:hover {
+      color: var(--ov-ivory-100);
+      background: var(--ov-forest-950);
+      border-color: var(--ov-forest-950);
+    }
+    &.danger:enabled:hover {
+      background: var(--ov-rust-700);
+      border-color: var(--ov-rust-700);
+    }
+    &:disabled {
+      cursor: default;
+    }
+  }
+}

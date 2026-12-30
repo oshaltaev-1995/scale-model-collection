@@ -137,7 +137,7 @@ async def prepare(context, *, keep_source=False):
             preserved_public_media_by_item=preserved,
             root_review_sha256="c" * 64,
             storage=source_storage,
-            target_revision="20261213_0086",
+            target_revision="20261223_0089",
         )
     if keep_source:
         return bundle, assets, owner, target_id, old_id, preserved, source_storage
@@ -411,7 +411,9 @@ async def test_late_constraint_failure_leaves_only_journaled_new_orphans(
 
 
 @pytest.mark.integration
-async def test_real_0086_media_to_existing_0080_items(catalogue_media_migration_context, tmp_path):
+async def test_real_current_schema_media_to_existing_0080_items(
+    catalogue_media_migration_context, tmp_path
+):
     _, _, db, settings, _ = catalogue_media_migration_context
     database_url = settings.database_url.get_secret_value()
     bundle, assets, owner, target, old, preserved, storage = await prepare(
@@ -578,7 +580,7 @@ async def test_source_export_requires_frozen_reviews_old_images_and_one_snapshot
                 preserved_public_media_by_item=preserved,
                 root_review_sha256=bundle.root_review_sha256,
                 storage=storage,
-                target_revision="20261213_0086",
+                target_revision="20261223_0089",
             )
 
 

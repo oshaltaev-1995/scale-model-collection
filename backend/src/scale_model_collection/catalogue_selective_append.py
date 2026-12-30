@@ -18,7 +18,7 @@ from decimal import Decimal
 from io import BytesIO
 from pathlib import Path, PurePosixPath
 from types import SimpleNamespace
-from typing import Any, Literal, Protocol, cast
+from typing import Any, Literal, Protocol, cast, get_args
 from uuid import UUID, uuid4
 
 from PIL import Image, UnidentifiedImageError
@@ -33,6 +33,12 @@ from scale_model_collection.catalogue_ingestion import NormalizedCatalogueCandid
 from scale_model_collection.catalogue_media import review_fingerprint
 from scale_model_collection.models import CatalogueMedia
 from scale_model_collection.storage import S3ObjectStorage, StorageNotFound, StorageVersionMismatch
+
+# 0087 only adds a nullable field to private collection items, outside this closure.
+# A bundle must still name the exact revisions of its source and target.
+AppendSourceRevision = Literal["20261213_0086", "20261221_0087", "20261222_0088", "20261223_0089"]
+AppendTargetRevision = Literal["20261117_0080", AppendSourceRevision]
+APPEND_SOURCE_REVISIONS = get_args(AppendSourceRevision)
 
 TABLE_ORDER = (
     "catalogue_manufacturers",
@@ -165,8 +171,8 @@ class ExistingReference(StrictModel):
 
 class SelectiveAppendBundle(StrictModel):
     schema_version: Literal["avd-selective-append-v1"]
-    source_revision: Literal["20261213_0086"]
-    target_revision: Literal["20261117_0080", "20261213_0086"]
+    source_revision: AppendSourceRevision
+    target_revision: AppendTargetRevision
     root_review_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     manufacturer_id: UUID
     sku_to_item_id: dict[str, UUID] = Field(min_length=1, max_length=625)

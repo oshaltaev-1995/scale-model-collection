@@ -69,7 +69,6 @@ from scale_model_collection.models import (
     CatalogueSource,
     JobStatus,
     User,
-    UserStatus,
 )
 from scale_model_collection.security import encrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage
@@ -2451,12 +2450,8 @@ async def record_campaign_review(
         raise FactoryError("evidence fingerprint must be 64 lowercase hexadecimal characters")
 
     reviewer = await session.get(User, reviewer_user_id)
-    if (
-        reviewer is None
-        or reviewer.status != UserStatus.ACTIVE
-        or not (reviewer.is_catalogue_reviewer or reviewer.is_owner_admin)
-    ):
-        raise FactoryError("campaign review requires an active Catalogue reviewer or Owner")
+    if reviewer is None or not reviewer.can_administer_site:
+        raise FactoryError("campaign review requires an active site administrator or owner")
     # This fence intentionally precedes replay lookup.  A Reviewer cannot obtain an apparent
     # successful apply result for a historical event, and no product-effect row is read or locked.
     if apply and not reviewer.is_owner_admin:

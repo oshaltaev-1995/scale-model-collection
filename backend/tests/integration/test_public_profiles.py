@@ -10,6 +10,7 @@ from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from tests.destructive_safety import isolated_database_url
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_collections_items import _register_verify_login
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
@@ -55,6 +56,17 @@ async def profile_context() -> AsyncIterator[tuple[AsyncClient, Database, Settin
     await database.dispose()
 
 
+@pytest.fixture
+async def profile_reader(
+    profile_context: tuple[AsyncClient, Database, Settings],
+) -> AsyncIterator[AsyncClient]:
+    _, database, settings = profile_context
+    app = create_app(settings, database)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as reader:
+        await sign_in_member(reader, database, settings, email="profile_reader@example.com")
+        yield reader
+
+
 def _headers(client: AsyncClient) -> dict[str, str]:
     csrf = client.cookies.get("XSRF-TOKEN")
     assert csrf
@@ -68,11 +80,11 @@ def _profile_payload(handle: str = "collector-43") -> dict[str, object]:
         "bio": "Scale models, carefully documented.",
         "location": "Helsinki, Finland",
         "interests": ["Soviet models", "Автобусы"],
-        "links": [{"label": "Reference", "url": "https://example.test/collector"}],
+        "links": [],
         "publication_consent": {
             "version": "2026-10-17",
             "confirmed": True,
-            "fields": ["handle", "display_name", "bio", "location", "interests", "links"],
+            "fields": ["handle", "display_name", "bio", "location", "interests"],
         },
     }
 
@@ -160,7 +172,7 @@ async def test_publication_consent_is_separate_exact_append_only_and_revocable(
     assert revoked.status_code == 200
     assert revoked.json()["status"] == "inactive"
     assert revoked.json()["publication_consent_fields"] == []
-    assert (await client.get("/api/v1/public-profiles/consent-owner")).status_code == 404
+    assert (await client.get("/api/v1/public-profiles/consent-owner")).status_code == 403
 
     no_new_grant = await client.patch(
         "/api/v1/public-profile",
@@ -203,6 +215,7 @@ async def test_publication_consent_is_separate_exact_append_only_and_revocable(
 
 @pytest.mark.integration
 async def test_public_projection_fails_closed_when_latest_consent_no_longer_allows_dissemination(
+    profile_reader: AsyncClient,
     profile_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
     client, database, settings = profile_context
@@ -234,9 +247,11 @@ async def test_public_projection_fails_closed_when_latest_consent_no_longer_allo
     assert own.status_code == 200
     assert own.json()["publication_consent_version"] is None
     assert own.json()["publication_consent_fields"] == []
-    assert (await client.get("/api/v1/public-profiles/fail-closed-owner")).status_code == 404
     assert (
-        await client.get("/api/v1/public-profiles/fail-closed-owner/content")
+        await profile_reader.get("/api/v1/public-profiles/fail-closed-owner")
+    ).status_code == 404
+    assert (
+        await profile_reader.get("/api/v1/public-profiles/fail-closed-owner/content")
     ).status_code == 404
 
     async with database.sessions.begin() as session:
@@ -252,12 +267,15 @@ async def test_public_projection_fails_closed_when_latest_consent_no_longer_allo
     assert incomplete.status_code == 200
     assert incomplete.json()["publication_consent_version"] is None
     assert incomplete.json()["publication_consent_fields"] == []
-    assert (await client.get("/api/v1/public-profiles/fail-closed-owner")).status_code == 404
+    assert (
+        await profile_reader.get("/api/v1/public-profiles/fail-closed-owner")
+    ).status_code == 404
 
 
 @pytest.mark.integration
 @pytest.mark.parametrize("omitted_field", sorted(PUBLIC_PROFILE_OPTIONAL_FIELDS))
 async def test_direct_and_correlated_consent_checks_have_fail_closed_field_parity(
+    profile_reader: AsyncClient,
     profile_context: tuple[AsyncClient, Database, Settings],
     omitted_field: str,
 ) -> None:
@@ -279,6 +297,14 @@ async def test_direct_and_correlated_consent_checks_have_fail_closed_field_parit
 
     complete_fields = PUBLIC_PROFILE_REQUIRED_FIELDS | PUBLIC_PROFILE_OPTIONAL_FIELDS
     async with database.sessions.begin() as session:
+        # Legacy links still require consent and can only be cleared, not added by the API.
+        if omitted_field == "links":
+            profile = (
+                await session.scalars(
+                    select(PublicProfile).where(PublicProfile.owner_user_id == owner_id)
+                )
+            ).one()
+            profile.links_json = [{"label": "Reference", "url": "https://example.test/collector"}]
         session.add(
             PublicProfilePublicationConsent(
                 user_id=owner_id,
@@ -288,7 +314,7 @@ async def test_direct_and_correlated_consent_checks_have_fail_closed_field_parit
             )
         )
     assert await _consent_contract_state(database, owner_id=owner_id) == (False, False)
-    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
+    assert (await profile_reader.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
 
     async with database.sessions.begin() as session:
         session.add(
@@ -300,7 +326,26 @@ async def test_direct_and_correlated_consent_checks_have_fail_closed_field_parit
             )
         )
     assert await _consent_contract_state(database, owner_id=owner_id) == (True, True)
-    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 200
+    visible = await profile_reader.get(f"/api/v1/public-profiles/{handle}")
+    assert visible.status_code == 200 and visible.json()["links"] == []
+    if omitted_field == "links":
+        # The owner can see and remove an earlier link without renewing consent.
+        owner = (await client.get("/api/v1/public-profile")).json()
+        assert owner["links"] and owner["publication_consent_version"]
+        unchanged = await client.patch(
+            "/api/v1/public-profile",
+            headers=headers,
+            json={"expected_updated_at": owner["updated_at"], "links": owner["links"]},
+        )
+        assert unchanged.status_code == 422
+        assert unchanged.json()["detail"]["code"] == "EXTERNAL_LINK_NOT_ALLOWED"
+        cleared = await client.patch(
+            "/api/v1/public-profile",
+            headers=headers,
+            json={"expected_updated_at": owner["updated_at"], "links": []},
+        )
+        assert cleared.status_code == 200 and cleared.json()["links"] == []
+        assert cleared.json()["publication_consent_version"] == "2026-10-17"
 
     async with database.sessions.begin() as session:
         session.add(
@@ -312,7 +357,7 @@ async def test_direct_and_correlated_consent_checks_have_fail_closed_field_parit
             )
         )
     assert await _consent_contract_state(database, owner_id=owner_id) == (False, False)
-    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
+    assert (await profile_reader.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
 
     async with database.sessions.begin() as session:
         session.add(
@@ -324,7 +369,7 @@ async def test_direct_and_correlated_consent_checks_have_fail_closed_field_parit
             )
         )
     assert await _consent_contract_state(database, owner_id=owner_id) == (False, False)
-    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
+    assert (await profile_reader.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
 
     async with database.sessions.begin() as session:
         profile = await session.scalar(
@@ -349,12 +394,13 @@ async def test_direct_and_correlated_consent_checks_have_fail_closed_field_parit
             )
         )
     assert await _consent_contract_state(database, owner_id=owner_id) == (True, True)
-    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 200
+    assert (await profile_reader.get(f"/api/v1/public-profiles/{handle}")).status_code == 200
 
 
 @pytest.mark.integration
 @pytest.mark.parametrize("scalar_field", ["bio", "location"])
 async def test_direct_and_correlated_consent_checks_treat_whitespace_as_public_data(
+    profile_reader: AsyncClient,
     profile_context: tuple[AsyncClient, Database, Settings],
     scalar_field: str,
 ) -> None:
@@ -382,7 +428,7 @@ async def test_direct_and_correlated_consent_checks_treat_whitespace_as_public_d
             assert scalar_field == "location"
             profile.location = "   "
     assert await _consent_contract_state(database, owner_id=owner_id) == (False, False)
-    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
+    assert (await profile_reader.get(f"/api/v1/public-profiles/{handle}")).status_code == 404
 
     async with database.sessions.begin() as session:
         profile = await session.scalar(
@@ -394,7 +440,7 @@ async def test_direct_and_correlated_consent_checks_treat_whitespace_as_public_d
         else:
             profile.location = ""
     assert await _consent_contract_state(database, owner_id=owner_id) == (True, True)
-    assert (await client.get(f"/api/v1/public-profiles/{handle}")).status_code == 200
+    assert (await profile_reader.get(f"/api/v1/public-profiles/{handle}")).status_code == 200
 
 
 @pytest.mark.integration
@@ -407,7 +453,7 @@ async def test_profile_is_explicit_allowlisted_and_never_publishes_private_accou
     )
     own_missing = await client.get("/api/v1/public-profile")
     assert own_missing.status_code == 404
-    assert (await client.get("/api/v1/public-profiles/collector-43")).status_code == 404
+    assert (await client.get("/api/v1/public-profiles/collector-43")).status_code == 403
     async with database.sessions() as session:
         assert await session.scalar(select(PublicProfile)) is None
 
@@ -521,6 +567,7 @@ async def test_handle_is_global_case_insensitive_immutable_and_policy_validated(
 
 @pytest.mark.integration
 async def test_owner_update_is_stale_safe_and_deactivation_or_disabled_account_hides_profile(
+    profile_reader: AsyncClient,
     profile_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
     client, database, settings = profile_context
@@ -545,7 +592,7 @@ async def test_owner_update_is_stale_safe_and_deactivation_or_disabled_account_h
     assert updated.json()["display_name"] == "Обновлённое имя"
     assert updated.json()["bio"] is None
     assert updated.json()["status"] == "inactive"
-    assert (await client.get("/api/v1/public-profiles/lifecycle-43")).status_code == 404
+    assert (await profile_reader.get("/api/v1/public-profiles/lifecycle-43")).status_code == 404
     stale = await client.patch(
         "/api/v1/public-profile",
         headers=headers,
@@ -558,7 +605,7 @@ async def test_owner_update_is_stale_safe_and_deactivation_or_disabled_account_h
         json={"expected_updated_at": updated.json()["updated_at"], "active": True},
     )
     assert reactivated.status_code == 200
-    assert (await client.get("/api/v1/public-profiles/lifecycle-43")).status_code == 200
+    assert (await profile_reader.get("/api/v1/public-profiles/lifecycle-43")).status_code == 200
 
     async with database.sessions.begin() as session:
         user = await session.scalar(
@@ -566,7 +613,7 @@ async def test_owner_update_is_stale_safe_and_deactivation_or_disabled_account_h
         )
         assert user is not None
         user.status = UserStatus.DISABLED
-    assert (await client.get("/api/v1/public-profiles/lifecycle-43")).status_code == 404
+    assert (await profile_reader.get("/api/v1/public-profiles/lifecycle-43")).status_code == 404
 
 
 @pytest.mark.integration
@@ -616,7 +663,7 @@ async def test_incoming_message_policy_is_owner_only_stale_safe_and_independent(
             "publication_consent": {
                 "version": "2026-10-17",
                 "confirmed": True,
-                "fields": ["handle", "display_name", "bio", "location", "interests", "links"],
+                "fields": ["handle", "display_name", "bio", "location", "interests"],
             },
         },
     )

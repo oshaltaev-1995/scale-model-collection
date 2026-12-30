@@ -269,15 +269,22 @@ async def _run_until_media_ready(
     database: Database, settings: Settings, storage: MemoryStorage, media_id: str
 ) -> None:
     worker = Worker(database.sessions, settings, NullEmail(), storage)
-    for _ in range(5):
-        await worker.run_once()
+    # Catalogue fixtures also queue mail and publication jobs. Wait for this
+    # specific upload, not a fixed number of unrelated worker turns.
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + 10
+    while True:
+        worked = await worker.run_once()
         async with database.sessions() as session:
             state = await session.scalar(
                 select(Media.processing_status).where(Media.id == media_id)
             )
         if state == "ready":
             return
-    raise AssertionError("media did not become ready")
+        if state not in {"quarantined", "processing"} or loop.time() >= deadline:
+            raise AssertionError(f"media did not become ready (status={state!r})")
+        if not worked:
+            await asyncio.sleep(0.05)
 
 
 async def _upload_ready(
@@ -327,6 +334,10 @@ async def test_private_upload_processing_gallery_tenant_and_delete(
     )
     assert intent.status_code == 201, intent.text
     media_id = intent.json()["media"]["id"]
+    ledger_path = "/api/v1/search/shelf/history"
+    pending = await client.get(ledger_path)
+    assert pending.json()[0]["pending_photos"] is True
+    assert "phone-photo.jpg" not in pending.text
     original = _jpeg()
     storage.objects[storage.upload_keys[-1]] = original
     first_finalize = await client.post(f"/api/v1/media/{media_id}/finalize", headers=headers)
@@ -346,6 +357,7 @@ async def test_private_upload_processing_gallery_tenant_and_delete(
     gallery = (await client.get(f"/api/v1/items/{item_id}/media")).json()
     assert len(gallery) == 1
     assert gallery[0]["processing_status"] == "ready"
+    assert (await client.get(ledger_path)).json()[0]["pending_photos"] is False
     assert gallery[0]["is_primary"] is True
     assert {row["kind"] for row in gallery[0]["derivatives"]} == {
         "thumbnail",
@@ -415,6 +427,11 @@ async def test_private_upload_processing_gallery_tenant_and_delete(
         await client.post(f"/api/v1/media/{media_id}/finalize", headers=foreign_headers)
     ).status_code == 404
     assert (await client.get(f"/api/v1/media/{media_id}/read-grant")).status_code == 404
+    assert (
+        await client.patch(
+            f"/api/v1/media/{media_id}/frame", headers=foreign_headers, json={"x": 0, "y": 100}
+        )
+    ).status_code == 404
     assert (
         await client.post(f"/api/v1/media/{media_id}/primary", headers=foreign_headers)
     ).status_code == 404
@@ -696,10 +713,13 @@ async def test_photo_quota_is_race_safe_and_invalid_bytes_never_activate(
                 headers=headers,
                 json={"filename": f"photo-{index}.png", "media_type": "image/png"},
             )
-            for index in range(11)
+            for index in range(6)
         )
     )
-    assert sorted(response.status_code for response in responses) == [201] * 10 + [409]
+    assert sorted(response.status_code for response in responses) == [201] * 5 + [409]
+    assert settings.media_max_photos_per_item == 10
+    denied = next(response for response in responses if response.status_code == 409)
+    assert "MEDIA_PHOTO_LIMIT_REACHED" in denied.text
 
     expiring = next(response for response in responses if response.status_code == 201)
     expiring_id = expiring.json()["media"]["id"]
@@ -1125,8 +1145,8 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract(
         s3_manage_bucket=True,
     )
     storage = S3ObjectStorage(settings)
-    await storage.check_readiness(timeout_seconds=2)
     await storage.ensure_bucket(allowed_origin=ORIGIN)
+    await storage.check_readiness(timeout_seconds=2)
     cors = await storage._call("get_bucket_cors", Bucket=bucket)  # noqa: SLF001
     assert cors["CORSRules"] == [
         {
@@ -1370,3 +1390,109 @@ async def test_real_s3_api_worker_and_private_read_end_to_end(
         with pytest.raises(StorageNotFound):
             await storage.head(key=original_key)
     await database.dispose()
+
+
+@pytest.mark.integration
+async def test_replace_in_full_gallery_keeps_original_until_success(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    headers = await _register_login(client, database, settings, "swap@example.com")
+    item_id = await _create_item(client, headers)
+    ids = [
+        await _upload_ready(
+            client, database, settings, storage, headers, item_id, f"photo-{index}.jpg"
+        )
+        for index in range(5)
+    ]
+    url = f"/api/v1/items/{item_id}/media"
+    payload = {
+        "filename": "replacement.jpg",
+        "media_type": "image/jpeg",
+        "replaces_media_id": ids[0],
+    }
+    other = await _create_item(client, headers)
+    assert (
+        await client.post(
+            f"/api/v1/items/{other}/media/upload-intent", headers=headers, json=payload
+        )
+    ).status_code == 409
+    worker = Worker(database.sessions, settings, NullEmail(), storage)
+    for valid in (False, True):
+        intent = await client.post(f"{url}/upload-intent", headers=headers, json=payload)
+        assert intent.status_code == 201
+        key = intent.json()["upload"]["fields"]["key"]
+        storage.objects[key] = _jpeg("red") if valid else b"invalid"
+        new = intent.json()["media"]["id"]
+        finalize = f"/api/v1/media/{new}/finalize"
+        assert (await client.post(finalize, headers=headers)).status_code == 200
+        frame = {"x": 80, "y": 12}
+        candidate = await client.patch(f"/api/v1/media/{new}/frame", headers=headers, json=frame)
+        assert candidate.json()["frame"] == frame
+        assert (await client.get(url)).json()[0]["frame"] is None
+        assert (
+            await client.post(f"{url}/upload-intent", headers=headers, json=payload)
+        ).status_code == 409
+        assert [x["id"] for x in (await client.get(url)).json()] == ids
+        for _ in range(10):
+            await worker.run_once()
+            result = await client.post(finalize, headers=headers)
+            if result.status_code == 409 or result.json()["processing_status"] == "ready":
+                break
+        gallery = (await client.get(url)).json()
+        assert gallery[0]["is_primary"]
+        assert [x["id"] for x in gallery] == ([new, *ids[1:]] if valid else ids)
+        assert gallery[0]["frame"] == (frame if valid else None)
+        assert result.status_code == (200 if valid else 409)
+
+
+async def test_private_frame_is_strict_and_survives_upload_processing(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, db, settings, storage = media_context
+    h = await _register_login(client, db, settings, "frames@example.com")
+    item_id = await _create_item(client, h)
+    item = f"/api/v1/items/{item_id}"
+    intent = await client.post(
+        f"{item}/media/upload-intent",
+        headers=h,
+        json={"filename": "own.jpg", "media_type": "image/jpeg"},
+    )
+    pending = intent.json()["media"]
+    assert pending["frame"] is None
+    path = f"/api/v1/media/{pending['id']}"
+    url = f"{path}/frame"
+    edge = {"x": 0, "y": 100}
+    assert (await client.patch(url, json=edge)).status_code == 403
+    for invalid in (
+        {"x": -1, "y": 50},
+        {"x": 20, "y": 101},
+        {"x": 99.1, "y": 0},
+        {"x": 1, "y": "50"},
+        {"x": False, "y": 10},
+        {"x": 0},
+        {"x": 1, "y": None},
+        {**edge, "unexpected": True},
+    ):
+        assert (await client.patch(url, headers=h, json=invalid)).status_code == 422
+    assert (await client.patch(url, headers=h, json=edge)).json()["frame"] == edge
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = _jpeg()
+    assert (await client.post(f"{path}/finalize", headers=h)).json()["frame"] == edge
+    await _run_until_media_ready(db, settings, storage, pending["id"])
+    photo = (await client.get(f"{item}/media")).json()[0]
+    assert photo["frame"] == edge and photo["processing_status"] == "ready"
+    files = storage.objects.copy()
+    before = (await client.get(item)).json()
+    assert before["display_image"]["frame"] == edge
+    centre = {"x": 50, "y": 50}
+    res = await client.patch(url, headers=h, json=centre)
+    assert res.status_code == 200 and res.json()["frame"] == centre
+    assert res.json()["id"] == pending["id"] and len(res.json()["derivatives"]) == 3
+    after = (await client.get(item)).json()
+    assert after["updated_at"] == before["updated_at"]
+    assert after["display_image"]["frame"] == centre
+    shelf = (await client.get("/api/v1/search/shelf")).json()["items"][0]
+    assert shelf["display_image"]["frame"] == centre
+    assert storage.objects == files
+    assert (await client.delete(path, headers=h)).status_code == 204
+    assert (await client.patch(url, headers=h, json=edge)).status_code == 404

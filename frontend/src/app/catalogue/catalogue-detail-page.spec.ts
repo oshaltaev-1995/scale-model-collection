@@ -11,12 +11,15 @@ import {
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
+import { CatalogueReportContext } from '../core/catalogue-report';
 import { AuthService } from '../core/auth.service';
 import { ReleaseFeatures } from '../core/release-features';
 import { CollectionService } from '../core/collection.service';
 import { ExchangeService, PublicExchangeOfferPage } from '../core/exchange.service';
+import { MessagingService } from '../core/messaging.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
+import { saratovPackagingIds } from './catalogue-packaging-ids';
 import { CatalogueDetailPage } from './catalogue-detail-page';
 
 const record: CatalogueItemReference = {
@@ -147,6 +150,10 @@ describe('CatalogueDetailPage', () => {
           },
         },
         {
+          provide: MessagingService,
+          useValue: { findConversationWith: () => of({ conversation: null }) },
+        },
+        {
           provide: PublicProfileService,
           useValue: {
             getOwn: () =>
@@ -204,6 +211,250 @@ describe('CatalogueDetailPage', () => {
     fixture.detectChanges();
   }
 
+  it('links to both chapters of a Saratov guide with packaging', async () => {
+    const item = saratovRecord();
+    item.id = saratovPackagingIds.a22;
+    item.guide = {
+      number: 'A22',
+      civilian_execution_id: 'standard',
+      description: 'Guide',
+      generations: [],
+    };
+    await configure(item);
+    const root = await render();
+    const links = Array.from(root.querySelectorAll('.guide-links a'));
+    expect(links.map((a) => a.textContent?.trim())).toEqual([
+      'Model information',
+      'Packaging variants',
+    ]);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([
+      '/catalogue/items/' + item.id + '/guide',
+      '/catalogue/items/' + item.id + '/guide#packaging',
+    ]);
+  });
+
+  it('keeps only the guide link for an older offline catalogue without packaging', async () => {
+    const item = saratovRecord();
+    item.id = saratovPackagingIds.a22;
+    item.guide = {
+      number: 'A22',
+      civilian_execution_id: 'standard',
+      description: 'Guide',
+      generations: [],
+    };
+    await configure(item);
+    TestBed.inject(ActivatedRoute).snapshot.data = { offlineGuide: true };
+    const root = await render();
+    expect(root.querySelectorAll('.guide-links a')).toHaveLength(1);
+    expect(root.querySelector('.guide-link')?.textContent?.trim()).toBe('Model information');
+  });
+
+  it('keeps the civilian option without dated artwork and can reopen its whole palette', async () => {
+    const item = saratovRecord();
+    const [standard] = executionFixtures();
+    item.guide = {
+      number: 'A9',
+      civilian_execution_id: standard.id,
+      description: 'Guide',
+      generations: [
+        { key: 'post', period: '1986–1987', label: 'Post', clue: 'Screw', text: 'Story' },
+      ],
+      options: [
+        { id: standard.id, name: null, generations: ['post'], shades: [] },
+        { id: 'retired', name: null, generations: ['post'], shades: [] },
+        { id: 'guide-rack', name: 'Roof rack', generations: [], shades: [] },
+      ],
+    };
+    await configure(item, undefined, of(executionPage([standard])), { generation: 'post' });
+    const root = await render();
+    expect(root.querySelector('#catalogue-generation')).not.toBeNull();
+    expect(root.textContent).not.toContain('Screw');
+    const select = root.querySelector<HTMLSelectElement>('#catalogue-execution')!;
+    expect(Array.from(select.options, (o) => o.value)).toEqual(['', standard.id]);
+    chooseExecution(standard.id);
+    expect(root.querySelector('.tone')).toBeNull();
+    root.querySelector<HTMLButtonElement>('.all-shades')!.click();
+    await render();
+    expect(queryParams.value.get('generation')).toBeNull();
+    expect(queryParams.value.get('execution')).toBe(standard.id);
+    expect(root.querySelector('.tone')).not.toBeNull();
+    expect(Array.from(select.options, (o) => o.value)).toEqual(['', standard.id, 'guide-rack']);
+    chooseExecution('guide-rack');
+    expect(root.textContent).not.toContain('generation of this version is still uncertain');
+    expect(root.querySelector('.comparison')).toBeNull();
+  });
+
+  it('shows a reported shade without assigning the base illustration to it', async () => {
+    const item = saratovRecord();
+    const [standard] = executionFixtures();
+    item.guide = {
+      number: 'A9',
+      civilian_execution_id: standard.id,
+      description: 'Guide',
+      generations: [
+        { key: 'post', period: '1986–1987', label: 'Post', clue: 'Screw', text: 'Story' },
+      ],
+      options: [
+        {
+          id: standard.id,
+          name: null,
+          generations: ['post'],
+          shades: [
+            { key: 'light-blue', name: 'Light blue', hex: '#acddee', generations: ['post'] },
+          ],
+        },
+      ],
+    };
+    await configure(item, undefined, of(executionPage([standard])), {
+      generation: 'post',
+      execution: standard.id,
+      colour: 'guide-light-blue',
+    });
+    const root = await render();
+    expect(root.querySelector('.colour-current')?.textContent).toContain('Light blue');
+    expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+    expect(root.textContent).not.toContain('approximation');
+    expect(root.querySelector('.comparison')).toBeNull();
+    expect(root.querySelectorAll('app-catalogue-shade-picker')).toHaveLength(1);
+    expect(root.querySelector('app-catalogue-execution-selector .tone')).not.toBeNull();
+    expect(queryParams.value.get('colour')).toBe('guide-light-blue');
+    expect(root.querySelector('.colour-current')?.textContent).toContain('Light blue');
+  });
+
+  it('opens the newly illustrated colour from a guide execution link saved before publication', async () => {
+    const item = saratovRecord();
+    const [standard] = executionFixtures();
+    item.guide = {
+      number: 'A9',
+      civilian_execution_id: standard.id,
+      description: 'Guide',
+      generations: [
+        { key: 'post', period: '1986–1987', label: 'Post', clue: 'Screw', text: 'Story' },
+      ],
+      options: [
+        {
+          id: standard.id,
+          previous_id: 'guide-standard',
+          name: null,
+          generations: ['post'],
+          shades: [{ key: 'red', name: 'Red', hex: '#b34040', generations: ['post'] }],
+        },
+      ],
+    };
+    standard.colours[0].generations = ['post'];
+    await configure(item, undefined, of(executionPage([standard])), {
+      generation: 'post',
+      execution: 'guide-standard',
+      colour: 'guide-red',
+    });
+    const root = await render();
+    expect(queryParams.value.get('execution')).toBe(standard.id);
+    expect(queryParams.value.get('colour')).toBe('red');
+    expect(root.querySelector('.detail-image-frame img')?.getAttribute('src')).toBe(
+      '/standard-red.webp',
+    );
+  });
+
+  it('reports the live public selection without copying arbitrary query parameters or stale models', async () => {
+    const item = saratovRecord();
+    item.name = 'A & B #12 + 4%';
+    item.manufacturer = { ...item.manufacturer, display_name: 'Maker & Co.' };
+    await configure(item, undefined, of(executionPage(executionFixtures())), {
+      execution: 'taxi',
+      colour: 'white-taxi',
+    });
+    await render();
+    const context = TestBed.inject(CatalogueReportContext);
+    const path = '/catalogue/items/' + item.id;
+    const route = path + '?return=private&execution=forged&colour=unknown#sensitive';
+    const draft = () => new URL(context.draft(route, 'ru').href);
+    expect(draft().searchParams.get('subject')).toBe(
+      'Catalogue error — A & B #12 + 4%, Saratov line',
+    );
+    expect(draft().searchParams.get('body')).toContain('execution=taxi&colour=white-taxi');
+    chooseExecution('standard');
+    chooseColour('red');
+    const message = draft().searchParams.get('body')!;
+    expect(message).toContain('Standard · Red');
+    expect(message).toContain(
+      'https://omaverstas.com/ru' + path + '?execution=standard&colour=red',
+    );
+    expect(message).not.toMatch(/sensitive|private|forged|unknown|taxi/u);
+    expect(getItem).toHaveBeenCalledTimes(1);
+    expect(context.draft('/catalogue/items/different', 'en').model).toBe('');
+    fixture.destroy();
+    expect(context.draft(route, 'en').model).toBe('');
+  });
+
+  it('only offers attested executions and colours for the selected generation', async () => {
+    const item = saratovRecord();
+    item.guide = {
+      number: 'A1',
+      civilian_execution_id: 'standard',
+      description: 'Guide',
+      generations: ['early', 'late', 'reissue'].map((key) => ({
+        key,
+        factory: key === 'late' ? 'Radon, Marks' : null,
+        production_note: key === 'reissue' ? 'Check the Agat or Incotex box' : null,
+        period: '1980',
+        label: key,
+        clue: key,
+        text: key,
+      })),
+    };
+    const [standard, taxi] = executionFixtures();
+    standard.colours[0].generations = ['early'];
+    taxi.colours[0].generations = ['late'];
+    await configure(item, undefined, of(executionPage([taxi, standard])), {
+      generation: 'early',
+      execution: 'taxi',
+      colour: 'white-taxi',
+      return: 'kept',
+    });
+    const root = await render();
+    const generation = root.querySelector<HTMLSelectElement>('#catalogue-generation')!;
+    const select = root.querySelector<HTMLSelectElement>('#catalogue-execution')!;
+    expect(root.querySelector('.guide-link')?.getAttribute('href')).toContain(
+      '/catalogue/items/catalogue-a/guide',
+    );
+    expect(generation.value).toBe('early');
+    expect(queryParams.value.get('execution')).toBeNull();
+    expect(queryParams.value.get('colour')).toBeNull();
+    expect(Array.from(select.options, (o) => o.value)).toEqual(['', 'standard']);
+    chooseExecution('standard');
+    expect(queryParams.value.get('colour')).toBe('red');
+    expect(root.querySelectorAll('.tone')).toHaveLength(1);
+    expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
+      '/standard-red.webp',
+    );
+    generation.value = 'late';
+    generation.dispatchEvent(new Event('change'));
+    await render();
+    expect(queryParams.value.get('generation')).toBe('late');
+    expect(root.querySelector('[data-catalogue-fact=factory] td')?.textContent).toContain(
+      'Radon, Marks',
+    );
+    expect(queryParams.value.get('execution')).toBeNull();
+    expect(queryParams.value.get('colour')).toBeNull();
+    expect(Array.from(select.options, (o) => o.value)).toEqual(['', 'taxi']);
+    queryParams.next(convertToParamMap({ generation: 'reissue' }));
+    await render();
+    expect(root.querySelector('#catalogue-execution')).toBeNull();
+    expect(root.querySelector('[data-catalogue-fact=factory]')).toBeNull();
+    expect(root.querySelector('[data-catalogue-fact=production-note]')).toBeNull();
+    expect(root.querySelector('.unconfirmed')).not.toBeNull();
+    queryParams.next(convertToParamMap({ execution: 'standard', colour: 'beige', return: 'kept' }));
+    await render();
+    expect(generation.value).toBe('');
+    expect(root.querySelector('[data-catalogue-fact=production-note]')).toBeNull();
+    expect(root.querySelector('.detail-image-frame > img')).toBeNull();
+    expect(root.textContent).not.toContain('still uncertain');
+    root.querySelector<HTMLButtonElement>('.clear-choice')!.click();
+    await render();
+    expect(queryParams.value.keys).toEqual(['return']);
+    expect(getExecutions).toHaveBeenCalledTimes(1);
+  });
+
   it.each(['ru', 'en'] as const)(
     'restores a direct %s execution/colour link and changes only its query without reloading the Item',
     async (locale) => {
@@ -252,7 +503,9 @@ describe('CatalogueDetailPage', () => {
       expect(root.querySelector('[role=radiogroup]')).toBeNull();
       expect(queryParams.value.has('execution')).toBe(false);
       expect(queryParams.value.has('colour')).toBe(false);
-      expect(root.querySelector('.detail-image-caption')?.textContent).toContain('Example image');
+      expect(root.textContent).not.toContain('Example image');
+      expect(root.querySelector('.image-info')).toBeNull();
+      expect(root.querySelector('.catalogue-return')).not.toBeNull();
     },
   );
 
@@ -284,7 +537,9 @@ describe('CatalogueDetailPage', () => {
     expect(root.querySelector('.detail-image-frame > img')?.getAttribute('src')).toBe(
       detailImage.url,
     );
-    expect(root.querySelector('.detail-image-caption')?.textContent).toContain('Example image');
+    expect(root.textContent).not.toContain('Example image');
+    expect(root.querySelector('.image-info')).toBeNull();
+    expect(root.querySelector('.catalogue-return')).not.toBeNull();
   });
 
   it('refreshes an expired exact colour grant before display without losing its URL selection', async () => {
@@ -551,7 +806,7 @@ describe('CatalogueDetailPage', () => {
     chooseExecution('standard');
     expect(root.querySelector('.placeholder-copy')?.textContent).toBe('Choose a model colour');
     expect(root.querySelector('.colour-dot')).toBeNull();
-    expect(root.querySelector('.colour-current')?.textContent).toContain(
+    expect(root.querySelector('.colour-current')?.textContent).not.toContain(
       'Choose a colour to see its image.',
     );
     expect(root.querySelector('.execution-select select')?.getAttribute('id')).toBe(
@@ -574,22 +829,32 @@ describe('CatalogueDetailPage', () => {
   });
 
   it.each(['ordinary', 'Saratov'] as const)(
-    'uses the common model header and owner-only pencil editor for %s cards',
+    'keeps one keyboard-accessible pencil by the title for administrators of %s cards',
     async (scope) => {
       const current = scope === 'Saratov' ? saratovRecord() : record;
       await configure(current, undefined, of(executionPage(executionFixtures())));
       const user = TestBed.inject(AuthService).user as WritableSignal<{
         id: string;
         is_owner_admin?: boolean;
+        is_site_admin?: boolean;
       }>;
       user.set({ id: 'viewer', is_owner_admin: true });
       const root = await render();
       expect(root.querySelector('.detail-section-header.has-record h2')).not.toBeNull();
       expect(root.querySelector('.detail-heading h1')?.textContent).toBe(current.name);
-      const editor = root.querySelector<HTMLAnchorElement>('.detail-actions .model-edit')!;
+      const editor = root.querySelector<HTMLAnchorElement>('.detail-title .model-edit')!;
+      expect(editor.nextElementSibling).toBe(root.querySelector('h1'));
       expect(editor.getAttribute('href')).toContain('/catalogue/manage/items/catalogue-a');
       expect(editor.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
-      expect(editor.textContent).toContain('Edit model');
+      expect(editor.title).toBe('Edit model');
+      expect(editor.getAttribute('aria-label')).toBe('Edit model');
+      expect(editor.textContent?.trim()).toBe('');
+      expect(editor.tabIndex).toBe(0);
+      editor.focus();
+      expect(document.activeElement).toBe(editor);
+      user.set({ id: 'viewer', is_site_admin: true });
+      await render();
+      expect(root.querySelectorAll('.detail-title .model-edit')).toHaveLength(1);
       user.set({ id: 'viewer', is_owner_admin: false });
       await render();
       expect(root.querySelector('.model-edit')).toBeNull();
@@ -611,7 +876,7 @@ describe('CatalogueDetailPage', () => {
       const root = await render();
       expect(getExecutions).toHaveBeenCalledExactlyOnceWith(record.id);
       expect(
-        root.querySelector('.detail-heading h1 + app-catalogue-execution-selector'),
+        root.querySelector('.detail-heading .detail-title + app-catalogue-execution-selector'),
       ).not.toBeNull();
       const select = root.querySelector<HTMLSelectElement>('#catalogue-execution')!;
       expect(root.querySelector('label[for=catalogue-execution]')?.textContent?.trim()).toBe(
@@ -633,6 +898,7 @@ describe('CatalogueDetailPage', () => {
     'shows localized %s execution/colour names and uses only the exact selected image and credit',
     async (locale) => {
       const choices = executionFixtures(locale);
+      choices[0].colours[0].image!.zoom_url = '/standard-red-zoom.webp';
       await configure(saratovRecord(), undefined, of(executionPage(choices)));
       Object.assign(TestBed.inject(ReleaseFeatures), {
         personalCollectionsEnabled: false,
@@ -644,7 +910,7 @@ describe('CatalogueDetailPage', () => {
         detailImage.url,
       );
       expect(root.querySelector('.detail-image-zoom')).toBeNull();
-      expect(root.textContent).toContain('Choose a colour to see its image.');
+      expect(root.textContent).not.toContain('Choose a colour to see its image.');
       const radios = [
         ...root.querySelectorAll<HTMLInputElement>('[role=radiogroup] input[type=radio]'),
       ];
@@ -673,7 +939,7 @@ describe('CatalogueDetailPage', () => {
       root.querySelector<HTMLButtonElement>('.detail-image-zoom')!.click();
       await render();
       expect(root.querySelector('.photo-viewer img')?.getAttribute('src')).toBe(
-        '/standard-red.webp',
+        '/standard-red-zoom.webp',
       );
       expect(root.querySelector('.photo-viewer img')?.getAttribute('alt')).toBe(
         image.getAttribute('alt'),
@@ -733,7 +999,7 @@ describe('CatalogueDetailPage', () => {
       const root = await render();
       chooseExecution(execution.id);
       expect(root.querySelector('#catalogue-execution')?.textContent).toContain(execution.name);
-      expect(root.querySelector('.execution-details')?.textContent).toContain(execution.equipment);
+      expect(root.querySelector('.execution-details')).toBeNull();
       expect(root.querySelector('.colour-empty')?.textContent).toContain(
         'Colours for this execution have not been added yet.',
       );
@@ -892,6 +1158,9 @@ describe('CatalogueDetailPage', () => {
       await fixture.whenStable();
       fixture.detectChanges();
       const root = fixture.nativeElement as HTMLElement;
+      expect(root.querySelectorAll('.detail-title .model-edit')).toHaveLength(
+        role === 'owner' ? 1 : 0,
+      );
       expect(root.querySelector('.detail-actions app-catalogue-collect-actions')).toBeNull();
       expect(root.querySelector('app-catalogue-collect-actions button.primary')).toBeNull();
       expect(root.querySelector('.exchange-section')).toBeNull();
@@ -1029,6 +1298,34 @@ describe('CatalogueDetailPage', () => {
     expect((fixture.nativeElement as HTMLElement).querySelector('app-info-disclosure')).toBeNull();
   });
 
+  it.each(['prototype_illustration', 'photograph'] as const)(
+    'limits preview actions and uses the zoom rendition only for catalogue illustrations (%s)',
+    async (kind) => {
+      const image = { ...detailImage, content_kind: kind, zoom_url: '/catalogue-zoom.webp' };
+      await configure({ ...record, primary_image: image });
+      const root = await render();
+      const illustration = kind === 'prototype_illustration';
+      const preview = root.querySelector<HTMLImageElement>('.detail-image-frame img')!;
+      const trigger = root.querySelector<HTMLButtonElement>('.detail-image-zoom')!;
+      expect(preview.getAttribute('src')).toBe(image.url);
+      for (const element of [preview, trigger]) {
+        for (const type of ['contextmenu', 'dragstart']) {
+          const event = new Event(type, { bubbles: true, cancelable: true });
+          element.dispatchEvent(event);
+          expect(event.defaultPrevented).toBe(illustration);
+        }
+      }
+      trigger.click();
+      await render();
+      const enlarged = root.querySelector<HTMLImageElement>('.photo-viewer img')!;
+      expect(enlarged.getAttribute('src')).toBe(illustration ? image.zoom_url : image.url);
+      expect(
+        enlarged.dispatchEvent(new Event('contextmenu', { cancelable: true, bubbles: true })),
+      ).toBe(true);
+      expect(preview.getAttribute('src')).toBe(image.url);
+    },
+  );
+
   it('crops the inset Progress illustration only in the card frame', async () => {
     await configure({
       ...record,
@@ -1066,7 +1363,9 @@ describe('CatalogueDetailPage', () => {
       fixture.detectChanges();
       await fixture.whenStable();
       fixture.detectChanges();
-      const dialog = root.querySelector<HTMLElement>('.photo-viewer[role="dialog"]')!;
+      const dialog = root.querySelector<HTMLElement>(
+        'dialog.photo-viewer-backdrop[role="dialog"]',
+      )!;
       const close = dialog.querySelector<HTMLButtonElement>('.viewer-close')!;
       expect(dialog.getAttribute('aria-modal')).toBe('true');
       expect(dialog.querySelector('img')?.getAttribute('src')).toBe(detailImage.url);
@@ -1160,9 +1459,9 @@ describe('CatalogueDetailPage', () => {
       fixture.detectChanges();
       const root = fixture.nativeElement as HTMLElement;
       expect(root.querySelectorAll('.detail-image a')).toHaveLength(0);
-      const actions = root.querySelectorAll<HTMLAnchorElement>('.detail-actions a');
+      const actions = root.querySelectorAll<HTMLAnchorElement>('.model-edit');
       expect(actions).toHaveLength(1);
-      expect(actions[0]?.textContent?.trim()).toBe('Edit model');
+      expect(root.querySelector('.detail-actions .model-edit')).toBeNull();
       expect(actions[0]?.getAttribute('href')).toBe(
         '/catalogue/manage/items/catalogue-a?edit=1&return=%2Fcatalogue%2Fitems%2Fcatalogue-a',
       );
@@ -1171,7 +1470,7 @@ describe('CatalogueDetailPage', () => {
       auth.user.update((user) => (user ? { ...user, is_owner_admin: false } : user));
       fixture.detectChanges();
       expect(root.querySelector('.image-edit-action')).toBeNull();
-      expect(root.querySelector('.detail-actions a')).toBeNull();
+      expect(root.querySelector('.model-edit')).toBeNull();
     },
   );
 
@@ -1222,7 +1521,7 @@ describe('CatalogueDetailPage', () => {
     fixture.detectChanges();
 
     expect(button.querySelector('svg.wishlist-heart')?.getAttribute('fill')).toBe('currentColor');
-    expect(button.textContent).toContain('In Favourites');
+    expect(button.textContent).toContain('Remove from Favourites');
     expect(button.classList.contains('active')).toBe(true);
     expect(button.getAttribute('aria-pressed')).toBe('true');
   });
@@ -1350,9 +1649,9 @@ describe('CatalogueDetailPage', () => {
       expect(root.querySelector('.detail-section-title h2')?.textContent?.trim()).toBe(
         'Saratov line',
       );
-      expect(root.querySelector('.record-maker-heading')?.textContent?.trim()).toBe('Тантал');
+      expect(root.querySelector('.record-maker-heading')?.textContent?.trim()).toBe('Saratov line');
       expect(root.querySelector('[data-catalogue-fact=manufacturer] td')?.textContent?.trim()).toBe(
-        'Тантал',
+        'Saratov line',
       );
       expect(root.querySelector('.record-maker')?.getAttribute('href')).toBe(
         '/catalogue/sections/saratov-lineage',
@@ -1431,6 +1730,26 @@ describe('CatalogueDetailPage', () => {
     fixture.detectChanges();
     expect(listCatalogueOffers).toHaveBeenLastCalledWith('catalogue-a', 'next');
     expect(root.textContent).toContain('Physical item-b');
+  });
+
+  it('closes the exchange dialog when the route switches to another catalogue item', async () => {
+    await configure(
+      record,
+      of({ items: [offer('offer-a', 'item-a')], total: 1, next_cursor: null }),
+    );
+    const root = await render();
+    root.querySelector<HTMLButtonElement>('.offer-actions button')!.click();
+    await render();
+    expect(root.querySelector('app-exchange-message-dialog')?.textContent).toContain(
+      'Physical item-a',
+    );
+
+    getItem.mockReturnValueOnce(of({ ...record, id: 'catalogue-b' }));
+    listCatalogueOffers.mockReturnValueOnce(of({ items: [], total: 0, next_cursor: null }));
+    params.next(convertToParamMap({ catalogueItemId: 'catalogue-b' }));
+    await render();
+    expect(listCatalogueOffers).toHaveBeenLastCalledWith('catalogue-b', undefined);
+    expect(root.querySelector('app-exchange-message-dialog')).toBeNull();
   });
 
   it('keeps a blocked-pair offer visible while disabling its messaging action', async () => {

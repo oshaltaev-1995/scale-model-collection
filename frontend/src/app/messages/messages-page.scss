@@ -1,27 +1,38 @@
 :host {
   display: block;
   min-width: 0;
-  width: min(100%, 82rem);
 }
 
-.messages-page {
+:host .messages-page {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   gap: var(--ov-space-4);
   min-width: 0;
-  height: max(30rem, calc(100dvh - 5rem));
+  height: max(30rem, calc(100dvh - 105px));
+  padding: 1.5rem 0;
+  box-sizing: border-box;
 }
 
-.messages-heading {
+:host .messages-page .messages-heading {
   margin: 0;
+}
+
+// Keep the full composer reachable even with a short viewport or a multi-line notice.
+.messages-page.has-selection {
+  height: auto;
+  min-height: max(30rem, calc(var(--messages-visible-height, 100dvh) - 105px));
+
+  .inbox-pane {
+    contain: size;
+  }
 }
 
 .messages-workspace {
   display: grid;
+  grid-template-rows: minmax(min-content, 1fr);
   grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
 }
 
 .inbox-pane,
@@ -39,12 +50,11 @@
 .pane-heading,
 .conversation-header,
 .composer {
-  padding: 1rem;
+  padding: 10px 16px;
 }
 
 .pane-heading,
 .conversation-identity,
-.composer-footer,
 .report-dialog > header,
 .dialog-actions {
   display: flex;
@@ -77,24 +87,14 @@
 .conversation-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   gap: 0.7rem;
   width: 100%;
-  min-height: 5rem;
+  min-height: 4.65rem;
   padding: 0.8rem;
   border: 0;
   border-bottom: 1px solid var(--smc-border);
-  border-radius: 0;
-  background: transparent;
   text-align: left;
-}
-
-.conversation-row:hover,
-.conversation-row.selected {
-  background: var(--smc-surface-subtle);
-}
-
-.conversation-row.unread {
-  background: color-mix(in srgb, var(--smc-accent-soft) 55%, var(--smc-surface));
 }
 
 .conversation-avatar {
@@ -102,10 +102,6 @@
   place-items: center;
   width: 2.65rem;
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--smc-primary);
-  color: var(--smc-text-inverse);
-  font-family: var(--smc-font-display);
   font-size: 1.2rem;
 }
 
@@ -128,17 +124,26 @@
 
 .conversation-preview,
 .conversation-row time,
-.message-bubble footer,
-.character-count {
+.message-bubble footer {
   color: var(--smc-muted);
-  font-size: 0.78rem;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.conversation-preview {
+  font-size: 0.88rem;
+}
+.conversation-meta {
+  display: grid;
+  justify-items: end;
+  align-self: stretch;
+  align-content: space-between;
+  padding-block: 2px 6px;
 }
 
 .unread-dot {
-  grid-column: 3;
   width: 0.55rem;
   height: 0.55rem;
-  margin-left: auto;
   border-radius: 50%;
   background: var(--smc-accent);
 }
@@ -150,8 +155,9 @@
 
 .conversation-pane {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  background: color-mix(in srgb, var(--smc-canvas) 55%, var(--smc-surface));
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(5rem, 1fr) auto;
+  background: #f7f3ed;
 }
 
 .conversation-header {
@@ -159,19 +165,73 @@
   background: var(--smc-surface);
 }
 
-.conversation-identity > div {
+.conversation-identity {
+  gap: 0;
+}
+.identity {
   min-width: 0;
+  flex: 1;
 }
-
-.conversation-identity a {
+:host .conversation-identity h2 {
+  font:
+    650 18px/1.3 'IBM Plex Sans Variable',
+    sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+:host .conversation-identity a,
+.identity .muted {
   color: var(--smc-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
+.chat-actions {
+  position: relative;
+}
+.chat-icon,
+.chat-popover button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  background: none;
+  color: #243447;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  cursor: pointer;
+}
+.chat-icon:hover:enabled,
+.chat-popover .danger {
+  color: #a8393c;
+}
+.chat-popover {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  top: 100%;
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgb(25 36 49 / 12%);
+  padding: 4px;
+}
+.chat-popover button {
+  padding: 0 14px;
+  font:
+    600 15px/1.3 'IBM Plex Sans Variable',
+    sans-serif;
+  border-radius: 8px;
+}
+.chat-popover button:hover {
+  background: var(--smc-surface-subtle);
+}
 .mobile-back {
   display: none;
 }
-
 .send-unavailable,
 .inline-message,
 .pane-state {
@@ -195,6 +255,14 @@
   color: var(--ov-error);
 }
 
+.conversation-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ov-space-3);
+}
+
 .inline-message.success {
   background: var(--ov-success-surface);
   color: var(--ov-success);
@@ -207,13 +275,13 @@
 }
 
 .conversation-empty {
-  align-self: center;
-  justify-self: center;
-  max-width: 28rem;
+  place-self: center;
 }
 
 .message-history {
+  contain: size;
   min-height: 0;
+  overflow-anchor: none;
   padding: 0.9rem;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -221,11 +289,21 @@
 
 .message-history ol {
   display: grid;
-  gap: 0.6rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
 }
 
 .message-history li {
   display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.day {
+  flex: 0 0 100%;
+  padding: 4px 0 12px;
+  font-size: 13px;
+  color: var(--smc-muted);
+  text-align: center;
 }
 
 .message-history li.own-message {
@@ -234,37 +312,26 @@
 
 .message-bubble {
   max-width: min(78%, 38rem);
-  padding: 0.65rem 0.8rem;
-  border: 1px solid var(--smc-border);
-  border-radius: 0.85rem 0.85rem 0.85rem 0.2rem;
-  background: var(--smc-surface);
-  box-shadow: var(--smc-shadow);
+  padding: 8px 13px 6px;
+  box-shadow: none;
+  border-bottom-left-radius: 4px;
 }
 
 .own-message .message-bubble {
-  border-color: color-mix(in srgb, var(--brand-primary) 30%, var(--smc-border));
-  border-radius: 0.85rem 0.85rem 0.2rem;
-  background: color-mix(in srgb, var(--ov-success-surface) 52%, var(--smc-surface));
+  border-radius: 16px 16px 4px;
 }
 
+.message-bubble.chosen {
+  box-shadow: inset 0 0 0 2px var(--ov-forest-700);
+}
 .message-bubble.removed {
   background: var(--smc-surface-subtle);
   color: var(--smc-muted);
 }
 
-.message-author,
 .message-body {
   margin: 0;
-}
-
-.message-author {
-  color: var(--smc-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.message-body {
-  margin-top: 0.25rem;
+  line-height: 1.4;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
@@ -287,7 +354,6 @@
 
 .message-context.unavailable {
   display: flex;
-  grid-template-columns: none;
   align-items: center;
   color: var(--smc-muted);
 }
@@ -344,40 +410,17 @@
 
 .message-bubble footer {
   display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  margin-top: 0.35rem;
-}
-
-.report-action {
-  display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  min-height: 1.5rem;
-  padding: 0 0.15rem;
-  border: 0;
-  background: transparent;
-  color: var(--smc-muted);
-  font-size: inherit;
-  text-decoration: underline;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 2px;
+  line-height: 1.25;
 }
 
 .composer {
   border-top: 1px solid var(--smc-border);
   background: var(--smc-surface);
-}
-
-.composer label {
-  display: block;
-  margin-bottom: 0.35rem;
-}
-
-.composer textarea {
-  width: 100%;
-  min-height: 4.7rem;
-}
-
-.composer-footer {
-  margin-top: 0.5rem;
 }
 
 .dialog-backdrop {
@@ -392,6 +435,7 @@
 
 .report-dialog {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.8rem;
   width: min(100%, 35rem);
   max-height: calc(100dvh - 2rem);
@@ -404,91 +448,104 @@
   margin: 0;
 }
 
+.report-dialog select {
+  width: 100%;
+  min-width: 0;
+}
+
 .report-dialog textarea {
   width: 100%;
 }
 
 .dialog-actions {
+  flex-wrap: wrap;
   justify-content: flex-end;
 }
 
-@media (max-width: 50rem) {
-  .messages-page {
-    height: max(24rem, calc(var(--messages-visible-height, 100dvh) - 6.5rem));
+@media (max-width: 50rem), (max-width: 64rem) and (max-height: 32rem) and (orientation: landscape) {
+  :host .messages-page {
+    --header-height: 80px;
+    height: calc(100dvh - var(--header-height));
+    padding: 12px 0;
   }
-
+  :host .messages-page.has-selection {
+    height: auto;
+    min-height: calc(var(--messages-visible-height, 100dvh) - var(--header-height));
+    grid-template-rows: minmax(0, 1fr);
+  }
   .messages-workspace {
-    grid-template-columns: 1fr;
-    border-inline: 0;
-    border-radius: 0;
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .conversation-pane {
+  .conversation-pane,
+  .messages-page.has-selection .inbox-pane,
+  :host .messages-page.has-selection .messages-heading {
     display: none;
   }
-
-  .messages-page.has-selection .inbox-pane {
-    display: none;
-  }
-
   .messages-page.has-selection .conversation-pane {
     display: grid;
   }
-
-  .messages-page.has-selection .messages-heading {
-    display: none;
-  }
-
-  .messages-page.has-selection {
-    grid-template-rows: minmax(0, 1fr);
-  }
-
   .mobile-back {
-    display: inline-flex;
-    margin-bottom: 0.75rem;
+    display: grid;
   }
-
+  .conversation-header {
+    padding: 7px 5px;
+  }
+  .identity {
+    padding-left: 4px;
+  }
+  :host .conversation-identity h2 {
+    font-size: 16px;
+  }
   .message-bubble {
-    max-width: 88%;
+    max-width: 90%;
+  }
+  .message-history,
+  .composer {
+    padding: 9px 10px;
   }
 }
-
-@media (max-width: 25rem) {
-  .conversation-identity {
-    align-items: flex-start;
+@media (max-width: 35rem) {
+  :host .messages-page.has-selection {
+    width: 100%;
+    padding: 0;
   }
-
+  :host .messages-page.has-selection .messages-workspace {
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .composer {
+    padding-bottom: max(9px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 25rem) {
   .dialog-actions {
     display: grid;
   }
 }
-
-@media (max-height: 30rem) {
+@media (max-height: 32rem) and (orientation: landscape) {
+  :host .messages-page {
+    --header-height: 64px;
+    padding: 5px 0;
+  }
   .conversation-header,
   .composer {
-    padding: 0.5rem 0.75rem;
+    padding-block: 4px;
   }
-
-  .mobile-back {
-    margin-bottom: 0.375rem;
-  }
-
   .message-history {
-    padding: 0.5rem 0.75rem;
+    padding-block: 6px;
   }
-
-  .composer label {
-    margin-bottom: 0.25rem;
-  }
-
-  .composer-footer {
-    margin-top: 0.25rem;
-  }
-
-  .composer textarea {
-    display: block;
-    height: 3rem;
-    min-height: 2.75rem;
-    padding: 0.375rem 0.625rem;
-  }
+}
+.contact-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.375rem;
+}
+.contact-label label {
+  margin: 0;
+}
+.contact-wait {
+  color: var(--smc-muted);
+  text-align: center;
+  font-size: 0.925rem;
 }

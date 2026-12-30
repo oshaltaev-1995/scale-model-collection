@@ -12,6 +12,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from scale_model_collection.catalogue_display_images import display_derivative
 from scale_model_collection.catalogue_ingestion import sha256_json
 from scale_model_collection.catalogue_media import review_fingerprint
 from scale_model_collection.catalogue_media_review import (
@@ -313,6 +314,8 @@ async def public_execution_rows(
     derivative_kind: Literal["thumbnail", "gallery", "detail"] = "detail",
     offset: int = 0,
     limit: int = 50,
+    execution_id: UUID | None = None,
+    zoom_keys: dict[UUID, str] | None = None,
 ) -> tuple[list[ExecutionProjection], bool]:
     """Published base only; paginate execution records, never synthesize child colours."""
     item = await session.scalar(
@@ -327,10 +330,12 @@ async def public_execution_rows(
     )
     if item is None:
         raise ExecutionReviewError("CATALOGUE_ITEM_NOT_FOUND")
+    query = select(CatalogueVariant)
+    if execution_id is not None:
+        query = query.where(CatalogueVariant.id == execution_id)
     executions = list(
         await session.scalars(
-            select(CatalogueVariant)
-            .where(
+            query.where(
                 CatalogueVariant.catalogue_item_id == item_id,
                 CatalogueVariant.confirmation_state == "confirmed",
             )
@@ -351,6 +356,62 @@ async def public_execution_rows(
             .order_by(CatalogueColourVariant.display_order, CatalogueColourVariant.id)
         )
     )
+    return await _project_executions(
+        session, {item.id: item}, executions, colours, derivative_kind, zoom_keys
+    ), more
+
+
+async def public_selected_colours(
+    session: AsyncSession,
+    colour_ids: set[UUID],
+    derivative_kind: Literal["thumbnail", "gallery", "detail"],
+    *,
+    zoom_keys: dict[UUID, str] | None = None,
+) -> dict[UUID, ColourProjection]:
+    """Resolve the shelf in one batch under exactly the public selector's approval rules."""
+    if not colour_ids:
+        return {}
+    rows = (
+        await session.execute(
+            select(CatalogueItem, CatalogueVariant, CatalogueColourVariant)
+            .select_from(CatalogueItem)
+            .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+            .join(CatalogueVariant, CatalogueVariant.catalogue_item_id == CatalogueItem.id)
+            .join(
+                CatalogueColourVariant, CatalogueColourVariant.execution_id == CatalogueVariant.id
+            )
+            .where(
+                CatalogueColourVariant.id.in_(colour_ids),
+                CatalogueColourVariant.catalogue_item_id == CatalogueItem.id,
+                CatalogueColourVariant.confirmation_state == "confirmed",
+                CatalogueVariant.confirmation_state == "confirmed",
+                CatalogueItem.editorial_state == "published",
+                CatalogueItem.merged_into_id.is_(None),
+                CatalogueManufacturer.editorial_state == "published",
+            )
+        )
+    ).all()
+    if not rows:
+        return {}
+    projections = await _project_executions(
+        session,
+        {item.id: item for item, _, _ in rows},
+        list({execution.id: execution for _, execution, _ in rows}.values()),
+        [colour for _, _, colour in rows],
+        derivative_kind,
+        zoom_keys,
+    )
+    return {child.colour.id: child for row in projections for child in row.colours}
+
+
+async def _project_executions(
+    session: AsyncSession,
+    items: dict[UUID, CatalogueItem],
+    executions: list[CatalogueVariant],
+    colours: list[CatalogueColourVariant],
+    derivative_kind: Literal["thumbnail", "gallery", "detail"],
+    zoom_keys: dict[UUID, str] | None,
+) -> list[ExecutionProjection]:
     source_ids = {row.source_record_id for row in executions} | {
         row.source_record_id for row in colours
     }
@@ -386,6 +447,7 @@ async def public_execution_rows(
         derivatives.setdefault(derivative_row.catalogue_media_id, []).append(derivative_row)
     result = []
     for execution in executions:
+        item = items[execution.catalogue_item_id]
         if not execution_is_evidenced(execution, sources.get(execution.source_record_id)):
             continue
         children = []
@@ -413,11 +475,11 @@ async def public_execution_rows(
                     and review.review_fingerprint == sha256_json(review.snapshot_json)
                     and review.review_fingerprint == sha256_json(snapshot)
                 ):
-                    derivative = next(
-                        (row for row in all_derivatives if row.kind == derivative_kind), None
+                    derivative = display_derivative(
+                        media, all_derivatives, derivative_kind, zoom_keys
                     )
                 if derivative is None:
                     media = None
             children.append(ColourProjection(colour, media, derivative))
         result.append(ExecutionProjection(execution, children))
-    return result, more
+    return result

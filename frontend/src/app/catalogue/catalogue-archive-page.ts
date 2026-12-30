@@ -1,10 +1,21 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, LOCALE_ID, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  inject,
+  Injector,
+  LOCALE_ID,
+  OnDestroy,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map, Subscription } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import {
   AuthoringItemPage,
   AuthoringRecord,
@@ -12,6 +23,7 @@ import {
   CatalogueAuthoringKind,
   CatalogueAuthoringService,
 } from '../core/catalogue-authoring.service';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { CataloguePagination } from './catalogue-pagination';
 
@@ -19,11 +31,12 @@ const ARCHIVE_ROUTE = '/admin/catalogue-archive';
 
 @Component({
   selector: 'app-catalogue-archive-page',
-  imports: [FormsModule, RouterLink, DialogFocusDirective, CataloguePagination],
+  imports: [FormsModule, RouterLink, DialogFocusDirective, CataloguePagination, InfoDisclosure],
   templateUrl: './catalogue-archive-page.html',
   styleUrl: './catalogue-archive-page.scss',
 })
 export class CatalogueArchivePage implements OnInit, OnDestroy {
+  private readonly injector = inject(Injector);
   private readonly auth = inject(AuthService);
   private readonly api = inject(CatalogueAuthoringService);
   private readonly locale = inject(LOCALE_ID);
@@ -33,8 +46,9 @@ export class CatalogueArchivePage implements OnInit, OnDestroy {
   private listRequest?: Subscription;
   private restoreRequest?: Subscription;
   private generation = 0;
+  private restoreTrigger?: HTMLButtonElement;
 
-  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  protected readonly isOwner = computed(() => canAdministerSite(this.auth.user()));
   protected readonly kind = signal<CatalogueAuthoringKind>('manufacturers');
   protected readonly records = signal<AuthoringRecord[]>([]);
   protected readonly total = signal(0);
@@ -96,9 +110,15 @@ export class CatalogueArchivePage implements OnInit, OnDestroy {
     void this.router.navigate([ARCHIVE_ROUTE], { queryParams: { kind } });
   }
 
+  protected clearSearch(): void {
+    this.search = '';
+    this.applySearch();
+  }
+
   protected applySearch(): void {
     if (this.restoring()) return;
     const q = this.search.trim().slice(0, 200);
+    this.search = q;
     if (q === this.appliedSearch && this.page() === 1) {
       this.load();
       return;
@@ -138,8 +158,9 @@ export class CatalogueArchivePage implements OnInit, OnDestroy {
       : { kind: this.kind(), edit: record.id, return: returnUrl };
   }
 
-  protected openRestore(record: AuthoringRecord): void {
+  protected openRestore(record: AuthoringRecord, trigger: HTMLButtonElement): void {
     if (!this.isOwner() || this.restoring() || record.editorial_state !== 'archived') return;
+    this.restoreTrigger = trigger;
     this.restoreRecord.set({ ...record });
     this.restoreError.set('');
     this.restoreConflict.set(false);
@@ -148,6 +169,10 @@ export class CatalogueArchivePage implements OnInit, OnDestroy {
   protected closeRestore(): void {
     if (this.restoring()) return;
     this.restoreRecord.set(null);
+    const trigger = this.restoreTrigger;
+    this.restoreTrigger = undefined;
+    // Wait until Angular has removed inert from the record list.
+    if (trigger) afterNextRender(() => trigger.focus(), { injector: this.injector });
     this.restoreError.set('');
     this.restoreConflict.set(false);
   }

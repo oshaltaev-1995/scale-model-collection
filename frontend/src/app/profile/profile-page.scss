@@ -1,207 +1,154 @@
 :host {
   display: block;
-  width: min(100%, var(--smc-task-width));
+  min-width: 0;
+  width: 100%;
 }
-
-.profile-workspace {
-  max-width: var(--smc-task-width);
-  margin: 0 auto;
+:host .profile-workspace {
+  margin-inline: auto;
 }
-
-.ui-page-header {
-  align-items: flex-start;
-  gap: 1.5rem;
-}
-
-.ui-page-header p:not(.eyebrow) {
-  max-width: 44rem;
-  color: var(--smc-muted);
-}
-
-.profile-form,
-.loading {
-  padding: clamp(1.1rem, 3vw, 2rem);
-}
-
-.visibility-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--smc-border);
-}
-
-.visibility-row p {
-  margin: 0.35rem 0 0;
-  color: var(--smc-muted);
-}
-
-.directory-preference,
-.message-preference {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  padding: 0 0 1.5rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--smc-border);
-}
-
-.directory-preference h2,
-.directory-preference p,
-.message-preference h2,
-.message-preference p {
-  margin: 0.25rem 0;
-}
-
-.directory-preference h2,
-.message-preference h2 {
-  font-size: 1.15rem;
-}
-
-.directory-preference p,
-.message-preference p {
-  max-width: 39rem;
-  color: var(--smc-muted);
-  line-height: 1.45;
-}
-
-.message-preference {
-  align-items: flex-start;
-}
-
-.message-preference-copy {
-  flex: 1 1 25rem;
-}
-
-.message-policy-options {
+.profile-layout {
   display: grid;
-  flex: 0 1 23rem;
-  gap: 0.65rem;
-  min-width: min(100%, 20rem);
+  grid-template-columns: minmax(0, 1.7fr) minmax(330px, 1fr);
+  grid-template-areas: 'form access';
+  gap: 24px;
+  align-items: start;
+}
+.profile-access {
+  grid-area: access;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.profile-form {
+  grid-area: form;
+  min-width: 0;
+}
+:host .profile-workspace .profile-layout .ui-surface {
+  background: #fff;
+  padding: clamp(20px, 2.4vw, 32px);
+}
+:host .profile-workspace .profile-layout h2 {
+  font: 400 clamp(20px, 1.8vw, 24px)/1.25 var(--ov-font-editorial);
   margin: 0;
-  padding: 0.85rem;
-  border: 1px solid var(--smc-border);
-  border-radius: var(--smc-radius-md);
-  background: var(--smc-surface-subtle);
 }
-
-.message-policy-options legend {
-  padding-inline: 0.35rem;
-  font-weight: 750;
+:host .profile-workspace .profile-layout .profile-form-title {
+  border-bottom: 1px solid var(--smc-border);
+  padding-bottom: 16px;
+  margin-bottom: 22px;
 }
-
+.profile-preview,
+.message-preference-heading,
+.directory-toggle,
 .message-policy-options label {
   display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  font-weight: 650;
+  align-items: center;
+  gap: 8px;
 }
-
-.message-policy-options input {
-  width: auto;
-  margin-top: 0.15rem;
+.profile-preview {
+  min-height: 44px;
 }
-
-.message-policy-options small {
-  margin: -0.35rem 0 0 1.55rem;
-  color: var(--smc-muted);
-  line-height: 1.4;
-}
-
-.message-policy-save {
-  justify-self: start;
-  margin-top: 0.35rem;
-}
-
-.directory-toggle {
-  display: flex;
-  align-items: flex-start;
-  min-width: min(100%, 18rem);
-  gap: 0.6rem;
-  padding: 0.75rem;
-  border: 1px solid var(--smc-border);
-  border-radius: var(--smc-radius-md);
-  background: var(--smc-surface-subtle);
-  font-weight: 650;
-}
-
-.directory-toggle input {
-  width: auto;
-  margin-top: 0.15rem;
-}
-
-.field-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-label {
-  display: grid;
-  align-content: start;
-  gap: 0.45rem;
-  font-weight: 650;
-}
-
-label small {
+.visibility-row p,
+label small,
+.message-policy-options small,
+.publication-consent p {
   color: var(--smc-muted);
   font-weight: 400;
   line-height: 1.45;
+  margin: 0;
 }
-
+.visibility-row p {
+  margin-top: 10px;
+}
+.visibility-row .share-hint {
+  font-size: 14px;
+}
+.visibility-row button {
+  margin-top: 16px;
+}
+.directory-preference {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--smc-border);
+}
+.message-preference-heading {
+  margin-bottom: 12px;
+}
+#message-preference-heading {
+  scroll-margin-top: 6rem;
+}
+.directory-toggle,
+.message-policy-options label {
+  align-items: flex-start;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 5px 0;
+}
+.message-policy-options,
+.publication-consent {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.message-policy-options {
+  display: grid;
+  gap: 4px;
+}
+.message-policy-options legend {
+  padding: 0 0 8px;
+  font-weight: 650;
+}
+.message-policy-options small {
+  margin-top: 8px;
+}
+.message-policy-save {
+  justify-self: start;
+  margin-top: 12px;
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+label {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  font-weight: 600;
+}
 input,
 textarea {
   width: 100%;
-  box-sizing: border-box;
-  padding: 0.72rem 0.8rem;
-  border: 1px solid var(--smc-border);
-  border-radius: 0.65rem;
-  background: var(--smc-paper-raised);
-  color: inherit;
-  font: inherit;
+  min-width: 0;
 }
-
-input:focus,
-textarea:focus {
-  outline: 3px solid color-mix(in srgb, var(--smc-focus) 28%, transparent);
-  border-color: var(--smc-focus-edge);
+textarea {
+  resize: vertical;
 }
-
-input[readonly] {
-  background: var(--smc-surface-subtle);
-  color: var(--smc-muted);
-}
-
 .wide-field {
-  grid-column: 1 / -1;
+  grid-column: 1/-1;
 }
-
 .publication-consent {
-  border: 1px solid var(--smc-border);
-  border-radius: var(--ov-radius-md);
-  margin-top: 1.5rem;
-  padding: 1rem;
+  margin-top: 24px;
 }
-
 .publication-consent legend {
-  font-weight: 800;
-  padding-inline: 0.4rem;
+  float: left;
+  width: 100%;
+  padding: 20px 0 10px;
+  border-top: 1px solid var(--smc-border);
+  font-size: 18px;
+  font-weight: 650;
 }
-
 .publication-consent > p {
-  color: var(--smc-muted);
-  line-height: 1.5;
+  clear: both;
+  font-size: 14px;
+  margin-bottom: 10px;
 }
-
 .consent-field-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 8px;
+  padding-top: 6px;
 }
-
 .consent-field,
 .consent-confirmation {
   align-items: flex-start;
@@ -230,14 +177,33 @@ input[readonly] {
 }
 
 .handle-input span {
+  white-space: nowrap;
+  flex: none;
   padding: 0.72rem 0 0.72rem 0.8rem;
   color: var(--smc-muted);
   font-weight: 500;
 }
 
-.handle-input input {
+.handle-input:focus-within {
+  outline: 2px solid var(--smc-ink);
+  outline-offset: 2px;
+}
+:host .profile-workspace .profile-form .handle-input input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
   border: 0;
+  outline: none;
+  box-shadow: none;
   border-radius: 0;
+  padding-inline: 4px 12px;
+}
+:host .profile-workspace .profile-form .field-grid :is(input, textarea),
+.handle-input span {
+  font: 450 16px/1.4 var(--ov-font-ui);
+}
+:host .profile-workspace .profile-form .field-grid > label {
+  min-width: 0;
 }
 
 .form-actions {
@@ -262,23 +228,61 @@ input[readonly] {
   color: var(--smc-success);
 }
 
+:host .profile-workspace .profile-layout :is(input[type='radio'], input[type='checkbox']) {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: 2px 0 0;
+  accent-color: var(--smc-ink);
+}
+:host .profile-workspace .profile-layout .handle-input input {
+  min-width: 0;
+}
+.form-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 960px) {
+  .profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'access' 'form';
+  }
+  .profile-access {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 700px) {
+  .profile-access,
   .field-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .wide-field {
-    grid-column: auto;
+  .profile-access,
+  .profile-layout {
+    gap: 16px;
   }
-
-  .visibility-row {
-    align-items: flex-start;
-    flex-direction: column;
+  :host .profile-workspace .ui-page-header {
+    flex-flow: row nowrap;
+    gap: 4px;
+    margin-bottom: 14px;
+    .settings-title {
+      flex: 0 1 auto;
+      min-width: 0;
+      gap: 4px;
+      h1 {
+        font-size: clamp(22px, 6.35vw, 32px);
+      }
+    }
+    .profile-preview {
+      justify-content: center;
+      flex: 0 0 42px;
+      span {
+        display: none;
+      }
+    }
   }
-
-  .directory-preference,
-  .message-preference {
-    align-items: stretch;
-    flex-direction: column;
+  :host .profile-workspace .profile-layout .ui-surface {
+    padding: 18px;
+  }
+  :host .profile-workspace .profile-layout .form-actions button {
+    padding-inline: 12px;
   }
 }

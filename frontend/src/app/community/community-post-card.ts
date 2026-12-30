@@ -11,9 +11,11 @@ import {
 import { RouterLink } from '@angular/router';
 
 import { CommunityPost } from '../core/community.service';
+import { BookmarkIcon } from '../ui/bookmark-icon';
+import { SubjectReport } from '../ui/subject-report';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [BookmarkIcon, SubjectReport, DatePipe, RouterLink],
   selector: 'app-community-post-card',
   styleUrl: './community-post-card.scss',
   templateUrl: './community-post-card.html',
@@ -25,6 +27,7 @@ export class CommunityPostCard implements AfterViewInit, OnDestroy {
   private impressionSent = false;
 
   readonly post = input.required<CommunityPost>();
+  readonly compactDate = input(false);
   readonly interactionsEnabled = input(true);
   readonly recommendationMode = input(false);
   readonly recommendationActionsPending = input(false);
@@ -33,6 +36,7 @@ export class CommunityPostCard implements AfterViewInit, OnDestroy {
   readonly authorQueryParams = input<Record<string, string> | null>(null);
   readonly reactionRequested = output<void>();
   readonly saveRequested = output<void>();
+  readonly inlineReport = input(false);
   readonly reportRequested = output<void>();
   readonly impressionObserved = output<string>();
   readonly notInterestedRequested = output<void>();

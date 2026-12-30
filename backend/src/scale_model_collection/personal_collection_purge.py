@@ -50,11 +50,13 @@ from scale_model_collection.models import (
 from scale_model_collection.privacy_quarantine import read_privacy_quarantine
 from scale_model_collection.security import decrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage, StorageNotFound, build_object_storage
+from scale_model_collection.sync_uploads import unclaimed_keys
 
 PERSONAL_JOB_KINDS = frozenset(
     {
         "process_media",
         "expire_media_upload",
+        "expire_sync_upload",
         "delete_media_objects",
         "purge_collection_item",
         "parse_import",
@@ -159,6 +161,7 @@ async def personal_purge_manifest(
     rows: dict[str, list[dict[str, str]]] = {}
     extras = sorted(set(extra_object_keys or []))
     keys: set[str] = set(extras)
+    keys.update(await unclaimed_keys(session, owner_user_id))
     counts: Counter[str] = Counter()
     ids: set[str] = set()
     for model in TARGET_MODELS:

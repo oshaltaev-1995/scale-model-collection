@@ -15,6 +15,7 @@ import { BehaviorSubject, filter, firstValueFrom, of, Subject, throwError } from
 import { vi } from 'vitest';
 
 import {
+  CatalogueManufacturerGroupPage,
   CatalogueOverview,
   CatalogueItemPage,
   CatalogueItemQuery,
@@ -134,6 +135,7 @@ describe('CataloguePage', () => {
                     id: 'new-maker',
                     name: 'New Maker',
                     display_name: 'New Maker',
+                    description: '  A range of scale models.  ',
                     item_count: 3,
                     series_count: 0,
                     created_at: '',
@@ -143,6 +145,7 @@ describe('CataloguePage', () => {
                     id: 'ist-models',
                     name: 'IST Models',
                     display_name: 'IST Models',
+                    description: '   ',
                     item_count: 0,
                     series_count: 0,
                     is_catalogue_placeholder: true,
@@ -177,6 +180,7 @@ describe('CataloguePage', () => {
                     key: 'deagostini',
                     item_count: 485,
                     landing_manufacturer_id: 'deagostini-id',
+                    description: 'A publisher of collector series.',
                     logo_url: '/catalogue-logos/deagostini.webp',
                   },
                   { key: 'nash-avtoprom', item_count: 505 },
@@ -337,8 +341,9 @@ describe('CataloguePage', () => {
     expect(disclosure.getAttribute('aria-label')).toBe('About Catalogue illustrations');
     disclosure.click();
     fixture.detectChanges();
-    expect(root.querySelector('.catalogue-model-browser .info-popover')?.textContent).toContain(
-      'generated illustrations',
+    const note = root.querySelector('.catalogue-model-browser .info-popover')?.textContent;
+    expect(note?.replace(/\s+/g, ' ').trim()).toBe(
+      'Catalogue illustrations are generated from photos of scale models. Some details may differ from your model.',
     );
   });
 
@@ -913,6 +918,23 @@ describe('CataloguePage', () => {
     );
   });
 
+  it('previews localised manufacturer and section descriptions inside the existing card link', () => {
+    queryParams.next(convertToParamMap({}));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const descriptions = root.querySelectorAll('.catalogue-overview-grid a .catalogue-description');
+    expect(Array.from(descriptions, (node) => node.textContent)).toEqual([
+      'A publisher of collector series.',
+      'A range of scale models.',
+    ]);
+    expect(descriptions[1].closest('a')?.getAttribute('href')).toBe(
+      '/catalogue/manufacturers/new-maker',
+    );
+    expect(
+      root.querySelector('.coming-soon')?.parentElement?.querySelector('.catalogue-description'),
+    ).toBeNull();
+  });
+
   it('links public sections and manufacturers to their dedicated pages', () => {
     queryParams.next(convertToParamMap({}));
     fixture.detectChanges();
@@ -1014,6 +1036,22 @@ describe('Catalogue section routes', () => {
         },
       ],
     });
+  });
+
+  it('waits for the section total before showing a catalogue count to guests', async () => {
+    const pending = new Subject<CatalogueManufacturerGroupPage>();
+    vi.spyOn(TestBed.inject(CatalogueService), 'listManufacturerGroups').mockReturnValue(pending);
+    const harness = await RouterTestingHarness.create('/catalogue/sections/saratov-lineage');
+    const root = harness.routeNativeElement!;
+    expect(root.querySelector('h1')?.textContent).toContain('Saratov line');
+    expect(root.querySelector('.section-count')).toBeNull();
+    pending.next({ items: groups, total: groups.length });
+    pending.complete();
+    harness.detectChanges();
+    expect(root.querySelector('.section-count')?.textContent).toContain(
+      'In the Catalogue: 52 models',
+    );
+    expect(root.querySelector('.section-count .owned')).toBeNull();
   });
 
   it('keeps the dedicated search route separate from the manufacturer index, including an empty query', async () => {

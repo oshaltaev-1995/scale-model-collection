@@ -1,15 +1,23 @@
 <section class="catalogue-page">
   @if (section(); as current) {
     <nav class="catalogue-breadcrumb" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
-      <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
+      <a routerLink="/catalogue" [queryParams]="shelfQuery()" i18n="@@catalogueBrowseTitle"
+        >Catalogue</a
+      >
     </nav>
     <app-catalogue-section-header
       [title]="groupLabel(current)"
       [logo]="current"
       [details]="current.description"
     >
-      <p class="section-count">{{ modelCount(current.item_count) }}</p>
-      @if (!workspace.demo && auth.user()?.is_owner_admin && current.landing_manufacturer_id) {
+      @if (sectionGroup(); as group) {
+        <app-catalogue-count
+          class="section-count"
+          [total]="group.item_count"
+          [scopeKey]="group.key"
+        />
+      }
+      @if (canAdministerSite(auth.user()) && current.landing_manufacturer_id) {
         <app-catalogue-edit-link
           headingAction
           kind="manufacturers"
@@ -20,10 +28,7 @@
       }
     </app-catalogue-section-header>
   } @else {
-    <header
-      class="catalogue-header"
-      [class.search-header]="modelBrowserVisible() && !workspace.demo"
-    >
+    <header class="catalogue-header" [class.search-header]="modelBrowserVisible()">
       <div class="catalogue-hero-copy">
         <p class="ui-eyebrow" i18n="@@catalogueBrowseEyebrow">OMA VERSTAS reference library</p>
         @if (modelBrowserVisible()) {
@@ -31,18 +36,24 @@
         } @else {
           <h1 i18n="@@catalogueBrowseTitle">Catalogue</h1>
         }
-        @if (workspace.demo || !modelBrowserVisible()) {
+        @if (mobile && !modelBrowserVisible()) {
+          <a
+            class="phone-find"
+            routerLink="/catalogue/search"
+            [queryParams]="{ focusSearch: true }"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 7 7" />
+            </svg>
+            <span i18n="@@milaSearchCatalogue">Search catalogue</span>
+          </a>
+        } @else if (!modelBrowserVisible()) {
           <div class="catalogue-intro-row">
-            @if (workspace.demo) {
-              <p class="catalogue-intro" i18n="@@demoCatalogueSelection">
-                A selection of models from the OMA VERSTAS catalogue.
-              </p>
-            } @else {
-              <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
-                The catalogue brings together scale models of vehicles from different manufacturers
-                and collector series.
-              </p>
-            }
+            <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
+              The catalogue brings together scale models of vehicles from different manufacturers
+              and collector series.
+            </p>
           </div>
         } @else {
           <p class="catalogue-search-intro" i18n="@@catalogueSearchIntro">
@@ -62,11 +73,7 @@
       </div>
     </header>
 
-    @if (
-      !modelBrowserVisible() &&
-      !workspace.demo &&
-      (catalogueSections().length || auth.user()?.is_owner_admin)
-    ) {
+    @if (!modelBrowserVisible() && (catalogueSections().length || canAdministerSite(auth.user()))) {
       <section class="catalogue-overview" aria-labelledby="catalogue-makers-title">
         <div class="catalogue-results-heading catalogue-list-heading">
           <div class="list-heading-copy">
@@ -97,16 +104,22 @@
                 [queryParams]="catalogueSectionQuery(catalogue)"
               >
                 <span class="catalogue-logo" aria-hidden="true">
-                  @if (catalogue.logo_url) {
-                    <img [src]="catalogue.logo_url" alt="" loading="lazy" decoding="async" />
-                  }
+                  <app-catalogue-mark [url]="catalogue.logo_url" [label]="groupLabel(catalogue)" />
                 </span>
                 <span class="catalogue-overview-copy">
                   <strong>{{ groupLabel(catalogue) }}</strong>
                   @if (catalogue.is_catalogue_placeholder) {
                     <small class="coming-soon" i18n="@@catalogueComingSoon">Coming soon</small>
                   } @else {
-                    <small>{{ modelCount(catalogue.item_count) }}</small>
+                    <small
+                      ><app-catalogue-count
+                        class="maker-count"
+                        [total]="catalogue.item_count"
+                        [scopeKey]="catalogue.key"
+                    /></small>
+                  }
+                  @if (catalogue.description?.trim(); as description) {
+                    <span class="catalogue-description">{{ description }}</span>
                   }
                 </span>
               </a>
@@ -122,6 +135,23 @@
     }
   }
 
+  @if (!modelBrowserVisible() && publicGroups().length) {
+    <section class="catalogue-overview public-groupings">
+      <h2 i18n="@@catalogueGroupingsTitle">Catalogue groupings</h2>
+      <ul class="catalogue-overview-grid">
+        @for (g of publicGroups(); track g.key) {
+          <li>
+            <a routerLink="/catalogue" [queryParams]="{ ...shelfQuery(), group: g.key }">
+              <span class="catalogue-overview-copy">
+                <strong>{{ g.display_name }}</strong>
+                <small>{{ g.item_count }} {{ modelNoun(g.item_count, 'model') }}</small>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
   @if (modelBrowserVisible()) {
     <section
       class="catalogue-model-browser"
@@ -139,11 +169,11 @@
       </div>
       <app-catalogue-filter-toolbar
         idPrefix="catalogue"
-        [scopedSearch]="!!sectionKey"
+        [scopedSearch]="!!sectionKey || !!groupKey()"
         [search]="search"
         (searchChange)="search = $event"
         [brandId]="brandId"
-        [hasManufacturerFilter]="!sectionKey"
+        [hasManufacturerFilter]="!sectionKey && !groupKey()"
         [sort]="sort"
         (sortChange)="sort = $event; applyFilters()"
         [brandOptions]="brandOptions()"
@@ -152,14 +182,12 @@
         [activeFilters]="hasFilters()"
         [expanded]="searchOpen()"
         (expandedChange)="searchOpen.set($event)"
-        [hasContextFilters]="
-          release.personalCollectionsEnabled && (workspace.demo || !!auth.user())
-        "
+        [hasContextFilters]="release.personalCollectionsEnabled && !!auth.user()"
         (submitted)="applyFilters()"
         (cleared)="clearFilters()"
         (retryFilters)="loadReferenceData()"
       >
-        @if (!sectionKey) {
+        @if (!sectionKey && !groupKey()) {
           <app-searchable-picker
             catalogueManufacturerFilter
             label="Model manufacturer"
@@ -173,7 +201,7 @@
           />
         }
         <div catalogueContextFilters class="catalogue-context-filters">
-          @if (release.personalCollectionsEnabled && (workspace.demo || auth.user())) {
+          @if (release.personalCollectionsEnabled && auth.user()) {
             <label for="catalogue-ownership">
               <span i18n="@@catalogueOwnershipFilter">Collection status</span>
               <select

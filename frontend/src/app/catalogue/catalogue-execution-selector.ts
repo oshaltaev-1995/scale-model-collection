@@ -1,18 +1,30 @@
+import { catalogueNavigationState } from './catalogue-navigation-state';
 import { Component, computed, ElementRef, input, output, ViewChild } from '@angular/core';
 
-import { CatalogueExecution } from '../core/catalogue.service';
+import { RouterLink } from '@angular/router';
+import { CatalogueShadePicker } from './catalogue-shade-picker';
+import { CatalogueExecution, CatalogueGuide, CatalogueGeneration } from '../core/catalogue.service';
 
 /** A public browsing choice; personal catalogue links keep their base Item identity. */
 @Component({
   selector: 'app-catalogue-execution-selector',
+  imports: [RouterLink, CatalogueShadePicker],
   templateUrl: './catalogue-execution-selector.html',
   styleUrl: './catalogue-execution-selector.scss',
 })
 export class CatalogueExecutionSelector {
+  protected readonly catalogueState = catalogueNavigationState();
+  @ViewChild('generationSelect') private generationSelect?: ElementRef<HTMLSelectElement>;
+  readonly itemId = input('');
+  readonly guide = input<CatalogueGuide>();
+  readonly hasPackaging = input(false);
+  readonly generation = input<CatalogueGeneration>();
+  readonly generationChanged = output<string>();
   @ViewChild('executionSelect') private executionSelect?: ElementRef<HTMLSelectElement>;
   readonly executions = input.required<CatalogueExecution[]>();
   readonly selectedExecutionId = input('');
   readonly selectedColourId = input('');
+  readonly hasMoreColours = input(false);
   readonly loading = input(false);
   readonly failed = input(false);
   readonly executionChanged = output<string>();
@@ -27,11 +39,6 @@ export class CatalogueExecutionSelector {
     () =>
       this.selectedExecution()?.colours.find((row) => row.id === this.selectedColourId()) ?? null,
   );
-  protected readonly selectedDetails = computed(() => {
-    const execution = this.selectedExecution();
-    return [execution?.modification, execution?.equipment].filter(Boolean).join(' · ');
-  });
-
   protected executionName(execution: CatalogueExecution): string {
     return (
       execution.name || execution.designation || $localize`:@@catalogueExecutionLabel:Execution`
@@ -44,6 +51,6 @@ export class CatalogueExecutionSelector {
 
   protected clearSelection(): void {
     this.cleared.emit();
-    this.executionSelect?.nativeElement.focus();
+    (this.generationSelect ?? this.executionSelect)?.nativeElement.focus();
   }
 }

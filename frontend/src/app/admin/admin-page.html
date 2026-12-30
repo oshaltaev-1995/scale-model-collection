@@ -2,82 +2,98 @@
   class="admin-page"
   [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
 >
-  <header class="page-heading">
-    <div>
-      <h1 i18n="@@managementTitle">Management</h1>
-      <p i18n="@@managementIntroduction">Manage the catalogue and account access.</p>
-    </div>
-  </header>
-
-  <section class="admin-section catalogue-management" aria-labelledby="management-catalogue-title">
-    <h2 id="management-catalogue-title" i18n="@@catalogueBrowseTitle">Catalogue</h2>
-    <div class="management-actions">
-      <a routerLink="/catalogue" i18n="@@managementOpenCatalogue">Open Catalogue</a>
-      <a
-        routerLink="/catalogue/manage"
-        [queryParams]="{ kind: 'manufacturers', create: 1 }"
-        i18n="@@managementNewManufacturer"
-        >New manufacturer</a
-      >
-      <a
-        routerLink="/catalogue/manage"
-        [queryParams]="{ kind: 'series', create: 1 }"
-        i18n="@@managementNewSeries"
-        >New series</a
-      >
-      <a routerLink="/catalogue/manage/items/new" i18n="@@managementNewModel">New model</a>
-      <a routerLink="/admin/catalogue-archive" i18n="@@catalogueArchiveTitle">Catalogue archive</a>
-    </div>
-  </section>
-
+  <a class="management-back" routerLink="/admin">
+    <span aria-hidden="true">←</span>
+    <span i18n="@@catalogueArchiveBackManagement">Back to Management</span>
+  </a>
   @if (error()) {
-    <p class="message error" role="alert">{{ error() }}</p>
+    <div class="message error" role="alert">
+      {{ error() }}
+      @if (
+        !busy() &&
+        !loading() &&
+        !auditLoading() &&
+        !users().length &&
+        !auditEvents().length &&
+        !invitations().length
+      ) {
+        <button type="button" class="secondary" (click)="loadSection()" i18n="@@retryAction">
+          Retry
+        </button>
+      }
+    </div>
   }
   @if (notice()) {
     <p class="message success" role="status">{{ notice() }}</p>
   }
-
-  <section class="admin-section" aria-labelledby="admin-users-heading">
-    <div class="section-heading">
+  @if (section === 'users') {
+    <header class="section-heading">
       <div>
-        <h2 id="admin-users-heading" i18n="@@adminUsersTitle">Users</h2>
-        @if (!loading()) {
-          <p i18n="@@adminUsersSummary">{{ userTotal() }} accounts found</p>
+        <h1 id="admin-users-heading" i18n="@@adminUsersTitle">Users</h1>
+        @if (!loading() && !error() && userTotal()) {
+          <p aria-live="polite" i18n="@@adminUsersSummary">{{ userTotal() }} accounts found</p>
         }
       </div>
-      <form class="search-form" (ngSubmit)="findUsers()">
-        <label for="admin-user-search" i18n="@@adminUserSearchLabel">Email or exact user ID</label>
-        <div>
-          <input
-            id="admin-user-search"
-            name="admin-user-search"
-            type="search"
-            [(ngModel)]="search"
-            maxlength="320"
-            autocomplete="off"
-          />
-          <button class="primary" type="submit" [disabled]="loading()" i18n="@@adminSearchButton">
-            Search
+      <form class="search-form" role="search" (ngSubmit)="findUsers()">
+        <input
+          #userSearch
+          id="admin-user-search"
+          name="admin-user-search"
+          type="search"
+          placeholder="Email or exact user ID"
+          i18n-placeholder="@@adminUserSearchLabel"
+          aria-label="Email or exact user ID"
+          i18n-aria-label="@@adminUserSearchLabel"
+          [(ngModel)]="search"
+          maxlength="320"
+          [readOnly]="loading()"
+          autocomplete="off"
+        />
+        @if (search || appliedSearch) {
+          <button
+            type="button"
+            class="search-clear"
+            [disabled]="loading() || busy()"
+            (click)="findUsers(1, ''); userSearch.focus()"
+            aria-label="Clear search"
+            i18n-aria-label="@@clearSearch"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
           </button>
-        </div>
+        }
+        <button
+          class="search-submit"
+          type="submit"
+          [disabled]="loading() || busy()"
+          aria-label="Search"
+          i18n-aria-label="@@adminSearchButton"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 7 7" />
+          </svg>
+        </button>
       </form>
-    </div>
-    @if (release.socialEnabled) {
-      <a class="section-utility button-link" routerLink="/moderation" i18n="@@adminCommunityQueue"
-        >Community moderation</a
-      >
-    }
-
+    </header>
     @if (loading()) {
       <p role="status" i18n="@@adminLoading">Loading administration data…</p>
-    } @else if (users().length === 0) {
+    } @else if (!error() && users().length === 0) {
       <p class="empty" i18n="@@adminNoUsers">No matching accounts.</p>
     } @else {
       <div class="record-list">
         @for (user of users(); track user.id) {
           <details class="user-card" [class.owner]="user.is_owner_admin">
             <summary>
-              <strong class="record-label">{{ user.email }}</strong>
+              <span class="record-label">
+                <strong>{{ user.email }}</strong>
+                @if (user.is_owner_admin) {
+                  <small i18n="@@siteOwner">Owner</small>
+                } @else if (siteAdminGranted(user)) {
+                  <small i18n="@@siteAdministrator">Site administrator</small>
+                }
+              </span>
               <span class="status" [attr.data-status]="user.status">{{
                 statusLabel(user.status)
               }}</span>
@@ -102,64 +118,92 @@
                 </div>
               </dl>
 
-              <fieldset [disabled]="user.is_owner_admin || user.id === auth.user()?.id">
-                <legend i18n="@@adminCapabilities">Capabilities</legend>
-                @if (user.is_owner_admin) {
-                  <p class="owner-note" i18n="@@adminOwnerProtected">
-                    Owner/Admin · protected host-managed capability
-                  </p>
-                }
-                <label>
-                  <input
-                    type="checkbox"
-                    [(ngModel)]="user.closed_alpha_participant"
-                    [ngModelOptions]="{ standalone: true }"
-                  />
-                  <span i18n="@@adminAlphaParticipant">Closed Alpha participant</span>
-                </label>
-                <label>
-                  <input
-                    type="checkbox"
-                    [(ngModel)]="user.is_catalogue_reviewer"
-                    [ngModelOptions]="{ standalone: true }"
-                  />
-                  <span i18n="@@adminCatalogueReviewer">Catalogue reviewer</span>
-                </label>
-                @if (release.socialEnabled) {
-                  <label>
-                    <input
-                      type="checkbox"
-                      [(ngModel)]="user.is_community_moderator"
-                      [ngModelOptions]="{ standalone: true }"
-                    />
-                    <span i18n="@@adminCommunityModerator">Community moderator</span>
-                  </label>
-                }
-              </fieldset>
+              @if (
+                user.is_owner_admin ||
+                user.is_site_admin ||
+                auth.user()?.is_owner_admin ||
+                registration().participation
+              ) {
+                <fieldset [disabled]="accountProtected(user)">
+                  <legend i18n="@@adminCapabilities">Capabilities</legend>
+                  @if (user.is_owner_admin) {
+                    <p class="owner-note" i18n="@@siteOwnerNote">
+                      The owner has full access to the catalogue and accounts, including
+                      administrator appointments.
+                    </p>
+                  } @else if (auth.user()?.is_owner_admin) {
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="site-admin"
+                        [(ngModel)]="user.is_site_admin"
+                        [disabled]="
+                          !siteAdminGranted(user) &&
+                          (user.status !== 'active' || !user.email_verified_at)
+                        "
+                        [ngModelOptions]="{ standalone: true }"
+                      />
+                      <span i18n="@@siteAdministrator">Site administrator</span>
+                    </label>
+                    @if (
+                      !siteAdminGranted(user) &&
+                      (user.status !== 'active' || !user.email_verified_at)
+                    ) {
+                      <p class="owner-note" i18n="@@siteRoleVerified">
+                        Choose an active account with a verified email address.
+                      </p>
+                    } @else {
+                      <p class="owner-note" i18n="@@siteAdminNote">
+                        Manages the catalogue and user accounts. Only the owner can appoint
+                        administrators.
+                      </p>
+                    }
+                  } @else if (user.is_site_admin) {
+                    <p class="owner-note" i18n="@@siteRoleProtected">
+                      Only the owner can manage site administrators.
+                    </p>
+                  }
+                  @if (!user.is_owner_admin && registration().participation) {
+                    <label>
+                      <input
+                        type="checkbox"
+                        [(ngModel)]="user.closed_alpha_participant"
+                        [ngModelOptions]="{ standalone: true }"
+                      />
+                      @if (registration().inviteOnly) {
+                        <span i18n="@@adminAlphaParticipant">Closed Alpha participant</span>
+                      } @else {
+                        <span i18n="@@adminCommunityAccess">Community access</span>
+                      }
+                    </label>
+                  }
+                </fieldset>
+              }
 
               <div class="card-actions">
-                <button
-                  class="primary"
-                  type="button"
-                  (click)="saveRoles(user)"
-                  [disabled]="
-                    pendingUserId() === user.id ||
-                    user.is_owner_admin ||
-                    user.id === auth.user()?.id
-                  "
-                  i18n="@@adminSaveCapabilities"
-                >
-                  Save capabilities
-                </button>
+                @if (
+                  !accountProtected(user) &&
+                  (auth.user()?.is_owner_admin || registration().participation)
+                ) {
+                  <button
+                    class="primary"
+                    type="button"
+                    (click)="saveRoles(user)"
+                    [disabled]="busy() || accountProtected(user) || !rolesChanged(user)"
+                    i18n="@@adminSaveCapabilities"
+                  >
+                    Save capabilities
+                  </button>
+                }
                 <button
                   class="secondary"
                   [class.danger]="user.status !== 'disabled'"
                   type="button"
                   (click)="toggleStatus(user)"
                   [disabled]="
-                    pendingUserId() === user.id ||
-                    user.is_owner_admin ||
-                    user.id === auth.user()?.id ||
+                    busy() ||
+                    rolesChanged(user) ||
+                    accountProtected(user) ||
                     (user.status === 'pending_verification' && !user.email_verified_at)
                   "
                 >
@@ -175,13 +219,32 @@
         }
       </div>
     }
-  </section>
-
-  <section class="admin-section" aria-labelledby="admin-invitations-heading">
+    @if (userPageCount() > 1 || userPage() > 1) {
+      <div class="user-pages" role="group" aria-labelledby="admin-users-heading">
+        <button
+          type="button"
+          (click)="changeUserPage(userPage() - 1)"
+          [disabled]="loading() || busy() || userPage() <= 1"
+          i18n="@@previous"
+        >
+          Previous
+        </button>
+        <span aria-live="polite">{{ userPage() }} / {{ userPageCount() }}</span>
+        <button
+          type="button"
+          (click)="changeUserPage(userPage() + 1)"
+          [disabled]="loading() || busy() || userPage() >= userPageCount()"
+          i18n="@@next"
+        >
+          Next
+        </button>
+      </div>
+    }
+  } @else if (section === 'invitations' && registration().inviteOnly) {
     <div class="section-heading">
       <div>
         <div class="title-with-info">
-          <h2 id="admin-invitations-heading" i18n="@@adminInvitationsTitle">Invitations</h2>
+          <h1 id="admin-invitations-heading" i18n="@@adminInvitationsTitle">Invitations</h1>
           <app-info-disclosure label="Invitations" i18n-label="@@adminInvitationsTitle">
             <p i18n="@@adminInvitationPrivacy">
               Invitation addresses are not stored. For accepted invitations, the current account
@@ -189,7 +252,9 @@
             </p>
           </app-info-disclosure>
         </div>
-        <p i18n="@@adminInvitationsSummary">{{ invitationTotal() }} invitation records</p>
+        @if (!loading() && !error() && invitationTotal()) {
+          <p i18n="@@adminInvitationsSummary">{{ invitationTotal() }} invitation records</p>
+        }
       </div>
       <form class="invitation-form" (ngSubmit)="createInvitation()">
         <label for="admin-invitation-email" i18n="@@adminInvitationEmail">Invite email</label>
@@ -206,7 +271,7 @@
           <button
             class="primary"
             type="submit"
-            [disabled]="pendingInvitationId() === 'new'"
+            [disabled]="busy() || loading() || !invitationEmail.trim()"
             i18n="@@adminInvite"
           >
             Invite
@@ -214,7 +279,10 @@
         </div>
       </form>
     </div>
-    <div class="record-list">
+    @if (loading()) {
+      <p role="status" i18n="@@loading">Loading…</p>
+    }
+    <div class="record-list" [attr.aria-busy]="loading()">
       @for (invitation of invitations(); track invitation.id) {
         <details class="invitation-record">
           <summary>
@@ -252,7 +320,7 @@
                 class="danger"
                 type="button"
                 (click)="revokeInvitation(invitation)"
-                [disabled]="pendingInvitationId() === invitation.id"
+                [disabled]="busy() || loading()"
                 i18n="@@adminRevokeInvitation"
               >
                 Revoke
@@ -261,22 +329,32 @@
           </div>
         </details>
       } @empty {
-        @if (!loading()) {
+        @if (!loading() && !error()) {
           <p class="empty" i18n="@@adminNoInvitations">No invitations yet.</p>
         }
       }
     </div>
-  </section>
 
-  <section class="admin-section" aria-labelledby="admin-audit-heading">
+    @if (!loading()) {
+      <app-catalogue-pagination
+        [page]="invitationPage()"
+        [pageCount]="invitationPageCount()"
+        (pageChange)="loadInvitations($event)"
+      />
+    }
+  } @else if (section === 'audit') {
     <div class="section-heading">
       <div>
-        <h2 id="admin-audit-heading" i18n="@@adminAuditTitle">Administrative audit trail</h2>
-        <!-- prettier-ignore -->
-        <p i18n="@@adminAuditSummary">{auditTotal(), plural,
+        <h1 id="admin-audit-heading" i18n="@@managementActivity">Activity log</h1>
+        @if (auditLoading()) {
+          <p role="status" i18n="@@loading">Loading…</p>
+        } @else if (!error()) {
+          <!-- prettier-ignore -->
+          <p i18n="@@adminAuditSummary">{auditTotal(), plural,
           one {{{ auditTotal() }} recorded action}
           other {{{ auditTotal() }} recorded actions}
         }</p>
+        }
       </div>
     </div>
     <ol class="record-list audit-list" [attr.aria-busy]="auditLoading()">
@@ -315,7 +393,7 @@
           </details>
         </li>
       } @empty {
-        @if (!loading()) {
+        @if (!auditLoading() && !error()) {
           <li class="empty" i18n="@@adminNoAudit">No administrative actions recorded yet.</li>
         }
       }
@@ -362,7 +440,7 @@
         }
       </div>
     }
-  </section>
+  }
 </section>
 
 <app-editor-unsaved-changes [state]="leaveState" [busy]="busy()" />

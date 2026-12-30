@@ -1,0 +1,420 @@
+<section class="sets" [attr.inert]="leaveState.open() ? '' : null">
+  <a class="mila-editor-back" routerLink="/admin">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+    <span i18n="@@catalogueArchiveBackManagement">Back to Management</span></a
+  >
+  <header>
+    <h1 class="mila-editor-title" i18n="@@catalogueGroupingsTitle">Catalogue groupings</h1>
+    <button
+      class="action primary create"
+      type="button"
+      [disabled]="busy() || (loaded() && !current())"
+      (click)="choose(null)"
+    >
+      <span aria-hidden="true">＋</span><span i18n="@@setsNew">New grouping</span>
+    </button>
+  </header>
+  @if (stateNotice()) {
+    <p class="state-notice" tabindex="-1" role="status">{{ stateNotice() }}</p>
+  }
+  @if (problem() && !loaded()) {
+    <div class="feedback" role="alert">
+      {{ problem() }}
+      <button class="action" (click)="load()" [disabled]="busy()" i18n="@@catalogueReloadLatest">
+        Reload latest version
+      </button>
+    </div>
+  }
+  <div class="layout">
+    @if (groups().length) {
+      <nav aria-label="Catalogue groupings" i18n-aria-label="@@catalogueGroupingsTitle">
+        @for (g of groups(); track g.key) {
+          <button
+            type="button"
+            (click)="choose(g)"
+            [disabled]="busy()"
+            [attr.aria-current]="current()?.key === g.key ? 'true' : null"
+          >
+            <span>{{ name(g) }}</span
+            ><small>
+              @if (g.editorial_state === 'archived') {
+                <span i18n="@@catalogueStatusArchived">Archived</span> ·
+              }
+              {{ g.item_count }}&nbsp;{{ memberNoun(g.item_count, 'model') }}</small
+            >
+          </button>
+        }
+      </nav>
+    }
+    <article [attr.aria-busy]="busy()">
+      @if (loaded()) {
+        <form class="metadata" (ngSubmit)="save()">
+          <fieldset [disabled]="busy()">
+            @if (archived()) {
+              <h2>
+                {{ name(current()!) }} <small i18n="@@catalogueStatusArchived">Archived</small>
+              </h2>
+              <p>{{ description }}</p>
+            } @else {
+              <div class="field-label">
+                <label for="group-title" i18n="@@setsTitle">Grouping name</label>
+                <app-info-disclosure
+                  variant="required"
+                  label="Grouping name"
+                  i18n-label="@@setsTitle"
+                  [preferAbove]="true"
+                >
+                  <span i18n="@@setsTitleHelp"
+                    >Choose a shared theme for the models. The grouping appears in the catalogue
+                    once it contains a published model.</span
+                  >
+                </app-info-disclosure>
+              </div>
+              <input
+                id="group-title"
+                name="title"
+                [(ngModel)]="title"
+                required
+                maxlength="200"
+                autocomplete="off"
+              />
+              <label for="group-description" i18n="@@setsDescription">Description</label>
+              <textarea
+                id="group-description"
+                rows="4"
+                name="description"
+                [(ngModel)]="description"
+                maxlength="4000"
+              ></textarea>
+              <details [open]="translations" (toggle)="translations = other.open" #other>
+                <summary>
+                  <span i18n="@@setsTranslation">Translation</span> · {{ ru ? 'EN' : 'RU' }}
+                </summary>
+                <label for="translated-name" i18n="@@setsTitle">Grouping name</label>
+                <input
+                  id="translated-name"
+                  name="otherTitle"
+                  [(ngModel)]="otherTitle"
+                  maxlength="200"
+                  [placeholder]="title"
+                />
+                <label for="translated-description" i18n="@@setsDescription">Description</label>
+                <textarea
+                  id="translated-description"
+                  name="otherDescription"
+                  rows="2"
+                  [(ngModel)]="otherDescription"
+                  maxlength="4000"
+                ></textarea>
+              </details>
+            }
+            @if (problem()) {
+              <div class="feedback" role="alert" tabindex="-1" [appCatalogueEditorFeedback]="true">
+                {{ problem() }}
+                @if (current()) {
+                  <button
+                    type="button"
+                    class="action"
+                    (click)="load()"
+                    [disabled]="busy()"
+                    i18n="@@catalogueReloadLatest"
+                  >
+                    Reload latest version
+                  </button>
+                }
+              </div>
+            } @else if (saved() && !dirty()) {
+              <div
+                class="notice"
+                role="status"
+                [appCatalogueEditorFeedback]="true"
+                i18n="@@catalogueGroupingSaved"
+              >
+                Grouping updated.
+              </div>
+            }
+            <div class="actions">
+              @if (!archived()) {
+                <button
+                  class="action primary save"
+                  type="submit"
+                  [disabled]="!title.trim() || !dirty() || busy()"
+                  i18n="@@saveAction"
+                >
+                  Save
+                </button>
+              }
+              @if (current(); as g) {
+                @if (!archived() && g.editorial_state !== 'draft' && hasPublishedModel()) {
+                  <a
+                    [routerLink]="
+                      g.key === historical
+                        ? ['/catalogue/sections', 'saratov-lineage']
+                        : ['/catalogue']
+                    "
+                    [queryParams]="g.key === historical ? {} : { group: g.key }"
+                    i18n="@@catalogueOpenPublicRecord"
+                    >Open in Catalogue</a
+                  >
+                }
+                <app-grouping-actions
+                  [title]="name(g)"
+                  [disabled]="busy() || dirty()"
+                  [archived]="archived()"
+                  (changeState)="changeState($event)"
+                />
+              } @else if (groups().length) {
+                <button
+                  class="action"
+                  type="button"
+                  (click)="choose(groups()[0])"
+                  i18n="@@shelfCancel"
+                >
+                  Cancel
+                </button>
+              }
+            </div>
+          </fieldset>
+        </form>
+        @if (current(); as g) {
+          <div class="member-title">
+            <h2>
+              <span i18n="@@setsModels">Models in this grouping</span>
+              <small>{{ g.item_count }}</small>
+            </h2>
+            @if (!archived()) {
+              <app-info-disclosure label="Models in this grouping" i18n-label="@@setsModels"
+                ><span i18n="@@setsOrderHelp"
+                  >Use the arrows or select a position number to move a model. Changes are saved
+                  immediately. Removing a model keeps it in the catalogue.</span
+                ></app-info-disclosure
+              >
+            }
+          </div>
+          @if (!archived()) {
+            @if (dirty()) {
+              <p role="status" i18n="@@setsSaveFirst">
+                Save the grouping details before changing the models.
+              </p>
+            }
+            <form class="search-form" role="search" (ngSubmit)="search()">
+              <input
+                #term
+                type="search"
+                name="q"
+                [ngModel]="query"
+                (ngModelChange)="searchChanged($event)"
+                maxlength="200"
+                autocomplete="off"
+                placeholder="Name or number"
+                aria-label="Find a model by name or number"
+                i18n-placeholder="@@setsSearchShort"
+                i18n-aria-label="@@setsSearch"
+              />
+              @if (query) {
+                <button
+                  type="button"
+                  class="search-clear"
+                  (click)="searchChanged(''); term.focus()"
+                  aria-label="Clear search"
+                  i18n-aria-label="@@clearSearch"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M6 18 18 6" />
+                  </svg>
+                </button>
+              }
+              <button
+                class="search-submit"
+                type="submit"
+                [disabled]="busy() || searching() || !query.trim()"
+                aria-label="Search"
+                i18n-aria-label="@@searchAction"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="m15 15 6 6" />
+                </svg>
+              </button>
+            </form>
+            @if (searchError()) {
+              <p role="alert">{{ searchError() }}</p>
+            }
+            @if (searching()) {
+              <p role="status" i18n="@@loading">Loading…</p>
+            }
+            @if (results(); as rows) {
+              <ul class="results">
+                @for (m of rows.items; track m.id) {
+                  <li>
+                    <span
+                      >{{ modelName(m) }}
+                      @if (m.article_number || m.issue_number) {
+                        <small> · {{ m.article_number || m.issue_number }}</small>
+                      }
+                      @if (m.editorial_state !== 'published') {
+                        <small i18n="@@setsNotPublic">Unpublished</small>
+                      }
+                    </span>
+                    @if (hasMember(m.id)) {
+                      <small i18n="@@setsAlready">Already added</small>
+                    } @else {
+                      <button
+                        type="button"
+                        class="action add"
+                        [disabled]="busy() || dirty()"
+                        (click)="place(m.id)"
+                        i18n="@@setsAdd"
+                      >
+                        Add
+                      </button>
+                    }
+                  </li>
+                } @empty {
+                  <li i18n="@@setsNoneFound">No matching models found.</li>
+                }
+              </ul>
+              <app-catalogue-pagination
+                [page]="rows.page"
+                [pageCount]="pageCount(rows.total / rows.page_size)"
+                (pageChange)="search($event)"
+              />
+            }
+            <div class="notice" role="status">
+              {{ notice() }}
+              @if (canUndo()) {
+                <button
+                  type="button"
+                  (click)="restore()"
+                  [disabled]="busy() || dirty()"
+                  i18n="@@setsUndo"
+                >
+                  Undo
+                </button>
+              }
+            </div>
+          }
+          <ol [start]="(page() - 1) * pageSize + 1">
+            @for (m of members().slice((page() - 1) * pageSize, page() * pageSize); track m.id) {
+              <li>
+                <button
+                  type="button"
+                  class="index"
+                  [disabled]="archived() || busy() || dirty() || members().length < 2"
+                  (click)="target = m.position; moving.set(m.id)"
+                  title="Change position"
+                  i18n-title="@@setsMove"
+                >
+                  <span class="sr-only" i18n="@@setsMove">Change position</span> {{ m.position }}
+                </button>
+                <span class="model"
+                  >{{ m.name }}
+                  @if (m.editorial_state !== 'published') {
+                    <small i18n="@@setsNotPublic">Unpublished</small>
+                  }
+                </span>
+                @if (!archived()) {
+                  @if (moving() === m.id) {
+                    <form
+                      class="tools position"
+                      (ngSubmit)="place(m.id, target)"
+                      (keydown.escape)="moving.set('')"
+                    >
+                      <input
+                        type="number"
+                        inputmode="numeric"
+                        name="position"
+                        [(ngModel)]="target"
+                        #position="ngModel"
+                        min="1"
+                        [max]="members().length"
+                        required
+                        aria-label="Change position"
+                        i18n-aria-label="@@setsMove"
+                      />
+                      <button
+                        type="submit"
+                        [disabled]="
+                          busy() ||
+                          dirty() ||
+                          position.invalid ||
+                          target === m.position ||
+                          target % 1 !== 0
+                        "
+                        aria-label="Move"
+                        i18n-aria-label="@@setsApplyMove"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="m4 12 5 5 11-11" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        (click)="moving.set('')"
+                        aria-label="Cancel"
+                        i18n-aria-label="@@cancelAction"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M6 6l12 12M6 18 18 6" />
+                        </svg>
+                      </button>
+                    </form>
+                  } @else {
+                    <div class="tools">
+                      <button
+                        class="up"
+                        type="button"
+                        [disabled]="busy() || dirty() || m.position === 1"
+                        (click)="place(m.id, m.position - 1)"
+                        aria-label="Move up"
+                        i18n-aria-label="@@setsUp"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7" /></svg>
+                      </button>
+                      <button
+                        class="down"
+                        type="button"
+                        [disabled]="busy() || dirty() || m.position === members().length"
+                        (click)="place(m.id, m.position + 1)"
+                        aria-label="Move down"
+                        i18n-aria-label="@@setsDown"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+                      </button>
+                      <button
+                        class="remove"
+                        type="button"
+                        [disabled]="busy() || dirty()"
+                        (click)="remove(m)"
+                        aria-label="Remove from grouping"
+                        i18n-aria-label="@@catalogueGroupingRemove"
+                        title="Remove from grouping"
+                        i18n-title="@@catalogueGroupingRemove"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+                      </button>
+                    </div>
+                  }
+                }
+              </li>
+            } @empty {
+              @if (!archived()) {
+                <li class="empty" i18n="@@setsEmpty">
+                  Find a model above to add it to this grouping.
+                </li>
+              }
+            }
+          </ol>
+          <app-catalogue-pagination
+            [page]="page()"
+            [pageCount]="pageCount(g.item_count / pageSize)"
+            (pageChange)="page.set($event)"
+          />
+        }
+      } @else if (busy()) {
+        <p role="status" i18n="@@loading">Loading…</p>
+      }
+    </article>
+  </div>
+</section>
+<app-editor-unsaved-changes [state]="leaveState" [busy]="busy()" />

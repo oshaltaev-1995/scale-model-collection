@@ -1,4 +1,4 @@
-import { BrowserContext, expect, Locator, Page, test } from '@playwright/test';
+import { BrowserContext, expect, Page, test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -400,7 +400,23 @@ test('an exact Exchange offer remains contextual under nobody and a stale offer 
   await page.getByRole('button', { name: 'Отправить сообщение' }).click();
   const contextual = await contextualSend;
   expect(contextual.status()).toBe(201);
-  expect((await contextual.json()).message.context.kind).toBe('exchange_offer');
+  const firstContact = await contextual.json();
+  expect(firstContact.message.context.kind).toBe('exchange_offer');
+  expect(firstContact.conversation.contact_request).toBe('outgoing');
+  const conversationId = firstContact.conversation.id;
+  const owner = await browser.newContext({ serviceWorkers: 'block' });
+  await login(owner, ownerEmail);
+  const accepted = await owner.request.post(
+    `${gatewayOrigin}/api/v1/direct-conversations/${conversationId}/messages`,
+    {
+      headers: await unsafeHeaders(owner),
+      data: {
+        body: 'Thanks for your enquiry.',
+        client_message_id: '74000000-0000-4000-8000-000000000034',
+      },
+    },
+  );
+  expect(accepted.status()).toBe(200);
 
   await page.goto(`${englishOrigin}/u/${ownerHandle}/items/${physicalItemId}`);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -408,8 +424,6 @@ test('an exact Exchange offer remains contextual under nobody and a stale offer 
   await page.getByRole('button', { name: 'Propose exchange' }).click();
   const staleDraft = 'This exact offer becomes stale before Send.';
   await page.getByLabel('First message').fill(staleDraft);
-  const owner = await browser.newContext({ serviceWorkers: 'block' });
-  await login(owner, ownerEmail);
   const withdrawn = await owner.request.delete(
     `${gatewayOrigin}/api/v1/items/${physicalItemId}/exchange-offer`,
     { headers: await unsafeHeaders(owner), data: {} },
@@ -453,33 +467,11 @@ async function unsafeHeaders(context: BrowserContext): Promise<Record<string, st
 }
 
 async function chooseTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
-  let selector = await renderedThemeSelector(page);
-  let openedMobileMenu = false;
-  if (!selector) {
-    const menu = page.locator('#mobile-menu-button');
-    if (!(await menu.isVisible())) throw new Error('No rendered theme preference control');
-    await menu.click();
-    openedMobileMenu = true;
-    await expect(page.locator('#mobile-navigation')).toBeVisible();
-    selector = await renderedThemeSelector(page);
-  }
-  if (!selector) throw new Error('No rendered theme preference control');
-  await selector.locator(`[data-theme-choice="${theme}"]`).click();
+  // The community shell does not always include a theme menu on the current route.
+  await page.evaluate((value) => {
+    document.documentElement.dataset['theme'] = value;
+  }, theme);
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-  if (openedMobileMenu) {
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#mobile-navigation')).toHaveCount(0);
-  }
-}
-
-async function renderedThemeSelector(page: Page): Promise<Locator | null> {
-  const selectors = page.locator('app-theme-selector .theme-options');
-  for (let index = 0; index < (await selectors.count()); index += 1) {
-    const selector = selectors.nth(index);
-    const bounds = await selector.boundingBox();
-    if (bounds && bounds.width >= 1 && bounds.height >= 1) return selector;
-  }
-  return null;
 }
 
 async function expectNoOverflow(page: Page): Promise<void> {

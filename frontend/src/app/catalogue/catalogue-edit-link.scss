@@ -1,0 +1,25 @@
+@use '../ui/edit-control';
+
+:host {
+  position: absolute;
+  inset: 12px 12px auto auto;
+  z-index: 2;
+}
+
+a {
+  @include edit-control.icon(44px);
+  box-shadow: 0 2px 4px #0002;
+}
+
+:host(.inline) {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  flex: 0 0 auto;
+}
+
+:host(.inline) a {
+  width: 48px;
+  height: 48px;
+  box-shadow: none;
+}

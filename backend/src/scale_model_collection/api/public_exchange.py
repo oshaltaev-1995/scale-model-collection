@@ -9,8 +9,8 @@ from datetime import datetime
 from typing import Annotated, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Path, Query, Request, status
-from pydantic import BaseModel
+from fastapi import APIRouter, Path, Query, Request, Response, status
+from pydantic import BaseModel, Field
 from sqlalchemy import and_, or_, select
 
 from scale_model_collection.api.catalogue import (
@@ -27,6 +27,8 @@ from scale_model_collection.catalogue_display_names import (
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
+    Media,
+    MediaDerivative,
     PublicProfile,
     PublicProfileStatus,
     User,
@@ -37,6 +39,7 @@ from scale_model_collection.privacy import public_identity_available
 from scale_model_collection.public_exchange import (
     EligibleExchangeOffer,
     get_eligible_exchange_offer,
+    get_eligible_exchange_offer_by_id,
     list_eligible_exchange_offers,
 )
 from scale_model_collection.public_profile_consent import (
@@ -47,6 +50,13 @@ from scale_model_collection.public_profiles import (
     PublicProfileValidationError,
     normalize_public_handle,
 )
+from scale_model_collection.public_showcase import (
+    SHOWCASE_CACHE_CONTROL,
+    is_metadata_free_webp,
+    ready_showcase_media,
+    showcase_derivative,
+)
+from scale_model_collection.storage import StorageError
 
 catalogue_router = APIRouter(prefix="/api/v1/catalogue", tags=["public-exchange"])
 public_router = APIRouter(prefix="/api/v1/public-profiles", tags=["public-exchange"])
@@ -74,7 +84,15 @@ class PublicExchangeItem(BaseModel):
     catalogue: PublicExchangeCatalogue
 
 
+class PublicExchangePresentation(BaseModel):
+    description: str
+    photos: list[str]
+
+
 class PublicExchangeOfferSummary(BaseModel):
+    presentation: PublicExchangePresentation | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     offer_id: UUID
     offered_at: datetime
     collector: PublicExchangeCollector
@@ -218,6 +236,7 @@ async def project_public_exchange_offers(
     return [
         PublicExchangeOfferSummary(
             offer_id=row.offer.id,
+            presentation=_presentation(row),
             offered_at=row.offer.created_at,
             collector=PublicExchangeCollector(
                 handle=row.profile.handle,
@@ -349,3 +368,65 @@ async def get_public_item_exchange_offer(
             viewer_user_id=auth.user.id if auth else None,
         )
     )[0]
+
+
+def _presentation(row: EligibleExchangeOffer) -> PublicExchangePresentation | None:
+    data = row.offer.presentation
+    if not data or row.item.holding_role != "duplicate":
+        return None
+    photos = cast(list[str], data["photos"])
+    return PublicExchangePresentation(
+        description=str(data["description"]),
+        photos=[
+            f"/api/v1/public-profiles/exchange-offers/{row.offer.id}/photos/{i}"
+            for i in range(len(photos))
+            if photos[i]
+        ],
+    )
+
+
+@public_router.get("/exchange-offers/{offer_id}/photos/{position}")
+async def get_listing_photo(
+    offer_id: UUID,
+    position: int,
+    session: DBSession,
+    storage: Storage,
+    auth: OptionalParticipantAuth,
+) -> Response:
+    async def source() -> tuple[str, int]:
+        row = await get_eligible_exchange_offer_by_id(session, offer_id=offer_id)
+        if not row or not row.offer.presentation or row.item.holding_role != "duplicate":
+            raise _not_found()
+        ids = cast(list[str], row.offer.presentation["photos"])
+        if not 0 <= position < len(ids) or not ids[position]:
+            raise _not_found()
+        match = (
+            await session.execute(
+                select(MediaDerivative.storage_key, MediaDerivative.byte_size)
+                .join(Media, Media.id == MediaDerivative.media_id)
+                .where(
+                    Media.id == UUID(ids[position]),
+                    Media.owner_user_id == row.owner.id,
+                    Media.collection_item_id == row.item.id,
+                    *ready_showcase_media(),
+                    *showcase_derivative("detail"),
+                )
+            )
+        ).one_or_none()
+        if not match:
+            raise _not_found()
+        return match[0], match[1]
+
+    key, size = await source()
+    await session.rollback()
+    try:
+        body = await storage.get(key=key)
+    except StorageError:
+        raise _not_found() from None
+    if len(body) != size or not is_metadata_free_webp(body) or await source() != (key, size):
+        raise _not_found()
+    return Response(
+        body,
+        media_type="image/webp",
+        headers={"Cache-Control": SHOWCASE_CACHE_CONTROL, "X-Content-Type-Options": "nosniff"},
+    )

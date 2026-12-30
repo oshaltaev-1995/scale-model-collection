@@ -19,6 +19,7 @@ from scale_model_collection.models import (
     PublicProfile,
     User,
 )
+from scale_model_collection.moderation_eligibility import independent_report
 from scale_model_collection.security import utcnow
 
 COMMUNITY_RESTRICTION_REASON_MAX_LENGTH = 1000
@@ -376,7 +377,12 @@ async def impose_posting_restriction(
     if duration_delta is None:
         raise CommunityRestrictionValidationError
     report = await session.scalar(
-        select(DiscussionReport).where(DiscussionReport.id == report_id).with_for_update()
+        select(DiscussionReport)
+        .where(
+            DiscussionReport.id == report_id,
+            independent_report(DiscussionReport, moderator_user_id),
+        )
+        .with_for_update()
     )
     if report is None or report.reported_author_public_profile_id is None:
         raise CommunityRestrictionTargetUnavailableError
@@ -389,7 +395,8 @@ async def impose_posting_restriction(
         raise CommunityRestrictionTargetUnavailableError
     if target_user_id == moderator_user_id:
         raise CommunityRestrictionConflictError
-    if await _lock_user(session, target_user_id) is None:
+    target = await _lock_user(session, target_user_id)
+    if target is None or target.is_owner_admin:
         raise CommunityRestrictionTargetUnavailableError
     now = utcnow()
     existing = await active_posting_restriction(session, user_id=target_user_id, now=now)
@@ -421,6 +428,17 @@ async def revoke_posting_restriction(
         .with_for_update()
     )
     if restriction is None:
+        raise CommunityRestrictionTargetUnavailableError
+    if moderator_user_id is not None and (
+        restriction.user_id == moderator_user_id
+        or await session.scalar(
+            select(DiscussionReport.id).where(
+                DiscussionReport.id == restriction.source_discussion_report_id,
+                DiscussionReport.reporter_user_id == moderator_user_id,
+            )
+        )
+        is not None
+    ):
         raise CommunityRestrictionTargetUnavailableError
     if restriction.revoked_at is not None:
         return CommunityRestrictionResult(restriction=restriction, changed=False)

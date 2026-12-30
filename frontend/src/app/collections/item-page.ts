@@ -72,6 +72,7 @@ import {
 import { OwnerPublicProfile } from '../core/public-profile.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
@@ -108,10 +109,9 @@ function stableSnapshot(value: unknown): string {
 const MEDIA_POLL_DELAYS_MS = [1500, 2500, 4000, 6000, 8000, 10_000] as const;
 const CATALOGUE_SEARCH_PAGE_SIZE = 8;
 
-import { WorkspaceScope } from '../core/workspace-scope';
-
 @Component({
   imports: [
+    CataloguePreview,
     DialogFocusDirective,
     FormsModule,
     InfoDisclosure,
@@ -123,7 +123,6 @@ import { WorkspaceScope } from '../core/workspace-scope';
   templateUrl: './item-page.html',
 })
 export class ItemPage implements OnInit, OnDestroy {
-  protected readonly workspace = inject(WorkspaceScope);
   private readonly api = inject(CollectionService);
   private readonly document = inject(DOCUMENT);
   private readonly catalogueApi = inject(CatalogueService);
@@ -543,7 +542,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.loadSupportingRecords(item.id);
           this.loadTags(item.id);
           this.refreshMedia(item.id, true);
-          if (!this.workspace.demo && !item.deleted_at) {
+          if (!item.deleted_at) {
             const showcase = this.route.snapshot.queryParamMap.get('showcase');
             if (showcase === 'visibility') {
               this.visibilityDetailsOpen.set(true);
@@ -1417,7 +1416,6 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private loadExchangeState(itemId: string): void {
-    if (this.workspace.demo) return;
     const generation = ++this.exchangeGeneration;
     this.exchangeLoading.set(true);
     this.exchangeLoadError.set('');
@@ -1465,7 +1463,7 @@ export class ItemPage implements OnInit, OnDestroy {
       return;
     }
     if (!item.catalogue_item_id) {
-      if (this.workspace.demo || item.archived_at || item.deleted_at) {
+      if (item.archived_at || item.deleted_at) {
         this.catalogueLoading.set(false);
         return;
       }
@@ -1505,7 +1503,6 @@ export class ItemPage implements OnInit, OnDestroy {
         next: (reference) => {
           if (!this.isCurrentEpisode(item.id, generation)) return;
           this.catalogueReference.set(reference);
-          if (this.workspace.demo) return;
           this.catalogueApi.getProvenance(reference.id).subscribe({
             next: (provenance) => {
               if (this.isCurrentEpisode(item.id, generation)) {
@@ -2370,7 +2367,7 @@ export class ItemPage implements OnInit, OnDestroy {
     const code = responseCode ?? (reason instanceof Error ? reason.message : '');
     const messages: Record<string, string> = {
       MEDIA_FILE_TOO_LARGE: $localize`:@@mediaTooLarge:This photo is larger than 20 MiB.`,
-      MEDIA_PHOTO_LIMIT_REACHED: $localize`:@@mediaLimitReached:An item can have at most 10 active photos.`,
+      MEDIA_PHOTO_LIMIT_REACHED: $localize`:@@mediaLimitReached:An item can have at most 5 active photos.`,
       MEDIA_HEIF_DISABLED: $localize`:@@mediaHeifDisabled:HEIC/HEIF is temporarily unavailable. Convert the photo to JPEG, PNG or WebP.`,
       MEDIA_TYPE_UNSUPPORTED: $localize`:@@mediaUnsupported:Use JPEG, PNG, WebP, HEIC or HEIF.`,
       MEDIA_DIRECT_UPLOAD_FAILED: $localize`:@@mediaUploadFailed:The private upload failed. Please try again.`,
@@ -2747,10 +2744,6 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private loadHistory(itemId: string): void {
-    if (this.workspace.demo) {
-      this.timelineLoading.set(false);
-      return;
-    }
     this.loadTimeline(itemId);
     this.loadHistoryDetails(itemId);
   }
@@ -3463,14 +3456,7 @@ export class ItemPage implements OnInit, OnDestroy {
     removedId,
   }: { keepDraft?: boolean; removedId?: string } = {}): void {
     const item = this.item();
-    if (
-      !item ||
-      this.workspace.demo ||
-      item.deleted_at ||
-      item.archived_at ||
-      !this.api.getItemPublicPhotos
-    )
-      return;
+    if (!item || item.deleted_at || item.archived_at || !this.api.getItemPublicPhotos) return;
     const generation = this.itemEpisodeGeneration;
     const request = ++this.publicPhotoLoadGeneration;
     const previousCollectionId = this.publicPhotoState()?.collection_id;
@@ -4353,7 +4339,7 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: () => {
           if (this.isCurrentEpisode(item.id, generation))
-            void this.router.navigate(this.workspace.link('/collections'));
+            void this.router.navigate(['/collections']);
         },
         error: () => {
           if (this.isCurrentEpisode(item.id, generation)) {
@@ -4388,7 +4374,7 @@ export class ItemPage implements OnInit, OnDestroy {
           if (!this.isCurrentEpisode(item.id, generation)) return;
           this.adoptAuthoritativeItem(updated);
           this.dialog.set(null);
-          void this.router.navigate(this.workspace.link('/collections'), {
+          void this.router.navigate(['/collections'], {
             queryParams: { collectionId: updated.collection_id, section: 'deleted' },
           });
         },

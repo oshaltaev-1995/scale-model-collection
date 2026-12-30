@@ -1,0 +1,41 @@
+<h2 #title id="model-title" tabindex="-1" aria-live="polite">
+  <span i18n="@@shelfCatalogueResults">Catalogue models</span>
+  @if (results(); as result) {
+    ({{ formatCount(result.total) }})
+  }
+</h2>
+@if (failed()) {
+  <div role="alert" class="shelf-error">
+    <p i18n="@@catalogueErrorUnavailable">We could not load the Catalogue. Try again.</p>
+    <button class="shelf-button" type="button" (click)="load(query.page)" i18n="@@retryAction">
+      Retry
+    </button>
+  </div>
+} @else if (results(); as result) {
+  @if (result.items.length) {
+    <ul
+      class="catalogue-grid"
+      aria-label="Catalogue records"
+      i18n-aria-label="@@catalogueGridLabel"
+    >
+      @for (item of result.items; track item.id) {
+        <li>
+          <app-catalogue-card [item]="item" [query]="query" (created)="collectionChanged.emit()" />
+        </li>
+      }
+    </ul>
+    <app-catalogue-pagination [page]="query.page" [pageCount]="pages" (pageChange)="go($event)" />
+  } @else {
+    <p role="status" i18n="@@shelfNoMatches">No matching models</p>
+    <button
+      type="button"
+      class="shelf-button outline"
+      (click)="cleared.emit()"
+      i18n="@@catalogueClearFilters"
+    >
+      Clear filters
+    </button>
+  }
+} @else {
+  <p role="status" i18n="@@catalogueLoading">Loading Catalogue records…</p>
+}

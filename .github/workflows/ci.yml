@@ -64,7 +64,22 @@ jobs:
       - run: uv run alembic upgrade head
       - run: uv run alembic check
       - run: uv run pytest
-      - run: uv run pip-audit
+      - name: Audit locked dependencies
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/oma-pip-audit.json"
+          result=0
+          uv run pip-audit --format=json --output "$report" || result=$?
+          if [ "$result" -ne 0 ]; then
+            jq -r '.dependencies[] | . as $pkg | .vulns[]? | [$pkg.name, $pkg.version, .id] | @tsv' "$report"
+            if [[ "$result" == 1 && "$(date -u +%F)" < "2027-01-03" ]] &&
+              jq -e '([.dependencies[] | . as $pkg | .vulns[]? | [$pkg.name, $pkg.version, .id]]
+                == [["pillow","13.0.0","CVE-2026-137940"]])' "$report" >/dev/null; then
+              echo "::warning::Time-limited owner acceptance for Pillow 13.0.0 CVE-2026-137940 only. Expires 2027-01-03 UTC."
+            else
+              exit "$result"
+            fi
+          fi
 
   frontend:
     runs-on: ubuntu-24.04

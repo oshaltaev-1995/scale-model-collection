@@ -61,6 +61,7 @@ export interface PublicCollectionPage {
 }
 
 export interface PublicItem extends PublicCollectionItem {
+  can_report?: boolean;
   selected_photos?: PublicSelectedPhoto[];
   owner: PublicOwnerSummary;
   collection: { slug: string; name: string } | null;

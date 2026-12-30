@@ -259,3 +259,24 @@ summary:focus-visible,
     justify-self: stretch;
   }
 }
+
+.search-scopes {
+  display: flex;
+  gap: clamp(12px, 3vw, 36px);
+  button {
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--phone-muted, var(--smc-muted));
+    padding: 6px 0;
+    font: 600 clamp(14px, 3.8vw, 17px) / 1.35 var(--ov-font-ui);
+    &:is(:hover, [aria-pressed='true']) {
+      color: var(--phone-red, var(--smc-accent-strong));
+    }
+    &[aria-pressed='true'] {
+      border-bottom-color: currentColor;
+    }
+  }
+}

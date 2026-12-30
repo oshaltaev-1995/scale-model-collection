@@ -1,0 +1,175 @@
+html.oma-handheld[data-theme='dark'] .phone-main {
+  app-catalogue-page,
+  app-catalogue-manufacturer-page,
+  app-catalogue-series-page,
+  app-catalogue-manufacturer-group-page,
+  app-catalogue-guide-page,
+  app-catalogue-detail-page,
+  app-wishlist-page {
+    color: var(--phone-ink);
+    background-color: var(--phone-paper);
+    .list-heading-copy > p {
+      color: var(--phone-muted);
+    }
+    :is(.catalogue-overview-grid, .manufacturer-grid, .taxonomy-cards, .catalogue-card)
+      a:hover
+      strong,
+    .catalogue-card:hover strong,
+    .wishlist-card:has(> .card-open-link:hover) .card-body h3,
+    .favourite-toggle:hover svg {
+      color: var(--phone-red);
+    }
+    .clear-filters,
+    .empty button,
+    .alert button {
+      background: transparent;
+      border-color: var(--phone-muted);
+      color: var(--phone-ink);
+      &:hover:not(:disabled) {
+        background: var(--phone-hover);
+      }
+    }
+  }
+  app-wishlist-page {
+    .alert,
+    .notice {
+      color: var(--smc-warning);
+    }
+    .favourite-toggle:is(:hover, :focus-visible) svg {
+      stroke: var(--phone-red);
+    }
+  }
+  app-catalogue-filter-toolbar,
+  .taxonomy-filters {
+    color: var(--phone-ink);
+    .catalogue-filter-toolbar,
+    &.taxonomy-filters {
+      border-color: var(--phone-line);
+      background: var(--phone-panel);
+    }
+    .catalogue-filter-toolbar {
+      summary,
+      label,
+      [catalogueContextFilters] label {
+        color: var(--phone-ink);
+      }
+      .filter-error {
+        color: var(--phone-red);
+      }
+      .filter-status,
+      .context-row,
+      .catalogue-illustration-note {
+        color: var(--phone-muted);
+        border-color: var(--phone-line);
+      }
+    }
+    :is(.toolbar-content, .context-row)
+      button:not(.search-button, .info-trigger, .picker-clear, .picker-more) {
+      color: var(--phone-ink);
+      border-color: var(--phone-edge);
+      background-color: var(--phone-panel);
+      &:enabled:hover {
+        background-color: var(--phone-hover);
+      }
+    }
+  }
+  :is(.catalogue-filter-toolbar, .taxonomy-filters) :is(input, select) {
+    background-color: var(--phone-paper);
+    border-color: var(--phone-edge);
+    color: var(--phone-ink);
+  }
+  app-catalogue-pagination button {
+    color: var(--phone-muted);
+    &.current,
+    &:hover:not(:disabled) {
+      background: var(--phone-ink);
+      color: var(--phone-paper);
+    }
+  }
+  app-catalogue-detail-page {
+    --detail-maker-on-navy: var(--phone-red);
+    .detail-section-header:not(.has-record),
+    .detail-state,
+    .facts,
+    .exchange-section {
+      background-color: var(--phone-paper);
+      color: var(--phone-ink);
+    }
+    .detail-breadcrumbs,
+    .facts :is(th, td) {
+      color: var(--phone-ink);
+      border-color: var(--phone-line);
+    }
+    .fact-period {
+      color: var(--phone-muted);
+    }
+    .detail-state > span {
+      color: var(--phone-red);
+    }
+  }
+  app-catalogue-shade-picker {
+    dialog {
+      background: var(--phone-panel);
+      color: var(--phone-ink);
+    }
+    .picker button:is(.shade, .close):is(:hover, [aria-pressed='true']) {
+      background-color: var(--phone-hover);
+      color: var(--phone-ink);
+      outline: 1px solid var(--phone-muted);
+    }
+  }
+  app-catalogue-guide-page {
+    .finish-guide {
+      color: var(--phone-ink);
+    }
+    .chapter small,
+    .section-count {
+      color: var(--phone-muted);
+    }
+    button.chapter:is(:hover, .chosen),
+    .date,
+    section:is(.chosen, :focus) h3,
+    .finish-guide[open] summary,
+    .finish-guide summary:hover,
+    [role='alert'] {
+      color: var(--phone-red);
+      border-color: currentColor;
+    }
+    section {
+      border-color: var(--phone-line);
+    }
+  }
+  app-catalogue-packaging {
+    section,
+    .switch button {
+      border-color: var(--phone-line);
+    }
+    .stamps summary,
+    .view,
+    .legend,
+    .note,
+    .legend small,
+    .legend span {
+      color: var(--phone-muted);
+    }
+    .period,
+    .switch[role='group'] button[aria-pressed='true'],
+    button:hover {
+      color: var(--phone-red);
+    }
+    .options button,
+    .turn {
+      color: var(--phone-ink);
+      border-color: var(--phone-edge);
+      &[aria-pressed='true'] {
+        background: var(--phone-ink);
+        color: var(--phone-paper);
+      }
+    }
+    .legend,
+    .close {
+      background-color: var(--phone-panel);
+      color: var(--phone-ink);
+    }
+  }
+}

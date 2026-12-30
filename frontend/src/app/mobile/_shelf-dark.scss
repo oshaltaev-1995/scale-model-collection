@@ -1,0 +1,298 @@
+// The add-to-collection dialog is mounted under body, outside the catalogue.
+html.oma-handheld[data-theme='dark'] {
+  app-shelf-page .shelves {
+    #phone-filters[open] {
+      color: var(--phone-ink);
+      background-color: var(--phone-panel);
+    }
+    .empty app-section-icon,
+    .restored a {
+      color: var(--phone-red);
+    }
+    .tools :is(.pdf, .tool) {
+      color: var(--phone-muted);
+      border-color: currentColor;
+    }
+    .tools :is(.pdf, .tool):enabled:hover {
+      color: var(--phone-paper);
+      background-color: var(--phone-muted);
+      border-color: var(--phone-muted);
+    }
+    app-shelf-trash {
+      li {
+        border-color: var(--phone-line);
+      }
+      .copy {
+        color: var(--phone-muted);
+      }
+      .copy h3 {
+        color: var(--phone-ink);
+      }
+    }
+  }
+
+  .shelf-dialog,
+  app-shelf-gallery > dialog {
+    color: var(--phone-ink);
+    background-color: var(--phone-panel);
+    h2,
+    .close-dialog {
+      color: var(--phone-ink);
+    }
+    .close-dialog:hover,
+    > app-garage-icon {
+      --garage-ground: var(--phone-panel);
+      color: var(--phone-red);
+    }
+  }
+
+  :is(app-shelf-page .shelves, app-shelf-model-page, .shelf-dialog) {
+    .shelf-error,
+    [role='alert'] {
+      color: var(--phone-red);
+    }
+    .shelf-button:not(.accent, .outline) {
+      color: var(--phone-paper);
+      background-color: var(--phone-ink);
+      border-color: var(--phone-ink);
+    }
+    .shelf-button.outline {
+      color: var(--phone-ink);
+      border-color: currentColor;
+      background-color: transparent;
+    }
+    .shelf-button:not(.accent):is(:hover, :active, :focus-visible):not(:disabled) {
+      color: var(--phone-paper);
+      background-color: var(--phone-muted);
+      border-color: var(--phone-muted);
+    }
+    :is(button, input, select, textarea, a, summary):focus-visible {
+      outline-color: var(--phone-red);
+    }
+  }
+
+  :is(
+    app-shelf-picker,
+    app-shelf-page .switch,
+    .shelf-dialog :is(.formats, .periods, .backup-switch)
+  ) {
+    border-color: var(--phone-edge);
+    button {
+      color: var(--phone-ink);
+      border-color: var(--phone-edge);
+    }
+    button[aria-pressed='true'] {
+      color: var(--phone-paper);
+      background-color: var(--phone-ink);
+      border-color: var(--phone-ink);
+    }
+    button:enabled:hover:not([aria-pressed='true']) {
+      color: var(--phone-red);
+      border-color: currentColor;
+      background-color: transparent;
+    }
+  }
+
+  app-shelf-model-page {
+    --smc-text: var(--phone-ink);
+    --smc-control-background: var(--phone-paper);
+    --smc-surface: var(--phone-panel);
+    --smc-border: var(--phone-line);
+    color: var(--phone-ink);
+    background-color: var(--phone-paper);
+
+    .model-page a.back.mila-editor-back {
+      color: var(--phone-muted);
+      &:hover {
+        color: var(--phone-red);
+      }
+    }
+    .model-page.editor .columns {
+      background-color: var(--phone-panel);
+      border-color: var(--phone-line);
+    }
+    .model-field,
+    fieldset > label,
+    .field-title label {
+      color: var(--phone-ink);
+    }
+    .field-title app-info-disclosure {
+      --smc-focus: var(--phone-red);
+      --smc-muted: var(--phone-muted);
+      --smc-graphite: var(--phone-ink);
+      --smc-border-strong: var(--phone-edge);
+      --smc-surface-raised: var(--phone-panel);
+
+      .info-trigger.required-trigger {
+        color: var(--phone-red);
+      }
+    }
+    .photo,
+    dt,
+    .period {
+      color: var(--phone-muted);
+    }
+    dl div {
+      border-color: var(--phone-line);
+    }
+    .info-top button:is(.pencil, .remove-model) {
+      color: var(--phone-ink);
+      background-color: transparent;
+      border-color: var(--phone-edge);
+      &:is(:hover, :active):enabled {
+        color: var(--phone-paper);
+        background-color: var(--phone-ink);
+        border-color: var(--phone-ink);
+      }
+    }
+    .info-top button.remove-model {
+      color: var(--phone-red);
+      border-color: currentColor;
+      &:is(:hover, :active):enabled {
+        background-color: var(--phone-red);
+        border-color: var(--phone-red);
+      }
+    }
+  }
+
+  :is(app-shelf-model-page .editor, .shelf-dialog) {
+    :is(input:not([type='checkbox'], [hidden]), textarea, select) {
+      color: var(--phone-ink);
+      background-color: var(--phone-paper);
+      border-color: var(--phone-edge);
+      &[aria-invalid='true'] {
+        border-color: var(--phone-red);
+      }
+    }
+    select {
+      background-image: var(--ov-select-arrow);
+    }
+  }
+  app-copy-history {
+    fieldset,
+    label {
+      color: var(--phone-ink);
+    }
+    details,
+    .exit {
+      border-color: var(--phone-line);
+    }
+    .parts button {
+      color: var(--phone-muted);
+    }
+    summary:hover,
+    .parts button:hover {
+      color: var(--phone-red);
+    }
+  }
+
+  // Keep the photo, thumbnails and controls on top of photos on their own light surface.
+  app-shelf-gallery {
+    color: var(--phone-ink);
+    .image.empty-image {
+      border-color: var(--phone-edge);
+      background-color: var(--phone-paper);
+      &:has(.first:enabled:hover) {
+        background-color: var(--phone-paper);
+        border-color: var(--phone-red);
+      }
+    }
+    .strip .thumb:enabled:hover {
+      background-color: #eae2d7;
+    }
+    .strip .thumb,
+    .image > img,
+    .image .fallback,
+    .image .fallback small {
+      color: var(--phone-paper);
+    }
+    > small,
+    .gallery > small,
+    .catalogue-info small,
+    .count,
+    .more {
+      color: var(--phone-muted);
+    }
+    .catalogue-actions {
+      background-color: var(--phone-paper);
+      border-color: var(--phone-edge);
+    }
+    .catalogue-info::before,
+    .tools {
+      border-color: var(--phone-line);
+    }
+    .tools :is(.replace, .cover),
+    .gallery :is(.more, .add) {
+      border-color: var(--phone-edge);
+    }
+    .tools .is-cover {
+      color: var(--phone-muted);
+      background-color: var(--phone-paper);
+    }
+    .link,
+    .tools .trash,
+    :is(.add, .more, .replace, .cover, .cancel, .link):enabled:hover {
+      color: var(--phone-red);
+      border-color: currentColor;
+    }
+    .save-row .save,
+    .save-row .save:enabled:hover {
+      color: var(--phone-paper);
+      background-color: var(--phone-ink);
+    }
+    app-shelf-photo-order {
+      box-shadow: inset 0 0 0 1px var(--phone-edge);
+      button {
+        color: var(--phone-ink);
+      }
+      button:enabled:hover {
+        color: var(--phone-paper);
+        background-color: var(--phone-muted);
+      }
+    }
+  }
+
+  .shelf-dialog {
+    :is(.hint, .file, .notice, .subtitle, .stock, .notes, small, dt),
+    app-report-preview td::before {
+      color: var(--phone-muted);
+    }
+    :is(details, td, dl div, .cards div) {
+      border-color: var(--phone-line);
+    }
+    .pending,
+    .pending a,
+    summary:hover {
+      color: var(--phone-red);
+    }
+    app-shelf-restore {
+      .pick {
+        color: var(--phone-ink);
+        border-color: var(--phone-edge);
+      }
+      .pick:hover {
+        color: var(--phone-red);
+        border-color: currentColor;
+      }
+      .confirm input {
+        accent-color: var(--phone-red);
+      }
+      .spinner {
+        border-color: var(--phone-line);
+        border-top-color: var(--phone-red);
+      }
+    }
+    app-report-preview {
+      .positions,
+      .cards,
+      th {
+        color: var(--phone-ink);
+      }
+      .cards,
+      th,
+      tbody tr:nth-child(odd) {
+        background-color: var(--phone-paper);
+      }
+    }
+  }
+}

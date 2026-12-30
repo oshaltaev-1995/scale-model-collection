@@ -35,8 +35,10 @@
       aria-label="About this item"
       i18n-aria-label="@@exchangeAboutItem"
     >
-      @if (offer.item.catalogue.primary_image; as image) {
-        <img [src]="image.url" [alt]="image.alt_text" />
+      @if (offer.presentation?.photos?.[0]; as cover) {
+        <img [src]="cover" [alt]="offer.item.name" />
+      } @else if (offer.item.catalogue.primary_image; as image) {
+        <img [appCataloguePreview]="image" [src]="image.url" [alt]="image.alt_text" />
       } @else {
         <span class="context-placeholder" aria-hidden="true">↔</span>
       }
@@ -50,34 +52,50 @@
       </div>
     </article>
 
-    <form (submit)="$event.preventDefault(); send()">
-      <label for="exchange-message-body" i18n="@@messagesFirstMessageLabel">First message</label>
-      <textarea
-        id="exchange-message-body"
-        name="exchangeMessageBody"
-        [(ngModel)]="draft"
-        maxlength="4000"
-        rows="5"
-        [disabled]="sending()"
-        placeholder="Write a message to the collector"
-        i18n-placeholder="@@exchangeComposePlaceholder"
-      ></textarea>
-      <p class="character-count">{{ draft.length }} / 4000</p>
-      @if (error()) {
-        <p class="compose-error" role="alert">{{ error() }}</p>
-      }
-      <div class="compose-actions">
-        <button type="button" [disabled]="sending()" (click)="close()" i18n="@@cancelAction">
-          Cancel
-        </button>
-        <button class="primary" type="submit" [disabled]="!draft.trim() || sending()">
-          @if (sending()) {
-            <span i18n="@@messagesSending">Sending…</span>
-          } @else {
-            <span i18n="@@messagesSendAction">Send message</span>
-          }
-        </button>
-      </div>
-    </form>
+    @if (waitingConversation(); as conversationId) {
+      <p role="status" i18n="@@messagesAwaitingReply">
+        Wait for a reply before sending another message.
+      </p>
+      <button
+        class="primary"
+        type="button"
+        (click)="openWaitingConversation(conversationId)"
+        i18n="@@messagesOpenWaiting"
+      >
+        Open conversation
+      </button>
+    } @else {
+      <form (submit)="$event.preventDefault(); send()">
+        <div class="exchange-message-label">
+          <label for="exchange-message-body" i18n="@@messagesFirstMessageLabel"
+            >First message</label
+          >
+          <app-info-disclosure
+            [preferAbove]="true"
+            class="copy-info"
+            label="Exchange safety"
+            i18n-label="@@exchangeSafetyLabel"
+          >
+            <span i18n="@@exchangeSafetyTip"
+              >Agree directly on condition, any extra payment and shipping. OMA VERSTAS does not
+              handle payments or delivery or guarantee the exchange. Check the details before making
+              an advance payment.</span
+            >
+          </app-info-disclosure>
+        </div>
+        <app-message-composer
+          [attempt]="messageAttempt"
+          (confirmWording)="send(true)"
+          fieldId="exchange-message-body"
+          fieldName="exchangeMessageBody"
+          [(draft)]="draft"
+          [sending]="sending()"
+          [disabled]="checking()"
+        />
+        @if (error()) {
+          <p class="compose-error" role="alert">{{ error() }}</p>
+        }
+      </form>
+    }
   </section>
 </div>

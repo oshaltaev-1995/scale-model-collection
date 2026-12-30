@@ -184,6 +184,10 @@ figure,
   min-width: 0;
 }
 
+.linked-card > div:only-child {
+  grid-column: 1 / -1;
+}
+
 .linked-card img {
   width: 4.5rem;
   height: 4.5rem;
@@ -261,4 +265,15 @@ footer a {
     width: 3.5rem;
     height: 3.5rem;
   }
+}
+
+.post-gallery figure {
+  position: relative;
+}
+.post-gallery app-subject-report {
+  position: absolute;
+  bottom: 0.4rem;
+  right: 0.4rem;
+  background: var(--smc-surface, #fff);
+  border-radius: 50%;
 }

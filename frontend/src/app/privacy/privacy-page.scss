@@ -1,206 +1,175 @@
 :host {
   display: block;
-  width: min(100%, var(--smc-task-width));
+  min-width: 0;
+  width: 100%;
 }
-
 .privacy-workspace {
   display: grid;
-  gap: 1.25rem;
-  margin: 0 auto;
-  max-width: var(--smc-task-width);
+  grid-template-columns: minmax(0, 1fr);
+  --panel-gap: 24px;
+  gap: var(--panel-gap);
 }
-
-.privacy-section,
-.loading {
-  padding: clamp(1rem, 3vw, 1.75rem);
+.privacy-workspace > app-account-nav {
+  margin-bottom: calc(clamp(22px, 3vw, 36px) - var(--panel-gap));
 }
-
-.privacy-section h2,
-.privacy-section h3,
-.privacy-section p {
-  margin-top: 0;
+:host .privacy-workspace section h2 {
+  font: 400 clamp(20px, 1.8vw, 24px)/1.25 var(--ov-font-editorial);
 }
-
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: inherit;
+}
+.privacy-workspace .privacy-section {
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 32px);
+  border: 1px solid var(--smc-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: none;
+  > p,
+  .link-note {
+    margin: 10px 0 0;
+    color: var(--smc-muted);
+  }
+  > .warning-note {
+    color: var(--smc-accent);
+  }
+  h2,
+  h3 {
+    margin: 0;
+  }
+}
 .section-heading,
-.group-heading,
 .resource-actions,
-.section-actions,
-.exposure-counts,
+.resource-summary,
+.generated-link,
 .pagination,
-.generated-link {
-  align-items: center;
+.profile-view {
   display: flex;
+  align-items: center;
+  gap: 8px 18px;
   flex-wrap: wrap;
-  gap: 0.75rem;
+}
+.profile-view {
+  margin-top: 4px;
+  gap: 6px;
+  width: fit-content;
+  min-height: 44px;
+  svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+.section-heading {
   justify-content: space-between;
 }
-
-.section-heading {
-  align-items: flex-start;
+.section-heading a,
+.resource-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
-
-.section-heading > div:first-child {
-  max-width: 46rem;
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
-
-.section-actions,
-.resource-actions {
-  justify-content: flex-end;
+.count {
+  color: var(--smc-muted);
+  padding-inline-start: 6px;
+  font: 500 17px/1.3 var(--smc-font-ui);
 }
-
-.exposure-counts {
-  align-items: stretch;
-  justify-content: flex-start;
-}
-
-.exposure-counts > span {
-  background: var(--smc-surface-subtle);
-  border: 1px solid var(--smc-border);
-  border-radius: var(--smc-radius-md);
-  display: grid;
-  min-width: 8.5rem;
-  padding: 0.7rem 0.9rem;
-}
-
-.exposure-counts strong {
-  font-size: 1.4rem;
-}
-
-.important-note,
-.warning-note {
-  border-left: 0.3rem solid var(--smc-brass);
-  border-radius: var(--smc-radius-sm);
-  margin-bottom: 0;
-  padding: 0.75rem 0.9rem;
-}
-
-.important-note {
-  background: var(--smc-brass-soft);
-}
-
-.warning-note {
-  background: var(--smc-private-surface);
-  border-color: var(--smc-private-border);
-}
-
-.content-group {
+.content-group,
+.privacy-section > .management-list {
   border-top: 1px solid var(--smc-border);
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
+  margin-top: 20px;
 }
-
+.content-group {
+  padding-top: 20px;
+}
 .management-list {
-  display: grid;
-  gap: 0.75rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-
 .management-list > li {
-  background: var(--smc-surface-subtle);
-  border: 1px solid var(--smc-border);
-  border-radius: var(--smc-radius-md);
   display: grid;
-  gap: 1rem;
-  grid-template-columns: minmax(0, 1fr) auto;
-  padding: 1rem;
+  gap: 10px 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
+  align-items: center;
+  padding-top: 18px;
+  & + li {
+    margin-top: 18px;
+    border-top: 1px solid var(--smc-border);
+  }
 }
-
 .resource-summary {
-  display: grid;
-  gap: 0.3rem;
   min-width: 0;
+  gap: 4px 16px;
+  > strong {
+    width: 100%;
+  }
+  > span {
+    color: var(--smc-muted);
+    font-size: 15px;
+  }
 }
-
-.resource-summary > span {
-  color: var(--smc-muted);
-  overflow-wrap: anywhere;
-}
-
-.resource-fact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-}
-
-.generated-link {
-  grid-column: 1 / -1;
-  justify-content: flex-start;
-}
-
-.generated-link input {
-  flex: 1 1 24rem;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.generated-link p {
-  flex-basis: 100%;
-  margin-bottom: 0;
-}
-
+.resource-actions,
 .pagination {
   justify-content: flex-end;
-  margin-top: 1rem;
 }
-
-.access-explanations {
-  display: grid;
-  gap: 0.75rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-}
-
-.access-explanations div {
-  background: var(--smc-surface-subtle);
-  border-radius: var(--smc-radius-md);
-  padding: 1rem;
-}
-
-.access-explanations dt {
-  font-weight: 800;
-  margin-bottom: 0.35rem;
-}
-
-.access-explanations dd {
-  color: var(--smc-muted);
-  margin: 0;
-}
-
-.workspace-message {
-  border-radius: var(--smc-radius-md);
-  margin: 0;
-  padding: 0.8rem 1rem;
-}
-
-.workspace-message.error {
-  background: var(--smc-danger-surface);
-  color: var(--smc-danger);
-}
-
-.workspace-message.success {
-  background: var(--smc-success-surface);
-  color: var(--smc-success);
-}
-
-@media (max-width: 720px) {
-  .management-list > li,
-  .access-explanations {
-    grid-template-columns: 1fr;
+.generated-link {
+  grid-column: 1/-1;
+  input {
+    flex: 1 1 24rem;
+    min-width: 0;
+    text-overflow: ellipsis;
   }
-
-  .resource-actions,
-  .section-actions {
+  p {
+    flex-basis: 100%;
+    margin: 0;
+  }
+}
+.pagination {
+  margin-top: 14px;
+  button {
+    cursor: pointer;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    padding: 0;
+    min-height: 44px;
+    &:enabled:hover {
+      color: var(--smc-accent);
+    }
+  }
+}
+.workspace-message {
+  margin: 0;
+  font-weight: 600;
+}
+@media (width <= 760px) {
+  .privacy-workspace {
+    --panel-gap: 16px;
+  }
+  .summary-grid,
+  .management-list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resource-actions {
     justify-content: flex-start;
   }
-
-  .resource-actions > *,
-  .section-actions > * {
-    min-height: 2.75rem;
-  }
-
   .pagination {
     justify-content: space-between;
   }

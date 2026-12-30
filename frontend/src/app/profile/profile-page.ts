@@ -1,15 +1,33 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { AccountNav } from '../ui/account-nav';
+import {
+  afterNextRender,
+  afterRenderEffect,
+  Component,
+  DestroyRef,
+  ElementRef,
+  Injector,
+  inject,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ProfileAccessService } from '../core/profile-onboarding.service';
+import { safeReleaseReturnUrl } from '../core/release-features';
+import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
+import { ConfirmAction } from '../ui/confirm-action';
 
 import {
   OwnerPublicProfile,
   IncomingMessagePolicy,
   PublicationConsentInput,
-  PublicProfileLink,
   PublicProfileService,
 } from '../core/public-profile.service';
+
+import { InfoDisclosure } from '../ui/info-disclosure';
 
 type PublicationField = PublicationConsentInput['fields'][number];
 
@@ -19,19 +37,52 @@ interface ProfileDraftSnapshot {
   bio: string;
   location: string;
   interestsText: string;
-  linksText: string;
+  removeLinks: boolean;
   consentConfirmed: boolean;
   consentFields: PublicationField[];
 }
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [AccountNav, FormsModule, RouterLink, InfoDisclosure, ConfirmAction],
   selector: 'app-profile-page',
   styleUrl: './profile-page.scss',
   templateUrl: './profile-page.html',
 })
 export class ProfilePage implements OnInit {
   private readonly profiles = inject(PublicProfileService);
+  private readonly messageHeading = viewChild<ElementRef<HTMLElement>>('messageHeading');
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly access = inject(ProfileAccessService);
+  private readonly viewerId = this.access.userId();
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private readonly handleInput = viewChild<ElementRef<HTMLInputElement>>('handleInput');
+  private readonly registration =
+    !!this.viewerId && this.route.snapshot.queryParamMap.get('welcome') === 'profile';
+  private readonly destination = safeReleaseReturnUrl(
+    this.route.snapshot.queryParamMap.get('returnUrl'),
+    '/collections',
+  );
+  protected readonly setup = signal<'welcome' | 'editing' | 'confirm' | null>(null);
+  protected readonly loadFailed = signal(false);
+  private leaveDecision?: (allow: boolean) => void;
+
+  constructor() {
+    const localeGuard = inject(PendingLocaleNavigationService).register(() => this.canDeactivate());
+    this.destroyRef.onDestroy(() => {
+      localeGuard.destroy();
+      this.leaveDecision?.(false);
+    });
+    // The target only exists after the owner's profile has loaded.
+    afterRenderEffect(() => {
+      const heading = this.messageHeading()?.nativeElement;
+      if (heading && this.route.snapshot.fragment === heading.id) {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start' });
+      }
+    });
+  }
 
   protected readonly profile = signal<OwnerPublicProfile | null>(null);
   protected readonly loading = signal(true);
@@ -48,7 +99,7 @@ export class ProfilePage implements OnInit {
   protected bio = '';
   protected location = '';
   protected interestsText = '';
-  protected linksText = '';
+  protected removeLinks = false;
   protected consentConfirmed = false;
   protected readonly consentFields = new Set<PublicationField>();
   protected readonly availableConsentFields: PublicationField[] = [
@@ -57,23 +108,58 @@ export class ProfilePage implements OnInit {
     'bio',
     'location',
     'interests',
-    'links',
   ];
 
   ngOnInit(): void {
     this.load();
   }
 
+  canDeactivate(): boolean | Promise<boolean> {
+    if (!this.setup() || this.profile() || this.access.userId() !== this.viewerId) return true;
+    if (this.saving() || this.leaveDecision) return false;
+    this.setup.set('confirm');
+    return new Promise<boolean>((resolve) => (this.leaveDecision = resolve));
+  }
+
+  protected editProfile(): void {
+    this.setup.set('editing');
+    this.leaveDecision?.(false);
+    this.leaveDecision = undefined;
+    afterNextRender(() => this.handleInput()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  protected postponeSetup(): void {
+    if (this.saving()) return;
+    this.setup.set(null);
+    this.access.postpone();
+    if (this.leaveDecision) {
+      this.leaveDecision(true);
+      this.leaveDecision = undefined;
+    } else {
+      void this.router.navigateByUrl(this.destination, { replaceUrl: true });
+    }
+  }
+
   protected load(): void {
     this.loading.set(true);
+    this.loadFailed.set(false);
     this.error.set('');
     this.profiles
       .getOwn()
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.loading.set(false)),
+      )
       .subscribe({
         next: (profile) => this.applyProfile(profile),
         error: (error) => {
-          if (!this.profiles.isNotFound(error)) this.error.set(this.profiles.errorMessage(error));
+          if (this.profiles.isNotFound(error)) {
+            this.access.record(this.viewerId, 'missing');
+            if (this.registration) this.setup.set('welcome');
+          } else {
+            this.loadFailed.set(true);
+            this.error.set(this.profiles.errorMessage(error));
+          }
         },
       });
   }
@@ -87,14 +173,11 @@ export class ProfilePage implements OnInit {
       this.error.set($localize`:@@publicProfileDisplayNameRequired:Enter a public display name.`);
       return;
     }
-    const links = this.parseLinks();
-    if (!links) return;
     const common = {
       display_name: displayName,
       bio: this.bio.trim() || null,
       location: this.location.trim() || null,
       interests: this.lineValues(this.interestsText),
-      links,
     };
     const requiredFields = this.requiredConsentFields(common);
     if (!this.consentMatches(requiredFields)) {
@@ -111,13 +194,25 @@ export class ProfilePage implements OnInit {
       ? this.profiles.update({
           expected_updated_at: current.updated_at,
           ...common,
+          ...(this.removeLinks ? { links: [] } : {}),
           publication_consent,
         })
-      : this.profiles.create({ handle: this.handle.trim(), ...common, publication_consent });
+      : this.profiles.create({
+          handle: this.handle.trim(),
+          ...common,
+          links: [],
+          publication_consent,
+        });
     this.saving.set(true);
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (profile) => {
         this.applyProfileSaveResponse(profile, submittedDraft, storedMessagePolicy);
+        if (this.setup()) {
+          this.setup.set(null);
+          if (this.route.snapshot.queryParamMap.has('returnUrl')) {
+            void this.router.navigateByUrl(this.destination, { replaceUrl: true });
+          }
+        }
         this.notice.set($localize`:@@publicProfileSaved:Your public profile was saved.`);
       },
       error: (error) => this.error.set(this.profiles.errorMessage(error)),
@@ -131,13 +226,10 @@ export class ProfilePage implements OnInit {
     this.notice.set('');
     let publication_consent: PublicationConsentInput | undefined;
     if (active) {
-      const links = this.parseLinks();
-      if (!links) return;
       const requiredFields = this.requiredConsentFields({
         bio: this.bio.trim() || null,
         location: this.location.trim() || null,
         interests: this.lineValues(this.interestsText),
-        links,
       });
       if (!this.consentMatches(requiredFields)) {
         this.error.set(
@@ -149,11 +241,16 @@ export class ProfilePage implements OnInit {
     }
     this.saving.set(true);
     this.profiles
-      .update({ expected_updated_at: current.updated_at, active, publication_consent })
+      .update({
+        expected_updated_at: current.updated_at,
+        active,
+        ...(active && this.removeLinks ? { links: [] } : {}),
+        publication_consent,
+      })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: (profile) => {
-          this.applyProfile(profile);
+          this.applyVisibilityChange(profile);
           this.notice.set(
             active
               ? $localize`:@@publicProfileActivated:Your public profile is visible again.`
@@ -183,7 +280,7 @@ export class ProfilePage implements OnInit {
         next: (profile) => {
           // This preference is independent from the editable profile draft. Adopt only the
           // authoritative profile metadata so an unsaved biography or link edit is not lost.
-          this.profile.set(profile);
+          this.storeProfile(profile);
           this.directoryDiscoverable.set(profile.directory_discoverable);
           this.notice.set(
             discoverable
@@ -217,7 +314,7 @@ export class ProfilePage implements OnInit {
       .subscribe({
         next: (profile) => {
           // This owner-only preference is independent from the editable public-profile draft.
-          this.profile.set(profile);
+          this.storeProfile(profile);
           this.incomingMessagePolicy.set(profile.incoming_message_policy);
           this.notice.set(
             $localize`:@@incomingMessagePolicySaved:Your preference for new conversations was saved.`,
@@ -232,6 +329,14 @@ export class ProfilePage implements OnInit {
 
   protected setIncomingMessagePolicy(value: string): void {
     if (this.isIncomingMessagePolicy(value)) this.incomingMessagePolicy.set(value);
+  }
+
+  protected toggleLinkRemoval(remove: boolean): void {
+    this.removeLinks = remove;
+    this.toggleConsentField(
+      'links',
+      !remove && !!this.profile()?.publication_consent_fields.includes('links'),
+    );
   }
 
   protected toggleConsentField(field: PublicationField, checked: boolean): void {
@@ -250,7 +355,7 @@ export class ProfilePage implements OnInit {
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: (profile) => {
-          this.applyProfile(profile);
+          this.applyVisibilityChange(profile);
           this.notice.set(
             $localize`:@@publicProfileConsentRevoked:Publication consent was revoked and the public profile is hidden.`,
           );
@@ -272,13 +377,18 @@ export class ProfilePage implements OnInit {
     this.bio = '';
     this.location = '';
     this.interestsText = '';
-    this.linksText = '';
+    this.removeLinks = false;
     this.consentConfirmed = false;
     this.consentFields.clear();
   }
 
-  private applyProfile(profile: OwnerPublicProfile): void {
+  private storeProfile(profile: OwnerPublicProfile): void {
     this.profile.set(profile);
+    this.access.record(this.viewerId, profile.status);
+  }
+
+  private applyProfile(profile: OwnerPublicProfile): void {
+    this.storeProfile(profile);
     this.directoryDiscoverable.set(profile.directory_discoverable);
     this.incomingMessagePolicy.set(profile.incoming_message_policy);
     this.applyProfileDraft(profile);
@@ -291,7 +401,7 @@ export class ProfilePage implements OnInit {
   ): void {
     const profileDraftChanged = !this.sameProfileDraft(this.profileDraftSnapshot(), submittedDraft);
     const messagePolicyDraftChanged = this.incomingMessagePolicy() !== storedMessagePolicy;
-    this.profile.set(profile);
+    this.storeProfile(profile);
     this.directoryDiscoverable.set(profile.directory_discoverable);
     if (!messagePolicyDraftChanged) {
       this.incomingMessagePolicy.set(profile.incoming_message_policy);
@@ -305,10 +415,23 @@ export class ProfilePage implements OnInit {
     this.bio = profile.bio ?? '';
     this.location = profile.location ?? '';
     this.interestsText = profile.interests.join('\n');
-    this.linksText = profile.links.map((link) => `${link.label} | ${link.url}`).join('\n');
+    this.removeLinks = false;
+    this.applyConsent(profile);
+  }
+
+  private applyVisibilityChange(profile: OwnerPublicProfile): void {
+    // Visibility changes do not submit the form or the pending conversation preference.
+    this.storeProfile(profile);
+    this.directoryDiscoverable.set(profile.directory_discoverable);
+    if (!profile.links.length) this.removeLinks = false;
+    this.applyConsent(profile);
+  }
+
+  private applyConsent(profile: OwnerPublicProfile): void {
     this.consentConfirmed = false;
     this.consentFields.clear();
     for (const field of profile.publication_consent_fields ?? []) {
+      if (field === 'links' && (this.removeLinks || !profile.links.length)) continue;
       if (this.isPublicationField(field)) this.consentFields.add(field);
     }
   }
@@ -320,7 +443,7 @@ export class ProfilePage implements OnInit {
       bio: this.bio,
       location: this.location,
       interestsText: this.interestsText,
-      linksText: this.linksText,
+      removeLinks: this.removeLinks,
       consentConfirmed: this.consentConfirmed,
       consentFields: [...this.consentFields].sort(),
     };
@@ -336,7 +459,7 @@ export class ProfilePage implements OnInit {
       current.bio === submitted.bio &&
       current.location === submitted.location &&
       current.interestsText === submitted.interestsText &&
-      current.linksText === submitted.linksText &&
+      current.removeLinks === submitted.removeLinks &&
       current.consentConfirmed === submitted.consentConfirmed &&
       current.consentFields.join('\u0000') === submitted.consentFields.join('\u0000')
     );
@@ -366,33 +489,16 @@ export class ProfilePage implements OnInit {
       .filter(Boolean);
   }
 
-  private parseLinks(): PublicProfileLink[] | null {
-    const lines = this.lineValues(this.linksText);
-    const links: PublicProfileLink[] = [];
-    for (const line of lines) {
-      const separator = line.indexOf('|');
-      if (separator < 1 || separator === line.length - 1) {
-        this.error.set(
-          $localize`:@@publicProfileLinksFormat:Write each link as “Label | https://example.com”.`,
-        );
-        return null;
-      }
-      links.push({ label: line.slice(0, separator).trim(), url: line.slice(separator + 1).trim() });
-    }
-    return links;
-  }
-
   private requiredConsentFields(input: {
     bio: string | null;
     location: string | null;
     interests: string[];
-    links: PublicProfileLink[];
   }): PublicationField[] {
     const fields: PublicationField[] = ['handle', 'display_name'];
     if (input.bio) fields.push('bio');
     if (input.location) fields.push('location');
     if (input.interests.length) fields.push('interests');
-    if (input.links.length) fields.push('links');
+    if (this.profile()?.links.length && !this.removeLinks) fields.push('links');
     return fields;
   }
 

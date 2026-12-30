@@ -103,6 +103,7 @@ async def test_overview_lists_only_exposure_state_without_secret_or_private_inve
 
 @pytest.mark.integration
 async def test_overview_explains_profile_and_share_independence_and_mutations_stay_existing(
+    member_viewer: AsyncClient,
     public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     client, database, settings, _storage = public_views_context
@@ -131,7 +132,7 @@ async def test_overview_explains_profile_and_share_independence_and_mutations_st
     assert overview["public_collections"][0]["reason"] == "profile_inactive"
     assert overview["public_items"][0]["reason"] == "profile_inactive"
     assert overview["active_share_links"][0]["accessible"] is True
-    assert (await client.get(f"/api/v1/shared/{raw_token}")).status_code == 200
+    assert (await member_viewer.get(f"/api/v1/shared/{raw_token}")).status_code == 200
 
     collection_state = await client.get(f"/api/v1/privacy/collections/{collection['id']}")
     changed = await client.put(
@@ -148,7 +149,7 @@ async def test_overview_explains_profile_and_share_independence_and_mutations_st
     assert refreshed["public_item_count"] == 1
     assert refreshed["active_share_link_count"] == 1
     assert refreshed["public_items"][0]["collection_visibility"] == "private"
-    assert (await client.get(f"/api/v1/shared/{raw_token}")).status_code == 200
+    assert (await member_viewer.get(f"/api/v1/shared/{raw_token}")).status_code == 200
 
     assert (await client.post("/api/v1/auth/logout", headers=headers, json={})).status_code == 200
     assert (await client.get("/api/v1/privacy/overview")).status_code == 401

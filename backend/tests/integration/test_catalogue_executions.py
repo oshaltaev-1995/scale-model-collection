@@ -15,7 +15,7 @@ from tests.integration.test_catalogue_media import (
     _jpeg,
     _submit,
 )
-from tests.integration.test_private_media import MemoryStorage
+from tests.integration.test_private_media import MemoryStorage, _upload_ready
 
 from scale_model_collection.catalogue_executions import (
     ExecutionReviewError,
@@ -177,6 +177,7 @@ async def _seed(context: Context) -> dict[str, Any]:
         "source_record_id": record_id,
         "media_id": UUID(str(media["id"])),
         "owner_id": owner_id,
+        "headers": headers,
     }
 
 
@@ -378,3 +379,78 @@ async def test_review_checks_owner_stale_snapshot_and_same_base_foreign_keys(
     assert (
         await client.get(f"/api/v1/catalogue/items/{ids['item_id']}/executions")
     ).status_code == 404
+
+
+@pytest.mark.integration
+async def test_private_copy_pins_only_the_selected_approved_colour(
+    catalogue_media_context: Context,
+) -> None:
+    client, other, database, settings, storage = catalogue_media_context
+    ids = await _seed(catalogue_media_context)
+    await _review(database, ids)
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    path = f"/api/v1/collections/{collection_id}/items"
+    data = {"name": "My car", "catalogue_item_id": str(ids["item_id"])}
+    red = {
+        "execution_id": str(ids["execution_ids"][0]),
+        "colour_id": str(ids["colour_ids"][0]),
+        "media_id": str(ids["media_id"]),
+    }
+    green = {"execution_id": red["execution_id"], "colour_id": str(ids["colour_ids"][1])}
+
+    for invalid in (
+        {**red, "execution_id": str(ids["execution_ids"][1])},
+        {**red, "generation_key": "unknown"},
+        {**red, "media_id": str(uuid4())},
+        {**red, "colour_id": "guide-invented"},
+        {**red, "url": "https://example.org"},
+        {"colour_id": red["colour_id"]},
+    ):
+        rejected = await client.post(
+            path, headers=ids["headers"], json={**data, "catalogue_selection": invalid}
+        )
+        assert rejected.status_code == 422, rejected.text
+
+    copies = []
+    for selection in (red, green):
+        response = await client.post(
+            path,
+            headers={**ids["headers"], "X-OMA-Locale": "ru"},
+            json={**data, "catalogue_selection": selection, "description": "Notes"},
+        )
+        assert response.status_code == 201, response.text
+        copies.append(response.json())
+    first, second = copies
+    assert first["display_image"]["media_id"] == red["media_id"]
+    assert first["colour"] == "Красный"
+    assert first["catalogue_selection"]["execution"]["en"] == "Standard"
+    assert first["description"] == "Notes"
+    assert second["display_image"] is None
+    shelf = (await client.get("/api/v1/search/shelf")).json()["items"]
+    assert {c["id"]: (c["display_image"] or {}).get("media_id") for c in shelf} == {
+        first["id"]: red["media_id"],
+        second["id"]: None,
+    }
+    model_path = f"/api/v1/items/{first['id']}"
+    assert (await other.get(model_path)).status_code == 404
+    edited = await client.patch(model_path, headers=ids["headers"], json={"name": "Renamed"})
+    assert edited.json()["display_image"]["media_id"] == red["media_id"]
+    assert (await client.get(model_path)).json()["catalogue_selection"] == first[
+        "catalogue_selection"
+    ]
+    photo = await _upload_ready(
+        client, database, settings, storage, ids["headers"], first["id"], "personal.jpg"
+    )
+    private = (await client.get(model_path)).json()
+    assert private["display_image"]["media_id"] == photo
+    assert private["catalogue_selection"] == first["catalogue_selection"]
+    assert (
+        await client.delete(f"/api/v1/media/{photo}", headers=ids["headers"])
+    ).status_code == 204
+    assert (await client.get(model_path)).json()["display_image"]["media_id"] == red["media_id"]
+    await _review(database, ids, decision="withdrawn")
+    assert (await client.get(model_path)).json()["display_image"] is None
+    edited = await client.patch(model_path, headers=ids["headers"], json={"colour": "Repaint"})
+    assert edited.json()["catalogue_selection"]["colour_id"] is None
+    assert edited.json()["catalogue_selection"]["execution_id"] == red["execution_id"]
+    assert edited.json()["display_image"] is None

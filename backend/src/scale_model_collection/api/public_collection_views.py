@@ -5,7 +5,7 @@ from typing import Annotated, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, Response, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -13,7 +13,7 @@ from scale_model_collection.api.catalogue import (
     CataloguePrimaryImageResponse,
     primary_image_projections,
 )
-from scale_model_collection.auth import DBSession
+from scale_model_collection.auth import DBSession, OptionalAuth
 from scale_model_collection.catalogue_display_names import (
     catalogue_item_display_name,
     requested_locale,
@@ -130,6 +130,7 @@ class PublicCollectionResponse(BaseModel):
 
 
 class PublicCollectionItemResponse(PublicShowcaseItemProjection):
+    can_report: bool = Field(default=True, exclude_if=lambda value: value)
     owner: PublicOwnerSummary
     collection: PublicCollectionSummary | None
     selected_photos: list[SelectedPublicPhoto]
@@ -622,6 +623,7 @@ async def get_public_collection(
 
 @router.get("/{handle}/items/{public_item_id}", response_model=PublicCollectionItemResponse)
 async def get_public_item(
+    auth: OptionalAuth,
     request: Request,
     response: Response,
     session: DBSession,
@@ -653,6 +655,7 @@ async def get_public_item(
     projection = _item_projection(item, _catalogue_for(item, catalogue))
     photos = await _showcase_photos(session, profile, [item], variant="detail")
     return PublicCollectionItemResponse(
+        can_report=auth is None or not owner.is_owner_admin,
         **projection.model_dump(),
         selected_photo=_showcase_cover(photos, item.id),
         selected_photos=photos.get(item.id, []),

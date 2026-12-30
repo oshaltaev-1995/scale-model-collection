@@ -2,7 +2,7 @@ import { Component, computed, inject, input, LOCALE_ID } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../core/auth.service';
-import { WorkspaceScope } from '../core/workspace-scope';
+import { canAdministerSite } from '../core/catalogue-access';
 
 @Component({
   selector: 'app-catalogue-edit-link',
@@ -29,55 +29,16 @@ import { WorkspaceScope } from '../core/workspace-scope';
       </a>
     }
   `,
-  styles: `
-    :host {
-      position: absolute;
-      inset: 12px 12px auto auto;
-      z-index: 2;
-    }
-    :host(.inline) {
-      position: static;
-      inset: auto;
-      z-index: auto;
-      flex: 0 0 auto;
-    }
-    :host(.inline) a {
-      width: 48px;
-      height: 48px;
-      box-shadow: none;
-    }
-    a {
-      display: grid;
-      width: 40px;
-      height: 40px;
-      place-items: center;
-      border: 1px solid #d8d5d0;
-      border-radius: 50%;
-      background: #f5efe8;
-      color: #243447;
-      box-shadow: 0 2px 4px #0002;
-    }
-    a:hover {
-      background: #243447;
-      color: #f5efe8;
-    }
-    a:focus-visible {
-      outline: 2px solid #a63d40;
-      outline-offset: 3px;
-    }
-  `,
+  styleUrl: './catalogue-edit-link.scss',
 })
 export class CatalogueEditLink {
   readonly kind = input<'items' | 'manufacturers' | 'series' | 'manufacturer_group'>('items');
   readonly inline = input(false);
   readonly identity = input.required<string>();
   private readonly auth = inject(AuthService);
-  private readonly workspace = inject(WorkspaceScope);
   private readonly router = inject(Router);
   private readonly locale = inject(LOCALE_ID);
-  protected readonly allowed = computed(
-    () => !this.workspace.demo && !!this.auth.user()?.is_owner_admin,
-  );
+  protected readonly allowed = computed(() => canAdministerSite(this.auth.user()));
   readonly logoGroup = input('');
 
   protected accessibleLabel(): string {

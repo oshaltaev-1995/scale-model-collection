@@ -1,0 +1,62 @@
+<button
+  type="button"
+  #trigger
+  class="trigger"
+  [attr.aria-expanded]="open()"
+  aria-haspopup="dialog"
+  [attr.aria-controls]="open() ? 'shelf-maker-popup' : null"
+  [attr.aria-label]="chooseLabel + ' · ' + caption()"
+  (click)="toggle()"
+  (keydown)="navigate($event)"
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M2.5 20.5V10l6 3.2V10l6 3.2 1-10h4l2 17.3zM6.5 17h1.2m3 0H12m3 0h1.2" />
+  </svg>
+  <span class="caption">{{ caption() }}</span>
+  <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+</button>
+@if (open()) {
+  <div
+    id="shelf-maker-popup"
+    class="popup"
+    role="dialog"
+    [attr.aria-label]="chooseLabel"
+    [class.above]="above()"
+    [style.max-height.px]="height()"
+    (keydown)="navigate($event)"
+  >
+    <label class="find">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 7 7" />
+      </svg>
+      <input
+        type="search"
+        #field
+        [attr.aria-label]="prompt"
+        [placeholder]="prompt"
+        (input)="term.set(field.value)"
+        autocomplete="off"
+      />
+    </label>
+    <div class="choices">
+      @for (option of results(); track option.value) {
+        <button
+          type="button"
+          (click)="pick(option.value)"
+          [attr.aria-pressed]="option.value === value()"
+        >
+          <span>{{ option.label }}</span>
+          @if (option.value === value()) {
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
+          }
+          @if (option.count) {
+            <small>{{ option.count }}</small>
+          }
+        </button>
+      } @empty {
+        <p role="status" i18n="@@shelfNoMakers">No matches</p>
+      }
+    </div>
+  </div>
+}

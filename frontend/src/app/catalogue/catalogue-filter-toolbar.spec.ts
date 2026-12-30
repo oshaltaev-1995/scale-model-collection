@@ -137,6 +137,28 @@ describe('CatalogueFilterToolbar', () => {
     expect(expandedChanged).toHaveBeenCalledTimes(1);
   });
 
+  it('shows illustration help on hover without disturbing the open filters', async () => {
+    fixture.componentRef.setInput('expanded', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const details = fixture.nativeElement.querySelector('details') as HTMLDetailsElement;
+    const help = details.querySelector('.catalogue-info')!;
+    const search = details.querySelector('input')!;
+    search.focus();
+    help.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(help.querySelector('[role="note"]')?.textContent).toContain('illustrations');
+    });
+    expect(document.activeElement).toBe(search);
+    help.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(help.querySelector('[role="note"]')).toBeNull();
+    });
+    expect(details.open).toBe(true);
+  });
+
   it('keeps the custom chevron decorative and the native summary responsible for disclosure', async () => {
     const expandedChanged = vi.fn();
     fixture.componentInstance.expandedChange.subscribe(expandedChanged);

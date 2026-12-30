@@ -46,8 +46,9 @@ export const catalogueEditorPendingChangesGuard: CanDeactivateFn<
   CatalogueEditorWithPendingChanges
 > = (component, _route, _state, nextState) => component.canDeactivate(nextState?.url);
 
-/** Only local Catalogue lists or the administrator's Catalogue archive can be return targets. */
+/** Only local Catalogue lists, Management or the Catalogue archive can be return targets. */
 export function safeCatalogueEditorReturn(value: string | null): string {
+  if (value === '/admin') return value;
   if (
     !value?.startsWith('/') ||
     value.startsWith('//') ||

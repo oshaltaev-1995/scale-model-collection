@@ -216,6 +216,12 @@ input:focus-visible {
   line-height: 1.5;
 }
 
+#auth-password-hint span + span {
+  margin-inline-start: 0.3em;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
 .legal-check {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
@@ -253,6 +259,38 @@ input:focus-visible {
   margin-top: 12px;
 }
 
+.access-restricted {
+  overflow-wrap: anywhere;
+}
+.access-restricted h1[tabindex='-1']:focus {
+  outline: none;
+}
+.access-restricted svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 16px;
+  stroke: var(--smc-accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  fill: none;
+}
+.access-restricted p {
+  margin-block: 12px 0;
+  line-height: 1.5;
+}
+.access-restricted .back-to-login {
+  border-color: transparent;
+  background: transparent;
+  color: var(--smc-ink);
+  box-shadow: none;
+}
+.access-restricted .back-to-login:hover:not(:disabled) {
+  border-color: var(--smc-ink);
+  background: transparent;
+  color: var(--smc-ink);
+}
+
 @media (width <= 900px) {
   .auth-shell {
     grid-template-columns: minmax(0, 1fr);
@@ -273,4 +311,8 @@ input:focus-visible {
     gap: 16px;
     margin-bottom: 24px;
   }
+}
+
+.consent-note {
+  display: block;
 }

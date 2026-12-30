@@ -3,3 +3,39 @@
   min-width: 0;
   width: 100%;
 }
+
+.local-trash {
+  padding: 0 1rem;
+
+  summary {
+    cursor: pointer;
+    padding-block: 0.875rem;
+    font-weight: 700;
+  }
+}
+
+.trash-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--smc-border);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 22rem) {
+  .trash-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.preview-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+
+  > span {
+    white-space: nowrap;
+  }
+}

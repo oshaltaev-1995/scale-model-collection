@@ -1,0 +1,152 @@
+@use 'controls';
+@include controls.controls;
+@include controls.dialog;
+:host {
+  display: inline-flex;
+  gap: inherit;
+  justify-content: center;
+}
+.tool {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  color: #243447;
+  border: 1px solid currentColor;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 50%;
+}
+.tool:hover {
+  background: #a8393c;
+  border-color: #a8393c;
+  color: #f5efe8;
+}
+.tool svg {
+  width: 27px;
+  height: 27px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+dialog.shelf-dialog {
+  width: min(810px, calc(100vw - 24px));
+  padding: 36px 32px 26px;
+  overscroll-behavior: contain;
+}
+dialog.compact {
+  width: min(510px, calc(100vw - 24px));
+}
+.shelf-dialog .subtitle,
+.stock {
+  font-size: 15px;
+  color: #526170;
+}
+.stock,
+.periods,
+.range {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.stock {
+  margin: 14px 0;
+  gap: 4px 16px;
+  span {
+    white-space: nowrap;
+  }
+}
+.periods,
+.range {
+  align-items: center;
+}
+.periods {
+  gap: 8px;
+}
+.periods button {
+  border: 1px solid #bdc3ca;
+  color: #243447;
+  background: none;
+  box-shadow: none;
+  border-radius: 40px;
+  padding: 10px 19px;
+  font:
+    600 16px/1.35 'IBM Plex Sans Variable',
+    sans-serif;
+}
+.periods button[aria-pressed='true'] {
+  color: #f5efe8;
+  background: #243447;
+  border-color: #243447;
+}
+.periods button:hover:not([aria-pressed='true']) {
+  color: #a8393c;
+}
+.range {
+  gap: 14px;
+  margin: 12px auto;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  min-width: 0;
+}
+input {
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 400;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid #85919e;
+  color: #192431;
+  padding: 8px;
+}
+.notice {
+  color: #526170;
+  font-size: 16px;
+}
+@media (max-width: 600px) {
+  dialog.shelf-dialog {
+    padding: 40px 16px 18px;
+  }
+  .shelf-dialog h2 {
+    font-size: 23px;
+  }
+  .periods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .periods button {
+    padding: 10px 2px;
+    font-size: 14px;
+  }
+  .stock {
+    font-size: 14px;
+  }
+  .shelf-actions .shelf-button {
+    width: 100%;
+  }
+}
+@media (max-width: 540px) {
+  .tool {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+.pending {
+  font-size: 15px;
+  color: #a8393c;
+}
+.pending a {
+  display: block;
+  text-decoration: underline;
+  color: #243447;
+  padding: 4px 0;
+}

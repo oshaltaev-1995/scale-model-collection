@@ -1,9 +1,11 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize, Subject, takeUntil } from 'rxjs';
 
+import { RefreshIcon } from '../ui/refresh-icon';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { DiscussionReportReason } from '../core/discussion-report.service';
 import {
   DirectMessageModerationDetail,
@@ -20,19 +22,26 @@ import {
   ModerationService,
 } from '../core/moderation.service';
 
+import { ModerationDecisions, subjectLabel } from '../ui/moderation-decisions';
+
 @Component({
-  imports: [DatePipe, FormsModule, RouterLink],
+  imports: [RefreshIcon, ModerationDecisions, DatePipe, FormsModule, RouterLink, InfoDisclosure],
   selector: 'app-moderation-page',
   styleUrl: './moderation-page.scss',
   templateUrl: './moderation-page.html',
 })
 export class ModerationPage implements OnInit {
+  protected readonly subjectLabel = subjectLabel;
+  protected readonly reviews = signal(false);
+  protected readonly decisions = viewChild(ModerationDecisions);
   private readonly moderation = inject(ModerationService);
   private readonly messaging = inject(MessagingService);
 
+  private readonly queueChanged = new Subject<void>();
+  private readonly detailChanged = new Subject<void>();
   protected readonly reports = signal<ModerationReport[]>([]);
   protected readonly selected = signal<ModerationReport | null>(null);
-  protected readonly queueStatus = signal<ModerationQueueStatus>('open');
+  protected readonly queueStatus = signal<Exclude<ModerationQueueStatus, 'all'>>('open');
   protected readonly moderationTarget = signal<'discussion' | 'community' | 'direct_message'>(
     'discussion',
   );
@@ -42,7 +51,8 @@ export class ModerationPage implements OnInit {
   protected readonly directMessageReports = signal<DirectMessageModerationSummary[]>([]);
   protected readonly selectedDirectMessage = signal<DirectMessageModerationDetail | null>(null);
   protected readonly total = signal(0);
-  protected readonly page = signal(1);
+  private nextPage = 1;
+  private pageSize = 25;
   protected readonly loading = signal(true);
   protected readonly loadingMore = signal(false);
   protected readonly detailLoading = signal(false);
@@ -56,14 +66,9 @@ export class ModerationPage implements OnInit {
   protected restrictionReason = '';
 
   protected selectTarget(target: 'discussion' | 'community' | 'direct_message'): void {
-    if (this.moderationTarget() === target) return;
+    if (this.moderationTarget() === target || this.resolving() || this.restrictionPending()) return;
     this.moderationTarget.set(target);
-    this.selected.set(null);
-    this.selectedDirectMessage.set(null);
-    this.selectedCommunity.set(null);
-    this.notice.set('');
-    this.error.set('');
-    this.loadCurrentTarget();
+    this.switchQueue();
   }
 
   ngOnInit(): void {
@@ -71,11 +76,33 @@ export class ModerationPage implements OnInit {
   }
 
   protected selectQueue(status: Exclude<ModerationQueueStatus, 'all'>): void {
-    if (this.queueStatus() === status) return;
+    if (this.queueStatus() === status || this.resolving() || this.restrictionPending()) return;
     this.queueStatus.set(status);
+    this.switchQueue();
+  }
+
+  private clearDetail(): void {
+    this.detailChanged.next();
     this.selected.set(null);
     this.selectedDirectMessage.set(null);
     this.selectedCommunity.set(null);
+    this.moderatorNote = '';
+    this.restrictionReason = '';
+    this.resolutionError.set('');
+  }
+
+  private switchQueue(): void {
+    // Drop in-flight reads and evidence when changing either filter.
+    this.queueChanged.next();
+    this.clearDetail();
+    this.reports.set([]);
+    this.directMessageReports.set([]);
+    this.communityReports.set([]);
+    this.communityCursor.set(null);
+    this.total.set(0);
+    this.nextPage = 1;
+    this.error.set('');
+    this.notice.set('');
     this.loadCurrentTarget();
   }
 
@@ -85,12 +112,16 @@ export class ModerationPage implements OnInit {
     this.notice.set('');
     this.moderation
       .list(this.queueStatus(), 1)
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(
+        takeUntil(this.queueChanged),
+        finalize(() => this.loading.set(false)),
+      )
       .subscribe({
         next: (result) => {
           this.reports.set(result.reports);
           this.total.set(result.total);
-          this.page.set(1);
+          this.pageSize = result.page_size;
+          this.nextPage = 2;
         },
         error: (error) => this.error.set(this.moderation.errorMessage(error)),
       });
@@ -106,29 +137,36 @@ export class ModerationPage implements OnInit {
       return;
     }
     if (this.loadingMore() || this.reports().length >= this.total()) return;
-    const nextPage = this.page() + 1;
+    const nextPage = this.nextPage;
     this.loadingMore.set(true);
     this.error.set('');
     this.moderation
       .list(this.queueStatus(), nextPage)
-      .pipe(finalize(() => this.loadingMore.set(false)))
+      .pipe(
+        takeUntil(this.queueChanged),
+        finalize(() => this.loadingMore.set(false)),
+      )
       .subscribe({
         next: (result) => {
-          this.reports.update((rows) => [...rows, ...result.reports]);
+          this.reports.update((rows) => this.mergePage(rows, result.reports));
           this.total.set(result.total);
-          this.page.set(nextPage);
+          this.nextPage = nextPage + 1;
         },
         error: (error) => this.error.set(this.moderation.errorMessage(error)),
       });
   }
 
   protected openCommunityReport(reportId: string): void {
+    if (this.resolving() || this.restrictionPending()) return;
+    this.clearDetail();
     this.detailLoading.set(true);
-    this.resolutionError.set('');
     this.notice.set('');
     this.moderation
       .communityDetail(reportId)
-      .pipe(finalize(() => this.detailLoading.set(false)))
+      .pipe(
+        takeUntil(this.detailChanged),
+        finalize(() => this.detailLoading.set(false)),
+      )
       .subscribe({
         next: (report) => {
           this.selectedCommunity.set(report);
@@ -150,7 +188,9 @@ export class ModerationPage implements OnInit {
     if (
       outcome === 'content_removed' &&
       !globalThis.confirm(
-        $localize`:@@moderationRemoveCommunityConfirmation:The reported community content will become a neutral tombstone. Continue?`,
+        report.target_kind !== 'post' && report.target_kind !== 'comment'
+          ? $localize`:@@reviewRemoval:This will hide the reported content. Continue?`
+          : $localize`:@@moderationRemoveCommunityConfirmation:The reported community content will become a neutral tombstone. Continue?`,
       )
     )
       return;
@@ -163,9 +203,9 @@ export class ModerationPage implements OnInit {
         next: (resolved) => {
           this.selectedCommunity.set(resolved);
           this.notice.set($localize`:@@moderationResolutionSaved:The report decision was saved.`);
-          if (this.queueStatus() === 'open') {
+          if (this.queueStatus() !== 'resolved') {
             this.communityReports.update((rows) => rows.filter((row) => row.id !== resolved.id));
-            this.total.update((value) => Math.max(0, value - 1));
+            this.refillPending(this.communityReports().length);
           } else {
             this.communityReports.update((rows) =>
               rows.map((row) => (row.id === resolved.id ? resolved : row)),
@@ -177,13 +217,17 @@ export class ModerationPage implements OnInit {
   }
 
   protected openReport(reportId: string): void {
+    if (this.resolving() || this.restrictionPending()) return;
+    this.clearDetail();
     this.detailLoading.set(true);
-    this.resolutionError.set('');
     this.restrictionReason = '';
     this.notice.set('');
     this.moderation
       .detail(reportId)
-      .pipe(finalize(() => this.detailLoading.set(false)))
+      .pipe(
+        takeUntil(this.detailChanged),
+        finalize(() => this.detailLoading.set(false)),
+      )
       .subscribe({
         next: (report) => {
           this.selected.set(report);
@@ -200,12 +244,16 @@ export class ModerationPage implements OnInit {
   }
 
   protected openDirectMessageReport(reportId: string): void {
+    if (this.resolving() || this.restrictionPending()) return;
+    this.clearDetail();
     this.detailLoading.set(true);
-    this.resolutionError.set('');
     this.notice.set('');
     this.messaging
       .getModerationReport(reportId)
-      .pipe(finalize(() => this.detailLoading.set(false)))
+      .pipe(
+        takeUntil(this.detailChanged),
+        finalize(() => this.detailLoading.set(false)),
+      )
       .subscribe({
         next: (report) => {
           this.selectedDirectMessage.set(report);
@@ -241,11 +289,11 @@ export class ModerationPage implements OnInit {
         next: (resolved) => {
           this.selectedDirectMessage.set(resolved);
           this.notice.set($localize`:@@moderationResolutionSaved:The report decision was saved.`);
-          if (this.queueStatus() === 'open') {
+          if (this.queueStatus() !== 'resolved') {
             this.directMessageReports.update((rows) =>
               rows.filter((row) => row.id !== resolved.id),
             );
-            this.total.update((total) => Math.max(0, total - 1));
+            this.refillPending(this.directMessageReports().length);
           } else {
             this.directMessageReports.update((rows) =>
               rows.map((row) => (row.id === resolved.id ? resolved : row)),
@@ -331,9 +379,9 @@ export class ModerationPage implements OnInit {
   }
 
   private loadAfterResolution(resolved: ModerationReport): void {
-    if (this.queueStatus() === 'open') {
+    if (this.queueStatus() !== 'resolved') {
       this.reports.update((rows) => rows.filter((row) => row.id !== resolved.id));
-      this.total.update((total) => Math.max(0, total - 1));
+      this.refillPending(this.reports().length);
       return;
     }
     this.reports.update((rows) => rows.map((row) => (row.id === resolved.id ? resolved : row)));
@@ -341,8 +389,8 @@ export class ModerationPage implements OnInit {
 
   protected reasonLabel(reason: DiscussionReportReason): string {
     const labels: Record<DiscussionReportReason, string> = {
-      spam: $localize`:@@reportReasonSpam:Spam`,
-      harassment_or_abuse: $localize`:@@reportReasonHarassment:Harassment or abuse`,
+      spam: $localize`:@@reportReasonSpam:Spam or advertising`,
+      harassment_or_abuse: $localize`:@@reportReasonHarassment:Threats, harassment or abuse`,
       hate_or_discrimination: $localize`:@@reportReasonHate:Hate or discrimination`,
       privacy_or_personal_information: $localize`:@@reportReasonPrivacy:Personal or private information`,
       other: $localize`:@@reportReasonOther:Other`,
@@ -359,6 +407,8 @@ export class ModerationPage implements OnInit {
   protected automatedRuleLabel(rule: string | null): string {
     const labels: Record<string, string> = {
       delete_recreate_loop: $localize`:@@moderationRuleDeleteLoop:Repeated create and delete activity`,
+      cross_post_repetition: $localize`:@@moderationRuleCrossPost:Similar comments on several public posts`,
+      repeated_link_campaign: $localize`:@@moderationRuleCampaign:Repeated wording and links to the same site`,
       link_flood: $localize`:@@moderationRuleLinkFlood:Unusually many links`,
       low_information: $localize`:@@moderationRuleLowInformation:Repetitive low-information content`,
       provider_review: $localize`:@@moderationRuleProviderReview:Additional safety review`,
@@ -381,7 +431,26 @@ export class ModerationPage implements OnInit {
       : $localize`:@@moderationOutcomeMessageRemoved:Message removed`;
   }
 
-  private loadCurrentTarget(): void {
+  private refillPending(remaining: number): void {
+    this.queueChanged.next();
+    this.total.update((total) => Math.max(0, total - 1));
+    if (this.moderationTarget() === 'community') {
+      if (!remaining && this.communityCursor()) this.loadMoreCommunity();
+      return;
+    }
+    // A decision shifts offset-based pages left. Re-read the partial page
+    // so the first unseen report is not skipped on the next request.
+    this.nextPage = Math.floor(remaining / this.pageSize) + 1;
+    if (remaining < this.total()) this.loadMore();
+  }
+
+  private mergePage<T extends { id: string }>(current: T[], incoming: T[]): T[] {
+    const rows = new Map(current.map((row) => [row.id, row]));
+    for (const row of incoming) rows.set(row.id, row);
+    return [...rows.values()];
+  }
+
+  protected loadCurrentTarget(): void {
     if (this.moderationTarget() === 'direct_message') this.loadDirectMessages();
     else if (this.moderationTarget() === 'community') this.loadCommunity();
     else this.load();
@@ -392,7 +461,10 @@ export class ModerationPage implements OnInit {
     this.error.set('');
     this.moderation
       .listCommunity(this.queueStatus())
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(
+        takeUntil(this.queueChanged),
+        finalize(() => this.loading.set(false)),
+      )
       .subscribe({
         next: (result) => {
           this.communityReports.set(result.reports);
@@ -406,10 +478,14 @@ export class ModerationPage implements OnInit {
   private loadMoreCommunity(): void {
     const cursor = this.communityCursor();
     if (!cursor || this.loadingMore()) return;
+    this.error.set('');
     this.loadingMore.set(true);
     this.moderation
       .listCommunity(this.queueStatus(), cursor)
-      .pipe(finalize(() => this.loadingMore.set(false)))
+      .pipe(
+        takeUntil(this.queueChanged),
+        finalize(() => this.loadingMore.set(false)),
+      )
       .subscribe({
         next: (result) => {
           this.communityReports.update((rows) => [...rows, ...result.reports]);
@@ -425,13 +501,17 @@ export class ModerationPage implements OnInit {
     this.error.set('');
     this.notice.set('');
     this.messaging
-      .listModerationReports(this.queueStatus() as 'open' | 'resolved', 1)
-      .pipe(finalize(() => this.loading.set(false)))
+      .listModerationReports(this.queueStatus(), 1)
+      .pipe(
+        takeUntil(this.queueChanged),
+        finalize(() => this.loading.set(false)),
+      )
       .subscribe({
         next: (result) => {
           this.directMessageReports.set(result.reports);
           this.total.set(result.total);
-          this.page.set(1);
+          this.pageSize = result.page_size;
+          this.nextPage = 2;
         },
         error: (error) => this.error.set(this.messaging.errorMessage(error)),
       });
@@ -439,17 +519,20 @@ export class ModerationPage implements OnInit {
 
   private loadMoreDirectMessages(): void {
     if (this.loadingMore() || this.directMessageReports().length >= this.total()) return;
-    const nextPage = this.page() + 1;
+    const nextPage = this.nextPage;
     this.loadingMore.set(true);
     this.error.set('');
     this.messaging
-      .listModerationReports(this.queueStatus() as 'open' | 'resolved', nextPage)
-      .pipe(finalize(() => this.loadingMore.set(false)))
+      .listModerationReports(this.queueStatus(), nextPage)
+      .pipe(
+        takeUntil(this.queueChanged),
+        finalize(() => this.loadingMore.set(false)),
+      )
       .subscribe({
         next: (result) => {
-          this.directMessageReports.update((rows) => [...rows, ...result.reports]);
+          this.directMessageReports.update((rows) => this.mergePage(rows, result.reports));
           this.total.set(result.total);
-          this.page.set(nextPage);
+          this.nextPage = nextPage + 1;
         },
         error: (error) => this.error.set(this.messaging.errorMessage(error)),
       });

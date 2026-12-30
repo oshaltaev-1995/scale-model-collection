@@ -73,11 +73,31 @@ describe('CommunityPostCard', () => {
     expect(fixture.nativeElement.querySelector('.author').tagName).toBe('SPAN');
   });
 
+  it('fills only the bookmark when a saved post has no reaction', () => {
+    const fixture = TestBed.createComponent(CommunityPostCard);
+    fixture.componentRef.setInput('post', post());
+    fixture.detectChanges();
+    const icon = fixture.nativeElement.querySelector('app-bookmark-icon svg') as SVGElement;
+    expect(icon.getAttribute('fill')).toBe('none');
+    expect(icon.closest('button')?.textContent).toContain('Add to bookmarks');
+    fixture.componentRef.setInput('post', { ...post(), viewer_saved: true });
+    fixture.detectChanges();
+    expect(icon.getAttribute('fill')).toBe('currentColor');
+    expect(icon.closest('button')?.textContent).toContain('Remove from bookmarks');
+    expect(icon.closest('button')?.getAttribute('aria-pressed')).toBe('true');
+    expect(
+      fixture.nativeElement
+        .querySelector('.interaction-actions button')
+        .getAttribute('aria-pressed'),
+    ).toBe('false');
+  });
+
   it('keeps quiet interaction counts secondary and emits explicit actions', () => {
     const fixture = TestBed.createComponent(CommunityPostCard);
     fixture.componentRef.setInput('post', post());
     const reaction = vi.fn();
     const save = vi.fn();
+    fixture.componentRef.setInput('inlineReport', true);
     const report = vi.fn();
     fixture.componentInstance.reactionRequested.subscribe(reaction);
     fixture.componentInstance.saveRequested.subscribe(save);
@@ -91,7 +111,9 @@ describe('CommunityPostCard', () => {
     ) as HTMLButtonElement[];
     buttons[0].click();
     buttons[2].click();
-    buttons[3].click();
+    fixture.nativeElement.querySelector('.recommendation-menu summary').click();
+    fixture.nativeElement.querySelector('.recommendation-menu-panel button').click();
+    expect(fixture.nativeElement.querySelector('.recommendation-menu').open).toBe(false);
     expect(fixture.nativeElement.textContent).toContain('2');
     expect(fixture.nativeElement.textContent).toContain('1');
     expect(reaction).toHaveBeenCalledOnce();
@@ -120,7 +142,7 @@ describe('CommunityPostCard', () => {
     expect(notInterested).toHaveBeenCalledOnce();
     expect(hide).toHaveBeenCalledOnce();
     expect(suppressAuthor).toHaveBeenCalledOnce();
-    expect(menu.textContent).not.toContain('Report');
+    expect(menu.querySelector('a')?.textContent).toContain('Report');
     expect(menu.textContent).not.toContain('Block');
   });
 
@@ -172,5 +194,23 @@ describe('CommunityPostCard', () => {
     fixture.destroy();
     vi.useRealTimers();
     vi.unstubAllGlobals();
+  });
+
+  it('keeps recommendations and reactions when reporting this author is unavailable', () => {
+    const fixture = TestBed.createComponent(CommunityPostCard);
+    fixture.componentRef.setInput('post', { ...post(), can_report: false });
+    fixture.componentRef.setInput('inlineReport', true);
+    fixture.detectChanges();
+    const card = fixture.nativeElement;
+    expect(card.querySelector('.recommendation-menu')).toBeNull();
+    expect(card.querySelector('.interaction-actions')).not.toBeNull();
+    fixture.componentRef.setInput('recommendationMode', true);
+    fixture.detectChanges();
+    const menu = card.querySelector('.recommendation-menu-panel');
+    expect(menu.querySelectorAll('button')).toHaveLength(3);
+    expect(menu.textContent).not.toContain('Report');
+    fixture.componentRef.setInput('inlineReport', false);
+    fixture.detectChanges();
+    expect(menu.querySelector('a')).toBeNull();
   });
 });

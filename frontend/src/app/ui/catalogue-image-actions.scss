@@ -23,7 +23,7 @@
   padding: 0;
   background: transparent;
   color: #192431;
-  cursor: zoom-in;
+  cursor: var(--frame-cursor, zoom-in);
   pointer-events: auto;
 }
 

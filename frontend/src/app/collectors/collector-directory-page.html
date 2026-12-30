@@ -1,51 +1,80 @@
 <section class="collector-directory">
   <header class="directory-heading">
-    <div>
-      <p class="ui-eyebrow" i18n="@@collectorDirectoryEyebrow">OMA VERSTAS community</p>
-      <h1 id="collector-directory-heading" tabindex="-1" i18n="@@collectorDirectoryHeading">
-        Find collectors
-      </h1>
-      <p i18n="@@collectorDirectoryIntroduction">
-        Search profiles whose owners chose to appear here. Finding a profile does not unlock private
-        collections or contact options.
-      </p>
+    <div class="people-title">
+      <h1 id="collector-directory-heading" tabindex="-1" i18n="@@peopleHeading">Collectors</h1>
+      <app-info-disclosure
+        class="copy-info"
+        label="Find collectors"
+        i18n-label="@@circleCollectors"
+      >
+        <p i18n="@@collectorSearchHint">
+          Only collectors who choose to appear in search are listed. You can search without a public
+          profile of your own.
+        </p>
+        <a routerLink="/profile" i18n="@@peopleVisibility">My search visibility</a>
+      </app-info-disclosure>
     </div>
-    <a class="secondary-link" routerLink="/profile" i18n="@@collectorDirectoryManageProfile"
-      >Manage my profile</a
-    >
   </header>
+  <app-people-nav active="search" />
 
-  <form class="search-panel ui-surface" (ngSubmit)="applySearch()">
-    <label for="collector-search" i18n="@@collectorDirectorySearchLabel"
-      >Handle or display name</label
+  <form role="search" class="search-panel" (ngSubmit)="applySearch(queryField)">
+    <label for="collector-search" i18n="@@collectorDirectoryStartHeading"
+      >Search by name or handle</label
     >
     <div class="search-row">
       <input
+        #queryField
         id="collector-search"
         name="collectorSearch"
+        type="search"
+        enterkeyhint="search"
         [(ngModel)]="draftQuery"
+        (ngModelChange)="draftInvalid.set(false)"
+        [attr.aria-invalid]="draftInvalid()"
+        [attr.aria-describedby]="draftInvalid() ? 'collector-query-error' : null"
         maxlength="80"
         autocomplete="off"
-        placeholder="@handle or name"
+        placeholder="Name or @handle"
         i18n-placeholder="@@collectorDirectorySearchPlaceholder"
       />
-      <button type="submit" class="primary-action" i18n="@@searchAction">Search</button>
+      <button
+        type="submit"
+        class="quiet-action"
+        aria-label="Search"
+        i18n-aria-label="@@searchAction"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 7 7" />
+        </svg>
+      </button>
       @if (appliedQuery() || draftQuery) {
-        <button type="button" class="secondary-action" (click)="clearSearch()" i18n="@@clearAction">
-          Clear
+        <button
+          type="button"
+          class="quiet-action"
+          (click)="clearSearch(queryField)"
+          aria-label="Clear search"
+          i18n-aria-label="@@clearSearch"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
         </button>
       }
     </div>
+    @if (draftInvalid()) {
+      <p id="collector-query-error" role="alert" i18n="@@collectorDirectoryQueryInvalid">
+        Enter at least 2 characters and no more than 80.
+      </p>
+    }
   </form>
 
-  @if (error()) {
+  @if (error() && !draftInvalid()) {
     <div class="directory-message error" role="alert">
       <p>{{ error() }}</p>
       @if (invalidState()) {
         <button
           type="button"
           class="secondary-action"
-          (click)="clearSearch()"
+          (click)="clearSearch(queryField)"
           i18n="@@collectorDirectoryNewSearch"
         >
           Start a new search
@@ -58,15 +87,7 @@
     </div>
   }
 
-  @if (!appliedQuery() && !invalidState()) {
-    <div class="directory-state ui-surface">
-      <h2 i18n="@@collectorDirectoryStartHeading">Search by name or handle</h2>
-      <p i18n="@@collectorDirectoryStartBody">
-        Results include only active profiles that explicitly opted in. You can search without
-        creating your own public profile.
-      </p>
-    </div>
-  } @else if (loading()) {
+  @if (loading()) {
     <p class="directory-state ui-surface" role="status" i18n="@@collectorDirectoryLoading">
       Searching collectors…
     </p>
@@ -76,9 +97,17 @@
         <p class="ui-eyebrow" i18n="@@collectorDirectoryResultsEyebrow">Search results</p>
         <h2>{{ page.query }}</h2>
       </div>
-      <button type="button" class="text-action" (click)="refresh()" i18n="@@refreshAction">
-        Refresh
-      </button>
+      @if (cursor()) {
+        <button
+          type="button"
+          class="text-action quiet-action"
+          (click)="refresh()"
+          aria-label="Refresh"
+          i18n-aria-label="@@refreshAction"
+        >
+          <app-refresh-icon />
+        </button>
+      }
     </div>
     @if (!page.items.length) {
       <div class="directory-state ui-surface">

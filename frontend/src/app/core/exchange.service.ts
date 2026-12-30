@@ -31,6 +31,7 @@ export interface OwnerExchangeOfferState {
 }
 
 export interface PublicExchangeOffer {
+  presentation?: { description: string; photos: string[] };
   offer_id: string;
   offered_at: string;
   proposal_state: 'available' | 'sign_in' | 'self' | 'messaging_unavailable';
@@ -76,6 +77,21 @@ export class ExchangeService {
     );
   }
 
+  publish(
+    itemId: string,
+    data: {
+      description: string;
+      photo_ids: string[];
+      publish_item: true;
+      expected_updated_at: string;
+    },
+  ): Observable<OwnerExchangeOfferState> {
+    return this.http.post<OwnerExchangeOfferState>(
+      this.apiBase + '/items/' + encodeURIComponent(itemId) + '/exchange-listing',
+      data,
+      JSON_REQUEST_OPTIONS,
+    );
+  }
   offer(itemId: string): Observable<OwnerExchangeOfferState> {
     return this.whenEnabled(
       () =>

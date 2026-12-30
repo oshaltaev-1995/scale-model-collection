@@ -23,6 +23,29 @@ describe('AdminService', () => {
 
   afterEach(() => http.verify());
 
+  it('keeps community access independent of invitations on current and older servers', () => {
+    for (const [settings, expected] of [
+      [{ registration_invite_only: true }, { inviteOnly: true, participation: true }],
+      [{ registration_invite_only: false }, { inviteOnly: false, participation: true }],
+      [
+        { registration_invite_only: false, closed_alpha_enforced: false },
+        { inviteOnly: false, participation: false },
+      ],
+    ] as const) {
+      service.registrationControls().subscribe((value) => expect(value).toEqual(expected));
+      http.expectOne('/api/v1/legal/configuration').flush(settings);
+    }
+  });
+
+  it('does not advertise invitation controls when configuration is unavailable', () => {
+    service
+      .registrationControls()
+      .subscribe((value) => expect(value).toEqual({ inviteOnly: false, participation: false }));
+    http
+      .expectOne('/api/v1/legal/configuration')
+      .flush({}, { status: 503, statusText: 'Unavailable' });
+  });
+
   it('revokes an invitation with the required explicit empty JSON request', () => {
     service.revokeInvitation('invite/a').subscribe();
     const request = http.expectOne('/api/v1/admin/invitations/invite%2Fa');
@@ -31,25 +54,24 @@ describe('AdminService', () => {
     expect(request.request.headers.get('Content-Type')).toBe('application/json');
     request.flush({});
   });
-  it('omits a hidden moderator role from a partial delegated-capability update', () => {
+  it('omits the retired moderator role from a partial delegated-capability update', () => {
     service
       .updateRoles('participant/a', {
         closed_alpha_participant: false,
-        is_catalogue_reviewer: true,
+        is_site_admin: true,
       })
       .subscribe();
     const request = http.expectOne('/api/v1/admin/users/participant%2Fa/roles');
     expect(request.request.method).toBe('PATCH');
     expect(request.request.body).toEqual({
       closed_alpha_participant: false,
-      is_catalogue_reviewer: true,
+      is_site_admin: true,
     });
     expect(request.request.body).not.toHaveProperty('is_community_moderator');
     request.flush({
       user_id: 'participant/a',
       closed_alpha_participant: false,
-      is_catalogue_reviewer: true,
-      is_community_moderator: true,
+      is_site_admin: true,
     });
   });
 });

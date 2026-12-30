@@ -14,6 +14,12 @@ from scale_model_collection.activities import (
     retire_collection_publications,
     retire_item_publications,
 )
+from scale_model_collection.api.closed_alpha_auth import (
+    enforce_alpha_participant,
+    require_community_profile,
+)
+from scale_model_collection.api.community_text import require_community_text
+from scale_model_collection.api.exchange_offers import retire_listing
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.models import (
     Collection,
@@ -547,9 +553,14 @@ async def set_collection_visibility(
     auth: UnsafeAuth,
     session: DBSession,
 ) -> VisibilityResponse:
+    if payload.visibility == "public":
+        await enforce_alpha_participant(request, auth, session)
+        await require_community_profile(auth, session)
     async with session.begin():
         row = await _collection(session, auth.user.id, collection_id, lock=True)
         _stale(row.updated_at, payload.expected_updated_at)
+        if payload.visibility == "public":
+            require_community_text(row.name, row.description)
         previous_visibility = row.visibility
         next_visibility = ResourceVisibility(payload.visibility)
         row.visibility = next_visibility
@@ -644,6 +655,9 @@ async def set_item_public_photos(
     session: DBSession,
 ) -> PublicPhotosResponse:
     response.headers["Cache-Control"] = SHOWCASE_CACHE_CONTROL
+    if payload.selected_media_ids:
+        await enforce_alpha_participant(request, auth, session)
+        await require_community_profile(auth, session)
     async with session.begin():
         item = await _item(session, auth.user.id, item_id, lock=True)
         if item.collection_id != payload.collection_id:
@@ -740,9 +754,14 @@ async def set_item_visibility(
     auth: UnsafeAuth,
     session: DBSession,
 ) -> VisibilityResponse:
+    if payload.visibility == "public":
+        await enforce_alpha_participant(request, auth, session)
+        await require_community_profile(auth, session)
     async with session.begin():
         row = await _item(session, auth.user.id, item_id, lock=True)
         _stale(row.updated_at, payload.expected_updated_at)
+        if payload.visibility == "public":
+            require_community_text(row.name, row.condition, row.description)
         previous_visibility = row.visibility
         next_visibility = ResourceVisibility(payload.visibility)
         row.visibility = next_visibility
@@ -757,6 +776,7 @@ async def set_item_visibility(
                     ),
                 )
             else:
+                await retire_listing(session, row)
                 await retire_item_publications(session, item_id=row.id)
         audit(
             session,
@@ -783,6 +803,9 @@ async def get_wishlist_visibility(auth: CurrentAuth, session: DBSession) -> Visi
 async def set_wishlist_visibility(
     payload: VisibilityUpdate, request: Request, auth: UnsafeAuth, session: DBSession
 ) -> VisibilityResponse:
+    if payload.visibility == "public":
+        await enforce_alpha_participant(request, auth, session)
+        await require_community_profile(auth, session)
     async with session.begin():
         owner = cast(
             User,

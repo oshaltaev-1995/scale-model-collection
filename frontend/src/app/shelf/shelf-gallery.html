@@ -1,0 +1,436 @@
+<input
+  hidden
+  #upload
+  type="file"
+  multiple
+  accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
+  (change)="choose(upload)"
+  [disabled]="!canManage() || atLimit()"
+/>
+<input
+  hidden
+  #replacement
+  type="file"
+  accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
+  (change)="choose(replacement, true)"
+  [disabled]="!canManage()"
+/>
+<div
+  class="image"
+  [appPhotoFrame]="active()?.id ?? ''"
+  [appCataloguePreview]="active() || !main() ? null : item()?.display_image"
+  [frameEditable]="manage() && canManage()"
+  (frameChange)="saveFrame($event)"
+  [class.framed]="!!active()"
+  [class.empty-image]="!main() && !active()"
+>
+  @if (main()) {
+    <img
+      [src]="main()"
+      draggable="false"
+      [alt]="active()?.alt || item()?.name || ''"
+      (error)="refresh(active()?.id ?? 'catalogue')"
+    />
+    <app-catalogue-image-actions [expanded]="viewer()" (zoomed)="viewer.set(true)" />
+  } @else if (active(); as current) {
+    <div class="fallback">
+      @if (current.local && !error()) {
+        <span i18n="@@shelfLocalPreview">Preview available after upload</span>
+      } @else if (current.awaiting) {
+        <span i18n="@@ledgerAwaiting">Photo upload incomplete</span>
+      } @else if (current.ready || current.local) {
+        <span i18n="@@shelfNoPreview">Preview unavailable</span>
+      } @else {
+        <span i18n="@@shelfProcessingPhoto">Processing photo…</span>
+      }
+      <small>{{ current.alt }}</small>
+    </div>
+  } @else {
+    <button class="add first" type="button" [disabled]="!canManage()" (click)="pickPhoto(upload)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+      <span i18n="@@shelfAddPhoto">Add a photo</span>
+    </button>
+  }
+  @if (!manage() && active()) {
+    <button
+      class="change"
+      [class.visible]="!main()"
+      type="button"
+      (click)="openManager()"
+      [disabled]="!canManage()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z" />
+      </svg>
+      <span i18n="@@shelfManagePhotos">Manage photos</span>
+    </button>
+  }
+</div>
+@if (!active() && main() && item()?.display_image?.source === 'catalogue') {
+  <div class="catalogue-actions">
+    <button type="button" class="personal" [disabled]="!canManage()" (click)="pickPhoto(upload)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+      <span i18n="@@shelfAddOwnPhotos">Add my photos</span>
+    </button>
+    <app-info-disclosure
+      class="catalogue-info split-info"
+      label="About photos"
+      i18n-label="@@shelfAboutPhotos"
+      [preferAbove]="true"
+    >
+      <strong i18n="@@shelfCataloguePreview">This is the catalogue photo.</strong>
+      <span i18n="@@shelfCataloguePhotoHelp"
+        >Add up to five of your own photos. They replace the catalogue photo for this copy only.
+        Remove all your photos to show the catalogue photo again.</span
+      >
+      <small i18n="@@shelfCataloguePhotoFormats"
+        >Up to 20 MiB per file. JPEG, PNG, WebP or HEIC.</small
+      >
+    </app-info-disclosure>
+  </div>
+  @if (item()?.display_image?.attribution_required) {
+    <small>
+      <span i18n="@@shelfCatalogueImage">Catalogue image</span>
+      · {{ item()?.display_image?.public_attribution }}
+    </small>
+  }
+}
+@if (!main() && !active() && !loading()) {
+  <small class="photo-hint" i18n="@@shelfPhotosHint"
+    >Up to five photos, 20 MiB each. JPEG, PNG, WebP or HEIC.</small
+  >
+}
+@if (photos().length) {
+  <div
+    class="gallery"
+    #panel
+    tabindex="-1"
+    [class.open]="manage()"
+    [attr.role]="manage() ? 'region' : null"
+    [attr.aria-labelledby]="manage() ? 'photo-manager-title' : null"
+  >
+    @if (manage()) {
+      <div class="bar">
+        <h3 id="photo-manager-title" i18n="@@shelfPhotosTitle">Photos</h3>
+        <span class="count"
+          >{{ photos().length }}
+          @if (photos().length <= limit) {
+            / {{ limit }}
+          }
+        </span>
+        <app-info-disclosure label="Photos" i18n-label="@@shelfPhotosTitle" [preferAbove]="true">
+          <span i18n="@@shelfPhotoToolsHelp"
+            >Select a photo to change its cover status, replace it or remove it. Drag the thumbnails
+            or use the arrows to reorder them.</span
+          >
+          <span i18n="@@shelfFrameHelp"
+            >Drag the photo to adjust the preview. With sync enabled, the same framing is used on
+            your other devices. Enlarge the photo to see the full image.</span
+          >
+        </app-info-disclosure>
+        @if (!editing() && !pending()) {
+          <button
+            type="button"
+            class="link"
+            [disabled]="busy()"
+            (click)="managerOpen.set(false)"
+            i18n="@@shelfPhotosDone"
+          >
+            Done
+          </button>
+        }
+      </div>
+    }
+    <div class="strip">
+      @for (p of photos(); track p.id) {
+        <button
+          type="button"
+          class="thumb"
+          [attr.draggable]="manage() && canManage() && photos().length > 1"
+          [class.drop-target]="dropTarget() === p.id"
+          (dragstart)="startDrag($event, p.id)"
+          (dragover)="dragOver($event, p.id)"
+          (dragleave)="dropTarget.set('')"
+          (drop)="drop($event, $index)"
+          (dragend)="endDrag()"
+          [attr.aria-pressed]="active()?.id === p.id"
+          (click)="select(p.id)"
+          [attr.aria-label]="p.alt"
+          [attr.aria-describedby]="cover() === p.id ? 'main-photo-label' : null"
+        >
+          @if (p.thumb) {
+            <img
+              [style.object-position]="frames.css(p.id)"
+              [src]="p.thumb"
+              draggable="false"
+              alt=""
+              (error)="refresh(p.id)"
+            />
+          } @else {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <circle cx="9" cy="10" r="2" />
+              <path d="m3 17 5-4 4 3 4-5 5 5" />
+            </svg>
+          }
+          @if (p.id === cover()) {
+            <span class="star">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 2 3 6.5 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1z" />
+              </svg>
+              <span class="sr-only" id="main-photo-label" i18n="@@shelfPhotoCover"
+                >Cover photo</span
+              >
+            </span>
+          }
+        </button>
+      }
+      @if (!atLimit()) {
+        <button
+          type="button"
+          class="add"
+          [disabled]="!canManage()"
+          (click)="pickPhoto(upload)"
+          aria-label="Add a photo"
+          title="Add a photo"
+          i18n-aria-label="@@shelfAddPhoto"
+          i18n-title="@@shelfAddPhoto"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+        </button>
+      }
+      @if (!manage()) {
+        <button
+          type="button"
+          class="more"
+          (click)="openManager()"
+          [disabled]="!canManage()"
+          aria-label="Manage photos"
+          title="Manage photos"
+          i18n-aria-label="@@shelfManagePhotos"
+          i18n-title="@@shelfManagePhotos"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.6" />
+          </svg>
+        </button>
+      }
+    </div>
+    @if (manage() && active(); as current) {
+      <div class="tools">
+        @if (photos().length > 1) {
+          <app-shelf-photo-order
+            [index]="position()"
+            [count]="photos().length"
+            [disabled]="!canManage()"
+            (moved)="move(current.id, $event)"
+          />
+        }
+        @if (current.ready) {
+          <button
+            class="cover"
+            type="button"
+            [disabled]="!canManage() || current.id === cover()"
+            (click)="makeCover()"
+            [class.is-cover]="current.id === cover()"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 2 3 6.5 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1z" />
+            </svg>
+            @if (current.id === cover()) {
+              <span i18n="@@shelfPhotoCover">Cover photo</span>
+            } @else {
+              <span i18n="@@shelfMakeCover">Set as cover</span>
+            }
+          </button>
+        }
+        @if (current.ready) {
+          <button
+            type="button"
+            class="replace"
+            [disabled]="!canManage()"
+            (click)="pickPhoto(replacement)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6M4 14a8 8 0 0 0 14 3l3-3m0 6v-6h-6" />
+            </svg>
+            <span i18n="@@shelfReplace">Replace</span>
+          </button>
+        }
+        <button
+          type="button"
+          class="trash"
+          (click)="askRemove(confirmPhoto)"
+          [disabled]="!canManage()"
+        >
+          @if (current.replacement) {
+            <span i18n="@@shelfUndoReplace">Undo replacement</span>
+          } @else {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6m4-6v6" />
+            </svg>
+            <span i18n="@@deleteAction">Delete</span>
+          }
+        </button>
+      </div>
+      @if (current.replacement) {
+        <small i18n="@@shelfReplaceNotice"
+          >Saving will replace this photo permanently. You can undo the replacement before
+          saving.</small
+        >
+      }
+    }
+    @if (pending() && !editing()) {
+      <div class="save-row">
+        <button type="button" class="save" (click)="savePhotos.emit()" [disabled]="busy()">
+          @if (retryUpload()) {
+            <span i18n="@@shelfRetryPhotos">Resume upload</span>
+          } @else {
+            <span i18n="@@shelfPhotosSave">Save photos</span>
+          }
+        </button>
+        <button
+          type="button"
+          class="cancel"
+          (click)="cancel()"
+          [disabled]="busy()"
+          i18n="@@shelfCancel"
+        >
+          Cancel
+        </button>
+      </div>
+    }
+  </div>
+}
+@if (progress()) {
+  @if (!editing()) {
+    <small role="status"
+      ><span i18n="@@shelfPhotoUpload">Uploading photos</span> {{ progress() }}</small
+    >
+  }
+} @else if (active()?.awaiting) {
+  <small role="status" i18n="@@ledgerInterrupted"
+    >If the upload was interrupted, remove this entry and add the photo again.</small
+  >
+} @else if (processing()) {
+  <small role="status" i18n="@@shelfProcessingPhoto">Processing photo…</small>
+}
+@if (frameSaves.hasError()) {
+  <p role="alert" i18n="@@shelfFrameFailed">
+    Could not save the framing. Your original photo is unchanged.
+  </p>
+  <button class="link" type="button" (click)="frameSaves.retry()" i18n="@@shelfGalleryRetry">
+    Try again
+  </button>
+}
+@if (error()) {
+  <p #feedback role="alert" tabindex="-1">{{ error() }}</p>
+}
+@if (unavailable()) {
+  <button
+    class="link"
+    type="button"
+    (click)="retry()"
+    [disabled]="loading()"
+    i18n="@@shelfGalleryRetry"
+  >
+    Try again
+  </button>
+}
+<dialog
+  #confirmPhoto
+  aria-labelledby="remove-photo-title"
+  (close)="toRemove.set(null)"
+  (cancel)="busy() ? $event.preventDefault() : null"
+>
+  <h3 id="remove-photo-title" i18n="@@shelfPhotoDeleteTitle">Delete this photo?</h3>
+  @if (toRemove(); as photo) {
+    @if (photo.thumb) {
+      <img [src]="photo.thumb" [alt]="photo.alt" />
+    }
+  }
+  <p i18n="@@shelfPhotoDeleteHint">
+    This permanently deletes the photo. The model stays in your collection.
+  </p>
+  <div class="save-row">
+    <button
+      type="button"
+      class="link"
+      autofocus
+      (click)="confirmPhoto.close()"
+      i18n="@@shelfCancel"
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      class="accent"
+      (click)="remove(confirmPhoto)"
+      [disabled]="!canManage()"
+      i18n="@@shelfDeleteAction"
+    >
+      Delete photo
+    </button>
+  </div>
+</dialog>
+@if (androidPicker) {
+  <!-- Wry opens the system camera only for a single capture input accepting image/*. -->
+  <input
+    hidden
+    #camera
+    type="file"
+    accept="image/*"
+    capture="environment"
+    [disabled]="!canManage() || (!replacingPhoto && atLimit())"
+    (change)="choose(camera, replacingPhoto)"
+  />
+  <dialog #photoSource class="photo-source" aria-labelledby="photo-source-title">
+    <h3 id="photo-source-title">
+      @if (replacingPhoto) {
+        <span i18n="@@shelfReplacePhoto">Replace photo</span>
+      } @else {
+        <span i18n="@@shelfAddPhoto">Add a photo</span>
+      }
+    </h3>
+    <div class="save-row">
+      <button
+        type="button"
+        class="save take-photo"
+        [disabled]="!canManage()"
+        (click)="photoSource.close(); camera.click()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"
+          />
+          <circle cx="12" cy="13" r="4" />
+        </svg>
+        <span i18n="@@shelfTakePhoto">Take a photo</span>
+      </button>
+      <button
+        type="button"
+        class="cancel choose-file"
+        [disabled]="!canManage()"
+        (click)="photoSource.close(); (replacingPhoto ? replacement : upload).click()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <circle cx="9" cy="9" r="2" />
+          <path d="m3 17 4-4 3 3 5-6 6 6" />
+        </svg>
+        <span i18n="@@shelfPhotoFiles">Choose from device</span>
+      </button>
+      <button type="button" class="link" (click)="photoSource.close()" i18n="@@shelfCancel">
+        Cancel
+      </button>
+    </div>
+  </dialog>
+}
+@if (viewer()) {
+  <app-photo-viewer
+    [images]="large()"
+    [initialId]="active()?.id ?? 'catalogue'"
+    (closed)="viewer.set(false)"
+    (imageRefreshRequested)="refresh($event)"
+  />
+}

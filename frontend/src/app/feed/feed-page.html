@@ -61,7 +61,7 @@
             <div class="subject-layout">
               <div class="image-frame">
                 @if (item.subject.catalogue?.primary_image; as image) {
-                  <img [src]="image.url" [alt]="image.alt_text" />
+                  <img [appCataloguePreview]="image" [src]="image.url" [alt]="image.alt_text" />
                 } @else {
                   <span
                     class="placeholder"
@@ -89,8 +89,8 @@
                         i18n-label="@@catalogueIllustrationDisclosureLabel"
                       >
                         <p i18n="@@catalogueIllustrationDisclosure">
-                          The Catalogue uses generated illustrations of vehicle prototypes. They may
-                          differ from a specific scale model.
+                          Catalogue illustrations are generated from photos of scale models. Some
+                          details may differ from your model.
                         </p>
                       </app-info-disclosure>
                     }
@@ -137,11 +137,11 @@
                   [disabled]="savePending(item.activity_id)"
                   (click)="toggleSaved(item)"
                 >
-                  <span aria-hidden="true">▱</span>
+                  <app-bookmark-icon [filled]="target.viewer_saved" />
                   @if (target.viewer_saved) {
-                    <span i18n="@@savedState">Saved</span>
+                    <span i18n="@@savedRemoveAction">Remove from bookmarks</span>
                   } @else {
-                    <span i18n="@@saveAction">Save</span>
+                    <span i18n="@@savedAddAction">Add to bookmarks</span>
                   }
                 </button>
               }

@@ -13,8 +13,14 @@ from scale_model_collection.api.catalogue_historical_facts import (
     HistoricalTradeArticleResponse,
 )
 from scale_model_collection.auth import DBSession, OptionalAuth, auth_error
+from scale_model_collection.catalogue_display_images import optional_zoom_url
 from scale_model_collection.catalogue_display_names import requested_locale
 from scale_model_collection.catalogue_executions import ExecutionReviewError, public_execution_rows
+from scale_model_collection.catalogue_guides import (
+    colour_generations,
+    guide_colour_label,
+    pilot_for_item,
+)
 from scale_model_collection.catalogue_historical_facts import HistoricalFacts, public_saratov_facts
 from scale_model_collection.config import Settings
 from scale_model_collection.storage import ObjectStorage, StorageError
@@ -32,6 +38,7 @@ Storage = Annotated[ObjectStorage, Depends(_storage)]
 class ExecutionImageResponse(BaseModel):
     media_id: UUID
     url: str
+    zoom_url: str | None = Field(default=None, exclude_if=lambda value: value is None)
     url_expires_at: datetime
     media_type: str
     width: int
@@ -52,6 +59,7 @@ class CatalogueColourVariantResponse(BaseModel):
     name_en: str | None
     colour_hex: str | None
     image: ExecutionImageResponse | None
+    generations: list[str] = Field(default_factory=list, exclude_if=lambda value: not value)
 
 
 class CatalogueExecutionResponse(BaseModel):
@@ -98,25 +106,40 @@ async def list_catalogue_executions(
 ) -> CatalogueExecutionPage:
     locale = requested_locale(request, auth.user.preferred_locale if auth else "en")
     settings = cast(Settings, request.app.state.settings)
+    zoom_keys: dict[UUID, str] = {}
     try:
         rows, more = await public_execution_rows(
             session,
             catalogue_item_id,
             derivative_kind=image_size,
+            zoom_keys=zoom_keys,
             offset=(page - 1) * page_size,
             limit=page_size,
         )
     except ExecutionReviewError as exc:
         raise auth_error(str(exc), status.HTTP_404_NOT_FOUND) from exc
     historical = await public_saratov_facts(session, {catalogue_item_id})
+    guide = pilot_for_item(settings, catalogue_item_id)
+    labels = {o.id: o.name for o in guide.options if o.name} if guide else {}
+    unconfirmed = (
+        {o.id: o.unconfirmed_colour_ids for o in guide.options if o.unconfirmed_colour_ids}
+        if guide
+        else {}
+    )
     result = []
     for row in rows:
         execution = row.execution
+        held = unconfirmed.get(str(execution.id))
         children = []
         for child in row.colours:
             colour = child.colour
+            if held and colour.id in held:
+                continue
             image = None
-            name = _localized(colour.name_ru, colour.name_en, locale) or colour.name_ru
+            label = guide_colour_label(settings, catalogue_item_id, execution.id, colour.id)
+            name_ru = label.ru if label else colour.name_ru
+            name_en = label.en if label else colour.name_en
+            name = _localized(name_ru, name_en, locale) or name_ru
             if child.media is not None and child.derivative is not None:
                 media, derivative = child.media, child.derivative
                 try:
@@ -127,6 +150,9 @@ async def list_catalogue_executions(
                     image = ExecutionImageResponse(
                         media_id=media.id,
                         url=grant.url,
+                        zoom_url=await optional_zoom_url(
+                            storage, zoom_keys.get(media.id), settings.s3_read_grant_seconds
+                        ),
                         url_expires_at=grant.expires_at,
                         media_type=derivative.media_type,
                         width=derivative.width,
@@ -146,13 +172,19 @@ async def list_catalogue_executions(
                     execution_id=execution.id,
                     colour_key=colour.colour_key,
                     name=name,
-                    name_ru=colour.name_ru,
-                    name_en=colour.name_en,
+                    name_ru=name_ru,
+                    name_en=name_en,
                     colour_hex=colour.colour_hex,
                     image=image,
+                    generations=colour_generations(
+                        settings, catalogue_item_id, execution.id, colour.id, colour.colour_key
+                    ),
                 )
             )
         facts = historical.executions.get(execution.id, HistoricalFacts())
+        execution_label = labels.get(str(execution.id))
+        title_ru = execution_label.ru if execution_label else execution.display_name_ru
+        title_en = execution_label.en if execution_label else execution.display_name_en
         result.append(
             CatalogueExecutionResponse(
                 model_numbers=[
@@ -166,14 +198,9 @@ async def list_catalogue_executions(
                 catalogue_item_id=execution.catalogue_item_id,
                 designation=execution.designation,
                 execution_type=execution.execution_type,
-                name=_localized(
-                    execution.display_name_ru,
-                    execution.display_name_en,
-                    locale,
-                    execution.designation,
-                ),
-                name_ru=execution.display_name_ru,
-                name_en=execution.display_name_en,
+                name=_localized(title_ru, title_en, locale, execution.designation),
+                name_ru=title_ru,
+                name_en=title_en,
                 livery=_localized(execution.livery_ru, execution.livery_en, locale),
                 modification=_localized(
                     execution.modification_ru, execution.modification_en, locale

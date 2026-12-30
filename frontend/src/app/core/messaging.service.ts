@@ -1,6 +1,7 @@
+import { communityActionMessages } from './community-wording';
 import { HttpClient, HttpContext, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { catchError, Observable, of, tap } from 'rxjs';
+import { catchError, Observable, of, tap, switchMap } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 import { IGNORE_SESSION_EXPIRY } from './auth-session.interceptor';
@@ -18,7 +19,12 @@ export interface MessagingParticipant {
   label_code: MessagingParticipantLabel | null;
 }
 
+export interface MessageUpload {
+  file: File;
+  photo: boolean;
+}
 export interface DirectMessage {
+  attachment?: { name: string; size: number; photo: boolean };
   id: string;
   sequence: number;
   sender: 'self' | 'other';
@@ -39,6 +45,7 @@ export type DirectMessageContext =
   | { kind: 'exchange_offer'; state: 'unavailable' };
 
 export interface DirectConversation {
+  receipts?: { delivered: number; read: number };
   id: string;
   other_participant: MessagingParticipant;
   last_message_at: string;
@@ -46,12 +53,25 @@ export interface DirectConversation {
   last_read_sequence: number;
   last_incoming_sequence: number;
   unread: boolean;
+  contact_request?: 'incoming' | 'outgoing' | null;
   send_available: boolean;
   viewer_blocked_other: boolean;
+  can_report_other?: boolean;
 }
 
 export interface InboxConversation extends DirectConversation {
   latest_message: DirectMessage;
+}
+
+export interface BlockedCollector {
+  conversation_id: string;
+  other_participant: MessagingParticipant;
+  blocked_at: string;
+}
+
+export interface BlockedCollectorsPage {
+  items: BlockedCollector[];
+  next_cursor: string | null;
 }
 
 export interface InboxResponse {
@@ -143,13 +163,23 @@ export class MessagingService {
   private readonly http = inject(HttpClient);
   readonly unreadConversationCount = signal(0);
 
+  listBlocked(cursor?: string): Observable<BlockedCollectorsPage> {
+    let params = new HttpParams().set('limit', 20);
+    if (cursor) params = params.set('cursor', cursor);
+    return this.http.get<BlockedCollectorsPage>(`${this.apiBase}/direct-conversations/blocked`, {
+      params,
+    });
+  }
+
   listInbox(cursor?: string): Observable<InboxResponse> {
     let params = new HttpParams().set('limit', 20);
     if (cursor) params = params.set('cursor', cursor);
     return this.http.get<InboxResponse>(`${this.apiBase}/direct-conversations`, { params });
   }
 
+  private badgeRequest = 0;
   loadUnreadCount(): void {
+    const current = ++this.badgeRequest;
     this.http
       .get<{ unread_conversation_count: number }>(
         `${this.apiBase}/direct-conversations/unread-count`,
@@ -157,11 +187,13 @@ export class MessagingService {
       )
       .pipe(catchError(() => of(null)))
       .subscribe((response) => {
-        if (response) this.unreadConversationCount.set(response.unread_conversation_count);
+        if (current === this.badgeRequest && response)
+          this.unreadConversationCount.set(response.unread_conversation_count);
       });
   }
 
   reset(): void {
+    ++this.badgeRequest;
     this.unreadConversationCount.set(0);
   }
 
@@ -191,12 +223,14 @@ export class MessagingService {
     body: string,
     clientMessageId: string,
     context?: ExchangeOfferContextRequest,
+    wordingConfirmed = false,
   ): Observable<SendResponse> {
     return this.http.post<SendResponse>(`${this.apiBase}/direct-conversations`, {
       target_handle: targetHandle,
       body,
       client_message_id: clientMessageId,
       ...(context ? { context } : {}),
+      ...(wordingConfirmed ? { wording_confirmed: true } : {}),
     });
   }
 
@@ -205,10 +239,69 @@ export class MessagingService {
     body: string,
     clientMessageId: string,
     context?: ExchangeOfferContextRequest,
+    wordingConfirmed = false,
   ): Observable<DirectMessage> {
     return this.http.post<DirectMessage>(
       `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}/messages`,
-      { body, client_message_id: clientMessageId, ...(context ? { context } : {}) },
+      {
+        body,
+        client_message_id: clientMessageId,
+        ...(context ? { context } : {}),
+        ...(wordingConfirmed ? { wording_confirmed: true } : {}),
+      },
+    );
+  }
+
+  attachmentUrl(conversationId: string, messageId: string): string {
+    return (
+      this.apiBase +
+      '/direct-conversations/' +
+      encodeURIComponent(conversationId) +
+      '/attachments/' +
+      encodeURIComponent(messageId)
+    );
+  }
+  sendFile(
+    conversationId: string,
+    body: string,
+    clientMessageId: string,
+    upload: MessageUpload,
+    wordingConfirmed = false,
+  ) {
+    return new Observable<string>((subscriber) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        subscriber.next(String(reader.result).split(',')[1]);
+        subscriber.complete();
+      };
+      reader.onerror = () => subscriber.error(reader.error);
+      reader.readAsDataURL(upload.file);
+      return () => {
+        if (reader.readyState === FileReader.LOADING) reader.abort();
+      };
+    }).pipe(
+      switchMap((data) =>
+        this.http.post<DirectMessage>(
+          this.apiBase +
+            '/direct-conversations/' +
+            encodeURIComponent(conversationId) +
+            '/attachments',
+          {
+            body,
+            client_message_id: clientMessageId,
+            ...(wordingConfirmed ? { wording_confirmed: true } : {}),
+            photo: upload.photo,
+            name: upload.file.name,
+            data,
+          },
+        ),
+      ),
+    );
+  }
+  markDelivered(conversationId: string, through: number) {
+    return this.http.put<void>(
+      this.apiBase + '/direct-conversations/' + encodeURIComponent(conversationId) + '/delivered',
+      { through_sequence: through },
     );
   }
 
@@ -255,7 +348,7 @@ export class MessagingService {
   }
 
   listModerationReports(
-    status: 'open' | 'resolved',
+    status: 'open' | 'priority' | 'resolved',
     page = 1,
   ): Observable<DirectMessageModerationPage> {
     return this.http.get<DirectMessageModerationPage>(
@@ -301,6 +394,9 @@ export class MessagingService {
         ? error.error.detail.code
         : '';
     const messages: Record<string, string> = {
+      ...communityActionMessages,
+      MESSAGING_AWAITING_REPLY: $localize`:@@messagesAwaitingReply:Wait for a reply before sending another message.`,
+      MESSAGE_FILE_INVALID: $localize`:@@chatInvalidFile:Check the file type and size. The limit is 8 MB.`,
       MESSAGE_BODY_INVALID: $localize`:@@messagingBodyInvalid:Enter a message between 1 and 4,000 characters.`,
       MESSAGING_UNAVAILABLE: $localize`:@@messagingUnavailable:Messaging is unavailable for this collector.`,
       CONVERSATION_NOT_FOUND: $localize`:@@messagingConversationUnavailable:This conversation is unavailable.`,

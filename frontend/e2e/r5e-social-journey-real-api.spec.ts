@@ -217,10 +217,10 @@ test('Saved empty cursor page keeps its known Previous recovery', async ({ conte
   const target = page.getByRole('link', { name: 'Open discussion' }).first();
   await target.focus();
   await page.keyboard.press('Enter');
-  await page.getByRole('link', { name: 'Back to Saved' }).click();
+  await page.getByRole('link', { name: 'Back to Bookmarks' }).click();
   await expect(page.getByRole('link', { name: 'Open discussion' }).first()).toBeFocused();
 
-  expect(await page.getByRole('button', { name: 'Remove from Saved' }).count()).toBe(2);
+  expect(await page.getByRole('button', { name: 'Remove from bookmarks' }).count()).toBe(2);
   for (let index = 0; index < 2; index += 1) {
     const row = page.locator('[data-saved-entry]').first();
     const entryKey = await row.getAttribute('data-saved-entry');
@@ -235,12 +235,12 @@ test('Saved empty cursor page keeps its known Previous recovery', async ({ conte
         response.url().includes('/api/v1/saved/unified?kind=posts') &&
         response.request().method() === 'GET',
     );
-    await row.getByRole('button', { name: 'Remove from Saved' }).click();
+    await row.getByRole('button', { name: 'Remove from bookmarks' }).click();
     expect((await removed).status()).toBe(204);
     expect((await refreshed).status()).toBe(200);
     await expect(page.locator(`[data-saved-entry="${entryKey}"]`)).toHaveCount(0);
   }
-  await expect(page.getByRole('heading', { name: 'Nothing saved here yet' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No bookmarks here yet' })).toBeVisible();
   const previous = page.getByRole('button', { name: 'Previous', exact: true });
   await expect(previous).toBeVisible();
   await expectNoOverflow(page);

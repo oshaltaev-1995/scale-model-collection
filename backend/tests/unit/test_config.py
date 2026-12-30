@@ -180,6 +180,13 @@ def test_deployed_social_activation_requires_closed_alpha_and_verified_contact()
         )
 
     settings = deployed_settings(
+        environment=RuntimeEnvironment.STAGING,
+        database_url=SecretStr(
+            "postgresql+psycopg://collector:synthetic-long-enough-password"
+            "@db.internal.invalid/collector_staging"
+        ),
+        s3_bucket="collector-staging-private-media-placeholder",
+        closed_alpha_enforced=True,
         community_network_enabled=True,
         messaging_exchange_enabled=True,
         privacy_contact_email=" Privacy@OMAverstas.com ",
@@ -546,6 +553,7 @@ def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> N
         "email_provider": "mailganer",
         "environment": "production",
         "log_json": True,
+        "private_web_release": True,
         "messaging_exchange_enabled": False,
         "community_network_enabled": False,
         "closed_alpha_enforced": True,
@@ -558,3 +566,24 @@ def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> N
     encoded = str(summary)
     assert "synthetic-long-enough-password" not in encoded
     assert MAILGANER_API_KEY not in encoded
+
+
+@pytest.mark.parametrize("role", ["api", "worker"])
+def test_production_requires_private_release_even_with_social_consent(role: str) -> None:
+    assert deployed_settings(process_role=role).private_web_release
+    with pytest.raises(ValidationError, match="private web release"):
+        deployed_settings(process_role=role, private_web_release="false")
+    for messaging_enabled in (True, False):
+        with pytest.raises(ValidationError, match="private web release"):
+            deployed_settings(
+                process_role=role,
+                privacy_contact_email="privacy@example.com",
+                messaging_exchange_enabled=messaging_enabled,
+                community_network_enabled=not messaging_enabled,
+            )
+
+
+@pytest.mark.parametrize("ambiguous", ["", "yes", "on", 0, None])
+def test_private_release_rejects_ambiguous_values(ambiguous: object) -> None:
+    with pytest.raises(ValidationError, match="private_web_release"):
+        deployed_settings(private_web_release=ambiguous)

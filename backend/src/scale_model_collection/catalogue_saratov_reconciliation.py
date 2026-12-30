@@ -527,7 +527,7 @@ async def reconcile_saratov_owner_approved(
         if await session.get(User, submitter_user_id) is None:
             raise ValueError("submitter does not exist")
         reviewer = await session.get(User, reviewer_user_id)
-        if reviewer is None or not (reviewer.is_catalogue_reviewer or reviewer.is_owner_admin):
+        if reviewer is None or not reviewer.can_administer_site:
             raise ValueError("reviewer identity is unavailable")
         for relationship in manifest.relationships:
             for release in relationship.releases:

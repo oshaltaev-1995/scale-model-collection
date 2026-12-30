@@ -6,7 +6,7 @@
 app-catalogue-logo-page {
   @include admin.controls(
     $buttons:
-      'button:is(.primary, .secondary, .danger-outline, .disable-action):not(.dialog-backdrop-dismiss):not(.file-action)',
+      'button:is(.primary, .secondary, .danger-outline, .disable-action):not(.dialog-backdrop-dismiss):not(.file-action, .upload-tile)',
     $links: '.button-link, .secondary-link, .admin-action'
   );
 
@@ -30,19 +30,28 @@ app-catalogue-logo-page {
   }
   .language-card .current-stage {
     width: 100%;
-    max-height: 250px;
+    height: clamp(8.5rem, 14vw, 11rem);
+    min-height: 0;
+    aspect-ratio: auto;
   }
-  .language-card .current-actions {
-    display: flex;
-    flex-wrap: wrap;
+  .language-card .current-layout .current-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+    justify-items: stretch;
     gap: 12px;
   }
+  .language-card .current-layout .current-actions button {
+    width: 100%;
+    padding-inline: 8px;
+  }
+  .language-card .current-actions .secondary {
+    grid-column: 1 / -1;
+  }
   .language-card .no-logo-state {
-    display: grid;
     justify-items: stretch;
   }
-  .language-card .no-logo-state > button {
-    justify-self: start;
+  .language-card button.upload-tile {
+    @include admin.upload-tile;
   }
   .language-card .image-comparison,
   .language-card .rights-fields {
@@ -53,12 +62,5 @@ app-catalogue-logo-page {
   }
   .language-card .image-card .image-stage {
     max-height: 250px;
-  }
-  .language-card .empty-logo-preview {
-    border-style: dashed;
-    background: #f5efe8;
-  }
-  .language-card .empty-logo-preview .image-empty {
-    color: #526170;
   }
 }

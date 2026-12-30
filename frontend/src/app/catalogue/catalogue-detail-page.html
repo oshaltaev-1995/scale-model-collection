@@ -3,16 +3,18 @@
     <nav class="detail-breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
       <ol>
         <li>
-          <a [routerLink]="workspace.path('/catalogue')" i18n="@@catalogueBrowseTitle">Catalogue</a>
+          <a routerLink="/catalogue" [queryParams]="shelfQuery()" i18n="@@catalogueBrowseTitle"
+            >Catalogue</a
+          >
         </li>
         @if (item(); as breadcrumbRecord) {
           <li>
             @if (publicSectionKey(breadcrumbRecord); as sectionKey) {
-              <a [routerLink]="workspace.link('/catalogue/sections', sectionKey)">{{
+              <a [queryParams]="shelfQuery()" [routerLink]="['/catalogue/sections', sectionKey]">{{
                 publicSectionName(breadcrumbRecord)
               }}</a>
             } @else {
-              <a [routerLink]="manufacturerLink(breadcrumbRecord)">{{
+              <a [queryParams]="shelfQuery()" [routerLink]="manufacturerLink(breadcrumbRecord)">{{
                 breadcrumbRecord.manufacturer.display_name || breadcrumbRecord.manufacturer.name
               }}</a>
             }
@@ -20,12 +22,11 @@
           @if (breadcrumbRecord.series && !publicSectionKey(breadcrumbRecord)) {
             <li>
               <a
-                [routerLink]="
-                  workspace.link(
-                    '/catalogue/series',
-                    breadcrumbRecord.series.public_slug || breadcrumbRecord.series.id
-                  )
-                "
+                [queryParams]="shelfQuery()"
+                [routerLink]="[
+                  '/catalogue/series',
+                  breadcrumbRecord.series.public_slug || breadcrumbRecord.series.id,
+                ]"
                 >{{ breadcrumbRecord.series.display_name || breadcrumbRecord.series.name }}</a
               >
             </li>
@@ -52,7 +53,8 @@
       <p i18n="@@catalogueRecordNotFoundBody">It may have been removed or is not available.</p>
       <a
         class="button-link"
-        [routerLink]="workspace.path('/catalogue')"
+        routerLink="/catalogue"
+        [queryParams]="shelfQuery()"
         i18n="@@catalogueBrowseAction"
         >Browse Catalogue</a
       >
@@ -70,6 +72,7 @@
           <div class="detail-image-frame">
             @if (!imageUnavailable() && !imageRefreshing() && displayedImage(); as image) {
               <img
+                [appCataloguePreview]="image"
                 [src]="image.url"
                 [alt]="displayedImageAlt()"
                 [attr.width]="image.width"
@@ -85,6 +88,7 @@
                 (error)="imageLoadFailed(image.url)"
               />
               <app-catalogue-image-actions
+                [appCataloguePreview]="image"
                 [expanded]="imageViewerOpen()"
                 (zoomed)="openImageViewer($event)"
               />
@@ -102,6 +106,18 @@
                 "
               />
             }
+            @if (!release.legacyWorkspaceEnabled) {
+              <app-garage-action
+                class="detail-image-garage"
+                [item]="record"
+                [detail]="true"
+                [colour]="selectedColour()"
+                [execution]="selectedExecution()"
+                [generation]="selectedGeneration()"
+                [exampleMediaId]="generationExample()?.media_id"
+                [resolving]="executionsLoading()"
+              />
+            }
             <app-catalogue-collect-actions
               class="detail-image-favourite"
               [item]="record"
@@ -114,11 +130,6 @@
               <button type="button" (click)="retryImage()" i18n="@@retryAction">Retry</button>
             </div>
           } @else if (displayedImage(); as image) {
-            @if (!selectedExecutionId() && publicSectionKey(record) === 'saratov-lineage') {
-              <p class="detail-image-caption" i18n="@@catalogueModelExampleImage">
-                Example image of the model.
-              </p>
-            }
             @if (image.attribution_required && image.public_attribution) {
               <div class="detail-image-caption">
                 <small class="catalogue-image-credit">{{ image.public_attribution }}</small>
@@ -128,14 +139,53 @@
         </div>
         <div class="detail-heading">
           <p class="record-maker-heading">
-            <a class="record-maker" [routerLink]="manufacturerLink(record)">{{
-              record.manufacturer.display_name || record.manufacturer.name
-            }}</a>
+            <a
+              class="record-maker"
+              [queryParams]="shelfQuery()"
+              [routerLink]="manufacturerLink(record)"
+              >{{ catalogueMakerLabel(record) }}</a
+            >
           </p>
-          <h1>{{ record.name }}</h1>
+          <div class="detail-title">
+            @if (canAdministerSite(auth.user())) {
+              <a
+                class="model-edit"
+                [routerLink]="['/catalogue/manage/items', record.id]"
+                [queryParams]="{ edit: '1', return: '/catalogue/items/' + record.id }"
+                title="Edit model"
+                i18n-title="@@catalogueContextEditModel"
+                aria-label="Edit model"
+                i18n-aria-label="@@catalogueContextEditModel"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            }
+            <h1>{{ record.name }}</h1>
+          </div>
           @if (publicSectionKey(record) === 'saratov-lineage') {
             <app-catalogue-execution-selector
-              [executions]="executions()"
+              [executions]="availableExecutions()"
+              [hasMoreColours]="hasMoreColours()"
+              [guide]="record.guide"
+              [hasPackaging]="hasPackaging()"
+              [itemId]="record.id"
+              [generation]="selectedGeneration()"
+              (generationChanged)="selectGeneration($event)"
               [selectedExecutionId]="selectedExecutionId()"
               [selectedColourId]="selectedColourId()"
               [loading]="executionsLoading()"
@@ -154,31 +204,6 @@
                 presentation="detail"
               />
             }
-            @if (!workspace.demo && auth.user()?.is_owner_admin) {
-              <a
-                class="button-link model-edit"
-                [routerLink]="['/catalogue/manage/items', record.id]"
-                [queryParams]="{ edit: '1', return: '/catalogue/items/' + record.id }"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                <span i18n="@@catalogueContextEditModel">Edit model</span>
-              </a>
-            }
           </div>
         </div>
       </div>
@@ -195,15 +220,33 @@
             </thead>
             <tbody>
               <tr data-catalogue-fact="manufacturer">
-                <th scope="row" i18n="@@catalogueFactManufacturer">
-                  Scale-model maker / publisher
-                </th>
+                @if (publicSectionKey(record) === 'saratov-lineage') {
+                  <th scope="row" i18n="@@catalogueModelLine">Model line</th>
+                } @else {
+                  <th scope="row" i18n="@@catalogueFactManufacturer">
+                    Scale-model maker / publisher
+                  </th>
+                }
                 <td>
-                  <a [routerLink]="manufacturerLink(record)">{{
-                    record.manufacturer.display_name || record.manufacturer.name
+                  <a [queryParams]="shelfQuery()" [routerLink]="manufacturerLink(record)">{{
+                    catalogueMakerLabel(record)
                   }}</a>
                 </td>
               </tr>
+              @if (selectedGeneration(); as stage) {
+                <tr data-catalogue-fact="generation">
+                  <th scope="row" i18n="@@catalogueGeneration">Generation</th>
+                  <td>
+                    {{ stage.label }}<small class="fact-period">{{ stage.period }}</small>
+                  </td>
+                </tr>
+                @if (stage.factory; as factory) {
+                  <tr data-catalogue-fact="factory">
+                    <th scope="row" i18n="@@catalogueFactory">Factory</th>
+                    <td>{{ factory }}</td>
+                  </tr>
+                }
+              }
               @if (record.brand) {
                 <tr>
                   <th scope="row" i18n="@@catalogueFactBrand">Prototype marque</th>
@@ -218,12 +261,11 @@
                       {{ record.series.display_name || record.series.name }}
                     } @else {
                       <a
-                        [routerLink]="
-                          workspace.link(
-                            '/catalogue/series',
-                            record.series.public_slug || record.series.id
-                          )
-                        "
+                        [queryParams]="shelfQuery()"
+                        [routerLink]="[
+                          '/catalogue/series',
+                          record.series.public_slug || record.series.id,
+                        ]"
                         >{{ record.series.display_name || record.series.name }}</a
                       >
                     }
@@ -348,7 +390,7 @@
         </section>
       </div>
 
-      @if (release.exchangeEnabled && !workspace.demo && capabilities.messagingExchangeEnabled()) {
+      @if (release.exchangeEnabled && capabilities.messagingExchangeEnabled()) {
         <section class="exchange-section ui-surface" aria-labelledby="catalogue-exchange-title">
           <div class="section-heading">
             <div>
@@ -403,6 +445,23 @@
                       <span>&#64;{{ offer.collector.handle }}</span>
                     </p>
                     <h3>{{ offer.item.name }}</h3>
+                    @if (offer.presentation; as presentation) {
+                      <div class="circle-listing">
+                        @if (presentation.description) {
+                          <p>{{ presentation.description }}</p>
+                        }
+                        @if (presentation.photos.length) {
+                          <div>
+                            @for (src of presentation.photos; track src) {
+                              <a [href]="src" target="_blank" rel="noopener noreferrer"
+                                ><img [src]="src" [alt]="offer.item.name" loading="lazy"
+                              /></a>
+                            }
+                          </div>
+                        }
+                      </div>
+                    }
+
                     <p class="offer-meta">
                       @if (offer.item.condition) {
                         <span>{{ conditionLabel(offer.item.condition) }}</span>
@@ -423,8 +482,9 @@
                     >
                     @if (mayProposeExchange(offer)) {
                       <button
+                        #exchangeTrigger
                         type="button"
-                        (click)="openExchangeCompose(offer)"
+                        (click)="exchangeTrigger.focus(); openExchangeCompose(offer)"
                         i18n="@@exchangeProposeAction"
                       >
                         Propose exchange
@@ -462,15 +522,16 @@
           }
         </section>
       }
+      <a class="catalogue-return" [routerLink]="catalogueReturn">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7" /></svg>
+        <span i18n="@@catalogueReturnLink">Back to catalogue</span>
+      </a>
     </div>
   }
 </section>
 
 @if (
-  release.exchangeEnabled &&
-    !workspace.demo &&
-    capabilities.messagingExchangeEnabled() &&
-    exchangeComposeOffer();
+  release.exchangeEnabled && capabilities.messagingExchangeEnabled() && exchangeComposeOffer();
   as offer
 ) {
   <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />

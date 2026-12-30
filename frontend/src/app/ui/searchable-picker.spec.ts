@@ -31,6 +31,28 @@ describe('SearchablePicker', () => {
     expect(fixture.nativeElement.textContent).toContain('Автомобиль на службе');
   });
 
+  it('selects УАЗ on Enter even when ЛуАЗ comes first in the unfiltered list', () => {
+    fixture.componentRef.setInput('options', [
+      { value: 'luaz', label: 'ЛуАЗ' },
+      { value: 'kuaz', label: 'КуАЗ' },
+      { value: 'uaz', label: 'УАЗ' },
+    ]);
+    const selected: string[] = [];
+    fixture.componentInstance.valueChange.subscribe((value) => selected.push(value));
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    input.dispatchEvent(new FocusEvent('focus'));
+    for (const text of ['У', 'УА', 'УАЗ']) {
+      input.value = text;
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    }
+    const options = fixture.nativeElement.querySelectorAll('[role="option"]');
+    expect(options).toHaveLength(1);
+    expect(options[0].textContent.trim()).toBe('УАЗ');
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    expect(selected).toEqual(['uaz']);
+  });
+
   it('selects the active option from the keyboard', () => {
     const selected: string[] = [];
     fixture.componentInstance.valueChange.subscribe((value) => selected.push(value));
@@ -64,9 +86,27 @@ describe('SearchablePicker', () => {
     fixture.detectChanges();
 
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
-    expect(fixture.nativeElement.textContent).toContain('Required');
+    const mark = fixture.nativeElement.querySelector('.required-trigger .required-mark');
+    expect(mark.textContent.trim()).toBe('*');
+    expect(mark.getAttribute('aria-hidden')).toBe('true');
+    expect(fixture.nativeElement.textContent).not.toContain('Required');
     expect(input.getAttribute('aria-required')).toBe('true');
     expect(input.required).toBe(false);
+
+    fixture.componentRef.setInput('requiredHint', 'Select a series from the list.');
+    fixture.detectChanges();
+    input.focus();
+    fixture.detectChanges();
+    const trigger = mark.closest('button');
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(fixture.nativeElement.querySelector('[role=note]').textContent).toContain(
+      'Select a series from the list.',
+    );
+    expect(input.value).toBe('');
+    expect(fixture.nativeElement.querySelectorAll('.info-trigger')).toHaveLength(1);
   });
 
   it('does not allow a disabled selection to be cleared', () => {

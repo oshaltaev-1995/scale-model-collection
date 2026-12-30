@@ -74,6 +74,13 @@ export class ThemeService {
     root.style.colorScheme = theme;
     this.document
       .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0c211d' : '#f7f4ed');
+      ?.setAttribute(
+        'content',
+        root.classList.contains('oma-handheld')
+          ? '#192431'
+          : theme === 'dark'
+            ? '#0c211d'
+            : '#f7f4ed',
+      );
   }
 }

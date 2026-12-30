@@ -123,3 +123,54 @@
     accent-color: #243447;
   }
 }
+
+// The entire empty preview is a keyboard-accessible file chooser.
+@mixin upload-tile {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(8.5rem, 14vw, 11rem);
+  gap: var(--ov-space-2);
+  padding: var(--ov-space-4);
+  border: 1.5px dashed var(--ov-forest-700);
+  border-radius: var(--ov-radius-md);
+  background: var(--ov-ivory-100);
+  color: var(--ov-forest-900);
+  font: var(--ov-weight-semibold) var(--ov-text-md) / 1.4 var(--ov-font-ui);
+  text-align: center;
+  cursor: pointer;
+
+  svg {
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ov-rust-700);
+    outline-offset: 3px;
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  @media (hover: hover) {
+    &:enabled:hover {
+      border-color: currentColor;
+      background: var(--ov-rust-100);
+      color: var(--ov-rust-700);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 150ms,
+      color 150ms,
+      border-color 150ms;
+  }
+}

@@ -128,7 +128,7 @@ async def _role_user(
             text(
                 "INSERT INTO users (id, default_collection_id, email, password_hash, "
                 "preferred_locale, preferred_currency, status, is_owner_admin, "
-                "is_catalogue_reviewer) VALUES "
+                "is_site_admin) VALUES "
                 "(:user_id, :collection_id, :email, 'hash', 'en', 'EUR', 'active', :owner, "
                 ":reviewer)"
             ),
@@ -400,7 +400,7 @@ async def test_r7f_concurrent_recommendations_form_one_linear_chain_and_role_rev
     async with r7_database.sessions.begin() as session:
         user = await session.get(User, first_reviewer)
         assert user is not None
-        user.is_catalogue_reviewer = False
+        user.is_site_admin = False
     async with r7_database.sessions.begin() as session:
         with pytest.raises(R7ReviewError, match="reviewer_authority_denied"):
             await record_reviewer_recommendation(
@@ -524,13 +524,13 @@ async def test_r7f_same_request_session_reloads_revoked_reviewer_before_lookup_o
 
     async with r7_database.sessions() as request_session:
         cached = await request_session.get(User, reviewer_id)
-        assert cached is not None and cached.is_catalogue_reviewer is True
+        assert cached is not None and cached.is_site_admin is True
         await request_session.commit()
 
         async with r7_database.sessions.begin() as revocation_session:
             current = await revocation_session.get(User, reviewer_id, with_for_update=True)
             assert current is not None
-            current.is_catalogue_reviewer = False
+            current.is_site_admin = False
 
         # The deliberately unknown registration proves authority is checked before target lookup
         # or replay disclosure, even though request_session still holds the old ORM identity.
@@ -559,7 +559,7 @@ async def test_r7f_same_request_session_reloads_revoked_reviewer_before_lookup_o
 @pytest.mark.parametrize(
     ("column", "value"),
     [
-        ("is_catalogue_reviewer", False),
+        ("is_site_admin", False),
         ("status", "disabled"),
         ("deleted_at", "clock_timestamp()"),
     ],
@@ -573,7 +573,7 @@ async def test_r7f_same_request_session_rejects_inactive_or_deleted_reviewer(
     reviewer_id = await _role_user(r7_database, reviewer=True)
     async with r7_database.sessions() as request_session:
         cached = await request_session.get(User, reviewer_id)
-        assert cached is not None and cached.is_catalogue_reviewer is True
+        assert cached is not None and cached.is_site_admin is True
         await request_session.commit()
 
         assignment = f"{column} = {value}" if value == "clock_timestamp()" else f"{column} = :value"

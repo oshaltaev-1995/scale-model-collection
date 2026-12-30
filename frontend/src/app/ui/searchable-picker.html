@@ -1,10 +1,21 @@
 <div class="picker">
-  <label [for]="inputId">
-    <span>{{ label }}</span>
+  <div #heading class="picker-heading">
+    <label [for]="inputId">{{ label }}</label>
     @if (required) {
-      <span class="required-label" i18n="@@requiredField">Required</span>
+      <app-info-disclosure
+        variant="required"
+        [label]="label"
+        [labelRow]="heading"
+        [preferAbove]="true"
+        (focusin)="open.set(false)"
+        (pointerdown)="open.set(false)"
+      >
+        @if (requiredHint) {
+          <p>{{ requiredHint }}</p>
+        }
+      </app-info-disclosure>
     }
-  </label>
+  </div>
   <div class="picker-control">
     <input
       #queryInput

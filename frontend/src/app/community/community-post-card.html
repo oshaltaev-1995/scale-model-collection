@@ -17,51 +17,73 @@
         <span class="author">{{ authorName(post()) }}</span>
       }
       <p>
-        <time [attr.datetime]="post().created_at">{{ post().created_at | date: 'medium' }}</time>
+        <time
+          [attr.datetime]="post().created_at"
+          [attr.title]="compactDate() ? (post().created_at | date: 'medium') : null"
+          >{{ post().created_at | date: (compactDate() ? 'short' : 'medium') }}</time
+        >
         <span aria-hidden="true"> · </span><span>{{ audienceLabel(post()) }}</span>
         @if (post().edited_at) {
           <span aria-hidden="true"> · </span><span i18n="@@communityEdited">Edited</span>
         }
       </p>
     </div>
-    @if (recommendationMode() && !post().is_owner) {
-      <details class="recommendation-menu">
-        <summary
-          aria-label="Recommendation options"
-          i18n-aria-label="@@communityRecommendationOptions"
-        >
+    @if (
+      interactionsEnabled() &&
+      !post().is_owner &&
+      (recommendationMode() || post().can_report !== false)
+    ) {
+      <details #actions class="recommendation-menu">
+        <summary aria-label="Post actions" i18n-aria-label="@@circleActions">
           <span aria-hidden="true">•••</span>
         </summary>
         <div class="recommendation-menu-panel">
-          <button
-            type="button"
-            [disabled]="recommendationActionsPending()"
-            (click)="notInterestedRequested.emit()"
-          >
-            <span i18n="@@communityNotInterested">Not interested</span>
-          </button>
-          <button
-            type="button"
-            [disabled]="recommendationActionsPending()"
-            (click)="hideRequested.emit()"
-          >
-            <span i18n="@@communityHidePost">Hide post</span>
-          </button>
-          @if (post().author.handle) {
+          @if (recommendationMode()) {
             <button
               type="button"
               [disabled]="recommendationActionsPending()"
-              (click)="suppressAuthorRequested.emit()"
+              (click)="notInterestedRequested.emit()"
             >
-              <span i18n="@@communitySuppressAuthor">Don’t recommend this collector</span>
+              <span i18n="@@communityNotInterested">Not interested</span>
             </button>
+            <button
+              type="button"
+              [disabled]="recommendationActionsPending()"
+              (click)="hideRequested.emit()"
+            >
+              <span i18n="@@communityHidePost">Hide post</span>
+            </button>
+            @if (post().author.handle) {
+              <button
+                type="button"
+                [disabled]="recommendationActionsPending()"
+                (click)="suppressAuthorRequested.emit()"
+              >
+                <span i18n="@@communitySuppressAuthor">Don’t recommend this collector</span>
+              </button>
+            }
+          }
+          @if (inlineReport() && post().can_report !== false) {
+            <button
+              type="button"
+              (click)="reportRequested.emit(); actions.open = false"
+              i18n="@@communityReportAction"
+            >
+              Report
+            </button>
+          } @else if (post().can_report !== false) {
+            <a
+              [routerLink]="['/community/posts', post().id]"
+              [queryParams]="{ report: 1 }"
+              (click)="detailNavigation.emit()"
+              i18n="@@communityReportAction"
+              >Report</a
+            >
           }
         </div>
       </details>
     }
   </header>
-
-  <p class="post-body">{{ post().body }}</p>
 
   @if (post().media.length) {
     <div class="post-gallery" [class.single]="post().media.length === 1">
@@ -69,6 +91,14 @@
         <figure>
           @if (media.image; as image) {
             <img [src]="image.url" [alt]="image.alt_text" />
+            @if (
+              inlineReport() &&
+              interactionsEnabled() &&
+              !post().is_owner &&
+              post().can_report !== false
+            ) {
+              <app-subject-report kind="post_photo" [identity]="media.id" />
+            }
           } @else {
             <div class="media-state" role="status">{{ mediaStateLabel(media.state) }}</div>
           }
@@ -77,6 +107,7 @@
     </div>
   }
 
+  <p class="post-body">{{ post().body }}</p>
   @if (post().linked_objects.length) {
     <ul
       class="linked-objects"
@@ -139,7 +170,9 @@
           [attr.aria-pressed]="post().viewer_reacted"
           (click)="reactionRequested.emit()"
         >
-          <span aria-hidden="true">♡</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 5a5 5 0 0 0-7 0l-1 1-1-1a5 5 0 0 0-7 8l8 8 8-8a5 5 0 0 0 0-8Z" />
+          </svg>
           <span i18n="@@communityAppreciate">Appreciate</span>
           <span class="count">{{ post().reaction_count }}</span>
         </button>
@@ -157,7 +190,9 @@
         fragment="discussion"
         (click)="detailNavigation.emit()"
       >
-        <span i18n="@@communityDiscuss">Discuss</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 21V7q0-4 4-4h10q4 0 4 4v7q0 4-4 4H7Z" /></svg
+        ><span i18n="@@communityDiscuss">Discuss</span>
         <span class="count">{{ post().comment_count }}</span>
       </a>
       @if (interactionsEnabled()) {
@@ -168,12 +203,12 @@
           [attr.aria-pressed]="post().viewer_saved"
           (click)="saveRequested.emit()"
         >
-          <span i18n="@@communitySavePost">Save</span>
-        </button>
-      }
-      @if (interactionsEnabled() && !post().is_owner) {
-        <button type="button" class="quiet-action" (click)="reportRequested.emit()">
-          <span i18n="@@communityReportAction">Report</span>
+          <app-bookmark-icon [filled]="post().viewer_saved" />
+          @if (post().viewer_saved) {
+            <span i18n="@@savedRemoveAction">Remove from bookmarks</span>
+          } @else {
+            <span i18n="@@savedAddAction">Add to bookmarks</span>
+          }
         </button>
       }
     </div>

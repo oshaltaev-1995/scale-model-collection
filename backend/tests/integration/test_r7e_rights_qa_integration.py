@@ -103,7 +103,7 @@ async def _create_user(
             text(
                 "INSERT INTO users (id, default_collection_id, email, password_hash, "
                 "preferred_locale, preferred_currency, status, is_owner_admin, "
-                "is_catalogue_reviewer) VALUES "
+                "is_site_admin) VALUES "
                 "(:user_id, :collection_id, :email, 'hash', 'en', 'EUR', 'active', "
                 ":owner, :reviewer)"
             ),

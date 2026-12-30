@@ -17,6 +17,7 @@ from scale_model_collection.models import (
     CollectionItem,
     CommunityPostingRestriction,
     DiscussionReport,
+    DiscussionReportReason,
     DiscussionReportResolution,
     DiscussionReportResolutionOutcome,
     PublicItemComment,
@@ -25,11 +26,19 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.moderation_eligibility import independent_report
 from scale_model_collection.privacy import item_visibility
 from scale_model_collection.security import utcnow
 
 MODERATOR_NOTE_MAX_LENGTH = 1000
-ModerationQueueStatus = Literal["open", "resolved", "all"]
+ModerationQueueStatus = Literal["open", "priority", "resolved", "all"]
+# A subset of open reports. Neither the number of reports nor their
+# priority changes a target's visibility or the action a moderator can take.
+PRIORITY_REASONS = (
+    DiscussionReportReason.PRIVACY_OR_PERSONAL_INFORMATION.value,
+    DiscussionReportReason.HARASSMENT_OR_ABUSE.value,
+    DiscussionReportReason.HATE_OR_DISCRIMINATION.value,
+)
 ModerationTargetKind = Literal["root", "reply"]
 ModerationTargetState = Literal["available", "unavailable", "moderation_removed"]
 
@@ -233,6 +242,7 @@ def _project(
 async def list_moderation_reports(
     session: AsyncSession,
     *,
+    moderator_user_id: UUID,
     queue_status: ModerationQueueStatus,
     page: int,
     page_size: int,
@@ -248,7 +258,14 @@ async def list_moderation_reports(
             resolution.discussion_report_id == DiscussionReport.id,
         )
     )
-    if queue_status == "open":
+    eligible = independent_report(DiscussionReport, moderator_user_id)
+    statement = statement.where(eligible)
+    count_statement = count_statement.where(eligible)
+    if queue_status == "priority":
+        urgent = DiscussionReport.reason.in_(PRIORITY_REASONS)
+        statement = statement.where(urgent)
+        count_statement = count_statement.where(urgent)
+    if queue_status in {"open", "priority"}:
         statement = statement.where(resolution.id.is_(None))
         count_statement = count_statement.where(resolution.id.is_(None))
         statement = statement.order_by(DiscussionReport.created_at, DiscussionReport.id)
@@ -284,9 +301,17 @@ async def get_moderation_report(
     session: AsyncSession,
     *,
     report_id: UUID,
+    moderator_user_id: UUID,
 ) -> ModerationReportEntry:
     statement, *_aliases = _query()
-    row = (await session.execute(statement.where(DiscussionReport.id == report_id))).one_or_none()
+    row = (
+        await session.execute(
+            statement.where(
+                DiscussionReport.id == report_id,
+                independent_report(DiscussionReport, moderator_user_id),
+            )
+        )
+    ).one_or_none()
     if row is None:
         raise ModerationReportNotFoundError
     typed_row = _as_row(tuple(row))
@@ -312,7 +337,12 @@ async def resolve_moderation_report(
 
     cleaned_note = clean_moderator_note(note)
     report = await session.scalar(
-        select(DiscussionReport).where(DiscussionReport.id == report_id).with_for_update()
+        select(DiscussionReport)
+        .where(
+            DiscussionReport.id == report_id,
+            independent_report(DiscussionReport, moderator_user_id),
+        )
+        .with_for_update()
     )
     if report is None:
         raise ModerationReportNotFoundError
@@ -322,7 +352,9 @@ async def resolve_moderation_report(
         )
     )
     if existing is not None:
-        return await get_moderation_report(session, report_id=report.id), False
+        return await get_moderation_report(
+            session, report_id=report.id, moderator_user_id=moderator_user_id
+        ), False
 
     comment: PublicItemComment | None = None
     already_removed = False
@@ -338,7 +370,9 @@ async def resolve_moderation_report(
             raise ModerationTargetNotActionableError
         already_removed = comment.moderation_removed_at is not None
         if not already_removed:
-            current = await get_moderation_report(session, report_id=report.id)
+            current = await get_moderation_report(
+                session, report_id=report.id, moderator_user_id=moderator_user_id
+            )
             if current.current_target.state != "available":
                 raise ModerationTargetNotActionableError
 
@@ -355,4 +389,6 @@ async def resolve_moderation_report(
         comment.moderation_removed_at = utcnow()
         comment.moderation_resolution_id = resolution.id
         await session.flush()
-    return await get_moderation_report(session, report_id=report.id), True
+    return await get_moderation_report(
+        session, report_id=report.id, moderator_user_id=moderator_user_id
+    ), True

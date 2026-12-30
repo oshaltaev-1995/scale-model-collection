@@ -1040,7 +1040,7 @@ async def test_real_merge_and_moderation_preserve_event_identity_and_historical_
             select(User).where(User.email == "timeline-merge-reviewer@example.com")
         )
         assert reviewer is not None
-        reviewer.is_catalogue_reviewer = True
+        reviewer.is_site_admin = True
     reviewer_preview = await client.get(historical_preview_url, headers=reviewer_headers)
     assert reviewer_preview.status_code == 200
 
@@ -1230,7 +1230,7 @@ async def test_role_matrix_read_is_non_mutating_and_query_count_is_history_bound
             select(User).where(User.email == "timeline-reviewer@example.com")
         )
         assert reviewer is not None
-        reviewer.is_catalogue_reviewer = True
+        reviewer.is_site_admin = True
     reviewer_response = await client.get(
         f"/api/v1/catalogue/review/items/{item_id}/timeline", headers=reviewer_headers
     )

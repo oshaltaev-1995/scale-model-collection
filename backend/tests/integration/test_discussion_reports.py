@@ -6,7 +6,7 @@ from uuid import UUID
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
-from tests.integration.test_collections_items import _register_verify_login
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_comments import _comments_path, _public_item
 from tests.integration.test_discussion_structure import _profile_author
 from tests.integration.test_feed import _logout
@@ -84,7 +84,7 @@ async def test_user_without_profile_reports_visible_root_and_reply_idempotently_
         )
     await _logout(client, author_headers)
 
-    reporter_headers = await _register_verify_login(
+    reporter_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -152,7 +152,7 @@ async def test_user_without_profile_reports_visible_root_and_reply_idempotently_
         assert await session.scalar(select(func.count()).select_from(CommentMention)) == 0
 
     await _logout(client, reporter_headers)
-    foreign_headers = await _register_verify_login(
+    foreign_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -203,7 +203,7 @@ async def test_report_validation_auth_csrf_and_target_eligibility_fail_closed(
         json={"body": "Visible reply"},
     )
     await _logout(client, reply_headers)
-    reporter_headers = await _register_verify_login(
+    reporter_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -230,7 +230,7 @@ async def test_report_validation_auth_csrf_and_target_eligibility_fail_closed(
     oversized_state = await client.get(
         "/api/v1/discussion-reports/state",
         headers=reporter_headers,
-        params=_state_params(*([root.json()["id"]] * 51)),
+        params={"comment_ids": [root.json()["id"]] * 51},
     )
     assert oversized_state.status_code == 422
     other_without_context = await client.post(
@@ -416,7 +416,7 @@ async def test_report_evidence_survives_comment_edits_deletion_privacy_and_perma
     )
     comment = await client.post(path, headers=author_headers, json={"body": "Original evidence"})
     await _logout(client, author_headers)
-    reporter_headers = await _register_verify_login(
+    reporter_headers = await sign_in_member(
         client,
         database,
         settings,

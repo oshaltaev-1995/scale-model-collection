@@ -5,6 +5,7 @@ from uuid import UUID
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_comments import _comments_path, _public_item
 from tests.integration.test_discussion_structure import _profile_author
@@ -35,7 +36,7 @@ async def _promote(
     async with database.sessions.begin() as session:
         user = await session.scalar(select(User).where(User.email == email))
         assert user is not None
-        user.is_community_moderator = True
+        user.is_site_admin = True
         user.is_catalogue_reviewer = reviewer
         return user.id
 
@@ -71,7 +72,7 @@ async def _report_fixture(
     assert root_response.status_code == 201
     root = root_response.json()
     await _logout(client, author_headers)
-    reporter_headers = await _register_verify_login(
+    reporter_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -179,7 +180,7 @@ async def test_no_action_preserves_content_and_keeps_report_evidence_immutable(
     )
     assert edited.status_code == 200
     await _logout(client, author_headers)
-    moderator_headers = await _register_verify_login(
+    moderator_headers = await sign_in_member(
         client, database, settings, email="queue-no-action-moderator@example.com"
     )
     moderator_id = await _promote(database, email="queue-no-action-moderator@example.com")
@@ -226,12 +227,38 @@ async def test_no_action_preserves_content_and_keeps_report_evidence_immutable(
         audits = list(
             (
                 await session.scalars(
-                    select(AuditEvent).where(AuditEvent.action == "discussion_report.resolved")
+                    select(AuditEvent).where(
+                        AuditEvent.action == "discussion_report.resolved",
+                        AuditEvent.resource_id == UUID(str(report["id"])),
+                    )
                 )
             ).all()
         )
         assert len(audits) == 1
         assert "private note" not in str(audits[0].metadata_json)
+    await _logout(client, moderator_headers)
+    reporter_headers = await _login(client, email="queue-no-action-reporter@example.com")
+    decisions = await client.get("/api/v1/me/moderation-decisions")
+    assert decisions.json()[0]["channel"] == "discussion"
+    assert "private note" not in decisions.text
+    request = await client.post(
+        f"/api/v1/me/moderation-decisions/discussion/{report['id']}/appeal",
+        headers=reporter_headers,
+        json={"basis": "missed_violation"},
+    )
+    assert request.status_code == 200
+    await _logout(client, reporter_headers)
+    second = await sign_in_member(client, database, settings, email="queue-second@example.com")
+    await _promote(database, email="queue-second@example.com")
+    result = await client.post(
+        f"/api/v1/moderation/appeals/discussion/{report['id']}/decide",
+        headers=second,
+        json={"decision": "overturned", "explanation": "context_changed"},
+    )
+    assert result.status_code == 409
+    assert (await client.get(_comments_path("queue-no-action-owner", item))).json()["comments"][0][
+        "body"
+    ] == "Edited current public content"
 
 
 @pytest.mark.integration
@@ -257,7 +284,7 @@ async def test_content_removal_preserves_thread_and_same_target_reports(
     )
     assert reply.status_code == 201
     await _logout(client, reply_headers)
-    second_reporter_headers = await _register_verify_login(
+    second_reporter_headers = await sign_in_member(
         client, database, settings, email="queue-remove-reporter-two@example.com"
     )
     assert (
@@ -285,7 +312,7 @@ async def test_content_removal_preserves_thread_and_same_target_reports(
             (await session.scalar(select(func.count()).select_from(Notification))) or 0
         )
     await _logout(client, second_reporter_headers)
-    moderator_headers = await _register_verify_login(
+    moderator_headers = await sign_in_member(
         client, database, settings, email="queue-remove-moderator@example.com"
     )
     await _promote(database, email="queue-remove-moderator@example.com")
@@ -439,6 +466,11 @@ async def test_queue_ordering_status_filters_and_page_bounds(
     assert first_page.json()["total"] == 2
     assert first_page.json()["reports"][0]["id"] == first_report["id"]
     assert second_page.json()["reports"][0]["id"] == second_report["id"]
+    priority = "/api/v1/moderation/reports?status=priority&page_size=1"
+    pending = await client.get(priority, headers=moderator_headers)
+    assert pending.status_code == 200
+    assert pending.json()["total"] == 2
+    assert pending.json()["reports"][0]["id"] == first_report["id"]
 
     resolved = await client.post(
         f"/api/v1/moderation/reports/{second_report['id']}/resolve",
@@ -446,6 +478,9 @@ async def test_queue_ordering_status_filters_and_page_bounds(
         json={"outcome": "no_action"},
     )
     assert resolved.status_code == 200
+    remaining = await client.get(priority, headers=moderator_headers)
+    assert remaining.json()["total"] == 1
+    assert remaining.json()["reports"][0]["id"] == first_report["id"]
     open_page = await client.get(
         "/api/v1/moderation/reports", headers=moderator_headers, params={"status": "open"}
     )
@@ -465,3 +500,44 @@ async def test_queue_ordering_status_filters_and_page_bounds(
             params={"page_size": 101},
         )
     ).status_code == 422
+
+
+@pytest.mark.integration
+async def test_discussion_reporter_is_not_their_own_reviewer(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    headers, _, root, report = await _report_fixture(
+        client, database, settings, prefix="independent"
+    )
+    await _promote(database, email="independent-reporter@example.com")
+    queue = "/api/v1/moderation/reports"
+    path = f"{queue}/{report['id']}"
+    assert (await client.get(queue, headers=headers)).json()["total"] == 0
+    assert (await client.get(path, headers=headers)).status_code == 404
+    assert (
+        await client.post(f"{path}/resolve", headers=headers, json={"outcome": "no_action"})
+    ).status_code == 404
+    limited = await client.post(
+        f"{path}/posting-restrictions",
+        headers=headers,
+        json={"duration": "24h", "reason": "Repeated disruption"},
+    )
+    assert limited.status_code in {404, 409}
+    await _logout(client, headers)
+    other = await sign_in_member(client, database, settings, email="independent-review@example.com")
+    await _promote(database, email="independent-review@example.com")
+    assert (await client.get(path, headers=other)).status_code == 200
+    async with database.sessions.begin() as session:
+        user = await session.scalar(
+            select(User).where(User.email == "independent-author@example.com")
+        )
+        assert user
+        user.is_owner_admin = True
+    assert (await client.get(path, headers=other)).status_code == 404
+    new_report = await client.post(
+        f"/api/v1/comments/{root['id']}/reports",
+        headers=other,
+        json={"reason": "spam", "details": None},
+    )
+    assert new_report.status_code == 404

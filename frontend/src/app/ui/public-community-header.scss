@@ -1,0 +1,135 @@
+.user-zone,
+.inbox {
+  position: relative;
+}
+.mila-header.has-community {
+  padding-inline: clamp(24px, 10vw - 76px, 52px);
+}
+.has-community .utility-navigation {
+  gap: clamp(0px, (100vw - 996px) / 30, 12px);
+}
+.utility-divider {
+  flex: 0 0 1px;
+  height: 22px;
+  margin-inline: 5px;
+  background: rgb(245 239 232 / 28%);
+}
+.has-community .utility-navigation :focus-visible {
+  outline-offset: -2px;
+}
+.has-community svg {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.unread-dot {
+  position: absolute;
+  inset: 3px 4px auto auto;
+  width: 10px;
+  height: 10px;
+  background: #da5458;
+  box-shadow: 0 0 0 2px #192431;
+  border-radius: 50%;
+}
+.user-menu {
+  position: absolute;
+  z-index: 60;
+  right: -12px;
+  top: calc(100% + 14px);
+  background: #fbf8f4;
+  border: 1px solid #e1ddd6;
+  box-shadow: 0 12px 32px rgb(25 36 49 / 18%);
+  border-radius: 16px;
+  padding: 8px;
+  min-width: 276px;
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #243447;
+}
+.user-menu :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  background: transparent;
+  box-shadow: none;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  justify-content: flex-start;
+  text-align: left;
+  color: inherit;
+  font:
+    600 16px/1.35 'IBM Plex Sans Variable',
+    sans-serif;
+  cursor: pointer;
+}
+.user-menu :is(button, a):is(:hover, :focus-visible) {
+  background: #f5efe8;
+  color: #a8393c;
+  outline-color: currentColor;
+}
+.user-menu .sign-out,
+.user-menu b {
+  color: var(--mila-accent);
+}
+.user-menu .sign-out {
+  border-top: 1px solid #e1ddd6;
+  border-radius: 0 0 10px 10px;
+}
+.user-menu svg.profile-icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.user-menu b {
+  margin-inline-start: auto;
+}
+.sign-out:disabled {
+  cursor: wait;
+}
+.sign-out-error {
+  display: block;
+  padding: 4px 16px 10px;
+  color: var(--mila-accent);
+  text-transform: none;
+  font:
+    500 15px/1.4 'IBM Plex Sans Variable',
+    sans-serif;
+}
+
+.profile-reminder {
+  position: fixed;
+  inset: auto auto max(16px, env(safe-area-inset-bottom)) 50%;
+  z-index: 65;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(520px, 100% - 32px);
+  padding: 12px 8px 12px 20px;
+  background: #192431;
+  color: var(--mila-primary);
+  border-radius: 16px;
+  font: 500 16px/1.45 var(--ov-font-ui);
+}
+.profile-reminder button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.profile-reminder svg {
+  width: 20px;
+  height: 20px;
+}

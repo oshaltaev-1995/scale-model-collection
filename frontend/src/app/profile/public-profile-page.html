@@ -16,6 +16,12 @@
   } @else if (error()) {
     <p class="profile-card ui-surface error" role="alert">{{ error() }}</p>
   } @else if (profile(); as publicProfile) {
+    @if (guestView()) {
+      <p class="circle-preview">
+        <span i18n="@@circleGuest">Public preview</span>
+        <a routerLink="/profile" i18n="@@circleEdit">Edit profile</a>
+      </p>
+    }
     <article class="profile-card ui-surface">
       <header class="profile-identity">
         <div class="profile-initial" aria-hidden="true">{{ initial() }}</div>
@@ -23,10 +29,25 @@
           <p class="eyebrow ui-eyebrow" i18n="@@collectorPublicProfile">Collector profile</p>
           <h1 class="display-name" tabindex="-1">{{ publicProfile.display_name }}</h1>
           <p class="handle technical-identity">&#64;{{ publicProfile.handle }}</p>
+          @if (preview && followState()?.reason === 'self') {
+            <div class="circle-owner">
+              <a routerLink="/followers" i18n="@@circleFollowers">Followers</a
+              ><a routerLink="/following" i18n="@@circleFollowing">Following</a
+              ><a routerLink="/profile" i18n="@@circleEdit">Edit profile</a>
+            </div>
+          }
         </div>
-        @if (followState(); as state) {
-          @if (state.reason !== 'self') {
-            <div class="profile-actions">
+        @let canReportProfile =
+          viewerAuthenticated() &&
+          !guestView() &&
+          capabilities.communityNetworkEnabled() &&
+          publicProfile.can_report !== false;
+        @if (followState()?.reason !== 'self' && (followState() || canReportProfile)) {
+          <div class="profile-actions">
+            @if (canReportProfile) {
+              <app-subject-report kind="profile" [identity]="publicProfile.handle" />
+            }
+            @if (followState(); as state) {
               @if (state.may_follow) {
                 <div class="follow-actions">
                   <button
@@ -42,7 +63,9 @@
                     }
                   </button>
                   @if (state.is_following) {
-                    <span i18n="@@followingCollectorStatus">You are following this collector</span>
+                    <span [class.sr-only]="preview" i18n="@@followingCollectorStatus"
+                      >You are following this collector</span
+                    >
                   }
                 </div>
               }
@@ -71,8 +94,8 @@
                   </p>
                 }
               }
-            </div>
-          }
+            }
+          </div>
         }
       </header>
 
@@ -106,33 +129,50 @@
       @if (publicProfile.interests.length) {
         <section class="profile-section" aria-labelledby="interests-heading">
           <h2 id="interests-heading" i18n="@@publicProfileInterests">Collecting interests</h2>
-          <ul class="interest-list">
+          <ul class="interest-list" aria-labelledby="interests-heading">
             @for (interest of publicProfile.interests; track interest) {
               <li>{{ interest }}</li>
             }
           </ul>
         </section>
       }
-
-      @if (publicProfile.links.length) {
-        <nav class="profile-section" aria-labelledby="links-heading">
-          <h2 id="links-heading" i18n="@@publicProfileLinks">Public links</h2>
-          <ul class="link-list">
-            @for (link of publicProfile.links; track link.url) {
-              <li>
-                <a [href]="link.url" target="_blank" rel="noopener noreferrer nofollow">{{
-                  link.label
-                }}</a>
-              </li>
-            }
-          </ul>
-        </nav>
-      }
     </article>
 
     @if (content(); as publicContent) {
+      @if (preview) {
+        <nav class="circle-tabs">
+          @if (capabilities.communityNetworkEnabled()) {
+            <button
+              type="button"
+              [attr.aria-pressed]="panel() === 'posts'"
+              (click)="selectPanel('posts')"
+              i18n="@@circlePosts"
+            >
+              Posts
+            </button>
+          }
+          <button
+            type="button"
+            [attr.aria-pressed]="panel() === 'models'"
+            (click)="selectPanel('models')"
+            i18n="@@circleCollection"
+          >
+            Collection
+          </button>
+          @if (capabilities.messagingExchangeEnabled()) {
+            <button
+              type="button"
+              [attr.aria-pressed]="panel() === 'exchange'"
+              (click)="selectPanel('exchange')"
+              i18n="@@circleExchange"
+            >
+              Exchange fund
+            </button>
+          }
+        </nav>
+      }
       <div class="public-content">
-        @if (capabilities.communityNetworkEnabled()) {
+        @if (capabilities.communityNetworkEnabled() && (!preview || panel() === 'posts')) {
           <section class="content-section profile-posts" aria-labelledby="profile-posts-heading">
             <header class="section-heading">
               <div>
@@ -189,206 +229,219 @@
           </section>
         }
 
-        <section class="content-section" aria-labelledby="public-collections-heading">
-          <header class="section-heading">
-            <div>
-              <p class="eyebrow ui-eyebrow" i18n="@@publicProfileCollectionEyebrow">
-                Public shelves
-              </p>
-              <h2 id="public-collections-heading" i18n="@@publicCollections">Public collections</h2>
-            </div>
-            <p class="public-count">
-              <strong>{{ publicContent.collections_total }}</strong>
-              <span>{{ collectionCountNoun(publicContent.collections_total) }}</span>
-            </p>
-          </header>
+        @if (!preview || panel() === 'models') {
+          @if (!preview || publicContent.collections_total) {
+            <section class="content-section" aria-labelledby="public-collections-heading">
+              <header class="section-heading">
+                <div>
+                  <p class="eyebrow ui-eyebrow" i18n="@@publicProfileCollectionEyebrow">
+                    Public shelves
+                  </p>
+                  <h2 id="public-collections-heading" i18n="@@publicCollections">
+                    Public collections
+                  </h2>
+                </div>
+                <p class="public-count">
+                  <strong>{{ publicContent.collections_total }}</strong>
+                  <span>{{ collectionCountNoun(publicContent.collections_total) }}</span>
+                </p>
+              </header>
 
-          @if (publicContent.collections.length === 0) {
-            <div class="empty-card ui-surface">
-              <h3 i18n="@@noPublicCollectionsYet">No public collections yet</h3>
-              <p i18n="@@noPublicCollectionsBody">
-                This collector has not published any collections.
-              </p>
-            </div>
-          } @else {
-            <div class="collection-grid">
-              @for (collection of publicContent.collections; track collection.slug) {
-                <a
-                  class="collection-card ui-surface"
-                  [routerLink]="['/u', publicProfile.handle, 'collections', collection.slug]"
-                >
-                  <div class="image-frame collection-image">
-                    @if (collection.hero_image; as hero) {
-                      <img [src]="hero.url" [alt]="hero.alt_text" />
-                    } @else {
-                      <span
-                        class="placeholder"
-                        role="img"
-                        aria-label="No public image"
-                        i18n-aria-label="@@noPublicImage"
-                        i18n="@@noPublicImage"
-                        >No public image</span
-                      >
-                    }
-                  </div>
-                  <div class="card-copy">
-                    <h3>{{ collection.name }}</h3>
-                    @if (collection.description) {
-                      <p>{{ collection.description }}</p>
-                    }
-                    <p class="card-meta">
-                      <strong>{{ collection.public_item_count }}</strong>
-                      <span>{{ itemCountNoun(collection.public_item_count) }}</span>
-                    </p>
-                    <span class="card-action" i18n="@@viewCollection">View collection</span>
-                  </div>
-                </a>
+              @if (publicContent.collections.length === 0) {
+                <div class="empty-card ui-surface">
+                  <h3 i18n="@@noPublicCollectionsYet">No public collections yet</h3>
+                  <p i18n="@@noPublicCollectionsBody">
+                    This collector has not published any collections.
+                  </p>
+                </div>
+              } @else {
+                <div class="collection-grid">
+                  @for (collection of publicContent.collections; track collection.slug) {
+                    <a
+                      class="collection-card ui-surface"
+                      [routerLink]="['/u', publicProfile.handle, 'collections', collection.slug]"
+                    >
+                      <div class="image-frame collection-image">
+                        @if (collection.hero_image; as hero) {
+                          <img
+                            [appCataloguePreview]="hero"
+                            [src]="hero.url"
+                            [alt]="hero.alt_text"
+                          />
+                        } @else {
+                          <span
+                            class="placeholder"
+                            role="img"
+                            aria-label="No public image"
+                            i18n-aria-label="@@noPublicImage"
+                            i18n="@@noPublicImage"
+                            >No public image</span
+                          >
+                        }
+                      </div>
+                      <div class="card-copy">
+                        <h3>{{ collection.name }}</h3>
+                        @if (collection.description) {
+                          <p>{{ collection.description }}</p>
+                        }
+                        <p class="card-meta">
+                          <strong>{{ collection.public_item_count }}</strong>
+                          <span>{{ itemCountNoun(collection.public_item_count) }}</span>
+                        </p>
+                        <span class="card-action" i18n="@@viewCollection">View collection</span>
+                      </div>
+                    </a>
+                  }
+                </div>
               }
-            </div>
-          }
 
-          @if (publicContent.collections_total > publicContent.collections_page_size) {
-            <nav
-              class="pagination"
-              aria-label="Public collection pages"
-              i18n-aria-label="@@publicCollectionPages"
-            >
-              <a
-                [class.disabled]="publicContent.collections_page <= 1"
-                [attr.aria-disabled]="publicContent.collections_page <= 1"
-                [attr.tabindex]="publicContent.collections_page <= 1 ? -1 : null"
-                [routerLink]="[]"
-                [queryParams]="{
-                  collectionsPage: publicContent.collections_page - 1,
-                  itemsPage: publicContent.items_page,
-                }"
-                i18n="@@previousPage"
-                >Previous</a
-              >
-              <span>{{ publicContent.collections_page }}</span>
-              <a
-                [class.disabled]="
-                  publicContent.collections_page * publicContent.collections_page_size >=
-                  publicContent.collections_total
-                "
-                [attr.aria-disabled]="
-                  publicContent.collections_page * publicContent.collections_page_size >=
-                  publicContent.collections_total
-                "
-                [attr.tabindex]="
-                  publicContent.collections_page * publicContent.collections_page_size >=
-                  publicContent.collections_total
-                    ? -1
-                    : null
-                "
-                [routerLink]="[]"
-                [queryParams]="{
-                  collectionsPage: publicContent.collections_page + 1,
-                  itemsPage: publicContent.items_page,
-                }"
-                i18n="@@nextPage"
-                >Next</a
-              >
-            </nav>
-          }
-        </section>
-
-        <section class="content-section" aria-labelledby="public-items-heading">
-          <header class="section-heading">
-            <div>
-              <p class="eyebrow ui-eyebrow" i18n="@@publicProfileItemsEyebrow">
-                Selected for public view
-              </p>
-              <h2 id="public-items-heading" i18n="@@publicItems">Public items</h2>
-            </div>
-            <p class="public-count">
-              <strong>{{ publicContent.items_total }}</strong>
-              <span>{{ itemCountNoun(publicContent.items_total) }}</span>
-            </p>
-          </header>
-
-          @if (publicContent.items.length === 0) {
-            <div class="empty-card ui-surface">
-              <h3 i18n="@@noPublicItemsYet">No public items yet</h3>
-              <p i18n="@@noPublicItemsBody">This collector has not published any items.</p>
-            </div>
-          } @else {
-            <div class="item-grid">
-              @for (item of publicContent.items; track item.public_id) {
-                <a
-                  class="item-card ui-surface"
-                  [routerLink]="['/u', publicProfile.handle, 'items', item.public_id]"
+              @if (publicContent.collections_total > publicContent.collections_page_size) {
+                <nav
+                  class="pagination"
+                  aria-label="Public collection pages"
+                  i18n-aria-label="@@publicCollectionPages"
                 >
-                  <div class="image-frame">
-                    <app-public-showcase-image
-                      [photo]="item.selected_photo"
-                      [catalogue]="item.catalogue?.primary_image"
-                      [name]="item.name"
-                    />
-                  </div>
-                  <div class="card-copy">
-                    <h3>{{ item.name }}</h3>
-                    @if (subtitle(item)) {
-                      <p>{{ subtitle(item) }}</p>
-                    }
-                    @if (item.collection) {
-                      <p class="collection-context">{{ item.collection.name }}</p>
-                    }
-                    <span class="card-action" i18n="@@viewItem">View item</span>
-                  </div>
-                </a>
+                  <a
+                    [class.disabled]="publicContent.collections_page <= 1"
+                    [attr.aria-disabled]="publicContent.collections_page <= 1"
+                    [attr.tabindex]="publicContent.collections_page <= 1 ? -1 : null"
+                    [routerLink]="[]"
+                    [queryParams]="{
+                      collectionsPage: publicContent.collections_page - 1,
+                      itemsPage: publicContent.items_page,
+                    }"
+                    i18n="@@previousPage"
+                    >Previous</a
+                  >
+                  <span>{{ publicContent.collections_page }}</span>
+                  <a
+                    [class.disabled]="
+                      publicContent.collections_page * publicContent.collections_page_size >=
+                      publicContent.collections_total
+                    "
+                    [attr.aria-disabled]="
+                      publicContent.collections_page * publicContent.collections_page_size >=
+                      publicContent.collections_total
+                    "
+                    [attr.tabindex]="
+                      publicContent.collections_page * publicContent.collections_page_size >=
+                      publicContent.collections_total
+                        ? -1
+                        : null
+                    "
+                    [routerLink]="[]"
+                    [queryParams]="{
+                      collectionsPage: publicContent.collections_page + 1,
+                      itemsPage: publicContent.items_page,
+                    }"
+                    i18n="@@nextPage"
+                    >Next</a
+                  >
+                </nav>
               }
-            </div>
+            </section>
           }
+          <section class="content-section" aria-labelledby="public-items-heading">
+            <header class="section-heading">
+              <div>
+                <p class="eyebrow ui-eyebrow" i18n="@@publicProfileItemsEyebrow">
+                  Selected for public view
+                </p>
+                <h2 id="public-items-heading" i18n="@@publicItems">Public items</h2>
+              </div>
+              <p class="public-count">
+                <strong>{{ publicContent.items_total }}</strong>
+                <span>{{ itemCountNoun(publicContent.items_total) }}</span>
+              </p>
+            </header>
 
-          @if (publicContent.items_total > publicContent.items_page_size) {
-            <nav
-              class="pagination"
-              aria-label="Public item pages"
-              i18n-aria-label="@@publicItemPages"
-            >
-              <a
-                [class.disabled]="publicContent.items_page <= 1"
-                [attr.aria-disabled]="publicContent.items_page <= 1"
-                [attr.tabindex]="publicContent.items_page <= 1 ? -1 : null"
-                [routerLink]="[]"
-                [queryParams]="{
-                  collectionsPage: publicContent.collections_page,
-                  itemsPage: publicContent.items_page - 1,
-                }"
-                i18n="@@previousPage"
-                >Previous</a
-              >
-              <span>{{ publicContent.items_page }}</span>
-              <a
-                [class.disabled]="
-                  publicContent.items_page * publicContent.items_page_size >=
-                  publicContent.items_total
-                "
-                [attr.aria-disabled]="
-                  publicContent.items_page * publicContent.items_page_size >=
-                  publicContent.items_total
-                "
-                [attr.tabindex]="
-                  publicContent.items_page * publicContent.items_page_size >=
-                  publicContent.items_total
-                    ? -1
-                    : null
-                "
-                [routerLink]="[]"
-                [queryParams]="{
-                  collectionsPage: publicContent.collections_page,
-                  itemsPage: publicContent.items_page + 1,
-                }"
-                i18n="@@nextPage"
-                >Next</a
-              >
-            </nav>
-          }
-        </section>
+            @if (publicContent.items.length === 0) {
+              <div class="empty-card ui-surface">
+                <h3 i18n="@@noPublicItemsYet">No public items yet</h3>
+                <p i18n="@@noPublicItemsBody">This collector has not published any items.</p>
+              </div>
+            } @else {
+              <div class="item-grid">
+                @for (item of publicContent.items; track item.public_id) {
+                  <a
+                    class="item-card ui-surface"
+                    [routerLink]="['/u', publicProfile.handle, 'items', item.public_id]"
+                  >
+                    <div class="image-frame">
+                      <app-public-showcase-image
+                        [photo]="item.selected_photo"
+                        [catalogue]="item.catalogue?.primary_image"
+                        [name]="item.name"
+                      />
+                    </div>
+                    <div class="card-copy">
+                      <h3>{{ item.name }}</h3>
+                      @if (subtitle(item)) {
+                        <p>{{ subtitle(item) }}</p>
+                      }
+                      @if (item.collection) {
+                        <p class="collection-context">{{ item.collection.name }}</p>
+                      }
+                      <span class="card-action" i18n="@@viewItem">View item</span>
+                    </div>
+                  </a>
+                }
+              </div>
+            }
 
+            @if (publicContent.items_total > publicContent.items_page_size) {
+              <nav
+                class="pagination"
+                aria-label="Public item pages"
+                i18n-aria-label="@@publicItemPages"
+              >
+                <a
+                  [class.disabled]="publicContent.items_page <= 1"
+                  [attr.aria-disabled]="publicContent.items_page <= 1"
+                  [attr.tabindex]="publicContent.items_page <= 1 ? -1 : null"
+                  [routerLink]="[]"
+                  [queryParams]="{
+                    collectionsPage: publicContent.collections_page,
+                    itemsPage: publicContent.items_page - 1,
+                  }"
+                  i18n="@@previousPage"
+                  >Previous</a
+                >
+                <span>{{ publicContent.items_page }}</span>
+                <a
+                  [class.disabled]="
+                    publicContent.items_page * publicContent.items_page_size >=
+                    publicContent.items_total
+                  "
+                  [attr.aria-disabled]="
+                    publicContent.items_page * publicContent.items_page_size >=
+                    publicContent.items_total
+                  "
+                  [attr.tabindex]="
+                    publicContent.items_page * publicContent.items_page_size >=
+                    publicContent.items_total
+                      ? -1
+                      : null
+                  "
+                  [routerLink]="[]"
+                  [queryParams]="{
+                    collectionsPage: publicContent.collections_page,
+                    itemsPage: publicContent.items_page + 1,
+                  }"
+                  i18n="@@nextPage"
+                  >Next</a
+                >
+              </nav>
+            }
+          </section>
+        }
+        @if (preview && panel() === 'exchange' && !exchangeOffers().length && !exchangeError()) {
+          <p class="circle-empty" i18n="@@circleNoOffers">No models are available for exchange.</p>
+        }
         @if (
-          capabilities.messagingExchangeEnabled() && (exchangeOffers().length || exchangeError())
+          capabilities.messagingExchangeEnabled() &&
+          (!preview || panel() === 'exchange') &&
+          (exchangeOffers().length || exchangeError())
         ) {
           <section
             class="content-section exchange-section"
@@ -415,29 +468,71 @@
               <ul class="profile-exchange-list">
                 @for (offer of exchangeOffers(); track offer.offer_id) {
                   <li class="profile-exchange-card ui-surface">
-                    <a
-                      class="exchange-image"
-                      [routerLink]="['/u', publicProfile.handle, 'items', offer.item.public_id]"
-                    >
-                      @if (offer.item.catalogue.primary_image; as image) {
-                        <img [src]="image.url" [alt]="image.alt_text" />
-                      } @else {
-                        <span
-                          class="placeholder"
-                          role="img"
-                          aria-label="No approved Catalogue image"
-                          i18n-aria-label="@@exchangeNoApprovedImage"
-                          i18n="@@catalogueNoApprovedImage"
-                          >No approved image</span
-                        >
+                    @let reportableOffer = canReportProfile && offer.proposal_state !== 'self';
+                    <div class="offer-cover">
+                      <a
+                        class="exchange-image"
+                        [routerLink]="['/u', publicProfile.handle, 'items', offer.item.public_id]"
+                      >
+                        @if (offer.presentation?.photos?.[0]; as cover) {
+                          <img [src]="cover" [alt]="offer.item.name" loading="lazy" />
+                        } @else if (offer.item.catalogue.primary_image; as image) {
+                          <img
+                            [appCataloguePreview]="image"
+                            [src]="image.url"
+                            [alt]="image.alt_text"
+                            loading="lazy"
+                          />
+                        } @else {
+                          <span
+                            class="placeholder"
+                            role="img"
+                            aria-label="No approved Catalogue image"
+                            i18n-aria-label="@@exchangeNoApprovedImage"
+                            i18n="@@catalogueNoApprovedImage"
+                            >No approved image</span
+                          >
+                        }
+                      </a>
+                      @if (reportableOffer && offer.presentation?.photos?.length === 1) {
+                        @if (offer.presentation?.photos?.[0]; as url) {
+                          <app-subject-report kind="offer_photo" [identity]="url" />
+                        }
                       }
-                    </a>
+                    </div>
                     <div class="exchange-copy">
                       <p>{{ exchangeIdentity(offer) }}</p>
-                      <h3>{{ offer.item.name }}</h3>
+                      <div class="offer-title">
+                        <h3>{{ offer.item.name }}</h3>
+                        @if (reportableOffer) {
+                          <app-subject-report kind="offer" [identity]="offer.offer_id" />
+                        }
+                      </div>
+                      @if (offer.presentation; as presentation) {
+                        <div class="circle-listing">
+                          @if (presentation.description) {
+                            <p>{{ presentation.description }}</p>
+                          }
+                          @if (presentation.photos.length > 1) {
+                            <div>
+                              @for (src of presentation.photos; track src) {
+                                <span
+                                  ><a [href]="src" target="_blank" rel="noopener noreferrer"
+                                    ><img [src]="src" [alt]="offer.item.name" loading="lazy"
+                                  /></a>
+                                  @if (reportableOffer) {
+                                    <app-subject-report kind="offer_photo" [identity]="src" />
+                                  }
+                                </span>
+                              }
+                            </div>
+                          }
+                        </div>
+                      }
+
                       <p class="exchange-meta">
                         @if (offer.item.condition) {
-                          <span>{{ offer.item.condition }}</span>
+                          <span>{{ conditionLabel(offer.item.condition) }}</span>
                         }
                         <time [attr.datetime]="offer.offered_at">{{
                           offer.offered_at | date
@@ -449,16 +544,19 @@
                         i18n="@@exchangeViewPhysicalItem"
                         >View physical item</a
                       >
-                      @if (mayProposeExchange(offer)) {
+                      @if (!guestView() && mayProposeExchange(offer)) {
                         <button
+                          #exchangeTrigger
                           type="button"
                           class="exchange-propose-action"
-                          (click)="openExchangeCompose(offer)"
+                          (click)="exchangeTrigger.focus(); openExchangeCompose(offer)"
                           i18n="@@exchangeProposeAction"
                         >
                           Propose exchange
                         </button>
-                      } @else if (offer.proposal_state === 'messaging_unavailable') {
+                      } @else if (
+                        !guestView() && offer.proposal_state === 'messaging_unavailable'
+                      ) {
                         <p class="exchange-action-note" i18n="@@exchangeMessagingUnavailable">
                           Exchange messaging is unavailable between these collectors.
                         </p>
@@ -531,43 +629,25 @@
             ×
           </button>
         </header>
-        <label for="first-message" i18n="@@messagesFirstMessageLabel">First message</label>
-        <textarea
-          id="first-message"
-          name="firstMessage"
-          [(ngModel)]="messageDraft"
-          maxlength="4000"
-          rows="6"
-          [disabled]="messageSending()"
-          placeholder="Write a private message"
-          i18n-placeholder="@@messagesComposerPlaceholder"
-        ></textarea>
-        <p class="message-dialog-count">{{ messageDraft.length }} / 4000</p>
+        <label class="sr-only" for="first-message" i18n="@@messagesFirstMessageLabel"
+          >First message</label
+        >
+        <form
+          class="message-dialog-actions"
+          (submit)="$event.preventDefault(); startConversation()"
+        >
+          <app-message-composer
+            [attempt]="messageAttempt"
+            (confirmWording)="startConversation(true)"
+            fieldId="first-message"
+            fieldName="firstMessage"
+            [(draft)]="messageDraft"
+            [sending]="messageSending()"
+          />
+        </form>
         @if (messageError()) {
           <p class="message-dialog-error" role="alert">{{ messageError() }}</p>
         }
-        <div class="message-dialog-actions">
-          <button
-            type="button"
-            [disabled]="messageSending()"
-            (click)="closeMessageDialog()"
-            i18n="@@cancelAction"
-          >
-            Cancel
-          </button>
-          <button
-            class="primary"
-            type="button"
-            [disabled]="messageSending() || !messageDraft.trim()"
-            (click)="startConversation()"
-          >
-            @if (messageSending()) {
-              <span i18n="@@messagesSending">Sending…</span>
-            } @else {
-              <span i18n="@@messagesSendAction">Send message</span>
-            }
-          </button>
-        </div>
       </section>
     </div>
   }

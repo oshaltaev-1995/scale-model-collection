@@ -12,12 +12,13 @@ import {
   PublicCollectionService,
 } from '../core/public-collection.service';
 import { SavedContentService, SavedState } from '../core/saved-content.service';
+import { BookmarkIcon } from '../ui/bookmark-icon';
 import { SavedReturnLink } from '../ui/saved-return-link';
 import { PublicShowcaseImage } from './public-showcase-image';
 import { showcasePreview } from './showcase-preview';
 
 @Component({
-  imports: [RouterLink, SavedReturnLink, PublicShowcaseImage],
+  imports: [RouterLink, BookmarkIcon, SavedReturnLink, PublicShowcaseImage],
   selector: 'app-public-collection-page',
   styleUrl: './public-collection-page.scss',
   templateUrl: './public-collection-page.html',

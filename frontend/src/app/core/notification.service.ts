@@ -78,16 +78,21 @@ export class NotificationService {
     });
   }
 
+  private badgeRequest = 0;
   loadUnreadCount(): void {
+    const current = ++this.badgeRequest;
     this.http
       .get<UnreadCountResponse>(`${this.apiBase}/notifications/unread-count`, {
         context: new HttpContext().set(IGNORE_SESSION_EXPIRY, true),
       })
       .pipe(catchError(() => of({ unread_count: 0 })))
-      .subscribe((response) => this.unreadCount.set(response.unread_count));
+      .subscribe((response) => {
+        if (current === this.badgeRequest) this.unreadCount.set(response.unread_count);
+      });
   }
 
   reset(): void {
+    ++this.badgeRequest;
     this.unreadCount.set(0);
   }
 

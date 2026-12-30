@@ -6,7 +6,7 @@ from uuid import UUID
 import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
-from tests.integration.test_collections_items import _register_verify_login
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_private_media import MemoryStorage
 from tests.integration.test_public_collection_views import (
     _create_item,
@@ -67,7 +67,7 @@ async def test_phase4_owner_endpoints_are_tenant_isolated_and_private_media_stay
     async with AsyncClient(
         transport=ASGITransport(app=foreign_app), base_url="http://testserver"
     ) as foreign:
-        foreign_headers = await _register_verify_login(
+        foreign_headers = await sign_in_member(
             foreign,
             database,
             settings,
@@ -129,7 +129,7 @@ async def test_phase4_owner_endpoints_are_tenant_isolated_and_private_media_stay
         assert overview.json()["active_share_link_count"] == 0
         assert "Private audit item" not in overview.text
 
-        assert (await foreign.get("/api/v1/public-profile")).status_code == 404
+        assert (await foreign.get("/api/v1/public-profile")).json()["handle"] != "p4-7-owner"
         foreign_wishlist = (await foreign.get("/api/v1/privacy/wishlist")).json()
         changed_wishlist = await foreign.put(
             "/api/v1/privacy/wishlist",
@@ -166,6 +166,8 @@ async def test_phase4_owner_endpoints_are_tenant_isolated_and_private_media_stay
         ):
             assert (await anonymous.get(path)).status_code == 401
 
+        assert (await anonymous.get("/api/v1/public-profiles/p4-7-owner")).status_code == 401
+        await sign_in_member(anonymous, database, settings, email="audit-reader@example.com")
         for path in (
             f"/api/v1/public-profiles/p4-7-owner/collections/{collection['slug']}",
             f"/api/v1/public-profiles/p4-7-owner/items/{item['id']}",

@@ -66,11 +66,13 @@
     </details>
   </section>
 
-  @if (error()) {
-    <p class="alert" role="alert">{{ error() }}</p>
-  }
-  @if (status()) {
-    <p class="operation-status" role="status">{{ status() }}</p>
+  @if (!restoreFeedback()) {
+    @if (error()) {
+      <p class="alert" role="alert">{{ error() }}</p>
+    }
+    @if (status()) {
+      <p class="operation-status" role="status">{{ status() }}</p>
+    }
   }
 
   <section
@@ -151,8 +153,8 @@
       >
     </summary>
     <p i18n="@@restorePortableLocallyHelp">
-      A restore creates new local collections and new technical IDs. Existing local collections are
-      never replaced and duplicate physical models remain separate.
+      Choose the ZIP downloaded from the website or the backup.zip inside it. Each collection is
+      restored separately. Existing collections are preserved.
     </p>
     @if (native.isNative) {
       <div class="native-file-choice">
@@ -181,16 +183,33 @@
         <span i18n="@@choosePortableZip">Choose Portable ZIP</span>
       </label>
     }
+    @if (restoreFeedback()) {
+      @if (error()) {
+        <p class="alert" role="alert">{{ error() }}</p>
+      }
+      @if (status()) {
+        <p class="operation-status" role="status">{{ status() }}</p>
+      }
+    }
     @if (restorePreview(); as preview) {
       <div class="restore-preview">
         <strong i18n="@@restoreVerifiedPreview">Verified preview</strong>
-        <span
-          >v{{ preview.version }} · {{ preview.collections }}
-          <span i18n="@@collectionsCountLabel">collections</span> · {{ preview.items }}
-          <span i18n="@@localItemsCountLabel">items</span> · {{ preview.photos }}
-          <span i18n="@@localPhotosCountLabel">photos</span></span
-        >
-        <small>{{ preview.sourceSha256 }}</small>
+        <span class="preview-counts">
+          <span
+            ><span i18n="@@collectionsCountLabel">Collections</span>&nbsp;<b>{{
+              preview.collections
+            }}</b></span
+          >
+          <span
+            ><span i18n="@@localItemsCountLabel">Models</span>&nbsp;<b>{{ preview.items }}</b></span
+          >
+          <span
+            ><span i18n="@@localPhotosCountLabel">Photos</span>&nbsp;<b>{{
+              preview.photos
+            }}</b></span
+          >
+        </span>
+        <small>v{{ preview.version }} · {{ preview.sourceSha256 }}</small>
         <button
           class="primary"
           type="button"
@@ -214,7 +233,7 @@
         <div class="local-stat-grid">
           <span
             ><strong>{{ summary.total }}</strong
-            ><small i18n="@@localItemsCountLabel">items</small></span
+            ><small i18n="@@localItemsCountLabel">Models</small></span
           >
           <span
             ><strong>{{ summary.current }}</strong
@@ -242,6 +261,33 @@
       }
     </section>
 
+    @if (trash().length) {
+      <details class="local-trash ui-surface">
+        <summary><span i18n="@@shelfTrashTitle">Trash</span> ({{ trash().length }})</summary>
+        @for (item of trash(); track item.id) {
+          <div class="trash-row">
+            <span [id]="'trashed-' + item.id"
+              >{{ item.name }}
+              @if (item.holdingRole === 'duplicate') {
+                · <span i18n="@@holdingDuplicate">Duplicate</span>
+              }
+              @if (item.lifecycleStatus !== 'owned') {
+                · {{ lifecycleLabel(item.lifecycleStatus) }}
+              }
+            </span>
+            <button
+              type="button"
+              [disabled]="busy()"
+              [attr.aria-describedby]="'trashed-' + item.id"
+              (click)="restoreItem(item)"
+              i18n="@@restore"
+            >
+              Restore
+            </button>
+          </div>
+        }
+      </details>
+    }
     <section class="item-toolbar" [class.editor-open]="showItemForm()">
       <form (ngSubmit)="applySearch()" role="search">
         <label for="local-search" class="sr-only" i18n="@@searchCollection"

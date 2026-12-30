@@ -4,11 +4,12 @@ from datetime import datetime
 from typing import Annotated, Literal, NoReturn, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Path, Query, Request, status
+from fastapi import APIRouter, Path, Query, Request, Response, status
 from pydantic import BaseModel, ConfigDict, Field
 
 from scale_model_collection.api.closed_alpha_auth import ParticipantUnsafeAuth
-from scale_model_collection.auth import DBSession, audit, auth_error
+from scale_model_collection.api.community_text import require_community_text
+from scale_model_collection.auth import DBSession, OptionalAuth, audit, auth_error
 from scale_model_collection.comments import (
     COMMENT_BODY_MAX_LENGTH,
     CommentAuthorUnavailableError,
@@ -17,6 +18,7 @@ from scale_model_collection.comments import (
     CommentTargetUnavailableError,
     CommentUnavailableError,
     CommentValidationError,
+    CommentWordingRejected,
     RootThreadEntry,
     create_comment,
     create_reply,
@@ -55,6 +57,7 @@ class CommentMentionResponse(BaseModel):
 
 
 class PublicItemCommentResponse(BaseModel):
+    can_report: bool = Field(default=True, exclude_if=lambda value: value)
     kind: Literal["comment"] = "comment"
     id: UUID
     author: CommentAuthorResponse
@@ -118,8 +121,9 @@ def _parsed_uuid(value: str) -> UUID:
         raise _target_unavailable() from error
 
 
-def _response(entry: CommentEntry) -> PublicItemCommentResponse:
+def _response(entry: CommentEntry, *, signed_in: bool = True) -> PublicItemCommentResponse:
     return PublicItemCommentResponse(
+        can_report=not signed_in or entry.can_report,
         id=entry.comment.id,
         author=CommentAuthorResponse(
             handle=entry.author.handle,
@@ -132,8 +136,8 @@ def _response(entry: CommentEntry) -> PublicItemCommentResponse:
     )
 
 
-def _root_response(entry: RootThreadEntry) -> PublicItemRootResponse:
-    replies = [_response(reply) for reply in entry.replies]
+def _root_response(entry: RootThreadEntry, *, signed_in: bool) -> PublicItemRootResponse:
+    replies = [_response(reply, signed_in=signed_in) for reply in entry.replies]
     common = {
         "id": entry.root_id,
         "replies": replies,
@@ -142,7 +146,7 @@ def _root_response(entry: RootThreadEntry) -> PublicItemRootResponse:
     }
     if entry.root is None:
         return PublicItemUnavailableRootResponse(**common)
-    root = _response(entry.root)
+    root = _response(entry.root, signed_in=signed_in)
     return PublicItemRootCommentResponse(
         **root.model_dump(),
         replies=replies,
@@ -154,6 +158,10 @@ def _root_response(entry: RootThreadEntry) -> PublicItemRootResponse:
 def _raise_body_or_author(error: Exception) -> NoReturn:
     if isinstance(error, CommentAuthorUnavailableError):
         raise auth_error("COMMENT_PUBLIC_PROFILE_REQUIRED", status.HTTP_409_CONFLICT) from error
+    if isinstance(error, CommentWordingRejected):
+        raise auth_error(
+            "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
+        ) from error
     if isinstance(error, CommentValidationError):
         raise auth_error("COMMENT_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
     if isinstance(error, CommentMentionLimitError):
@@ -184,6 +192,8 @@ def _raise_abuse_control(error: Exception) -> NoReturn:
     response_model=PublicItemCommentPageResponse,
 )
 async def get_public_item_comments(
+    auth: OptionalAuth,
+    response: Response,
     handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
     public_item_id: Annotated[str, Path(min_length=1, max_length=64)],
     session: DBSession,
@@ -200,8 +210,9 @@ async def get_public_item_comments(
         )
     except CommentTargetUnavailableError as error:
         raise _target_unavailable() from error
+    response.headers["Cache-Control"] = "private, no-store"
     return PublicItemCommentPageResponse(
-        comments=[_root_response(entry) for entry in result.entries],
+        comments=[_root_response(entry, signed_in=auth is not None) for entry in result.entries],
         page=page,
         page_size=page_size,
         total=result.total,
@@ -222,6 +233,7 @@ async def post_public_item_comment(
     auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> PublicItemCommentResponse:
+    require_community_text(payload.body)
     try:
         async with session.begin():
             entry = await create_comment(
@@ -260,6 +272,8 @@ async def post_public_item_comment(
     response_model=PublicItemReplyPageResponse,
 )
 async def get_public_item_comment_replies(
+    auth: OptionalAuth,
+    response: Response,
     root_comment_id: Annotated[str, Path(min_length=1, max_length=64)],
     session: DBSession,
     page: Annotated[int, Query(ge=1)] = 1,
@@ -274,8 +288,9 @@ async def get_public_item_comment_replies(
         )
     except CommentTargetUnavailableError as error:
         raise _target_unavailable() from error
+    response.headers["Cache-Control"] = "private, no-store"
     return PublicItemReplyPageResponse(
-        replies=[_response(entry) for entry in result.entries],
+        replies=[_response(entry, signed_in=auth is not None) for entry in result.entries],
         page=page,
         page_size=page_size,
         total=result.total,
@@ -294,6 +309,7 @@ async def post_public_item_comment_reply(
     auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> PublicItemCommentResponse:
+    require_community_text(payload.body)
     try:
         async with session.begin():
             entry = await create_reply(
@@ -339,6 +355,7 @@ async def patch_public_item_comment(
     auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> PublicItemCommentResponse:
+    require_community_text(payload.body)
     try:
         async with session.begin():
             entry = await edit_own_comment(

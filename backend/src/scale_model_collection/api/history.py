@@ -15,6 +15,7 @@ from scale_model_collection.api.collections import (
     HistoricalDate,
     ItemResponse,
     StrictRequest,
+    _check_departure_date,
     _clean_optional,
     _date_from_columns,
     _date_values,
@@ -22,7 +23,9 @@ from scale_model_collection.api.collections import (
     _owner_item_response,
     _request_id,
 )
+from scale_model_collection.api.exchange_offers import retire_listing
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.collection_domain import LIFECYCLE_FOR_DISPOSITION
 from scale_model_collection.collection_item_recovery import (
     RECOVERY_PERIOD,
     DeletionPurpose,
@@ -34,9 +37,9 @@ from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
     BackgroundJob,
+    CollectionItem,
     CustomEvent,
     Disposition,
-    DispositionKind,
     JobStatus,
     LifecycleStatus,
     PackagingRecord,
@@ -50,15 +53,6 @@ DispositionKindValue = Literal["sale", "exchange", "gift", "lost", "disposed", "
 CustomEventTypeValue = Literal[
     "restoration", "repair", "defect", "replaced_part", "provenance", "note", "other"
 ]
-
-LIFECYCLE_FOR_DISPOSITION: dict[str, str] = {
-    DispositionKind.SALE: LifecycleStatus.SOLD,
-    DispositionKind.EXCHANGE: LifecycleStatus.EXCHANGED,
-    DispositionKind.GIFT: LifecycleStatus.GIFTED,
-    DispositionKind.LOST: LifecycleStatus.LOST,
-    DispositionKind.DISPOSED: LifecycleStatus.DISPOSED,
-    DispositionKind.OTHER: LifecycleStatus.DISPOSED,
-}
 
 
 class ValuationWrite(StrictRequest):
@@ -192,10 +186,17 @@ class SoftDeleteCommand(StrictRequest):
         return self
 
 
-class RestoreDeletedCommand(StrictRequest):
+class DeletedItemCommand(StrictRequest):
     confirmed: Literal[True]
     deletion_generation_id: UUID | None
     expected_deleted_at: datetime
+
+    @field_validator("confirmed", mode="before")
+    @classmethod
+    def require_confirmation(cls, value: object) -> object:
+        if value is not True:
+            raise ValueError("explicit confirmation required")
+        return value
 
     @field_validator("expected_deleted_at")
     @classmethod
@@ -577,6 +578,7 @@ async def dispose_item(
             )
             if active is not None:
                 raise auth_error("DISPOSITION_ALREADY_ACTIVE", status.HTTP_409_CONFLICT)
+            await _check_departure_date(session, item, payload.date)
             row = Disposition(
                 collection_item_id=item.id,
                 owner_user_id=auth.user.id,
@@ -591,6 +593,7 @@ async def dispose_item(
                 **_date_values(payload.date, "occurred"),
             )
             session.add(row)
+            await retire_listing(session, item)
             item.lifecycle_status = LIFECYCLE_FOR_DISPOSITION[payload.kind]
             await session.flush()
             audit(
@@ -711,7 +714,6 @@ async def soft_delete_item(
     auth: UnsafeAuth,
     session: DBSession,
 ) -> ItemResponse:
-    settings = cast(Settings, request.app.state.settings)
     async with session.begin():
         item = await _owned_item(session, auth.user.id, item_id, lock=True, include_deleted=True)
         current_purpose = deletion_purpose(item)
@@ -727,59 +729,123 @@ async def soft_delete_item(
             or item.deletion_generation_id != payload.expected_previous_deletion_generation_id
         ):
             raise auth_error("ITEM_STATE_STALE", status.HTTP_409_CONFLICT)
-        if payload.purpose == "mistaken_entry":
-            if item.lifecycle_status != LifecycleStatus.OWNED or item.archived_at is not None:
-                raise auth_error("MISTAKEN_ENTRY_REQUIRES_OWNED", status.HTTP_409_CONFLICT)
-        elif item.archived_at is None or item.lifecycle_status == LifecycleStatus.OWNED:
-            raise auth_error("DELETE_REQUIRES_ARCHIVE", status.HTTP_409_CONFLICT)
+        await _delete_locked_item(session, request, auth, item, payload)
+    return await _owner_item_response(request, session, auth.user.id, item)
 
-        intent_key = purge_intent_key(
-            item.id,
-            generation_id=payload.deletion_generation_id,
-        )
-        known_generation = await session.scalar(
-            select(BackgroundJob.id).where(
-                BackgroundJob.kind == "purge_collection_item",
-                BackgroundJob.idempotency_key == intent_key,
-            )
-        )
-        if known_generation is not None:
-            raise auth_error("DELETION_GENERATION_REUSED", status.HTTP_409_CONFLICT)
 
+async def _delete_locked_item(
+    session: AsyncSession,
+    request: Request,
+    auth: UnsafeAuth,
+    item: CollectionItem,
+    payload: SoftDeleteCommand,
+) -> None:
+    settings = cast(Settings, request.app.state.settings)
+    if payload.purpose == "mistaken_entry":
+        if item.lifecycle_status != LifecycleStatus.OWNED or item.archived_at is not None:
+            raise auth_error("MISTAKEN_ENTRY_REQUIRES_OWNED", status.HTTP_409_CONFLICT)
+    elif item.archived_at is None or item.lifecycle_status == LifecycleStatus.OWNED:
+        raise auth_error("DELETE_REQUIRES_ARCHIVE", status.HTTP_409_CONFLICT)
+
+    intent_key = purge_intent_key(
+        item.id,
+        generation_id=payload.deletion_generation_id,
+    )
+    known_generation = await session.scalar(
+        select(BackgroundJob.id).where(
+            BackgroundJob.kind == "purge_collection_item",
+            BackgroundJob.idempotency_key == intent_key,
+        )
+    )
+    if known_generation is not None:
+        raise auth_error("DELETION_GENERATION_REUSED", status.HTTP_409_CONFLICT)
+
+    now = utcnow()
+    await retire_listing(session, item)
+    item.deleted_at = now
+    item.purge_after = now + RECOVERY_PERIOD
+    item.deletion_generation_id = payload.deletion_generation_id
+    enqueue_collection_item_purge(
+        session,
+        settings=settings,
+        item_id=item.id,
+        owner_user_id=auth.user.id,
+        generation_id=payload.deletion_generation_id,
+        purpose=payload.purpose,
+        deleted_at=now,
+        purge_after=item.purge_after,
+    )
+    audit(
+        session,
+        action="item.soft_deleted",
+        target_user_id=auth.user.id,
+        resource_type="collection_item",
+        resource_id=item.id,
+        request_id=_request_id(request),
+        actor_user_id=auth.user.id,
+        metadata={
+            "purpose": payload.purpose,
+            "deletion_generation_id": str(payload.deletion_generation_id),
+        },
+    )
+
+
+@router.post("/items/{item_id}/purge", status_code=status.HTTP_202_ACCEPTED)
+async def purge_deleted_item(
+    item_id: UUID,
+    payload: DeletedItemCommand,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> None:
+    """Close recovery and advance only this generation's existing, encrypted cleanup job."""
+    async with session.begin():
+        item = await _owned_item(session, auth.user.id, item_id, lock=True, include_deleted=True)
+        if (
+            item.deleted_at != payload.expected_deleted_at
+            or item.deletion_generation_id != payload.deletion_generation_id
+            or item.purge_after is None
+            or deletion_purpose(item) is None
+        ):
+            raise auth_error("ITEM_STATE_STALE", status.HTTP_409_CONFLICT)
         now = utcnow()
-        item.deleted_at = now
-        item.purge_after = now + RECOVERY_PERIOD
-        item.deletion_generation_id = payload.deletion_generation_id
-        enqueue_collection_item_purge(
-            session,
-            settings=settings,
-            item_id=item.id,
-            owner_user_id=auth.user.id,
-            generation_id=payload.deletion_generation_id,
-            purpose=payload.purpose,
-            deleted_at=now,
-            purge_after=item.purge_after,
+        if item.purge_after <= now:
+            return
+        key = purge_intent_key(
+            item.id,
+            generation_id=item.deletion_generation_id,
+            legacy_deleted_at=item.deleted_at,
         )
+        job_id = await session.scalar(
+            update(BackgroundJob)
+            .where(
+                BackgroundJob.kind == "purge_collection_item",
+                BackgroundJob.idempotency_key == key,
+                BackgroundJob.payload_encrypted.is_not(None),
+                BackgroundJob.status.in_([JobStatus.QUEUED, JobStatus.RETRY_WAIT]),
+            )
+            .values(run_after=now)
+            .returning(BackgroundJob.id)
+        )
+        if job_id is None:
+            raise auth_error("ITEM_STATE_STALE", status.HTTP_409_CONFLICT)
+        item.purge_after = now
         audit(
             session,
-            action="item.soft_deleted",
+            action="item.purge_requested",
             target_user_id=auth.user.id,
             resource_type="collection_item",
             resource_id=item.id,
             request_id=_request_id(request),
             actor_user_id=auth.user.id,
-            metadata={
-                "purpose": payload.purpose,
-                "deletion_generation_id": str(payload.deletion_generation_id),
-            },
+            metadata={"job_id": str(job_id)},
         )
-    return await _owner_item_response(request, session, auth.user.id, item)
 
 
 @router.post("/items/{item_id}/restore", response_model=ItemResponse)
 async def restore_deleted_item(
     item_id: UUID,
-    payload: RestoreDeletedCommand,
+    payload: DeletedItemCommand,
     request: Request,
     auth: UnsafeAuth,
     session: DBSession,
@@ -798,51 +864,57 @@ async def restore_deleted_item(
             or item.deletion_generation_id != payload.deletion_generation_id
         ):
             raise auth_error("ITEM_STATE_STALE", status.HTTP_409_CONFLICT)
-        if item.purge_after is None:
-            raise auth_error("ITEM_STATE_STALE", status.HTTP_409_CONFLICT)
-        now = utcnow()
-        if item.purge_after <= now:
-            raise auth_error("RECOVERY_WINDOW_EXPIRED", status.HTTP_409_CONFLICT)
-        current_purpose = deletion_purpose(item)
-        intent_key = purge_intent_key(
-            item.id,
-            generation_id=item.deletion_generation_id,
-            legacy_deleted_at=item.deleted_at,
-        )
-        await session.execute(
-            update(BackgroundJob)
-            .where(
-                BackgroundJob.kind == "purge_collection_item",
-                BackgroundJob.idempotency_key == intent_key,
-                BackgroundJob.status.in_([JobStatus.QUEUED, JobStatus.RETRY_WAIT]),
-            )
-            .values(
-                status=JobStatus.SUCCEEDED,
-                completed_at=now,
-                payload_encrypted=None,
-                last_error_summary=None,
-            )
-        )
-        item.deleted_at = None
-        item.purge_after = None
-        audit(
-            session,
-            action="item.restored",
-            target_user_id=auth.user.id,
-            resource_type="collection_item",
-            resource_id=item.id,
-            request_id=_request_id(request),
-            actor_user_id=auth.user.id,
-            metadata={
-                "purpose": current_purpose or "legacy_unknown",
-                "deletion_generation_id": (
-                    str(item.deletion_generation_id)
-                    if item.deletion_generation_id is not None
-                    else None
-                ),
-            },
-        )
+        await _restore_locked_item(session, request, auth, item)
     return await _owner_item_response(request, session, auth.user.id, item)
+
+
+async def _restore_locked_item(
+    session: AsyncSession, request: Request, auth: UnsafeAuth, item: CollectionItem
+) -> None:
+    if item.purge_after is None:
+        raise auth_error("ITEM_STATE_STALE", status.HTTP_409_CONFLICT)
+    now = utcnow()
+    if item.purge_after <= now:
+        raise auth_error("RECOVERY_WINDOW_EXPIRED", status.HTTP_409_CONFLICT)
+    current_purpose = deletion_purpose(item)
+    intent_key = purge_intent_key(
+        item.id,
+        generation_id=item.deletion_generation_id,
+        legacy_deleted_at=item.deleted_at,
+    )
+    await session.execute(
+        update(BackgroundJob)
+        .where(
+            BackgroundJob.kind == "purge_collection_item",
+            BackgroundJob.idempotency_key == intent_key,
+            BackgroundJob.status.in_([JobStatus.QUEUED, JobStatus.RETRY_WAIT]),
+        )
+        .values(
+            status=JobStatus.SUCCEEDED,
+            completed_at=now,
+            payload_encrypted=None,
+            last_error_summary=None,
+        )
+    )
+    item.deleted_at = None
+    item.purge_after = None
+    audit(
+        session,
+        action="item.restored",
+        target_user_id=auth.user.id,
+        resource_type="collection_item",
+        resource_id=item.id,
+        request_id=_request_id(request),
+        actor_user_id=auth.user.id,
+        metadata={
+            "purpose": current_purpose or "legacy_unknown",
+            "deletion_generation_id": (
+                str(item.deletion_generation_id)
+                if item.deletion_generation_id is not None
+                else None
+            ),
+        },
+    )
 
 
 def _custom_event_response(row: CustomEvent) -> CustomEventResponse:

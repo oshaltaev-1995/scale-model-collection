@@ -1,0 +1,73 @@
+{
+  "item_id": "2ac92f8e-c15d-42f3-819a-dd954c1769af",
+  "number": "A16",
+  "civilian_execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+  "description": {
+    "ru": "История саратовского «Запорожца» складывается из отдельных эпизодов. Между редкими ранними экземплярами и хорошо знакомыми поздними машинками был большой перерыв.\n\nПосмотрите под кузов и откройте моторный отсек сзади. Особенности подвески и имитация двигателя помогут понять, с какой машинкой вы имеете дело.",
+    "en": "The Saratov Zaporozhets appeared in separate runs, with a long gap between rare early cars and familiar later examples.\n\nCheck the suspension underneath and open the rear engine compartment to compare the engine moulding."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "production_ref": "transfer",
+      "period": "≈1977–1978",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Рессоры и ниша запасного колеса",
+        "en": "Springs and spare-wheel recess"
+      },
+      "text": {
+        "ru": "У редких первых образцов сравните устройство подвески и выемку под запаску. Пока известно слишком мало пар машинки и коробки, чтобы говорить о непрерывном выпуске в восьмидесятые.",
+        "en": "Compare the suspension and spare-wheel recess on early examples. Too few original boxed pairs survive to establish continuous production in the eighties."
+      }
+    },
+    {
+      "key": "return",
+      "production_ref": "marks",
+      "period": "≈1990–2009",
+      "label": {
+        "ru": "Возобновлённый выпуск",
+        "en": "Resumed production"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У более поздних машин проверьте открывающиеся панели и форму двигателя. Описанные красный и синий цвета относятся к салону. Для окраски кузова нужна отдельная проверка.",
+        "en": "Check the moving panels and engine shape. Recorded red and blue examples refer to upholstery. Body paint needs separate evidence."
+      }
+    }
+  ],
+  "bindings": [],
+  "options": [
+    {
+      "id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "generations": [
+        "early",
+        "return"
+      ],
+      "shades": [
+        {
+          "key": "blue",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#305195",
+          "generations": [],
+          "evidence": "COL-OBS-127 · S27 · без даты"
+        }
+      ],
+      "evidence": "Обычное исполнение базовой модели · ЗАЗ-968 Запорожец",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "previous_id": "guide-civilian"
+    }
+  ]
+}

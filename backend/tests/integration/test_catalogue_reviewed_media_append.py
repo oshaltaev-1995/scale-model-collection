@@ -275,8 +275,8 @@ async def prepare(context, *, keep_source=False):
                 )
         scope = ReviewedMediaScope(
             schema_version="technopark-bauer-media-append-v1",
-            source_revision="20261213_0086",
-            target_revision="20261213_0086",
+            source_revision="20261223_0089",
+            target_revision="20261223_0089",
             records_root_review_sha256="a" * 64,
             records_scope_sha256="b" * 64,
             root_review_sha256="c" * 64,
@@ -534,7 +534,7 @@ async def test_any_destination_object_blocks_install_even_equal(
 
 
 @pytest.mark.integration
-async def test_real_0086_to_0080_preserves_existing124_and_old_images(
+async def test_real_current_schema_to_0080_preserves_existing124_and_old_images(
     catalogue_media_migration_context, tmp_path
 ):
     _, _, db, settings, _ = catalogue_media_migration_context

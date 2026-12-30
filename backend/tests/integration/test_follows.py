@@ -7,7 +7,7 @@ import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
-from tests.integration.test_collections_items import _register_verify_login
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_public_collection_views import (
     _create_item,
     _profile_and_default_collection,
@@ -40,7 +40,7 @@ async def _logout(client: AsyncClient, headers: dict[str, str]) -> None:
 
 
 @pytest.mark.integration
-async def test_account_without_profile_can_follow_idempotently_without_changing_access_or_jobs(
+async def test_member_can_follow_idempotently_without_changing_access_or_jobs(
     public_views_context: tuple[AsyncClient, Database, Settings, object],
 ) -> None:
     client, database, settings, _storage = public_views_context
@@ -59,8 +59,8 @@ async def test_account_without_profile_can_follow_idempotently_without_changing_
     )
     await _logout(client, target_headers)
 
-    follower_headers = await _register_verify_login(
-        client, database, settings, email="follower-no-profile@example.com"
+    follower_headers = await sign_in_member(
+        client, database, settings, email="new-follower@example.com"
     )
     state = await client.get("/api/v1/follows/profiles/follow-target/state")
     assert state.status_code == 200
@@ -85,14 +85,14 @@ async def test_account_without_profile_can_follow_idempotently_without_changing_
 
     async with database.sessions() as session:
         follower = await session.scalar(
-            select(User).where(User.email == "follower-no-profile@example.com")
+            select(User).where(User.email == "new-follower@example.com")
         )
         assert follower is not None
         assert (
             await session.scalar(
                 select(PublicProfile).where(PublicProfile.owner_user_id == follower.id)
             )
-            is None
+            is not None
         )
         follow = await session.scalar(select(PublicProfileFollow))
         assert follow is not None
@@ -124,7 +124,7 @@ async def test_account_without_profile_can_follow_idempotently_without_changing_
     public_profile = await client.get("/api/v1/public-profiles/follow-target")
     assert public_profile.status_code == 200
     assert "following" not in public_profile.text.casefold()
-    assert "follower-no-profile@example.com" not in public_profile.text
+    assert "new-follower@example.com" not in public_profile.text
 
     removed = await client.request(
         "DELETE",
@@ -166,7 +166,7 @@ async def test_self_follow_inactive_target_and_unsafe_or_anonymous_requests_fail
     assert (await client.get("/api/v1/follows")).status_code == 401
     assert (await client.get("/api/v1/follows/profiles/self-follow/state")).status_code == 401
 
-    follower_headers = await _register_verify_login(
+    follower_headers = await sign_in_member(
         client, database, settings, email="inactive-follower@example.com"
     )
     async with database.sessions.begin() as session:
@@ -195,7 +195,7 @@ async def test_stored_follow_survives_target_suppression_and_owner_can_remove_sa
         handle="lifecycle-target",
     )
     await _logout(client, target_headers)
-    follower_headers = await _register_verify_login(
+    follower_headers = await sign_in_member(
         client, database, settings, email="lifecycle-follower@example.com"
     )
     assert (
@@ -289,7 +289,7 @@ async def test_incomplete_location_consent_suppresses_existing_follow_without_lo
     assert expanded.status_code == 200, expanded.text
     await _logout(client, target_headers)
 
-    follower_headers = await _register_verify_login(
+    follower_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -372,7 +372,7 @@ async def test_follow_relationship_is_unique_and_foreign_account_cannot_remove_i
         handle="unique-target",
     )
     await _logout(client, target_headers)
-    owner_headers = await _register_verify_login(
+    owner_headers = await sign_in_member(
         client, database, settings, email="unique-follower@example.com"
     )
     await client.post("/api/v1/follows/profiles/unique-target", headers=owner_headers, json={})
@@ -393,7 +393,7 @@ async def test_follow_relationship_is_unique_and_foreign_account_cannot_remove_i
         await session.rollback()
 
     await _logout(client, owner_headers)
-    foreign_headers = await _register_verify_login(
+    foreign_headers = await sign_in_member(
         client, database, settings, email="foreign-follow-manager@example.com"
     )
     denied = await client.request(
@@ -422,7 +422,7 @@ async def test_following_list_is_bounded_deterministic_and_contains_only_safe_pr
             handle=f"paged-target-{index}",
         )
         await _logout(client, headers)
-    follower_headers = await _register_verify_login(
+    follower_headers = await sign_in_member(
         client, database, settings, email="paged-follower@example.com"
     )
     for index in range(2):
@@ -487,7 +487,7 @@ async def test_incoming_followers_are_private_bounded_neutral_and_exactly_remova
     ).status_code == 200
     await _logout(client, active_headers)
 
-    private_headers = await _register_verify_login(
+    private_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -498,6 +498,11 @@ async def test_incoming_followers_are_private_bounded_neutral_and_exactly_remova
             "/api/v1/follows/profiles/incoming-target",
             headers=private_headers,
             json={},
+        )
+    ).status_code == 200
+    assert (
+        await client.post(
+            "/api/v1/public-profile/publication-consent/revoke", headers=private_headers, json={}
         )
     ).status_code == 200
     await _logout(client, private_headers)
@@ -576,7 +581,7 @@ async def test_incoming_followers_are_private_bounded_neutral_and_exactly_remova
     assert blocked_retry.status_code == 404
     await _logout(client, active_headers)
 
-    foreign_headers = await _register_verify_login(
+    foreign_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -605,6 +610,22 @@ async def test_incoming_followers_are_private_bounded_neutral_and_exactly_remova
     await _logout(client, target_headers)
 
     private_headers = await _login(client, email="incoming-private@example.com")
+    profile = (await client.get("/api/v1/public-profile")).json()
+    assert (
+        await client.patch(
+            "/api/v1/public-profile",
+            headers=private_headers,
+            json={
+                "expected_updated_at": profile["updated_at"],
+                "active": True,
+                "publication_consent": {
+                    "version": "2026-10-17",
+                    "confirmed": True,
+                    "fields": ["handle", "display_name"],
+                },
+            },
+        )
+    ).status_code == 200
     assert (
         await client.post(
             "/api/v1/follows/profiles/incoming-target",

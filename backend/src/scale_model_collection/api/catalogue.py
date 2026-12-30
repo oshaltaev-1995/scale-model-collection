@@ -1,13 +1,25 @@
 """Public global Catalogue reads with optional viewer personalization."""
 
 import asyncio
+from collections import Counter
 from datetime import date, datetime
 from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, Response, status
 from pydantic import BaseModel, Field
-from sqlalchemy import Integer, SQLColumnExpression, String, and_, case, exists, func, or_, select
+from sqlalchemy import (
+    Integer,
+    SQLColumnExpression,
+    String,
+    and_,
+    case,
+    exists,
+    func,
+    literal,
+    or_,
+    select,
+)
 from sqlalchemy import cast as sql_cast
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
@@ -21,6 +33,7 @@ from scale_model_collection.api.catalogue_historical_facts import (
 from scale_model_collection.api.catalogue_logos import LogoResponse, active_logo_projection
 from scale_model_collection.auth import CurrentAuth, DBSession, OptionalAuth, auth_error
 from scale_model_collection.catalogue_discovery import CURATED_MODEL_IDS, DISCOVERY_MODEL_LIMIT
+from scale_model_collection.catalogue_display_images import optional_zoom_url
 from scale_model_collection.catalogue_display_names import (
     catalogue_brand_display_name,
     catalogue_item_display_name,
@@ -29,6 +42,7 @@ from scale_model_collection.catalogue_display_names import (
     reviewed_english_catalogue_search_titles,
 )
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.catalogue_guides import ModelGuide, guide_for_item, pilot_for_item
 from scale_model_collection.catalogue_historical_facts import (
     HistoricalFacts,
     MatchedExecution,
@@ -51,10 +65,13 @@ from scale_model_collection.catalogue_presentation_groups import (
     public_manufacturer_group_keys,
     public_manufacturer_group_predicate,
     public_navigation_groups,
+    saratov_description,
+    saratov_label,
 )
 from scale_model_collection.catalogue_provenance import provenance_projection
 from scale_model_collection.catalogue_search import (
     catalogue_search_predicate,
+    marque_spellings,
     normalize_catalogue_search_text,
 )
 from scale_model_collection.config import Settings
@@ -92,6 +109,7 @@ def _viewer_locale(request: Request, auth: OptionalAuth) -> str:
 class CataloguePrimaryImageResponse(BaseModel):
     media_id: UUID
     url: str
+    zoom_url: str | None = Field(default=None, exclude_if=lambda value: value is None)
     url_expires_at: datetime
     media_type: str
     width: int
@@ -212,6 +230,7 @@ class CatalogueSectionReferenceResponse(BaseModel):
 
 
 class CatalogueItemResponse(BaseModel):
+    guide: ModelGuide | None = Field(default=None, exclude_if=lambda value: value is None)
     model_numbers: list[HistoricalModelNumberResponse] = Field(default_factory=list)
     trade_articles: list[HistoricalTradeArticleResponse] = Field(default_factory=list)
     periods: list[HistoricalPeriodResponse] = Field(default_factory=list)
@@ -548,6 +567,12 @@ def _item_response(
     historical_facts: HistoricalFacts | None = None,
     matched_executions: list[MatchedExecution] | None = None,
 ) -> CatalogueItemResponse:
+    # public_saratov_facts returns a row for every published member, even if it
+    # has no documented numbers. Reuse that page-wide lookup on cards and discovery.
+    if historical_facts is not None and catalogue_section is None:
+        catalogue_section = CatalogueSectionReferenceResponse(
+            key=PUBLIC_MANUFACTURER_GROUP_SARATOV, display_name=saratov_label(locale)
+        )
     facts = historical_facts or HistoricalFacts()
     article_number = item.article_number
     if article_number and any(
@@ -776,10 +801,12 @@ async def primary_image_projections(
     locale: str = "en",
     skip_unavailable: bool = False,
 ) -> dict[UUID, CataloguePrimaryImageResponse]:
+    zoom_keys: dict[UUID, str] = {}
     primary_rows = await approved_primary_rows(
         session,
         [item.id for item, _maker in item_rows],
         derivative_kind=derivative_kind,
+        zoom_keys=zoom_keys,
     )
     ordered = [
         (item, maker, *primary_rows[item.id])
@@ -800,6 +827,13 @@ async def primary_image_projections(
     except StorageError as exc:
         raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
     result: dict[UUID, CataloguePrimaryImageResponse] = {}
+    zoom_urls = await asyncio.gather(
+        *(
+            optional_zoom_url(storage, key, settings.s3_read_grant_seconds)
+            for key in zoom_keys.values()
+        )
+    )
+    zoom_by_media = dict(zip(zoom_keys, zoom_urls, strict=True))
     for (item, maker, media, derivative), grant in zip(ordered, grants, strict=True):
         if isinstance(grant, StorageError):
             continue
@@ -808,6 +842,7 @@ async def primary_image_projections(
         result[item.id] = CataloguePrimaryImageResponse(
             media_id=media.id,
             url=grant.url,
+            zoom_url=zoom_by_media.get(media.id),
             url_expires_at=grant.expires_at,
             media_type=derivative.media_type,
             width=derivative.width,
@@ -850,10 +885,11 @@ async def list_catalogue_items(
     presentation_group: Annotated[str | None, Query(max_length=80)] = None,
     manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
     sort: Literal["catalogue", "title", "article", "newest"] = "catalogue",
-    ownership: Literal["all", "owned", "missing"] = "all",
+    ownership: Literal["all", "owned", "missing", "missing_from_collection"] = "all",
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> CatalogueItemPage:
+    settings = cast(Settings, request.app.state.settings)
     locale = _viewer_locale(request, auth)
     predicates: list[ColumnElement[bool]] = [
         CatalogueItem.merged_into_id.is_(None),
@@ -885,9 +921,10 @@ async def list_catalogue_items(
             ordinal_by_item_id: dict[UUID, int] = {
                 item_id: ordinal for item_id, ordinal in ordinal_rows
             }
-            historical_order = case(
-                ordinal_by_item_id, value=CatalogueItem.id, else_=len(ordinal_rows) + 1
-            )
+            if ordinal_by_item_id:
+                historical_order = case(
+                    ordinal_by_item_id, value=CatalogueItem.id, else_=len(ordinal_rows) + 1
+                )
     if presentation_group:
         group = await session.scalar(
             select(CataloguePresentationGroup).where(
@@ -910,11 +947,12 @@ async def list_catalogue_items(
         ).all()
         ordinal_by_item_id = {item_id: ordinal for item_id, ordinal in ordinal_rows}
         predicates.append(CatalogueItem.id.in_(ordinal_by_item_id))
-        historical_order = case(
-            ordinal_by_item_id,
-            value=CatalogueItem.id,
-            else_=len(ordinal_by_item_id) + 1,
-        )
+        if ordinal_by_item_id:
+            historical_order = case(
+                ordinal_by_item_id,
+                value=CatalogueItem.id,
+                else_=len(ordinal_by_item_id) + 1,
+            )
     if manufacturer_id:
         predicates.append(await maker_scope_predicate(session, [manufacturer_id]))
     if brand_id:
@@ -942,6 +980,8 @@ async def list_catalogue_items(
             predicates.append(owned_exists)
         elif ownership == "missing":
             predicates.append(~owned_exists)
+        elif ownership == "missing_from_collection":
+            predicates.append(~_in_main_collection(auth.user.id))
     execution_matches: dict[UUID, list[MatchedExecution]] = {}
     if q and (term := q.strip()):
         try:
@@ -961,6 +1001,7 @@ async def list_catalogue_items(
                 term,
                 catalogue_brand_display_name(term, "en"),
                 catalogue_brand_display_name(term, "ru"),
+                *marque_spellings(normalized_term),
             )
         }
         generic_match = or_(
@@ -978,6 +1019,16 @@ async def list_catalogue_items(
             ),
         )
         if is_historical_model_number_query(normalized_term):
+            # A local guide can carry a family number before import of its historical facts.
+            # Only include published group members with a visible, explicitly enabled guide.
+            key = model_number_search_key(normalized_term)
+            historical_ids.update(
+                item_id
+                for item_id in historical_snapshot.items
+                if (pilot := pilot_for_item(settings, item_id))
+                and pilot.number
+                and model_number_search_key(pilot.number) == key
+            )
             # In this cohort a historical-number query uses the reviewed
             # namespace, never partial raw or displayed fields (A1 ≠ A10).
             generic_match = and_(generic_match, CatalogueItem.id.notin_(historical_snapshot.items))
@@ -1013,7 +1064,6 @@ async def list_catalogue_items(
             .limit(page_size)
         )
     ).all()
-    settings = cast(Settings, request.app.state.settings)
     primary_images = await primary_image_projections(
         session,
         storage,
@@ -1098,7 +1148,7 @@ async def get_catalogue_item(
     )
     catalogue_section = await _item_catalogue_section(session, row[0].id, locale)
     historical = await public_saratov_facts(session, {row[0].id})
-    return _item_response(
+    result = _item_response(
         *row,
         aliases=aliases,
         primary_image=primary_images.get(row[0].id),
@@ -1109,6 +1159,9 @@ async def get_catalogue_item(
         catalogue_section=catalogue_section,
         historical_facts=historical.items.get(row[0].id),
     )
+    if catalogue_section and catalogue_section.key == PUBLIC_MANUFACTURER_GROUP_SARATOV:
+        result.guide = guide_for_item(settings, row[0], locale)
+    return result
 
 
 @router.get("/items/{catalogue_item_id}/owned-copies", response_model=OwnedCatalogueCopies)
@@ -1118,8 +1171,14 @@ async def list_owned_catalogue_copies(
     session: DBSession,
     response: Response,
     page: Annotated[int, Query(ge=1, le=1000)] = 1,
+    active_only: bool = False,
 ) -> OwnedCatalogueCopies:
     response.headers["Cache-Control"] = "private, no-store"
+    shelf_filters = (
+        (Collection.archived_at.is_(None), CollectionItem.archived_at.is_(None))
+        if active_only
+        else ()
+    )
     page_size = 20
     rows = (
         await session.execute(
@@ -1133,6 +1192,7 @@ async def list_owned_catalogue_copies(
             .join(CatalogueItem, CatalogueItem.id == CollectionItem.catalogue_item_id)
             .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
             .where(
+                *shelf_filters,
                 Collection.owner_user_id == auth.user.id,
                 CollectionItem.owner_user_id == auth.user.id,
                 CollectionItem.catalogue_item_id == catalogue_item_id,
@@ -1404,27 +1464,43 @@ async def list_catalogue_manufacturer_groups(
     session: DBSession,
 ) -> CatalogueManufacturerGroupPage:
     locale = _viewer_locale(request, _auth)
-    landing_manufacturer_ids = {
-        _MANUFACTURER_LANDING_GROUPS[name]: maker_id
-        for name, maker_id in await session.execute(
-            select(CatalogueManufacturer.normalized_name, CatalogueManufacturer.id).where(
+    landing_manufacturers = {
+        _MANUFACTURER_LANDING_GROUPS[name]: (maker_id, description)
+        for name, maker_id, description in await session.execute(
+            select(
+                CatalogueManufacturer.normalized_name,
+                CatalogueManufacturer.id,
+                CatalogueManufacturer.description_ru
+                if locale == "ru"
+                else CatalogueManufacturer.description_en,
+            ).where(
                 CatalogueManufacturer.normalized_name.in_(_MANUFACTURER_LANDING_GROUPS),
                 CatalogueManufacturer.editorial_state == "published",
             )
         )
     }
     navigation_groups = {row.key: row for row in await public_navigation_groups(session)}
+    historical_description = await session.scalar(
+        select(
+            CataloguePresentationGroup.description_ru
+            if locale == "ru"
+            else CataloguePresentationGroup.description_en
+        ).where(
+            CataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
+            CataloguePresentationGroup.editorial_state == "published",
+        )
+    )
     group_keys = tuple(dict.fromkeys((*PUBLIC_MANUFACTURER_GROUPS, *navigation_groups)))
     logo_targets = [("manufacturer_group", key) for key in group_keys]
     logo_targets.extend(
         ("manufacturer", str(manufacturer_id))
-        for manufacturer_id in landing_manufacturer_ids.values()
+        for manufacturer_id, _ in landing_manufacturers.values()
     )
     logos = await active_logo_projection(session, logo_targets, locale=locale)
     rows: list[CatalogueManufacturerGroupResponse] = []
     for key in group_keys:
         navigation_group = navigation_groups.get(key)
-        landing_manufacturer_id = landing_manufacturer_ids.get(key)
+        landing_manufacturer_id, landing_description = landing_manufacturers.get(key, (None, None))
         count = int(
             (
                 await session.scalar(
@@ -1544,7 +1620,9 @@ async def list_catalogue_manufacturer_groups(
                     else navigation_group.description_en
                 )
                 if navigation_group
-                else None,
+                else (historical_description or saratov_description(locale))
+                if key == PUBLIC_MANUFACTURER_GROUP_SARATOV
+                else landing_description,
                 navigation_kind=navigation_group.navigation_kind
                 if navigation_group
                 else "item_cohort",
@@ -1784,10 +1862,13 @@ async def get_catalogue_overview(
             .join(
                 CatalogueItem, CatalogueItem.id == CataloguePresentationGroupItem.catalogue_item_id
             )
+            .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
             .where(
                 CataloguePresentationGroup.editorial_state == "published",
+                CataloguePresentationGroup.navigation_kind == "item_cohort",
                 CatalogueItem.editorial_state == "published",
                 CatalogueItem.merged_into_id.is_(None),
+                CatalogueManufacturer.editorial_state == "published",
             )
             .group_by(CataloguePresentationGroup.id)
             .order_by(CataloguePresentationGroup.display_order, CataloguePresentationGroup.key)
@@ -1960,6 +2041,96 @@ async def get_catalogue_series(
             manufacturer, locale, logos.get(("manufacturer", str(manufacturer.id)))
         ),
         item_count=item_count,
+    )
+
+
+class CatalogueCollectionCounts(BaseModel):
+    groups: dict[str, int]
+    manufacturers: dict[UUID, int]
+    series: dict[UUID, int]
+
+
+def _in_main_collection(owner_id: UUID) -> ColumnElement[bool]:
+    """The web collection excludes the separate duplicates, archive and trash shelves."""
+    return exists(
+        select(CollectionItem.id)
+        .join(Collection, Collection.id == CollectionItem.collection_id)
+        .where(
+            Collection.owner_user_id == owner_id,
+            Collection.archived_at.is_(None),
+            CollectionItem.owner_user_id == owner_id,
+            CollectionItem.catalogue_item_id == CatalogueItem.id,
+            CollectionItem.holding_role == "collection",
+            CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+            CollectionItem.archived_at.is_(None),
+            CollectionItem.deleted_at.is_(None),
+        )
+        .correlate(CatalogueItem)
+    )
+
+
+@router.get("/collection-counts")
+async def catalogue_collection_counts(
+    auth: CurrentAuth, session: DBSession, response: Response
+) -> CatalogueCollectionCounts:
+    """One private projection per catalogue page, independent of filters or pagination."""
+    response.headers["Cache-Control"] = "private, no-store"
+    groups = await public_manufacturer_group_keys(session)
+    membership = [await _manufacturer_group_predicate(session, key) for key in groups]
+    # Start with live catalogue IDs, not copies or possibly stale publication snapshots.
+    # A model may appear in several maker scopes, but only once in each.
+    rows = await session.execute(
+        select(CatalogueItem.id, CatalogueItem.manufacturer_id, CatalogueSeries.id, *membership)
+        .select_from(CatalogueItem)
+        .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+        .outerjoin(
+            CatalogueSeries,
+            and_(
+                CatalogueSeries.id == CatalogueItem.series_id,
+                CatalogueSeries.editorial_state == "published",
+                CatalogueSeries.is_navigation_container.is_(False),
+            ),
+        )
+        .where(
+            CatalogueItem.merged_into_id.is_(None),
+            CatalogueItem.editorial_state == "published",
+            CatalogueManufacturer.editorial_state == "published",
+            _in_main_collection(auth.user.id),
+        )
+    )
+    group_counts: Counter[str] = Counter()
+    maker_counts: Counter[UUID] = Counter()
+    series_counts: Counter[UUID] = Counter()
+    makers_by_item: dict[UUID, UUID] = {}
+    for item_id, maker_id, series_id, *flags in rows:
+        makers_by_item[item_id] = maker_id
+        maker_counts[maker_id] += 1
+        if series_id is not None:
+            series_counts[series_id] += 1
+        for key, member in zip(groups, flags, strict=True):
+            if member:
+                group_counts[key] += 1
+    if makers_by_item:
+        # Count each owned catalogue model once, even when the owner has several copies.
+        cohort_counts = await session.execute(
+            select(CataloguePresentationGroup.key, func.count())
+            .join(CataloguePresentationGroupItem)
+            .where(
+                CataloguePresentationGroup.navigation_kind == "item_cohort",
+                CataloguePresentationGroup.editorial_state == "published",
+                CataloguePresentationGroup.key != SARATOV_HISTORICAL_LINEAGE.key,
+                CataloguePresentationGroupItem.catalogue_item_id.in_(makers_by_item.keys()),
+            )
+            .group_by(CataloguePresentationGroup.key)
+        )
+        for cohort_key, count in cohort_counts:
+            group_counts[cohort_key] = count
+    for maker, assigned in (await verified_production_pairs(session)).items():
+        extra = sum(makers_by_item[item] != maker for item in assigned & makers_by_item.keys())
+        if extra:
+            maker_counts[maker] += extra
+    return CatalogueCollectionCounts(
+        groups=group_counts, manufacturers=maker_counts, series=series_counts
     )
 
 
@@ -2152,6 +2323,7 @@ async def catalogue_discovery(
             User.status == UserStatus.ACTIVE,
             User.deleted_at.is_(None),
             User.wishlist_visibility == "public",
+            literal(not cast(Settings, request.app.state.settings).private_web_release),
         )
         .group_by(WishlistItem.catalogue_item_id)
         .subquery()

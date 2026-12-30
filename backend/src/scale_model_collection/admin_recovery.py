@@ -22,6 +22,7 @@ from scale_model_collection.closed_alpha import invitation_email_digest
 from scale_model_collection.community_abuse import revoke_posting_restriction
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
+from scale_model_collection.email import ModerationNotice
 from scale_model_collection.models import (
     AuditEvent,
     BackgroundJob,
@@ -36,6 +37,7 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.moderation_email import enqueue_moderation_email
 from scale_model_collection.notification_email import NOTIFICATION_EMAIL_JOB_KIND
 from scale_model_collection.security import encrypt_job_payload, normalize_email, utcnow
 
@@ -44,12 +46,7 @@ REASON_MAX_LENGTH = 500
 OPERATOR_MAX_LENGTH = 64
 _OPERATOR_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.@-]{0,63}\Z")
 
-RecoveryRole = Literal[
-    "catalogue_reviewer",
-    "community_moderator",
-    "closed_alpha_participant",
-    "owner_admin",
-]
+RecoveryRole = Literal["closed_alpha_participant", "owner_admin"]
 
 
 class RecoveryRefusedError(RuntimeError):
@@ -135,8 +132,7 @@ async def inspect_account(session: AsyncSession, *, selector: UserSelector) -> d
         "email_verified": user.email_verified_at is not None,
         "id": str(user.id),
         "roles": {
-            "catalogue_reviewer": user.is_catalogue_reviewer,
-            "community_moderator": user.is_community_moderator,
+            "site_admin": user.is_site_admin,
             "closed_alpha_participant": user.closed_alpha_participant,
             "owner_admin": user.is_owner_admin,
         },
@@ -486,6 +482,7 @@ async def revoke_restriction(
     session: AsyncSession,
     *,
     restriction_id: UUID,
+    settings: Settings | None = None,
     operator_label: str,
     reason: str,
     dry_run: bool,
@@ -514,6 +511,14 @@ async def revoke_restriction(
     )
     if not result.changed:
         raise RecoveryRefusedError("restriction was already revoked")
+    if settings is not None:
+        await enqueue_moderation_email(
+            session,
+            settings,
+            recipient_id=restriction.user_id,
+            notice=ModerationNotice.REVOKED,
+            event_id=restriction.id,
+        )
     event = await _record_audit(
         session,
         action="operator.restriction.revoked",
@@ -551,8 +556,6 @@ async def change_role(
     if role == "owner_admin" and grant and user.email_verified_at is None:
         raise RecoveryRefusedError("Owner/Admin requires an email-verified account")
     attribute = {
-        "catalogue_reviewer": "is_catalogue_reviewer",
-        "community_moderator": "is_community_moderator",
         "closed_alpha_participant": "closed_alpha_participant",
         "owner_admin": "is_owner_admin",
     }[role]
@@ -578,23 +581,15 @@ async def change_role(
         return _mutation_result(action=action, target_id=user.id, dry_run=True, audit_id=None)
     require_confirmation(supplied=confirmation, target_id=user.id, action=action)
     before_roles: dict[str, object] = {
-        "catalogue_reviewer": user.is_catalogue_reviewer,
-        "community_moderator": user.is_community_moderator,
+        "site_admin": user.is_site_admin,
         "closed_alpha_participant": user.closed_alpha_participant,
         "owner_admin": user.is_owner_admin,
     }
     setattr(user, attribute, grant)
-    if role == "owner_admin" and grant:
-        user.is_catalogue_reviewer = True
-        user.is_community_moderator = True
-        user.closed_alpha_participant = True
-    elif role == "owner_admin":
-        user.is_catalogue_reviewer = False
-        user.is_community_moderator = False
-        user.closed_alpha_participant = False
+    if role == "owner_admin":
+        user.closed_alpha_participant = grant
     after_roles: dict[str, object] = {
-        "catalogue_reviewer": user.is_catalogue_reviewer,
-        "community_moderator": user.is_community_moderator,
+        "site_admin": user.is_site_admin,
         "closed_alpha_participant": user.closed_alpha_participant,
         "owner_admin": user.is_owner_admin,
     }
@@ -761,12 +756,7 @@ def _parser() -> argparse.ArgumentParser:
         _add_user_target(role)
         role.add_argument(
             "--role",
-            choices=(
-                "catalogue_reviewer",
-                "community_moderator",
-                "closed_alpha_participant",
-                "owner_admin",
-            ),
+            choices=("closed_alpha_participant", "owner_admin"),
             required=True,
         )
         _add_mutation(role)
@@ -839,6 +829,7 @@ async def _run(arguments: argparse.Namespace, *, settings: Settings) -> dict[str
                 return await revoke_restriction(
                     session,
                     restriction_id=_uuid(arguments.restriction_id, name="restriction id"),
+                    settings=settings,
                     operator_label=operator,
                     reason=reason,
                     dry_run=arguments.dry_run,

@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -12,10 +12,26 @@ import {
   PrivacyReason,
   PrivacyShareLinkSummary,
 } from '../core/privacy-overview.service';
+import { communityPreview } from '../core/community-preview';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
+import { AccountNav } from '../ui/account-nav';
 import type { ShareLinkCreated, ShareTarget } from '../core/share-link.service';
 
+import { ModerationDecisions } from '../ui/moderation-decisions';
+
+import { InfoDisclosure } from '../ui/info-disclosure';
+import { BlockedCollectors } from './blocked-collectors';
+
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [
+    AccountNav,
+    BlockedCollectors,
+    NgTemplateOutlet,
+    InfoDisclosure,
+    ModerationDecisions,
+    DatePipe,
+    RouterLink,
+  ],
   selector: 'app-privacy-page',
   styleUrl: './privacy-page.scss',
   templateUrl: './privacy-page.html',
@@ -24,6 +40,11 @@ export class PrivacyPage implements OnInit {
   private readonly overviewApi = inject(PrivacyOverviewService);
   private readonly collectionApi = inject(CollectionService);
 
+  protected readonly messagingEnabled = inject(RuntimeCapabilityService).messagingExchangeEnabled;
+  protected readonly showReviews = communityPreview;
+  protected readonly collectionPages = $localize`:@@privacyCollectionsPagination:Public Collections pages`;
+  protected readonly itemPages = $localize`:@@privacyItemsPagination:Public Items pages`;
+  protected readonly linkPages = $localize`:@@privacyShareLinksPagination:Share-link pages`;
   protected readonly overview = signal<PrivacyOverview | null>(null);
   protected readonly loading = signal(true);
   protected readonly pendingKey = signal('');
@@ -189,23 +210,14 @@ export class PrivacyPage implements OnInit {
     return `${link.target_type}:${link.target_id}`;
   }
 
-  protected changeCollectionsPage(page: number): void {
-    this.collectionsPage.set(page);
+  protected changePage(kind: 'collections' | 'items' | 'links', page: number): void {
+    const pages = {
+      collections: this.collectionsPage,
+      items: this.itemsPage,
+      links: this.shareLinksPage,
+    };
+    pages[kind].set(page);
     this.load();
-  }
-
-  protected changeItemsPage(page: number): void {
-    this.itemsPage.set(page);
-    this.load();
-  }
-
-  protected changeShareLinksPage(page: number): void {
-    this.shareLinksPage.set(page);
-    this.load();
-  }
-
-  protected hasNext(page: number, pageSize: number, total: number): boolean {
-    return page * pageSize < total;
   }
 
   protected hasPublicItemsInPrivateCollections(overview: PrivacyOverview): boolean {
@@ -213,7 +225,9 @@ export class PrivacyPage implements OnInit {
   }
 
   protected manageTargetRoute(link: PrivacyShareLinkSummary): string[] {
-    return link.target_type === 'collection' ? ['/collections'] : ['/items', link.target_id];
+    return link.target_type === 'collection'
+      ? ['/collections']
+      : ['/collections/models', link.target_id];
   }
 
   private targetPath(link: PrivacyShareLinkSummary): ShareTarget {
@@ -234,9 +248,10 @@ export class PrivacyPage implements OnInit {
   }
 
   private mutationError(): void {
+    this.notice.set('');
+    this.load();
     this.error.set(
       $localize`:@@privacyMutationError:Privacy state changed or could not be saved. Reload and try again.`,
     );
-    this.load();
   }
 }

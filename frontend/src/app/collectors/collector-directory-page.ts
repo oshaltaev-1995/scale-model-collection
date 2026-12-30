@@ -1,3 +1,6 @@
+import { RefreshIcon } from '../ui/refresh-icon';
+import { PeopleNav } from '../ui/people-nav';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { Location } from '@angular/common';
 import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -15,6 +18,7 @@ import {
   CollectorDirectoryPage,
   CollectorDirectoryService,
 } from '../core/collector-directory.service';
+import { normalizeCollectorQuery, validCollectorQuery } from './collector-directory-page.query';
 
 interface DirectoryRouteState {
   query: string;
@@ -25,7 +29,7 @@ interface DirectoryRouteState {
 }
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [RefreshIcon, PeopleNav, InfoDisclosure, FormsModule, RouterLink],
   selector: 'app-collector-directory-page',
   styleUrl: './collector-directory-page.scss',
   templateUrl: './collector-directory-page.html',
@@ -52,6 +56,7 @@ export class CollectorDirectoryPageComponent implements OnInit {
   protected readonly loading = signal(false);
   protected readonly error = signal('');
   protected readonly invalidState = signal(false);
+  protected readonly draftInvalid = signal(false);
   protected draftQuery = '';
 
   constructor() {
@@ -90,6 +95,7 @@ export class CollectorDirectoryPageComponent implements OnInit {
       this.returnKeys.clear();
       this.currentReturnContext = null;
       this.appliedQuery.set(state.query);
+      this.draftInvalid.set(false);
       this.draftQuery = state.query;
       this.cursor.set(state.cursor);
       this.error.set('');
@@ -119,19 +125,24 @@ export class CollectorDirectoryPageComponent implements OnInit {
     });
   }
 
-  protected applySearch(): void {
-    const query = this.normalizeQuery(this.draftQuery);
-    if (!this.validQuery(query)) {
-      this.error.set(
-        $localize`:@@collectorDirectoryQueryInvalid:Enter at least 2 characters and no more than 80.`,
-      );
+  protected applySearch(field: HTMLInputElement): void {
+    const query = normalizeCollectorQuery(this.draftQuery);
+    this.draftInvalid.set(!validCollectorQuery(query));
+    if (this.draftInvalid()) {
+      field.focus();
       return;
     }
-    void this.navigate(query, null, null, false);
+    void this.navigate(query, null, null, false).then((navigated) => {
+      if (!navigated && !this.destroyed && query === this.appliedQuery() && !this.cursor()) {
+        this.load();
+      }
+    });
   }
 
-  protected clearSearch(): void {
+  protected clearSearch(field: HTMLInputElement): void {
     this.draftQuery = '';
+    this.draftInvalid.set(false);
+    field.focus();
     void this.router.navigate(['/collectors']);
   }
 
@@ -211,7 +222,7 @@ export class CollectorDirectoryPageComponent implements OnInit {
 
   private load(): void {
     const query = this.appliedQuery();
-    if (!query || this.invalidState()) return;
+    if (!query || this.invalidState() || !this.accountId) return;
     const cursor = this.cursor();
     const generation = ++this.generation;
     const accountId = this.accountId;
@@ -277,7 +288,7 @@ export class CollectorDirectoryPageComponent implements OnInit {
         canonical: rawQuery === null && rawCursor === null && rawReturn === null,
       };
     }
-    const query = this.normalizeQuery(rawQuery);
+    const query = normalizeCollectorQuery(rawQuery);
     const cursorValid = rawCursor === null || this.validCursor(rawCursor);
     const returnValid = rawReturn === null || this.contexts.validKey(rawReturn);
     const knownKeys = new Set(['q', 'cursor', 'directoryReturn']);
@@ -290,7 +301,7 @@ export class CollectorDirectoryPageComponent implements OnInit {
       query,
       cursor: cursorValid ? rawCursor : null,
       returnKey: returnValid ? rawReturn : null,
-      valid: this.validQuery(query) && cursorValid && returnValid,
+      valid: validCollectorQuery(query) && cursorValid && returnValid,
       canonical,
     };
   }
@@ -310,27 +321,6 @@ export class CollectorDirectoryPageComponent implements OnInit {
         ...(returnKey ? { directoryReturn: returnKey } : {}),
       },
     });
-  }
-
-  private normalizeQuery(value: string): string {
-    return value
-      .normalize('NFKC')
-      .trim()
-      .replace(/\s+/gu, ' ')
-      .toLocaleLowerCase('und')
-      .replaceAll('\u0307', '')
-      .replaceAll('\u03c2', '\u03c3');
-  }
-
-  private validQuery(value: string): boolean {
-    return (
-      value.length >= 2 &&
-      value.length <= 80 &&
-      ![...value].some((character) => {
-        const code = character.codePointAt(0) ?? 0;
-        return code <= 31 || code === 127;
-      })
-    );
   }
 
   private validCursor(value: string): boolean {

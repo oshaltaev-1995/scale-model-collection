@@ -1,13 +1,9 @@
-"""Narrow community-moderation capability policy."""
+"""Community moderation is part of site administration."""
 
-from scale_model_collection.models import User, UserStatus
+from scale_model_collection.models import User
 
 
 def can_moderate_community(user: User) -> bool:
-    """Return the live, account-scoped community moderation capability."""
+    """Use the same live authority for the capability projection and moderation APIs."""
 
-    return bool(
-        (user.is_community_moderator or user.is_owner_admin)
-        and user.status == UserStatus.ACTIVE
-        and user.deleted_at is None
-    )
+    return user.can_administer_site

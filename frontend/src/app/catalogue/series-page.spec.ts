@@ -33,8 +33,10 @@ describe('CatalogueSeriesPage', () => {
   let query: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let listItems: ReturnType<typeof vi.fn>;
   let brands: ReturnType<typeof vi.fn>;
+  let counts: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
+    counts = vi.fn(() => of({ groups: {}, manufacturers: {}, series: { 'series-a': 2 } }));
     brands = vi.fn(() => of([{ value: 'brand-gaz', label: 'GAZ' }]));
     query = new BehaviorSubject(convertToParamMap({ page: '2' }));
     listItems = vi.fn(() => of({ items: [], page: 2, page_size: 12, total: 153 }));
@@ -74,6 +76,7 @@ describe('CatalogueSeriesPage', () => {
           provide: CatalogueService,
           useValue: {
             getSeries: () => of({ series, manufacturer, item_count: 153 }),
+            collectionCounts: counts,
             getSeriesProgress: () =>
               of({
                 scope_kind: 'series',
@@ -121,24 +124,113 @@ describe('CatalogueSeriesPage', () => {
     );
   });
 
-  it('ignores collection query state and does not request progress in the current web release', () => {
+  function webPage(params: Record<string, string> = {}) {
     fixture.destroy();
-    Object.assign(TestBed.inject(ReleaseFeatures), { personalCollectionsEnabled: false });
-    const progress = vi.spyOn(TestBed.inject(CatalogueService), 'getSeriesProgress');
-    query.next(
-      convertToParamMap({ ownership: 'owned', addToCollection: 'legacy-collection', q: 'GAZ' }),
-    );
+    Object.assign(TestBed.inject(ReleaseFeatures), {
+      personalCollectionsEnabled: false,
+      legacyWorkspaceEnabled: false,
+    });
+    query.next(convertToParamMap(params));
     listItems.mockClear();
     fixture = TestBed.createComponent(CatalogueSeriesPage);
     fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('shows private progress on web without enabling legacy collection controls', () => {
+    const progress = vi.spyOn(TestBed.inject(CatalogueService), 'getSeriesProgress');
+    const root = webPage({ ownership: 'owned', addToCollection: 'legacy-collection', q: 'GAZ' });
     expect(root.querySelector('#series-ownership')).toBeNull();
     expect(root.querySelector('.series-progress')).toBeNull();
     expect(progress).not.toHaveBeenCalled();
+    expect(counts).toHaveBeenCalledTimes(1);
+    expect(root.querySelector('progress')?.value).toBe(2);
+    expect(root.querySelector('progress')?.max).toBe(153);
     expect(listItems).toHaveBeenLastCalledWith(
       expect.objectContaining({ ownership: 'all', q: 'GAZ' }),
     );
     expect(root.querySelector('a[href*="addToCollection"]')).toBeNull();
+    const nav = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    root.querySelector<HTMLButtonElement>('button.missing')!.click();
+    expect(nav).toHaveBeenCalledWith(
+      [],
+      expect.objectContaining({
+        queryParams: expect.objectContaining({ page: null, q: 'GAZ', ownership: 'missing' }),
+      }),
+    );
+    query.next(convertToParamMap({ ownership: 'missing', q: 'GAZ' }));
+    fixture.detectChanges();
+    expect(listItems).toHaveBeenLastCalledWith(
+      expect.objectContaining({ ownership: 'missing_from_collection', q: 'GAZ' }),
+    );
+    expect(root.querySelector('button.missing')?.textContent).toContain('Show all issues');
+    expect(counts).toHaveBeenCalledTimes(1);
+    root.querySelector<HTMLButtonElement>('button.missing')!.click();
+    expect(nav).toHaveBeenLastCalledWith(
+      [],
+      expect.objectContaining({
+        queryParams: expect.objectContaining({ page: null, ownership: null }),
+      }),
+    );
+  });
+
+  it('returns to all issues only when the unfiltered missing list is exhausted', () => {
+    listItems.mockReturnValue(of({ items: [], page: 1, page_size: 12, total: 0 }));
+    const nav = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    webPage({ ownership: 'missing', q: 'GAZ' });
+    expect(nav).not.toHaveBeenCalled();
+    query.next(convertToParamMap({ ownership: 'missing', brand: 'brand-a' }));
+    fixture.detectChanges();
+    expect(nav).not.toHaveBeenCalled();
+    query.next(convertToParamMap({ ownership: 'missing' }));
+    fixture.detectChanges();
+    expect(nav).toHaveBeenCalledWith(
+      [],
+      expect.objectContaining({ queryParams: { ownership: null, page: null }, replaceUrl: true }),
+    );
+  });
+
+  it('shows counts but never offers missing issues for open, unchecked or mismatched series', () => {
+    for (const change of [
+      { release_state: 'ongoing' as const },
+      { catalogue_completeness: 'unknown' as const },
+      { expected_item_count: 152 },
+    ]) {
+      vi.spyOn(TestBed.inject(CatalogueService), 'getSeries').mockReturnValue(
+        of({ series: { ...series, ...change }, manufacturer, item_count: 153 }),
+      );
+      const root = webPage({ ownership: 'missing' });
+      expect(root.querySelector('.listed')?.textContent).toContain('In the Catalogue: 153 models');
+      expect(root.querySelector('.owned')?.textContent).toContain('In my collection: 2 models');
+      expect(root.querySelector('.listed svg')).not.toBeNull();
+      expect(root.querySelector('.owned app-garage-icon')).not.toBeNull();
+      expect(root.querySelector('progress,button.missing')).toBeNull();
+      expect(listItems).toHaveBeenLastCalledWith(expect.objectContaining({ ownership: 'all' }));
+    }
+  });
+
+  it('keeps guest requests public and hides counts as soon as the viewer signs out', () => {
+    const root = webPage();
+    const user = TestBed.inject(AuthService).user as unknown as { set(value: null): void };
+    user.set(null);
+    fixture.detectChanges();
+    expect(root.querySelector('progress,.owned,button.missing')).toBeNull();
+    counts.mockClear();
+    webPage({ ownership: 'missing' });
+    expect(counts).not.toHaveBeenCalled();
+    expect(listItems).toHaveBeenLastCalledWith(expect.objectContaining({ ownership: 'all' }));
+  });
+
+  it('shows completion without a redundant action and never presents failed counts as zero', () => {
+    counts.mockReturnValueOnce(of({ groups: {}, manufacturers: {}, series: { 'series-a': 153 } }));
+    const root = webPage();
+    expect(root.querySelector('progress')?.value).toBe(153);
+    expect(root.querySelector('.complete')?.textContent).toContain('Series complete');
+    expect(root.querySelector('button.missing')).toBeNull();
+    counts.mockReturnValueOnce(throwError(() => new Error('unavailable')));
+    const fallback = webPage();
+    expect(fallback.querySelector('progress,.owned')).toBeNull();
+    expect(fallback.querySelector('.section-count')?.textContent).toContain('153 models');
   });
 
   it('shows no matches for submitted query or collection filters and a separate unfiltered empty state', () => {

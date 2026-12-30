@@ -32,20 +32,25 @@ test('owner explicitly enables the exact physical-item exchange offer', async ({
   expect(before.visibility).toBe('public');
 
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${englishOrigin}/items/${physicalItemId}`);
+  await page.goto(`${englishOrigin}/collections/models/${physicalItemId}`);
   await setTheme(page, 'light');
-  const toggle = page.getByRole('checkbox', { name: 'Available for exchange' });
-  await expect(toggle).toBeVisible();
-  await expect(toggle).not.toBeChecked();
+  await page.getByRole('button', { name: 'Offer for exchange' }).click();
+  const panel = page.getByRole('dialog', { name: 'Exchange fund' });
+  const help = panel.getByRole('button', { name: 'Who can contact me about an exchange' });
+  await expect(panel.getByRole('note')).toHaveCount(0);
+  await help.click();
+  await expect(panel.getByRole('note')).toContainText('one request');
+  await help.click();
+  await panel.getByLabel('What would you like in exchange?').fill('A similar model');
+  await panel.getByRole('checkbox').check();
   const saved = page.waitForResponse(
     (response) =>
-      response.url().endsWith(`/api/v1/items/${physicalItemId}/exchange-offer`) &&
-      response.request().method() === 'PUT',
+      response.url().endsWith(`/api/v1/items/${physicalItemId}/exchange-listing`) &&
+      response.request().method() === 'POST',
   );
-  await toggle.click();
+  await panel.getByRole('button', { name: 'Confirm' }).click();
   expect((await (await saved).json()).effectively_public).toBe(true);
-  await expect(toggle).toBeChecked();
-  await expect(page.getByText('Visible in the exchange fund')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Withdraw offer' })).toBeVisible();
   const after = await ownerItem(context);
   expect(after.lifecycle_status).toBe(before.lifecycle_status);
   expect(after.visibility).toBe(before.visibility);
@@ -61,6 +66,7 @@ test('authenticated visitor without an active public profile sees a readable off
   await login(context, noProfileEmail);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${englishOrigin}/u/${ownerHandle}`);
+  await page.getByRole('button', { name: 'Exchange fund', exact: true }).click();
   await setTheme(page, 'dark');
   const exchangeHeading = page.getByLabel('Available for exchange').getByRole('heading', {
     name: 'R4D physical exchange model',
@@ -111,6 +117,7 @@ test('active visitor cancels safely, sends one exact contextual message, and liv
 
   await page.setViewportSize({ width: 768, height: 900 });
   await page.goto(`${englishOrigin}/u/${ownerHandle}`);
+  await page.getByRole('button', { name: 'Exchange fund', exact: true }).click();
   await setTheme(page, 'light');
   const profilePropose = page.getByRole('button', { name: 'Propose exchange' });
   await expect(profilePropose).toBeVisible();
@@ -143,6 +150,7 @@ test('active visitor cancels safely, sends one exact contextual message, and liv
   expect(sent.status()).toBe(201);
   const sentPayload = (await sent.json()) as Record<string, any>;
   const conversationId = String(sentPayload.conversation.id);
+  expect(sentPayload.conversation.contact_request).toBe('outgoing');
   const offerId = String(sentPayload.message.context.offer.offer_id);
   expect(sentPayload.message.body).toBe(body);
   expect(sentPayload.message.context.kind).toBe('exchange_offer');
@@ -166,6 +174,7 @@ test('active visitor cancels safely, sends one exact contextual message, and liv
   );
   expect(blocked.status()).toBe(200);
   await page.goto(`${englishOrigin}/u/${ownerHandle}`);
+  await page.getByRole('button', { name: 'Exchange fund', exact: true }).click();
   await expect(page.getByText('R4D physical exchange model').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Propose exchange' })).toHaveCount(0);
   await expect(
@@ -177,11 +186,30 @@ test('active visitor cancels safely, sends one exact contextual message, and liv
   );
   expect(unblocked.status()).toBe(200);
 
+  const ownerContext = await browser.newContext({ serviceWorkers: 'block' });
+  await login(ownerContext, ownerEmail);
+  const recipient = await ownerContext.newPage();
+  await recipient.goto(`${englishOrigin}/messages/${conversationId}`);
+  await expect(recipient.locator('.contact-label label')).toHaveText('Message request');
+  await expect(recipient.getByText(body, { exact: true })).toBeVisible();
+
+  await page.goto(`${englishOrigin}/u/${ownerHandle}/items/${physicalItemId}`);
+  await page.getByRole('button', { name: 'Propose exchange' }).click();
+  const waiting = page.getByRole('dialog', { name: 'Propose exchange' });
+  await expect(waiting.getByText('Wait for a reply before sending another message.')).toBeVisible();
+  await expect(waiting.locator('textarea')).toHaveCount(0);
+  await waiting.getByRole('button', { name: 'Open conversation' }).click();
+  await expect(page).toHaveURL(new RegExp(`/messages/${conversationId}$`, 'u'));
+  await expect(page.getByText('Wait for a reply before sending another message.')).toBeVisible();
+
+  await recipient.locator('#message-draft').fill('Thanks for your enquiry.');
+  await recipient.getByRole('button', { name: 'Reply', exact: true }).click();
+  await expect(recipient.locator('.message-history')).toContainText('Thanks for your enquiry.');
+  await expect(recipient.locator('.contact-label')).toHaveCount(0);
+
   await page.goto(`${englishOrigin}/u/${ownerHandle}/items/${physicalItemId}`);
   await page.getByRole('button', { name: 'Propose exchange' }).click();
   await page.getByLabel('First message').fill('This draft must survive a stale offer.');
-  const ownerContext = await browser.newContext({ serviceWorkers: 'block' });
-  await login(ownerContext, ownerEmail);
   const withdrawn = await ownerContext.request.delete(
     `${gatewayOrigin}/api/v1/items/${physicalItemId}/exchange-offer`,
     { headers: await unsafeHeaders(ownerContext), data: {} },
@@ -212,7 +240,7 @@ test('active visitor cancels safely, sends one exact contextual message, and liv
   const finalHistory = await context.request.get(
     `${gatewayOrigin}/api/v1/direct-conversations/${conversationId}/messages`,
   );
-  expect((await finalHistory.json()).messages as unknown[]).toHaveLength(1);
+  expect((await finalHistory.json()).messages as unknown[]).toHaveLength(2);
 });
 
 test('guest and item owner can read the public offer without a proposal action', async ({
@@ -258,7 +286,6 @@ async function ownerItem(context: BrowserContext): Promise<Record<string, unknow
 
 async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
   await page.evaluate((value) => {
-    localStorage.setItem('smc-theme-preference', value);
     document.documentElement.dataset['theme'] = value;
   }, theme);
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);

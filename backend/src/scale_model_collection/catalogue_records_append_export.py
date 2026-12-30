@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from typing import Any, Literal
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy import select, text
@@ -20,6 +20,8 @@ from scale_model_collection.catalogue_records_append import (
 )
 from scale_model_collection.catalogue_selective_append import (
     ACTOR_FIELDS,
+    APPEND_SOURCE_REVISIONS,
+    AppendTargetRevision,
     SelectiveAppendError,
     _reflect,
     encode_value,
@@ -44,7 +46,7 @@ async def export_records_append(
     root_review_sha256: str,
     approved_record_scope_sha256: str,
     storage: Any,
-    target_revision: Literal["20261117_0080", "20261213_0086"] = "20261117_0080",
+    target_revision: AppendTargetRevision = "20261117_0080",
 ) -> tuple[RecordsAppendBundle, dict[str, bytes]]:
     if (
         await session.scalar(text("SHOW transaction_isolation"))
@@ -52,7 +54,8 @@ async def export_records_append(
         or await session.scalar(text("SHOW transaction_read_only")) != "on"
     ):
         raise SelectiveAppendError("RECORDS_APPEND_EXPORT_CONSISTENT_READ_ONLY_REQUIRED")
-    if await session.scalar(text("SELECT version_num FROM alembic_version")) != "20261213_0086":
+    source_revision = await session.scalar(text("SELECT version_num FROM alembic_version"))
+    if source_revision not in APPEND_SOURCE_REVISIONS:
         raise SelectiveAppendError("RECORDS_APPEND_EXPORT_SOURCE_SCHEMA_CHANGED")
     metadata = await _reflect(session, [])
     rows: dict[str, list[dict[str, Any]]] = {}
@@ -184,7 +187,7 @@ async def export_records_append(
     bundle = RecordsAppendBundle.model_validate(
         {
             "schema_version": "technopark-bauer-records-append-v1",
-            "source_revision": "20261213_0086",
+            "source_revision": source_revision,
             "target_revision": target_revision,
             "root_review_sha256": root_review_sha256,
             "approved_record_scope_sha256": approved_record_scope_sha256,

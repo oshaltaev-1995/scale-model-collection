@@ -1,22 +1,35 @@
 :host {
-  inset: 0;
-  position: fixed;
-  z-index: 1000;
+  display: contents;
 }
 
-.photo-viewer-backdrop {
-  align-items: center;
-  background: var(--photo-viewer-backdrop, rgb(3 13 11 / 94%));
-  display: flex;
+.photo-viewer-backdrop::backdrop {
+  background: #101923;
+}
+
+dialog.photo-viewer-backdrop {
+  box-sizing: border-box;
+  background: #101923;
+  color: white;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
   inset: 0;
+  display: flex;
+  align-items: center;
   justify-content: center;
   padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
     max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-  position: absolute;
+  position: fixed;
 }
 
 .photo-viewer {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   height: 100%;
   max-height: 100%;
   max-width: 100%;
@@ -68,7 +81,9 @@ header {
 }
 
 figure {
-  align-content: center;
+  box-sizing: border-box;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 0.65rem;
   height: 100%;
@@ -79,8 +94,10 @@ figure {
 }
 
 figure img {
-  max-height: calc(100dvh - 7rem);
-  max-width: 100%;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
 }
 
@@ -99,6 +116,8 @@ figcaption {
   color: var(--photo-viewer-muted-color, rgb(255 255 255 / 82%));
   font-size: 0.9rem;
   max-width: 50rem;
+  max-height: 15dvh;
+  overflow: auto;
   overflow-wrap: anywhere;
   text-align: center;
 }
@@ -125,12 +144,13 @@ figcaption {
 }
 
 @media (max-width: 40rem) {
-  .photo-viewer-backdrop {
+  dialog.photo-viewer-backdrop {
     padding-inline: max(0.5rem, env(safe-area-inset-left)) max(0.5rem, env(safe-area-inset-right));
   }
 
   figure {
     padding-inline: 0.25rem;
+    padding-bottom: 3.75rem;
   }
 
   .viewer-arrow {

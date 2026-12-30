@@ -1,4 +1,4 @@
-"""Owner-only API for one durable manual-image Quick Publish intent."""
+"""Site administrator API for one durable manual-image Quick Publish intent."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from scale_model_collection.api.catalogue_media import (
     _submission_response,
     create_catalogue_media_upload_intent,
 )
-from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
+from scale_model_collection.api.owner_admin_auth import SiteAdminAuth, SiteAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_media import (
     CatalogueMediaError,
@@ -168,7 +168,7 @@ async def _existing_upload_response(
     *,
     intent: CatalogueMediaQuickPublishIntent,
     request_fingerprint: bytes,
-    auth: OwnerAdminAuth | OwnerAdminUnsafeAuth,
+    auth: SiteAdminAuth | SiteAdminUnsafeAuth,
     request: Request,
     session: DBSession,
     storage: Storage,
@@ -218,7 +218,7 @@ async def create_quick_publish_intent(
     catalogue_item_id: UUID,
     payload: QuickPublishCreateRequest,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> QuickPublishUploadIntentResponse:
@@ -401,7 +401,7 @@ async def create_quick_publish_intent(
 )
 async def get_latest_quick_publish_intent(
     catalogue_item_id: UUID,
-    auth: OwnerAdminAuth,
+    auth: SiteAdminAuth,
     session: DBSession,
 ) -> QuickPublishIntentResponse:
     intent = await session.scalar(
@@ -424,7 +424,7 @@ async def get_latest_quick_publish_intent(
 @router.get("/quick-publish-intents/{intent_id}", response_model=QuickPublishIntentResponse)
 async def get_quick_publish_intent(
     intent_id: UUID,
-    auth: OwnerAdminAuth,
+    auth: SiteAdminAuth,
     session: DBSession,
 ) -> QuickPublishIntentResponse:
     intent = await session.get(CatalogueMediaQuickPublishIntent, intent_id)
@@ -441,7 +441,7 @@ async def retry_quick_publish_verification(
     intent_id: UUID,
     payload: QuickPublishRetryRequest,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> QuickPublishIntentResponse:
     settings = _settings(request)

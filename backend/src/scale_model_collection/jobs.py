@@ -15,6 +15,7 @@ from sqlalchemy import CursorResult, and_, delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.auth import audit
 from scale_model_collection.catalogue_batch_publication import (
     BATCH_PUBLICATION_JOB_KIND,
     execute_batch_publication,
@@ -68,6 +69,7 @@ from scale_model_collection.import_service import (
     parse_import,
     preview_import,
 )
+from scale_model_collection.media_jobs import enqueue_media_job
 from scale_model_collection.media_processing import ImageRejected, process_image
 from scale_model_collection.models import (
     BackgroundJob,
@@ -76,9 +78,15 @@ from scale_model_collection.models import (
     JobStatus,
     Media,
     MediaDerivative,
+    MediaReplacement,
     MediaStatus,
     WorkerInstance,
     WorkerState,
+)
+from scale_model_collection.moderation_email import (
+    ACCOUNT_ACCESS_EMAIL_JOB_KIND,
+    MODERATION_EMAIL_JOB_KIND,
+    process_moderation_email,
 )
 from scale_model_collection.notification_email import (
     NOTIFICATION_EMAIL_JOB_KIND,
@@ -114,6 +122,45 @@ from scale_model_collection.storage import ObjectStorage, StorageError, Unavaila
 LOGGER = logging.getLogger("scale_model_collection.worker")
 RETRY_DELAYS_SECONDS = (60, 300, 1_800, 7_200, 28_800)
 OPERATIONAL_HISTORY_PRUNE_SECONDS = 86_400
+
+# Pending social deliveries and publication work stay unclaimed. Expiry and
+# erasure must still run for old uploads, deleted accounts and report evidence.
+PRIVATE_WEB_JOB_KINDS = frozenset(
+    {
+        ACCOUNT_ACCESS_EMAIL_JOB_KIND,
+        "send_verification_email",
+        "send_password_reset_email",
+        "send_email_change_email",
+        "send_account_deletion_email",
+        "purge_collection_item",
+        "process_media",
+        "expire_sync_upload",
+        "expire_media_upload",
+        "delete_media_objects",
+        "expire_post_media_upload",
+        "delete_post_media_objects",
+        "purge_community_report_evidence",
+        "process_catalogue_media",
+        R7D_RESULT_JOB_KIND,
+        R7G_CLEANUP_JOB_KIND,
+        R7G_ROLLBACK_JOB_KIND,
+        "catalogue_media_quick_publish",
+        BATCH_PUBLICATION_JOB_KIND,
+        "expire_catalogue_media_upload",
+        "delete_catalogue_media_objects",
+        "catalogue_ingest_batch",
+        "catalogue_apply_record",
+        "parse_import",
+        "preview_import",
+        "apply_import",
+        "expire_import",
+        "generate_export",
+        "expire_export",
+        "inspect_restore",
+        "apply_restore",
+        "expire_restore",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -229,7 +276,11 @@ async def prune_operational_history(session: AsyncSession, *, settings: Settings
 
 
 async def claim_job(
-    session: AsyncSession, *, worker_id: str, lease_seconds: int
+    session: AsyncSession,
+    *,
+    worker_id: str,
+    lease_seconds: int,
+    only_kinds: frozenset[str] | None = None,
 ) -> ClaimedJob | None:
     """Claim one due/reclaimable job without holding a lock during processing."""
 
@@ -252,6 +303,8 @@ async def claim_job(
         .with_for_update(skip_locked=True)
         .limit(1)
     )
+    if only_kinds is not None:
+        statement = statement.where(BackgroundJob.kind.in_(only_kinds))
     job = (await session.execute(statement)).scalar_one_or_none()
     if job is None:
         return None
@@ -391,12 +444,17 @@ class Worker:
         label = settings.worker_id.rstrip(":")
         self.worker_id = worker_id or f"{label}:{uuid4().hex[:12]}"
 
-    async def run_once(self) -> bool:
+    async def run_once(self, *, only_kinds: frozenset[str] | None = None) -> bool:
+        if self.settings.private_web_release:
+            only_kinds = (
+                PRIVATE_WEB_JOB_KINDS if only_kinds is None else PRIVATE_WEB_JOB_KINDS & only_kinds
+            )
         async with self.sessions.begin() as session:
             job = await claim_job(
                 session,
                 worker_id=self.worker_id,
                 lease_seconds=self.settings.worker_lease_seconds,
+                only_kinds=only_kinds,
             )
         if job is None:
             return False
@@ -421,6 +479,12 @@ class Worker:
                 provider_id = await self._purge_collection_item(payload)
             elif job.kind == "process_media":
                 provider_id = await self._with_lease_renewal(job, self._process_media(payload))
+            elif job.kind == "expire_sync_upload":
+                # Applying a photo completes this job under a row lock. A claimed
+                # job cannot be adopted, even during a retry of the cleanup.
+                media_id, owner_user_id = self._media_payload(payload)
+                await self._delete_deterministic_media_keys(media_id, owner_user_id)
+                provider_id = "sync-upload-expired"
             elif job.kind == "expire_media_upload":
                 provider_id = await self._expire_media_upload(payload)
             elif job.kind == "delete_media_objects":
@@ -753,6 +817,14 @@ class Worker:
                     owner_user_id=owner_user_id,
                     expected_expiry=source_expires_at,
                 )
+            elif job.kind in {MODERATION_EMAIL_JOB_KIND, ACCOUNT_ACCESS_EMAIL_JOB_KIND}:
+                provider_id = await process_moderation_email(
+                    self.sessions,
+                    job_id=job.id,
+                    payload=payload,
+                    email_service=self.email_service,
+                    settings=self.settings,
+                )
             elif job.kind == NOTIFICATION_EMAIL_JOB_KIND:
                 try:
                     delivery_id = UUID(str(payload["delivery_id"]))
@@ -1026,56 +1098,149 @@ class Worker:
         for key in keys:
             await self.storage.delete(key=key)
 
+    async def _promote_replacement(
+        self,
+        session: AsyncSession,
+        item: CollectionItem,
+        candidate: MediaReplacement,
+    ) -> Media | None:
+        # The item lock serializes reordering, cover changes, deletion and this swap.
+        old = await session.scalar(
+            select(Media)
+            .where(
+                Media.id == candidate.target_id,
+                Media.collection_item_id == item.id,
+                Media.owner_user_id == item.owner_user_id,
+                Media.deleted_at.is_(None),
+                Media.processing_status == MediaStatus.READY,
+            )
+            .with_for_update()
+        )
+        if old is None or item.deleted_at is not None:
+            candidate.processing_status = MediaStatus.FAILED
+            candidate.error_code = "MEDIA_REPLACEMENT_CANCELLED"
+            return None
+        now = await database_now(session)
+        new = Media(
+            id=candidate.id,
+            collection_item_id=item.id,
+            owner_user_id=item.owner_user_id,
+            original_filename=candidate.original_filename,
+            declared_media_type=candidate.declared_media_type,
+            quarantine_storage_key=candidate.quarantine_storage_key,
+            upload_expires_at=candidate.upload_expires_at,
+            photo_type=old.photo_type,
+            frame=candidate.frame,
+            sort_order=old.sort_order,
+            processing_status=MediaStatus.PROCESSING,
+        )
+        old.is_primary = False
+        old.deleted_at = now
+        await session.delete(candidate)
+        await session.flush()
+        session.add(new)
+        await session.flush()
+        enqueue_media_job(
+            session,
+            kind="delete_media_objects",
+            idempotency_key=f"media-delete:{old.id}:{now.isoformat()}",
+            payload={
+                "media_id": str(old.id),
+                "owner_user_id": str(item.owner_user_id),
+                "deleted_at": now.isoformat(),
+            },
+            run_after=now,
+            settings=self.settings,
+        )
+        audit(
+            session,
+            action="media.replaced",
+            target_user_id=item.owner_user_id,
+            actor_user_id=item.owner_user_id,
+            resource_type="media",
+            resource_id=old.id,
+            request_id=None,
+            metadata={"replacement_id": str(new.id)},
+        )
+        return new
+
     async def _process_media(self, payload: dict[str, Any]) -> str:
         media_id, owner_user_id = self._media_payload(payload)
         cleanup_deleted = False
-        async with self.sessions.begin() as session:
-            item_id = await session.scalar(
-                select(Media.collection_item_id).where(
-                    Media.id == media_id, Media.owner_user_id == owner_user_id
-                )
-            )
-            if item_id is None:
-                await self._delete_deterministic_media_keys(media_id, owner_user_id)
-                return "media-missing"
-            item = (
-                await session.execute(
-                    select(CollectionItem)
+        item_id: UUID | None
+        replacing = payload.get("replacement") == "yes"
+        if replacing:
+            async with self.sessions.begin() as session:
+                pending = await session.scalar(
+                    select(MediaReplacement)
                     .where(
-                        CollectionItem.id == item_id,
-                        CollectionItem.owner_user_id == owner_user_id,
+                        MediaReplacement.id == media_id,
+                        MediaReplacement.owner_user_id == owner_user_id,
                     )
                     .with_for_update()
                 )
-            ).scalar_one_or_none()
-            if item is None:
-                await self._delete_deterministic_media_keys(media_id, owner_user_id)
-                return "item-missing"
-            row = (
-                await session.execute(
-                    select(Media)
-                    .where(Media.id == media_id, Media.owner_user_id == owner_user_id)
-                    .with_for_update()
-                )
-            ).scalar_one_or_none()
-            if row is None:
-                await self._delete_deterministic_media_keys(media_id, owner_user_id)
-                return "media-missing"
-            if row.deleted_at is not None:
-                cleanup_deleted = True
-            else:
-                if row.processing_status == MediaStatus.READY:
-                    return "media-ready"
-                if row.processing_status == MediaStatus.FAILED:
-                    return "media-failed"
-                if row.processing_status not in {
+                if pending is None:
+                    if await session.get(Media, media_id) is not None:
+                        return "media-ready"
+                    await self._delete_deterministic_media_keys(media_id, owner_user_id)
+                    return "replacement-cancelled"
+                if pending.processing_status not in {
                     MediaStatus.QUARANTINED,
                     MediaStatus.PROCESSING,
                 }:
-                    raise PermanentEmailError("media upload was not finalized")
-                row.processing_status = MediaStatus.PROCESSING
-                quarantine_key = row.quarantine_storage_key
-                declared_media_type = row.declared_media_type
+                    return "replacement-inactive"
+                pending.processing_status = MediaStatus.PROCESSING
+                item_id = pending.collection_item_id
+                quarantine_key = pending.quarantine_storage_key
+                declared_media_type = pending.declared_media_type
+        else:
+            async with self.sessions.begin() as session:
+                item_id = await session.scalar(
+                    select(Media.collection_item_id).where(
+                        Media.id == media_id, Media.owner_user_id == owner_user_id
+                    )
+                )
+                if item_id is None:
+                    await self._delete_deterministic_media_keys(media_id, owner_user_id)
+                    return "media-missing"
+                item = (
+                    await session.execute(
+                        select(CollectionItem)
+                        .where(
+                            CollectionItem.id == item_id,
+                            CollectionItem.owner_user_id == owner_user_id,
+                        )
+                        .with_for_update()
+                    )
+                ).scalar_one_or_none()
+                if item is None:
+                    await self._delete_deterministic_media_keys(media_id, owner_user_id)
+                    return "item-missing"
+                row = (
+                    await session.execute(
+                        select(Media)
+                        .where(Media.id == media_id, Media.owner_user_id == owner_user_id)
+                        .with_for_update()
+                    )
+                ).scalar_one_or_none()
+                if row is None:
+                    await self._delete_deterministic_media_keys(media_id, owner_user_id)
+                    return "media-missing"
+                if row.deleted_at is not None:
+                    cleanup_deleted = True
+                else:
+                    if row.processing_status == MediaStatus.READY:
+                        return "media-ready"
+                    if row.processing_status == MediaStatus.FAILED:
+                        return "media-failed"
+                    if row.processing_status not in {
+                        MediaStatus.QUARANTINED,
+                        MediaStatus.PROCESSING,
+                    }:
+                        raise PermanentEmailError("media upload was not finalized")
+                    row.processing_status = MediaStatus.PROCESSING
+                    quarantine_key = row.quarantine_storage_key
+                    declared_media_type = row.declared_media_type
         if cleanup_deleted:
             keys = await self._media_object_keys(media_id, owner_user_id)
             for key in dict.fromkeys(keys):
@@ -1092,6 +1257,16 @@ class Worker:
         except ImageRejected as exc:
             await self.storage.delete(key=quarantine_key)
             async with self.sessions.begin() as session:
+                if replacing:
+                    await session.execute(
+                        update(MediaReplacement)
+                        .where(
+                            MediaReplacement.id == media_id,
+                            MediaReplacement.owner_user_id == owner_user_id,
+                        )
+                        .values(processing_status=MediaStatus.FAILED, error_code=exc.code)
+                    )
+                    return f"rejected:{exc.code}"
                 row = (
                     await session.execute(
                         select(Media)
@@ -1125,8 +1300,6 @@ class Worker:
                 body=derivative.body,
                 content_type=derivative.media_type,
             )
-        await self.storage.delete(key=quarantine_key)
-
         remove_generated = False
         completion = "media-ready"
         async with self.sessions.begin() as session:
@@ -1150,6 +1323,16 @@ class Worker:
                     .with_for_update()
                 )
             ).scalar_one_or_none()
+            if replacing and item is not None:
+                if row is not None:
+                    return "media-ready"
+                candidate = await session.get(MediaReplacement, media_id, with_for_update=True)
+                if (
+                    candidate is not None
+                    and candidate.collection_item_id == item.id
+                    and candidate.owner_user_id == owner_user_id
+                ):
+                    row = await self._promote_replacement(session, item, candidate)
             if row is None or row.deleted_at is not None or item is None:
                 remove_generated = True
                 if completion == "media-ready":
@@ -1196,6 +1379,7 @@ class Worker:
                 row.error_code = None
                 if not has_primary:
                     row.is_primary = True
+        await self.storage.delete(key=quarantine_key)
         if remove_generated:
             await self.storage.delete(key=original_key)
             for key in derivative_keys.values():
@@ -1211,6 +1395,39 @@ class Worker:
             raise PermanentEmailError("invalid media expiry payload") from exc
         if expected_expiry.tzinfo is None:
             raise PermanentEmailError("invalid media expiry timestamp")
+        if payload.get("replacement") == "yes":
+            async with self.sessions.begin() as session:
+                candidate = await session.scalar(
+                    select(MediaReplacement)
+                    .where(
+                        MediaReplacement.id == media_id,
+                        MediaReplacement.owner_user_id == owner_user_id,
+                    )
+                    .with_for_update()
+                )
+                if candidate is None:
+                    # A completed swap now has a normal media row. Superseded
+                    # candidates have only their quarantine object left.
+                    if await session.get(Media, media_id) is None:
+                        await self._delete_deterministic_media_keys(media_id, owner_user_id)
+                        return "replacement-expired"
+                else:
+                    if candidate.upload_expires_at > await database_now(session):
+                        raise TransientEmailError("media upload expiry is not due")
+                    if candidate.processing_status in {
+                        MediaStatus.QUARANTINED,
+                        MediaStatus.PROCESSING,
+                    }:
+                        job_status = await session.scalar(
+                            select(BackgroundJob.status).where(
+                                BackgroundJob.idempotency_key == f"media-process:{media_id}"
+                            )
+                        )
+                        if job_status != JobStatus.DEAD:
+                            raise TransientEmailError("media processing is still recoverable")
+                    await self._delete_deterministic_media_keys(media_id, owner_user_id)
+                    await session.delete(candidate)
+                    return "replacement-expired"
         settled_result: str | None = None
         expired_status: str | None = None
         async with self.sessions.begin() as session:

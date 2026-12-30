@@ -1,0 +1,110 @@
+<header class="phone-bar">
+  <button
+    type="button"
+    aria-label="Menu"
+    i18n-aria-label="@@phoneMenu"
+    aria-haspopup="dialog"
+    (click)="menu.showModal()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+  </button>
+  <a
+    routerLink="/collections"
+    class="phone-logo"
+    aria-label="OMA VERSTAS"
+    i18n-aria-label="@@applicationBrand"
+  >
+    <img src="brand/oma-verstas-primary-monochrome-light.svg" alt="" width="77" height="46" />
+  </a>
+  <a
+    routerLink="/library"
+    aria-label="Storage &amp; backups"
+    i18n-aria-label="@@localStorageAndBackups"
+    routerLinkActive="current"
+    ariaCurrentWhenActive="page"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7l3 3h10v12H2zM2 10h20" /></svg>
+  </a>
+</header>
+<!-- Consume the backdrop click before closing so iOS cannot activate a link underneath.
+     The native dialog already handles Escape and contains a keyboard-accessible close button. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #menu
+  class="phone-menu"
+  aria-labelledby="phone-menu-title"
+  (click)="$event.target === menu && menu.close()"
+>
+  <div>
+    <header>
+      <h2 id="phone-menu-title" tabindex="-1" autofocus i18n="@@phoneMenu">Menu</h2>
+      <button
+        type="button"
+        aria-label="Close"
+        i18n-aria-label="@@closeAction"
+        (click)="menu.close()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+      </button>
+    </header>
+    @for (library of workspace.libraries(); track library.id) {
+      @if (library.id === workspace.active()) {
+        <p>{{ library.name }}</p>
+      }
+    }
+    <a routerLink="/collections/new" (click)="menu.close()" i18n="@@shelfOwn">Add your own</a>
+    <a
+      routerLink="/catalogue/search"
+      [queryParams]="{ focusSearch: true }"
+      (click)="menu.close()"
+      i18n="@@milaSearchCatalogue"
+      >Search catalogue</a
+    >
+    <a routerLink="/library" (click)="menu.close()" i18n="@@localStorageAndBackups"
+      >Storage &amp; backups</a
+    >
+    <a routerLink="/settings/account" (click)="menu.close()" i18n="@@phoneAccount">OMA account</a>
+    <a routerLink="/settings" (click)="menu.close()" i18n="@@phoneSettings">Settings</a>
+  </div>
+</dialog>
+<main id="main-content" class="phone-main">
+  @if (workspace.ready()) {
+    <router-outlet />
+  } @else if (workspace.failed()) {
+    <section class="phone-retry" role="alert">
+      <p i18n="@@shelfLoadError">Could not load your collection.</p>
+      <button type="button" (click)="connection.start()" i18n="@@retryAction">Retry</button>
+    </section>
+  } @else {
+    <p class="phone-retry" role="status" i18n="@@shelfLoading">Loading collection…</p>
+  }
+</main>
+<nav class="phone-tabs" aria-label="Main navigation" i18n-aria-label="@@milaMainNavigation">
+  <a routerLink="/collections" routerLinkActive="current" ariaCurrentWhenActive="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 21V7l10-5 10 5v14M6 9h12M5 19v-4l2-3h10l2 3v4H5zm2 0v2m10-2v2M8 16h1m6 0h1" />
+    </svg>
+    <span i18n="@@navGroupCollection">Collection</span>
+  </a>
+  <a routerLink="/catalogue" routerLinkActive="current" ariaCurrentWhenActive="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15" />
+    </svg>
+    <span i18n="@@navCatalogueBrowse">Catalogue</span>
+  </a>
+  <a routerLink="/wishlist" routerLinkActive="current" ariaCurrentWhenActive="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21 3.5 12.5a5.6 5.6 0 0 1 8-8l.5.5.5-.5a5.6 5.6 0 0 1 8 8Z" />
+    </svg>
+    <span i18n="@@navWishlist">Favourites</span>
+  </a>
+  <a routerLink="/settings" routerLinkActive="current" ariaCurrentWhenActive="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M10 2h4l.6 2.4 2 .9 2.2-1.2 2.9 3-1.3 2.1.9 2.1L23 12l-.4 3-2.1.4-1.2 2 .8 2.1-3 2.1-2-1.5-2 .4L12 22H9l-.6-2.3-2-1-2.1.9-2-3 1.4-2-.5-2L1 11.5l.5-3 2.3-.5 1-1.7L4 4.5l3-2 2 1z"
+      />
+      <circle cx="12" cy="12" r="3.6" />
+    </svg>
+    <span i18n="@@phoneSettings">Settings</span>
+  </a>
+</nav>

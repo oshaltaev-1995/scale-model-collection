@@ -5,6 +5,7 @@ import { vi } from 'vitest';
 
 import { CollectionService } from '../core/collection.service';
 import { PrivacyOverview, PrivacyOverviewService } from '../core/privacy-overview.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { PrivacyPage } from './privacy-page';
 
 const timestamp = '2026-09-19T10:00:00Z';
@@ -130,6 +131,7 @@ describe('PrivacyPage', () => {
       imports: [PrivacyPage],
       providers: [
         provideRouter([]),
+        { provide: RuntimeCapabilityService, useValue: { messagingExchangeEnabled: () => false } },
         { provide: PrivacyOverviewService, useValue: overviewApi },
         { provide: CollectionService, useValue: collectionApi },
       ],
@@ -146,9 +148,39 @@ describe('PrivacyPage', () => {
     expect(text).toContain('Public cabinet');
     expect(text).toContain('Standalone model');
     expect(text).toContain('private Collection');
-    expect(text).toContain('active share links continue to work');
+    expect(text).toContain('Active share links remain accessible');
     expect(text).toContain('original address is shown only');
     expect(text).not.toContain('Make all');
+    expect(fixture.nativeElement.querySelector('app-blocked-collectors')).toBeNull();
+  });
+
+  it('keeps the active profile preview and one navigation path to the editor', () => {
+    const active = overview();
+    active.profile.status = 'active';
+    overviewApi.getOverview.mockReturnValue(of(active));
+    const page = TestBed.createComponent(PrivacyPage);
+    page.detectChanges();
+    const root = page.nativeElement as HTMLElement;
+    expect(root.querySelector('.profile-view')?.getAttribute('href')).toBe('/u/privacy-owner');
+    expect(root.querySelector('.summary-grid a[href="/profile"]')).toBeNull();
+    expect(root.querySelector('app-account-nav')).not.toBeNull();
+    expect(root.querySelector('.pagination')).toBeNull();
+    expect(root.textContent).toContain('Active share links continue to work');
+    expect(
+      root.querySelector('.resource-actions a[href="/collections/models/item-a"]'),
+    ).not.toBeNull();
+    page.destroy();
+  });
+
+  it('pages only the group that has more results', () => {
+    overviewApi.getOverview.mockReturnValue(of({ ...overview(), public_item_count: 13 }));
+    const page = TestBed.createComponent(PrivacyPage);
+    page.detectChanges();
+    const root = page.nativeElement as HTMLElement;
+    expect(root.querySelectorAll('.pagination')).toHaveLength(1);
+    root.querySelector<HTMLButtonElement>('.pagination button:last-child')?.click();
+    expect(overviewApi.getOverview).toHaveBeenLastCalledWith(1, 2, 1);
+    page.destroy();
   });
 
   it('uses stale-safe existing visibility mutation and warns that a share link survives', () => {

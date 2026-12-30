@@ -1241,14 +1241,6 @@ app-collections-page {
     position: relative;
   }
 
-  .demo-options-toggle {
-    display: none;
-  }
-
-  .demo-collection-workspace .collection-selector {
-    flex: 0 1 auto;
-  }
-
   .navigator-actions {
     grid-column: 3;
   }
@@ -1728,79 +1720,6 @@ app-collections-page {
     .card-photo,
     .photo-placeholder {
       height: auto;
-    }
-
-    .demo-collection-workspace,
-    .demo-collection-workspace .workspace-header,
-    .demo-collection-workspace .state-panel {
-      gap: var(--ov-space-3);
-    }
-
-    .demo-collection-workspace {
-      .workspace-heading {
-        gap: var(--ov-space-2);
-      }
-
-      .collection-selector button {
-        font-size: var(--ov-text-sm);
-        padding-inline: var(--ov-space-2);
-      }
-
-      .state-navigation {
-        overflow: visible;
-      }
-
-      .state-navigation::after {
-        display: none;
-      }
-
-      .role-tabs {
-        flex-wrap: wrap;
-        gap: var(--ov-space-2);
-        overflow: visible;
-        padding-inline: 0;
-      }
-
-      .role-tabs [role='tab'] {
-        font-size: var(--ov-text-sm);
-        gap: var(--ov-space-1);
-        padding-inline: 0;
-      }
-
-      .toolbar-primary {
-        display: flex;
-        flex-flow: row wrap;
-        gap: var(--ov-space-2);
-      }
-
-      .search {
-        flex: 1 0 100%;
-      }
-
-      .search-clear {
-        grid-column: 1 / -1;
-      }
-
-      .search input {
-        grid-column: auto;
-      }
-
-      .view-switch {
-        max-width: 100%;
-        width: fit-content;
-      }
-
-      .demo-options-toggle {
-        display: block;
-        margin-inline-start: auto;
-        max-width: 100%;
-        min-width: 0;
-        padding-inline: var(--ov-space-2);
-      }
-
-      .toolbar-secondary:not(.demo-options-open) {
-        display: none;
-      }
     }
 
     .mobile-item-row {

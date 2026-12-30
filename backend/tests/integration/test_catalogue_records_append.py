@@ -412,7 +412,7 @@ async def prepare(context, *, keep_source=False, logos=False):
             root_review_sha256="a" * 64,
             approved_record_scope_sha256=reviewed_record_scope_sha256(scope),
             storage=storage,
-            target_revision="20261213_0086",
+            target_revision="20261223_0089",
         )
     if keep_source:
         return bundle, assets, owner, old_ids, storage, reviewer, review_headers
@@ -753,7 +753,7 @@ async def test_dictionary_exact_owner_allowlist_and_no_rename(catalogue_media_co
 
 
 @pytest.mark.integration
-async def test_real_0086_records_and_series_logos_project_to_0080(
+async def test_real_current_schema_records_and_series_logos_project_to_0080(
     catalogue_media_migration_context, tmp_path
 ):
     _, _, db, settings, _ = catalogue_media_migration_context

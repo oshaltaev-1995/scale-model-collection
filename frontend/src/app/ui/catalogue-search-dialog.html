@@ -8,6 +8,7 @@
     id="catalogue-header-search"
     appDialogFocus
     class="catalogue-search-dialog"
+    [class.with-scopes]="collectorsEnabled()"
     role="dialog"
     aria-modal="true"
     aria-labelledby="catalogue-header-search-heading"
@@ -26,10 +27,42 @@
         <span aria-hidden="true">×</span>
       </button>
     </header>
-    <form role="search" (ngSubmit)="search()" [attr.aria-busy]="submitting()">
-      <label class="search-label" for="catalogue-header-query" i18n="@@catalogueSearchLabel"
-        >Search Catalogue</label
-      >
+    <form role="search" (ngSubmit)="search(queryField)" [attr.aria-busy]="submitting()">
+      @let collectors = scope() === 'collectors';
+      @if (collectorsEnabled()) {
+        <div class="search-scopes" role="group" aria-labelledby="catalogue-header-search-heading">
+          <button
+            type="button"
+            [attr.aria-pressed]="!collectors"
+            [disabled]="submitting()"
+            (click)="selectScope('models', queryField)"
+            i18n="@@catalogueModelsTab"
+          >
+            Models
+          </button>
+          <button
+            type="button"
+            [attr.aria-pressed]="collectors"
+            [disabled]="submitting()"
+            (click)="selectScope('collectors', queryField)"
+            i18n="@@peopleHeading"
+          >
+            Collectors
+          </button>
+        </div>
+      }
+      @if (collectors) {
+        <label
+          class="search-label"
+          for="catalogue-header-query"
+          i18n="@@collectorDirectoryStartHeading"
+          >Search by name or handle</label
+        >
+      } @else {
+        <label class="search-label" for="catalogue-header-query" i18n="@@catalogueSearchLabel"
+          >Search Catalogue</label
+        >
+      }
       <div class="search-controls">
         <div class="query-field">
           <input
@@ -38,13 +71,16 @@
             data-dialog-initial-focus
             name="catalogueHeaderQuery"
             type="search"
-            [(ngModel)]="query"
+            enterkeyhint="search"
+            [ngModel]="queries[scope()]"
+            (ngModelChange)="updateQuery($event)"
             autocomplete="off"
-            maxlength="200"
-            placeholder="Model or number"
-            i18n-placeholder="@@catalogueSearchPlaceholder"
+            [maxlength]="collectors ? 80 : 200"
+            [placeholder]="collectors ? collectorPlaceholder : modelPlaceholder"
+            [attr.aria-invalid]="collectors && invalid()"
+            [attr.aria-describedby]="collectors && invalid() ? 'header-query-error' : null"
           />
-          @if (query) {
+          @if (queries[scope()]) {
             <button
               type="button"
               class="clear-query"
@@ -57,10 +93,28 @@
             </button>
           }
         </div>
-        <button class="submit-search" type="submit" [disabled]="submitting()" i18n="@@searchAction">
-          Search
+        <button
+          class="submit-search"
+          type="submit"
+          [disabled]="submitting()"
+          aria-label="Search"
+          i18n-aria-label="@@searchAction"
+        >
+          @if (collectorsEnabled()) {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 7 7" />
+            </svg>
+          } @else {
+            <span i18n="@@searchAction">Search</span>
+          }
         </button>
       </div>
+      @if (collectors && invalid()) {
+        <p id="header-query-error" role="alert" i18n="@@collectorDirectoryQueryInvalid">
+          Enter at least 2 characters and no more than 80.
+        </p>
+      }
     </form>
   </section>
 </div>

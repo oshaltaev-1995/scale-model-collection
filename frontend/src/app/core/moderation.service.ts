@@ -6,7 +6,7 @@ import { API_BASE_URL } from './api-base-url';
 import { IGNORE_SESSION_EXPIRY } from './auth-session.interceptor';
 import { DiscussionReportReason } from './discussion-report.service';
 
-export type ModerationQueueStatus = 'open' | 'resolved' | 'all';
+export type ModerationQueueStatus = 'open' | 'priority' | 'resolved' | 'all';
 export type ModerationOutcome = 'no_action' | 'content_removed';
 export type CommunityRestrictionDuration = '24h' | '7d' | '30d';
 
@@ -71,7 +71,8 @@ export interface CommunityContentReport {
   id: string;
   source: 'user_report' | 'automated';
   automated_rule: string | null;
-  target_kind: 'post' | 'comment';
+  target_kind:
+    'post' | 'comment' | 'profile' | 'offer' | 'offer_photo' | 'post_photo' | 'showcase_photo';
   reason: DiscussionReportReason;
   details: string | null;
   reported_at: string;

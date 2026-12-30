@@ -1,0 +1,91 @@
+@use 'controls';
+@include controls.controls;
+@include controls.dialog;
+:host {
+  display: block;
+}
+.garage-toggle {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #f5efe8;
+  &.on-image {
+    color: #243447;
+    --garage-ground: #f3ead8;
+  }
+  &:focus-visible {
+    color: #a8393c;
+  }
+  @media (hover: hover) {
+    &:hover {
+      background: transparent;
+      color: #a8393c;
+      box-shadow: none;
+    }
+  }
+}
+.shelf-dialog > app-garage-icon {
+  --garage-size: 50px;
+  --garage-ground: #f5efe8;
+  margin: 0 auto 15px;
+  color: #a8393c;
+}
+
+.copies {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  legend {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+}
+.copy-list {
+  max-height: min(230px, 36dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px;
+    border-bottom: 1px solid var(--phone-line, #c9c8c4);
+    cursor: pointer;
+  }
+  input {
+    margin: 0;
+    flex: 0 0 20px;
+    height: 20px;
+    accent-color: var(--ov-rust-700);
+  }
+  small {
+    display: block;
+    color: var(--phone-muted, var(--ov-graphite-500));
+  }
+}
+.shelf-actions.manage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.text-action {
+  min-height: 44px;
+  padding: 6px;
+  color: var(--phone-red, var(--ov-rust-700));
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font: 600 16px/1.35 var(--ov-font-ui);
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}

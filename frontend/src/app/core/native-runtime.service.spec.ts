@@ -79,6 +79,40 @@ describe('NativeRuntimeService', () => {
     }
   });
 
+  it.each(['cancel', 'unavailable', 'failed'])(
+    'handles %s on a touch iPad in desktop browsing mode without writing an empty file',
+    async (mode) => {
+      const tauri = Object.getOwnPropertyDescriptor(window, '__TAURI_INTERNALS__');
+      const config = {
+        userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15)',
+        maxTouchPoints: 5,
+        share: vi.fn(async () => {
+          throw new DOMException('share', mode === 'cancel' ? 'AbortError' : 'NotAllowedError');
+        }),
+        canShare: () => mode !== 'unavailable',
+      };
+      const prior = Object.keys(config).map(
+        (key) => [key, Object.getOwnPropertyDescriptor(navigator, key)] as const,
+      );
+      try {
+        Object.defineProperty(window, '__TAURI_INTERNALS__', { configurable: true, value: {} });
+        for (const [key, value] of Object.entries(config))
+          Object.defineProperty(navigator, key, { configurable: true, value });
+        const service = new TestNativeRuntimeService();
+        const saved = service.saveBlob(new Blob(['archive']), 'archive.zip');
+        if (mode === 'cancel') expect(await saved).toBe(false);
+        if (mode === 'unavailable') await expect(saved).rejects.toThrow('NATIVE_SHARE_UNAVAILABLE');
+        if (mode === 'failed')
+          await expect(saved).rejects.toMatchObject({ name: 'NotAllowedError' });
+        expect(config.share).toHaveBeenCalledTimes(mode === 'unavailable' ? 0 : 1);
+        expect(service.written).toEqual([]);
+      } finally {
+        restoreProperty(window, '__TAURI_INTERNALS__', tauri);
+        for (const [key, descriptor] of prior) restoreProperty(navigator, key, descriptor);
+      }
+    },
+  );
+
   it('opens only explicitly safe external protocols', async () => {
     const service = new TestNativeRuntimeService();
     expect(await service.openExternal('https://omaverstas.com/en/login')).toBe(true);

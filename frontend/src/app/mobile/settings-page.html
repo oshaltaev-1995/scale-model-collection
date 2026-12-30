@@ -1,0 +1,137 @@
+<section class="phone-settings">
+  <h1 i18n="@@phoneSettings">Settings</h1>
+  <section>
+    <h2 i18n="@@storageChoiceDevice">On this device</h2>
+    @for (collection of workspace.libraries(); track collection.id) {
+      @if (collection.id === workspace.active()) {
+        <strong>{{ collection.name }}</strong>
+      }
+    }
+    <p i18n="@@nativeLocalHelp">
+      The app works offline. Save a ZIP backup before reinstalling it or switching devices.
+    </p>
+    <a class="phone-link" routerLink="/library"
+      ><span i18n="@@localStorageAndBackups">Storage &amp; backups</span
+      ><span aria-hidden="true">›</span></a
+    >
+    <details>
+      <summary i18n="@@phoneData">How your data is stored</summary>
+      <p i18n="@@phonePrivacy">
+        The app does not encrypt your collection separately. Anyone who can unlock this device may
+        be able to view your data. Removing the app may delete it.
+      </p>
+      @if (used() !== null) {
+        <p>
+          <span i18n="@@phoneUsage">Local storage used</span> · {{ used() }}
+          <span i18n="@@phoneMiB">MiB</span>
+        </p>
+      }
+      @if (persistent() === false) {
+        <button type="button" class="phone-link" (click)="persist()" i18n="@@phonePersist">
+          Request persistent storage
+        </button>
+      } @else if (persistent() === true) {
+        <p i18n="@@phonePersistent">Persistent storage is enabled.</p>
+      } @else if (persistent() === null) {
+        <p appRevealNotice role="status" i18n="@@phoneNoPersistence">
+          Persistent storage is unavailable. Keep a ZIP backup outside the app.
+        </p>
+      }
+    </details>
+  </section>
+  <section>
+    <a class="phone-link account-entry" routerLink="/settings/account">
+      <span i18n="@@phoneAccount">OMA account</span><span aria-hidden="true">›</span>
+    </a>
+    <p i18n="@@nativeAccountEntry">Sign in, sync your collection or manage your account.</p>
+  </section>
+  <section>
+    <h2 id="phone-lang" i18n="@@languageLabel">Language</h2>
+    <div role="group" aria-labelledby="phone-lang">
+      @for (language of ['ru', 'en']; track language) {
+        <button
+          type="button"
+          [lang]="language"
+          [attr.aria-pressed]="language === locale.current"
+          (click)="locale.switch($event, language === 'ru' ? 'ru' : 'en', false)"
+        >
+          {{ language === 'ru' ? 'Русский' : 'English' }}
+        </button>
+      }
+    </div>
+    <h2 id="phone-theme" i18n="@@themeAppearance">Appearance</h2>
+    <div role="group" aria-labelledby="phone-theme">
+      @for (item of modes; track item.key) {
+        <button
+          type="button"
+          [attr.aria-pressed]="theme.preference() === item.key"
+          (click)="theme.setPreference(item.key)"
+        >
+          {{ item.name }}
+        </button>
+      }
+    </div>
+  </section>
+  <section class="mobile-help">
+    <h2 i18n="@@phoneHelpTitle">Help and support</h2>
+    <details>
+      <summary i18n="@@phoneHelpPhotos">How do I add photos?</summary>
+      <p i18n="@@phoneHelpPhotosText">
+        Open a model and tap the photo button. Take a picture or choose up to five photos. If camera
+        access is off, you can still choose an existing photo.
+      </p>
+    </details>
+    <details>
+      <summary i18n="@@phoneHelpBackup">How do I move my collection to another device?</summary>
+      <p i18n="@@nativeMoveHelp">
+        Sign in to the same OMA account on both devices and enable sync on each. To move a
+        collection without an account, export a ZIP and import it on the new device. Check the
+        photos before removing your old copy.
+      </p>
+      <a class="phone-link" routerLink="/library">
+        <span i18n="@@localStorageAndBackups">Storage &amp; backups</span
+        ><span aria-hidden="true">›</span>
+      </a>
+    </details>
+    <details>
+      <summary i18n="@@phoneHelpContact">Contact support</summary>
+      <p i18n="@@phoneHelpContactText">
+        Describe what happened and include your app version. Keep passwords, sign-in codes and
+        backup files private.
+      </p>
+      <button type="button" class="phone-link" (click)="writeToSupport()">
+        <span dir="ltr">{{ support }}</span
+        ><span aria-hidden="true">↗</span>
+      </button>
+      @if (mailFailed()) {
+        <p appRevealNotice role="alert" i18n="@@phoneMailFailed">
+          Could not open Mail. You can copy the address above.
+        </p>
+      }
+    </details>
+    @if (version()) {
+      <p><span i18n="@@phoneAppVersion">App version</span> {{ version() }}</p>
+    }
+  </section>
+  <section>
+    <h2 i18n="@@phoneOnline">External links</h2>
+    <button class="phone-link" (click)="link('privacy-policy')">
+      <span i18n="@@privacyPolicyLink">Privacy Policy</span><span aria-hidden="true">↗</span>
+    </button>
+    <button class="phone-link" (click)="link('terms')">
+      <span i18n="@@termsLink">Terms of Use</span><span aria-hidden="true">↗</span>
+    </button>
+    <button class="phone-link" (click)="link('contacts')">
+      <span i18n="@@milaContacts">Contacts</span><span aria-hidden="true">↗</span>
+    </button>
+    <button type="button" class="phone-link" (click)="link('telegram')">
+      <span><span i18n="@@telegramChannel">Telegram channel</span> {{ telegramHandle }}</span>
+      <span aria-hidden="true">↗</span>
+    </button>
+    @if (failed()) {
+      <p appRevealNotice role="alert" i18n="@@phoneLinkError">
+        Could not open the link. Try again.
+      </p>
+    }
+  </section>
+</section>

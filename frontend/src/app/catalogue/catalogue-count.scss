@@ -1,0 +1,137 @@
+:host {
+  display: block;
+  --garage-size: 1.22em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.totals,
+.run,
+.run-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 20px;
+}
+:host(.section-count) .totals {
+  justify-content: center;
+  gap: 10px 32px;
+}
+@media (width <= 610px) {
+  :host(.section-count) .totals {
+    display: grid;
+    justify-items: start;
+  }
+}
+:host(:not(.section-count)) .totals :is(svg, app-garage-icon) {
+  display: none;
+}
+.listed svg,
+.owned app-garage-icon {
+  flex: none;
+  width: var(--garage-size);
+  height: var(--garage-size);
+}
+.listed svg {
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+:host(:not(.section-count)) .totals {
+  align-items: flex-start;
+  flex-direction: column;
+}
+@media (width <= 1280px) {
+  :host(.maker-count) .totals {
+    align-items: center;
+  }
+}
+.listed,
+.owned {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-wrap: balance;
+}
+.owned {
+  color: #f5efe8;
+}
+.owned strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.run {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+}
+.run-copy {
+  justify-content: space-between;
+}
+.complete {
+  font-weight: 600;
+}
+progress {
+  display: block;
+  appearance: none;
+  border: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 6px;
+  background: #526170;
+  overflow: hidden;
+  color: #f5efe8;
+}
+progress::-webkit-progress-bar {
+  background: #526170;
+}
+progress::-webkit-progress-value {
+  background: #f5efe8;
+  border-radius: 6px;
+}
+progress::-moz-progress-bar {
+  background: #f5efe8;
+  border-radius: 6px;
+}
+.detailed {
+  width: min(390px, 100%);
+  margin-inline: auto;
+  font-size: 18px;
+}
+.detailed .run-copy {
+  justify-content: center;
+}
+:host(.section-count):has(.detailed) {
+  width: 100%;
+}
+:host button.missing {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 20px;
+  margin-top: 7px;
+  border: 1px solid #f5efe8;
+  border-radius: 24px;
+  background: transparent;
+  box-shadow: none;
+  color: #f5efe8;
+  font:
+    600 16px/1.35 'IBM Plex Sans Variable',
+    sans-serif;
+  cursor: pointer;
+}
+:host button.missing:hover {
+  background: #a8393c;
+  border-color: #a8393c;
+}
+:host button.missing:focus-visible {
+  outline: 3px solid #f5efe8;
+  outline-offset: 3px;
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}

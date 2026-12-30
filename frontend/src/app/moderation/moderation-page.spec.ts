@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { Observable, of, Subject } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import {
@@ -46,8 +46,129 @@ interface ModerationServiceMock {
   errorMessage: (error: unknown) => string;
 }
 
+function chooseSource(page: HTMLElement, value: string) {
+  const select = page.querySelector<HTMLSelectElement>('.filters select')!;
+  select.value = value;
+  select.dispatchEvent(new Event('change'));
+}
+
 describe('ModerationPage', () => {
   afterEach(() => TestBed.resetTestingModule());
+
+  it('resets the cursor and keeps the priority filter when switching report sources', async () => {
+    const direct = vi.fn(() => of({ reports: [], page: 1, page_size: 25, total: 0 }));
+    const { fixture, service } = await render(makeReport(), {}, { listModerationReports: direct });
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelectorAll<HTMLButtonElement>('.queue-tabs button')[1].click();
+    fixture.detectChanges();
+    expect(service.list).toHaveBeenLastCalledWith('priority', 1);
+    chooseSource(page, 'direct_message');
+    fixture.detectChanges();
+    expect(direct).toHaveBeenCalledWith('priority', 1);
+    expect(page.textContent).toContain('No priority reports');
+    chooseSource(page, 'community');
+    fixture.detectChanges();
+    expect(service.listCommunity).toHaveBeenCalledWith('priority');
+    expect(page.querySelector('.queue-tabs [aria-pressed=true]')?.textContent?.trim()).toBe(
+      'Priority',
+    );
+  });
+
+  it('keeps the first unseen priority report after a decision shifts the next page', async () => {
+    const pending = ['first', 'second', 'third', 'fourth'].map((name) =>
+      makeReport({ id: name, reported_body_snapshot: name }),
+    );
+    const first = pending[0];
+    const { fixture, service } = await render(first, {
+      list: vi.fn((_status: ModerationQueueStatus, page = 1) =>
+        of({
+          reports: pending.slice(2 * (page - 1), 2 * page),
+          total: pending.length,
+          page,
+          page_size: 2,
+        }),
+      ),
+      resolve: vi.fn(() => {
+        pending.shift();
+        return of({
+          ...first,
+          resolution: {
+            outcome: 'no_action' as const,
+            note: null,
+            created_at: '2026-10-01T11:00:00Z',
+          },
+        });
+      }),
+    });
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelectorAll<HTMLButtonElement>('.queue-tabs button')[1].click();
+    fixture.detectChanges();
+    page.querySelector<HTMLButtonElement>('.report-card button')!.click();
+    fixture.detectChanges();
+    page.querySelector<HTMLButtonElement>('.resolution-actions button')!.click();
+    fixture.detectChanges();
+    expect(service.list).toHaveBeenLastCalledWith('priority', 1);
+    expect(page.querySelectorAll('.report-card')).toHaveLength(2);
+    expect(page.querySelector('.report-list')?.textContent).toContain('third');
+    Array.from(page.querySelectorAll('button'))
+      .find((b) => b.textContent.trim() === 'Load more')!
+      .click();
+    fixture.detectChanges();
+    expect(service.list).toHaveBeenLastCalledWith('priority', 2);
+    expect(page.querySelectorAll('.report-card')).toHaveLength(3);
+    expect(page.querySelector('.report-list')?.textContent).toContain('fourth');
+  });
+
+  it('allows retrying a failed filter without claiming there are no urgent reports', async () => {
+    const report = makeReport();
+    let fail = true;
+    const { fixture, service } = await render(report, {
+      list: vi.fn((status: ModerationQueueStatus) =>
+        status === 'priority' && fail
+          ? throwError(() => new Error('offline'))
+          : of({ reports: [report], page: 1, page_size: 25, total: 1 }),
+      ),
+    });
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelectorAll<HTMLButtonElement>('.queue-tabs button')[1].click();
+    fixture.detectChanges();
+    expect(page.querySelector('[role=alert]')).not.toBeNull();
+    expect(page.textContent).not.toContain('No priority reports');
+    fail = false;
+    Array.from(page.querySelectorAll('button'))
+      .find((b) => b.textContent.trim() === 'Retry')!
+      .click();
+    fixture.detectChanges();
+    expect(service.list).toHaveBeenLastCalledWith('priority', 1);
+    expect(page.querySelector('.report-card')).not.toBeNull();
+    expect(page.querySelector('[role=alert]')).toBeNull();
+  });
+
+  it('ignores a late reply from a different filter and discards the previous evidence', async () => {
+    const stale = new Subject<ModerationReportPage>();
+    const evidence = new Subject<ModerationReport>();
+    const old = makeReport();
+    const { fixture } = await render(old, {
+      list: (status) =>
+        status === 'open'
+          ? of({ reports: [old], page: 1, page_size: 25, total: 1 })
+          : status === 'resolved'
+            ? stale.asObservable()
+            : of({ reports: [], page: 1, page_size: 25, total: 0 }),
+      detail: () => evidence.asObservable(),
+    });
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('.report-card button')!.click();
+    const tabs = page.querySelectorAll<HTMLButtonElement>('.queue-tabs button');
+    tabs[2].click();
+    tabs[1].click();
+    stale.next({ reports: [old], page: 1, page_size: 25, total: 1 });
+    evidence.next(old);
+    fixture.detectChanges();
+    expect(page.textContent).toContain('No priority reports');
+    expect(page.textContent).not.toContain('Originally reported body');
+    expect(page.querySelector('.report-detail')).toBeNull();
+  });
 
   it('renders immutable evidence separately from current public context', async () => {
     const report = makeReport();
@@ -221,10 +342,7 @@ describe('ModerationPage', () => {
         resolveModerationReport,
       },
     );
-    const directTab = [...fixture.nativeElement.querySelectorAll('.target-tabs button')].at(
-      1,
-    ) as HTMLButtonElement;
-    directTab.click();
+    chooseSource(fixture.nativeElement, 'direct_message');
     fixture.detectChanges();
     (fixture.nativeElement.querySelector('.report-card button') as HTMLButtonElement).click();
     fixture.detectChanges();
@@ -255,10 +373,7 @@ describe('ModerationPage', () => {
       communityDetail: vi.fn(() => of(communityReport)),
       resolveCommunity,
     });
-    const communityTab = [...fixture.nativeElement.querySelectorAll('.target-tabs button')].at(
-      2,
-    ) as HTMLButtonElement;
-    communityTab.click();
+    chooseSource(fixture.nativeElement, 'community');
     fixture.detectChanges();
     (fixture.nativeElement.querySelector('.report-card button') as HTMLButtonElement).click();
     fixture.detectChanges();
@@ -283,10 +398,43 @@ describe('ModerationPage', () => {
     );
   });
 
-  it('distinguishes automated review signals from collector reports', async () => {
+  it('keeps reviewing urgent Community reports after finishing the visible page', async () => {
+    const current = makeCommunityReport({ reason: 'harassment_or_abuse' });
+    const next = makeCommunityReport({ id: 'another', reason: 'privacy_or_personal_information' });
+    const listCommunity = vi.fn((_status?: ModerationQueueStatus, cursor?: string) =>
+      of(
+        cursor
+          ? { reports: [next], next_cursor: null, total: 1 }
+          : { reports: [current], next_cursor: 'after-first', total: 2 },
+      ),
+    );
+    const { fixture } = await render(makeReport(), {
+      listCommunity,
+      communityDetail: vi.fn(() => of(current)),
+      resolveCommunity: vi.fn(() => of({ ...current, outcome: 'no_action' as const })),
+    });
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelectorAll<HTMLButtonElement>('.queue-tabs button')[1].click();
+    chooseSource(page, 'community');
+    fixture.detectChanges();
+    page.querySelector<HTMLButtonElement>('.report-card button')!.click();
+    fixture.detectChanges();
+    page.querySelector<HTMLButtonElement>('.resolution-actions button')!.click();
+    fixture.detectChanges();
+    expect(listCommunity).toHaveBeenLastCalledWith('priority', 'after-first');
+    expect(page.querySelector('.report-card')?.textContent).toContain(
+      'Personal or private information',
+    );
+    expect(page.textContent).not.toContain('No priority reports');
+  });
+
+  it.each([
+    ['link_flood', 'Unusually many links'],
+    ['repeated_link_campaign', 'Repeated wording and links to the same site'],
+  ])('describes automated review %s separately from collector reports', async (rule, label) => {
     const automated = makeCommunityReport({
       source: 'automated',
-      automated_rule: 'link_flood',
+      automated_rule: rule,
       reporter_present: false,
       details: null,
     });
@@ -294,15 +442,13 @@ describe('ModerationPage', () => {
       listCommunity: vi.fn(() => of({ reports: [automated], next_cursor: null, total: 1 })),
       communityDetail: vi.fn(() => of(automated)),
     });
-    const communityTab = [...fixture.nativeElement.querySelectorAll('.target-tabs button')].at(
-      2,
-    ) as HTMLButtonElement;
-    communityTab.click();
+    chooseSource(fixture.nativeElement, 'community');
     fixture.detectChanges();
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('Automated review');
-    expect(text).toContain('Unusually many links');
-    expect(text).not.toContain('link_flood');
+    expect(text).toContain(label);
+    expect(text).not.toContain(rule);
+    expect(text).not.toContain('Spam or advertising');
   });
 });
 

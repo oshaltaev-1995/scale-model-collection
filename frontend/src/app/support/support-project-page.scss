@@ -1,3 +1,5 @@
+@use '../ui/mila-hero';
+
 :host {
   display: block;
   width: 100%;
@@ -14,7 +16,7 @@
   justify-items: center;
   gap: 16px;
   padding: 40px 52px;
-  background: #243447;
+  @include mila-hero.photo('mila-support-hero', 52% 56%, 72%);
   color: #f5efe8;
   text-align: center;
 }
@@ -53,13 +55,8 @@ p {
   text-transform: uppercase;
 }
 
-.support-hero .eyebrow {
-  color: #d3d6da;
-}
-
 .lead {
   max-width: 720px;
-  color: #d3d6da;
   font-size: 20px;
   text-wrap: balance;
 }

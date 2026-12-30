@@ -27,6 +27,7 @@ from scale_model_collection.models import (
     PostMedia,
     PostMediaDerivative,
 )
+from scale_model_collection.moderation_eligibility import protected_owner
 from scale_model_collection.security import encrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage
 
@@ -38,6 +39,8 @@ AUTOMATED_REVIEW_RULES = frozenset(
         "low_information",
         "provider_review",
         "similar_content_flood",
+        "repeated_link_campaign",
+        "cross_post_repetition",
     }
 )
 
@@ -126,7 +129,7 @@ async def create_automated_review(
             if comment is not None
             else post.author_public_profile_id
         ),
-        reason="spam",
+        reason="harassment_or_abuse" if rule == "provider_review" else "spam",
         details=None,
         evidence_body=evidence_body,
         evidence_created_at=now,
@@ -155,7 +158,11 @@ async def create_community_report(
         comment.author_public_profile_id if comment is not None else post.author_public_profile_id
     )
     target_id = comment.id if comment is not None else post.id
-    if target_author_id is None or target_author_id == reporter_user_id:
+    if (
+        target_author_id is None
+        or target_author_id == reporter_user_id
+        or await protected_owner(session, target_author_id)
+    ):
         raise CommunityReportError("COMMUNITY_REPORT_FORBIDDEN")
     existing = await session.scalar(
         select(CommunityContentReport).where(
@@ -242,6 +249,7 @@ async def remove_report_target(
     moderator_user_id: UUID,
     note: str | None,
     settings: Settings,
+    record_decision: bool = True,
 ) -> None:
     now = utcnow()
     if report.post_id is not None:
@@ -286,6 +294,8 @@ async def remove_report_target(
             comment.body = None
             comment.moderation_removed_at = now
             comment.edited_at = None
+    if not record_decision:
+        return
     report.outcome = CommunityReportOutcome.CONTENT_REMOVED.value
     report.moderator_user_id = moderator_user_id
     report.moderator_note = note

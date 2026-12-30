@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
@@ -13,6 +14,7 @@ import { PublicCollectionService } from '../core/public-collection.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { SavedContentService } from '../core/saved-content.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
+import { SubjectReport } from '../ui/subject-report';
 import { PublicItemPage } from './public-item-page';
 
 describe('PublicItemPage', () => {
@@ -21,7 +23,11 @@ describe('PublicItemPage', () => {
       providers: [
         {
           provide: RuntimeCapabilityService,
-          useValue: { messagingExchangeEnabled: signal(true), load: () => of(true) },
+          useValue: {
+            communityNetworkEnabled: signal(true),
+            messagingExchangeEnabled: signal(true),
+            load: () => of(true),
+          },
         },
         {
           provide: ExchangeService,
@@ -74,6 +80,7 @@ describe('PublicItemPage', () => {
         primary_image: {
           media_id: 'media-detail',
           url: 'https://media.invalid/catalogue-detail.webp',
+          zoom_url: 'https://media.invalid/zoom.webp',
           url_expires_at: '2026-10-20T10:00:00Z',
           media_type: 'image/webp',
           width: 1600,
@@ -181,6 +188,18 @@ describe('PublicItemPage', () => {
     expect(image.getAttribute('src')).toBe('https://media.invalid/catalogue-detail.webp');
     expect(image.getAttribute('width')).toBe('1600');
     expect(image.getAttribute('height')).toBe('1200');
+    expect(image.dispatchEvent(new Event('contextmenu', { cancelable: true, bubbles: true }))).toBe(
+      false,
+    );
+    image.click();
+    fixture.detectChanges();
+    const zoom = fixture.nativeElement.querySelector('.photo-viewer img') as HTMLImageElement;
+    expect(zoom.getAttribute('src')).toBe('https://media.invalid/zoom.webp');
+    expect(zoom.dispatchEvent(new Event('contextmenu', { cancelable: true, bubbles: true }))).toBe(
+      true,
+    );
+    fixture.nativeElement.querySelector('.viewer-close').click();
+    fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('app-info-disclosure')).not.toBeNull();
     expect(text).not.toContain('Prototype illustration');
     expect(text).not.toContain('No public image');
@@ -193,6 +212,96 @@ describe('PublicItemPage', () => {
     expect(text).toContain('Available for exchange');
     expect(text).not.toContain('Propose exchange');
     expect(text).not.toContain('item is private');
+  });
+
+  it('offers one report action for the listing and the visible photos alongside the bookmark', async () => {
+    const photos = [1, 2].map((n) => ({
+      url: '/items/exchange-item/photos/00000000-0000-4000-8000-00000000000' + n + '/detail',
+      width: 900,
+      height: 600,
+    }));
+    const item = {
+      ...publicItem('exchange-item'),
+      selected_photo: photos[0],
+      selected_photos: photos,
+    };
+    const remove = vi.fn(() => of(undefined));
+    await TestBed.configureTestingModule({
+      imports: [PublicItemPage],
+      providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: publicItemRoute(item.public_id) },
+        { provide: AuthService, useValue: { ensureInitialized: () => of({}) } },
+        { provide: PublicCollectionService, useValue: { getItem: () => of(item) } },
+        { provide: PublicProfileService, useValue: { getOwn: () => of(activeProfile('viewer')) } },
+        {
+          provide: DiscussionService,
+          useValue: {
+            list: () => of({ comments: [], page: 1, page_size: 20, total: 0, comment_count: 0 }),
+          },
+        },
+        {
+          provide: ExchangeService,
+          useValue: {
+            getPublicItemOffer: () =>
+              of({ offer_id: 'offer', proposal_state: 'available', collector: item.owner }),
+          },
+        },
+        {
+          provide: SavedContentService,
+          useValue: {
+            itemState: () =>
+              of({
+                can_save: true,
+                viewer_saved: true,
+                saved_id: 'saved-item',
+                reason: 'available',
+              }),
+            remove,
+          },
+        },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(PublicItemPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('.exchange-status + .owner a')?.textContent).toContain('Owner');
+    expect(root.querySelectorAll('.item-card .report-action')).toHaveLength(1);
+    const flag = root.querySelector(
+      '.item-actions .save-action + app-subject-report .report-action',
+    );
+    expect(flag?.textContent).toContain('Report');
+    expect(root.querySelector('.showcase-photos .report-action')).toBeNull();
+    const report = fixture.debugElement
+      .query(By.directive(SubjectReport))
+      .injector.get(SubjectReport);
+    const offer = { kind: 'offer', identity: 'offer' };
+    const images = photos.map(({ url }) => ({ kind: 'showcase_photo', identity: url }));
+    expect(report.targets()).toEqual([offer, ...images]);
+    const bookmark = root.querySelector<HTMLButtonElement>(
+      '.item-actions > .exchange-propose-action + .save-action',
+    );
+    expect(bookmark?.getAttribute('aria-pressed')).toBe('true');
+    expect(bookmark?.textContent).toContain('Bookmarked');
+    expect(bookmark?.title).toBe('Remove from bookmarks');
+    bookmark?.click();
+    fixture.detectChanges();
+    expect(remove).toHaveBeenCalledWith('saved-item');
+    expect(bookmark?.getAttribute('aria-pressed')).toBe('false');
+    expect(bookmark?.textContent).toContain('Save');
+    expect(bookmark?.title).toBe('Add to bookmarks');
+    expect(root.querySelector('.item-actions .report-action')).toBe(flag);
+    root.querySelector('.showcase-thumbnail img')?.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(report.targets()).toEqual([offer, images[1]]);
+
+    fixture.componentInstance['item'].set({ ...item, can_report: false });
+    fixture.detectChanges();
+    expect(root.querySelector('.item-card app-subject-report')).toBeNull();
+    expect(root.querySelector('.item-actions .save-action')).toBe(bookmark);
+    expect(root.querySelector('.item-actions .exchange-propose-action')).not.toBeNull();
   });
 
   it('does not offer self-save when the owner state forbids it', async () => {
@@ -664,6 +773,14 @@ describe('PublicItemPage', () => {
     replyBox.value = '<script>reply</script>';
     replyBox.dispatchEvent(new Event('input'));
     fixture.detectChanges();
+    reply.mockReturnValueOnce(throwError(() => new Error('Rejected')));
+    clickButton(fixture.nativeElement, 'Post reply');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(
+      fixture.nativeElement.querySelector('.reply-composer [role="alert"]')?.textContent,
+    ).toContain('Mutation failed');
+    expect(replyBox.value).toBe('<script>reply</script>');
     clickButton(fixture.nativeElement, 'Post reply');
     await fixture.whenStable();
     fixture.detectChanges();
@@ -676,6 +793,14 @@ describe('PublicItemPage', () => {
     editBox.value = 'Edited root';
     editBox.dispatchEvent(new Event('input'));
     fixture.detectChanges();
+    edit.mockReturnValueOnce(throwError(() => new Error('Rejected')));
+    clickButton(fixture.nativeElement, 'Save changes');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(
+      fixture.nativeElement.querySelector('.comment-edit [role="alert"]')?.textContent,
+    ).toContain('Mutation failed');
+    expect(editBox.value).toBe('Edited root');
     clickButton(fixture.nativeElement, 'Save changes');
     await fixture.whenStable();
     fixture.detectChanges();
@@ -704,6 +829,17 @@ describe('PublicItemPage', () => {
       reply_count: 1,
       has_more_replies: false,
     };
+    const protectedRoot = {
+      ...root,
+      id: 'protected-root',
+      can_report: false,
+      replies: [
+        {
+          ...normalComment('protected-reply', 'protected-author', 'More details'),
+          can_report: false,
+        },
+      ],
+    };
     await TestBed.configureTestingModule({
       imports: [PublicItemPage],
       providers: [
@@ -724,7 +860,13 @@ describe('PublicItemPage', () => {
           provide: DiscussionService,
           useValue: {
             list: () =>
-              of({ comments: [root], page: 1, page_size: 20, total: 1, comment_count: 2 }),
+              of({
+                comments: [root, protectedRoot],
+                page: 1,
+                page_size: 20,
+                total: 2,
+                comment_count: 4,
+              }),
           },
         },
         {
@@ -744,6 +886,7 @@ describe('PublicItemPage', () => {
     fixture.detectChanges();
 
     expect(state).toHaveBeenCalled();
+    expect(fixture.nativeElement.textContent).toContain('More details');
     expect(fixture.nativeElement.querySelectorAll('.report-action')).toHaveLength(2);
     (fixture.nativeElement.querySelector('.report-action') as HTMLButtonElement).focus();
     clickButton(fixture.nativeElement, 'Report');

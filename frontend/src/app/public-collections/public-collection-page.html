@@ -1,4 +1,4 @@
-<main class="public-page">
+<section class="public-page public-collection-page">
   @if (preview(); as collectionId) {
     <a
       class="preview-return"
@@ -51,10 +51,11 @@
             [disabled]="savePending()"
             (click)="toggleSaved()"
           >
+            <app-bookmark-icon [filled]="state.viewer_saved" />
             @if (state.viewer_saved) {
-              <span i18n="@@removeFromSaved">Remove from Saved</span>
+              <span i18n="@@savedRemoveAction">Remove from bookmarks</span>
             } @else {
-              <span i18n="@@saveAction">Save</span>
+              <span i18n="@@savedAddAction">Add to bookmarks</span>
             }
           </button>
         }
@@ -124,4 +125,4 @@
       }
     }
   }
-</main>
+</section>

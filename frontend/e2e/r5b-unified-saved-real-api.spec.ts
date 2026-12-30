@@ -29,24 +29,24 @@ test('collector saves all three target types and returns through bounded Saved c
   await login(context, viewerEmail);
 
   await page.goto(`${englishOrigin}/u/${targetHandle}/collections/${collectionSlug}`);
-  const collectionSave = page.getByRole('button', { name: 'Save', exact: true });
+  const collectionSave = page.getByRole('button', { name: 'Add to bookmarks', exact: true });
   await collectionSave.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: 'Remove from Saved' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Remove from bookmarks' })).toBeVisible();
 
   await page.goto(`${englishOrigin}/u/${targetHandle}/items/${physicalItemId}`);
   const itemSave = page.getByRole('button', { name: 'Save', exact: true });
   await itemSave.focus();
   await page.keyboard.press('Space');
-  await expect(page.getByRole('button', { name: 'Remove from Saved' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Bookmarked' })).toBeVisible();
 
   await page.goto(`${englishOrigin}/community/posts/${postId}`);
-  const postSave = page
-    .locator('app-community-post-card')
-    .getByRole('button', { name: 'Save', exact: true });
-  await postSave.focus();
+  const post = page.locator('app-community-post-card');
+  await post.getByRole('button', { name: 'Add to bookmarks', exact: true }).focus();
   await page.keyboard.press('Enter');
-  await expect(postSave).toHaveAttribute('aria-pressed', 'true');
+  await expect(
+    post.getByRole('button', { name: 'Remove from bookmarks', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${englishOrigin}/saved?kind=all`);
@@ -56,6 +56,8 @@ test('collector saves all three target types and returns through bounded Saved c
   await expect(
     page.getByText('R5B Community Post saved through the real interface.'),
   ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bookmarks', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Physical items', exact: true })).toBeVisible();
   await expect(page.getByText('3', { exact: true }).first()).toBeVisible();
   await expectNoOverflow(page);
 
@@ -67,10 +69,10 @@ test('collector saves all three target types and returns through bounded Saved c
     }),
   );
   await page
-    .getByRole('navigation', { name: 'Saved content filters' })
+    .getByRole('navigation', { name: 'Bookmark filters' })
     .getByRole('link', { name: 'Posts', exact: true })
     .click();
-  await expect(page.getByRole('alert')).toContainText('Saved content is temporarily unavailable');
+  await expect(page.getByRole('alert')).toContainText('Bookmarks are temporarily unavailable');
   await expect(page.getByRole('heading', { name: 'R5B Public Collection' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'R5B physical saved model' })).toHaveCount(0);
   await expect(page.locator('.saved-count')).toHaveCount(0);
@@ -90,7 +92,7 @@ test('collector saves all three target types and returns through bounded Saved c
       new URL(response.url()).searchParams.get('kind') === 'collections',
   );
   await page
-    .getByRole('navigation', { name: 'Saved content filters' })
+    .getByRole('navigation', { name: 'Bookmark filters' })
     .getByRole('link', { name: 'Collections', exact: true })
     .click();
   expect((await collectionsResponse).status()).toBe(200);
@@ -98,12 +100,12 @@ test('collector saves all three target types and returns through bounded Saved c
   const collectionCard = page
     .getByRole('heading', { name: 'R5B Public Collection' })
     .locator('xpath=ancestor::li');
-  await collectionCard.getByRole('button', { name: 'Remove from Saved', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Nothing saved here yet' })).toBeVisible();
+  await collectionCard.getByRole('button', { name: 'Remove from bookmarks', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'No bookmarks here yet' })).toBeVisible();
   await page.goto(`${englishOrigin}/u/${targetHandle}/collections/${collectionSlug}`);
-  await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Remove from Saved' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add to bookmarks', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Add to bookmarks', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Remove from bookmarks' })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${englishOrigin}/saved?kind=items`);
@@ -112,7 +114,7 @@ test('collector saves all three target types and returns through bounded Saved c
   await expect(itemLink).toBeVisible();
   await itemLink.focus();
   await page.keyboard.press('Enter');
-  const returnLink = page.getByRole('link', { name: 'Back to Saved' });
+  const returnLink = page.getByRole('link', { name: 'Back to Bookmarks' });
   await expect(returnLink).toBeVisible();
   await returnLink.focus();
   await page.keyboard.press('Enter');
@@ -120,7 +122,7 @@ test('collector saves all three target types and returns through bounded Saved c
   await expect(page.getByRole('link', { name: 'R5B physical saved model' })).toBeFocused();
   await expectNoOverflow(page);
   await page.goBack();
-  await expect(page.getByRole('link', { name: 'Back to Saved' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Back to Bookmarks' })).toBeVisible();
   await page.goForward();
   await expect(page.getByRole('heading', { name: 'R5B physical saved model' })).toBeVisible();
 });
@@ -157,10 +159,10 @@ test('Post becomes a neutral relationship and remains removable without content 
   await expectNoOverflow(page);
   await capture(page, '01-neutral-post-ru-dark-320.png');
 
-  const remove = page.getByRole('button', { name: 'Убрать из сохранённого', exact: true });
+  const remove = page.getByRole('button', { name: 'Убрать из закладок', exact: true });
   await remove.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Здесь пока ничего нет' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Здесь пока нет закладок' })).toBeVisible();
   const sourceAfter = await context.request.get(`${gatewayOrigin}/api/v1/community/saved`);
   expect(sourceAfter.status()).toBe(200);
   expect((await sourceAfter.json()).items).toEqual([]);
@@ -168,7 +170,7 @@ test('Post becomes a neutral relationship and remains removable without content 
   await page.setViewportSize({ width: 768, height: 900 });
   await page.goto(`${englishOrigin}/saved?kind=items&cursor=not-base64!`);
   await setTheme(page, 'dark');
-  await expect(page.getByRole('alert')).toContainText('This Saved view is no longer valid.');
+  await expect(page.getByRole('alert')).toContainText('This bookmark page is no longer available.');
   await expectNoOverflow(page);
   await page.getByRole('button', { name: 'Return to first page' }).click();
   await expect(page.getByRole('heading', { name: 'R5B physical saved model' })).toBeVisible();
@@ -182,11 +184,11 @@ test('the Posts filter is localized and the duplicate Community list is gone', a
   await page.setViewportSize({ width: 768, height: 900 });
   await page.goto(`${russianOrigin}/community`);
   await setTheme(page, 'dark');
-  await expect(page.getByRole('link', { name: 'Открыть сохранённые публикации' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Открыть публикации в закладках' })).toBeVisible();
   await expect(page.locator('app-community-post-card')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Открыть сохранённые публикации' }).click();
+  await page.getByRole('link', { name: 'Открыть публикации в закладках' }).click();
   await expect(page).toHaveURL(/\/ru\/saved\?kind=posts$/u);
-  await expect(page.getByRole('heading', { name: 'Здесь пока ничего нет' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Здесь пока нет закладок' })).toBeVisible();
   await expectNoOverflow(page);
 });
 
@@ -234,7 +236,7 @@ test('page 2 target return keeps a Saved predecessor independent of browser hist
   const itemLink = page.getByRole('link', { name: 'R5B physical saved model' });
   await itemLink.focus();
   await page.keyboard.press('Enter');
-  const returnLink = page.getByRole('link', { name: 'Back to Saved' });
+  const returnLink = page.getByRole('link', { name: 'Back to Bookmarks' });
   await returnLink.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/saved\?/u);

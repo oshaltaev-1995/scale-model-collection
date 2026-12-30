@@ -13,6 +13,7 @@ test('Propose exchange creates one contextual message only after Send and follow
   const state = await installApi(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${englishOrigin}/u/collector-b`);
+  await page.getByRole('button', { name: 'Exchange fund', exact: true }).click();
 
   const propose = page.getByRole('button', { name: 'Propose exchange' });
   await expect(propose).toBeVisible();
@@ -20,6 +21,9 @@ test('Propose exchange creates one contextual message only after Send and follow
   const compose = page.getByRole('dialog', { name: 'Propose exchange' });
   await expect(compose).toBeVisible();
   await expect(compose.getByText('Contextual physical model')).toBeVisible();
+  await compose.getByRole('button', { name: 'Exchange safety' }).click();
+  await expect(compose.getByText(/advance payment/)).toBeVisible();
+  await compose.getByRole('button', { name: 'Exchange safety' }).click();
   expect(state.startRequests).toBe(0);
   await expectNoSeriousAxeViolations(page);
 
@@ -68,12 +72,20 @@ test('Russian contextual compose and message card fit mobile viewports', async (
   for (const width of [320, 390, 768, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1024 });
     await page.goto(`${russianOrigin}/u/collector-b`);
+    await page.getByRole('button', { name: 'Обменный фонд', exact: true }).click();
     await page.getByRole('button', { name: 'Предложить обмен' }).click();
     await expect(page.getByRole('dialog', { name: 'Предложить обмен' })).toBeVisible();
-    await expect(page.getByPlaceholder('Напишите сообщение коллекционеру')).toBeVisible();
+    await expect(page.locator('#exchange-message-body')).toBeVisible();
+    const safety = page.getByRole('button', { name: 'Безопасность обмена' });
+    await safety.click();
+    const guidance = page.getByRole('dialog').getByRole('note');
+    await expect(guidance).toContainText('не принимает деньги');
+    await expect(guidance).toContainText('не организует доставку');
+    await expect(guidance).toContainText('до перевода аванса');
+    await safety.click();
     await expectNoOverflow(page);
     await expectNoSeriousAxeViolations(page);
-    await page.getByRole('button', { name: 'Отмена' }).click();
+    await page.locator('.exchange-compose header .icon-button').click();
   }
 });
 
@@ -82,10 +94,12 @@ test('blocked relationship keeps an offer visible but removes the Exchange messa
 }) => {
   const state = await installApi(page);
   await page.goto(`${englishOrigin}/u/collector-b`);
+  await page.getByRole('button', { name: 'Exchange fund', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Propose exchange' })).toBeVisible();
 
   state.blocked = true;
   await page.reload();
+  await page.getByRole('button', { name: 'Exchange fund', exact: true }).click();
   await expect(page.getByText('Contextual physical model')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Propose exchange' })).toHaveCount(0);
   await expect(
@@ -94,7 +108,26 @@ test('blocked relationship keeps an offer visible but removes the Exchange messa
 
   state.blocked = false;
   await page.reload();
+  await page.getByRole('button', { name: 'Exchange fund', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Propose exchange' })).toBeVisible();
+});
+
+test('an outstanding request opens the existing conversation instead of sending a second offer', async ({
+  page,
+}) => {
+  const state = await installApi(page);
+  state.awaiting = true;
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto(englishOrigin + '/u/collector-b');
+  await page.getByRole('button', { name: 'Exchange fund', exact: true }).click();
+  await page.getByRole('button', { name: 'Propose exchange' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Propose exchange' });
+  await expect(dialog.getByText('Wait for a reply before sending another message.')).toBeVisible();
+  await expect(dialog.locator('textarea')).toHaveCount(0);
+  await expectNoOverflow(page);
+  await dialog.getByRole('button', { name: 'Open conversation' }).click();
+  await expect(page).toHaveURL(new RegExp('/messages/' + conversationId + '$', 'u'));
+  expect(state.startRequests).toBe(0);
 });
 
 interface State {
@@ -105,6 +138,7 @@ interface State {
   recreated: boolean;
   sent: boolean;
   blocked: boolean;
+  awaiting?: boolean;
 }
 
 async function installApi(page: Page): Promise<State> {
@@ -117,6 +151,7 @@ async function installApi(page: Page): Promise<State> {
     sent: false,
     blocked: false,
   };
+  await page.route('**/health/live', (route) => route.fulfill({ status: 200, body: '{}' }));
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'i1-csrf', url: englishOrigin }]);
   await page.route('**/api/v1/**', async (route) => {
     const request = route.request();
@@ -153,6 +188,17 @@ async function installApi(page: Page): Promise<State> {
     if (path.endsWith('/public-profiles/collector-b')) return route.fulfill(json(publicProfile()));
     if (path.endsWith('/follows/profiles/collector-b/state'))
       return route.fulfill(json({ is_following: false, may_follow: true, reason: 'available' }));
+    if (path.endsWith('/direct-conversations/by-participant/collector-b')) {
+      return route.fulfill(
+        json({
+          conversation: state.awaiting
+            ? { ...conversation(), send_available: false, contact_request: 'outgoing' }
+            : null,
+          new_conversation_available: false,
+          reason: state.awaiting ? 'existing' : 'unavailable',
+        }),
+      );
+    }
     if (path.endsWith('/direct-conversations') && method === 'POST') {
       state.startRequests += 1;
       state.lastStartPayload = request.postDataJSON() as Record<string, unknown>;

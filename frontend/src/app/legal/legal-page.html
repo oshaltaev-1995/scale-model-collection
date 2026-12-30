@@ -1,4 +1,4 @@
-<section class="legal-page">
+<section class="legal-page" [class.rules]="document === 'community'">
   <header class="legal-hero">
     @switch (document) {
       @case ('terms') {
@@ -15,7 +15,6 @@
       }
       @case ('community') {
         <h1 id="legal-document-title" i18n="@@communityGuidelinesTitle">Community Guidelines</h1>
-        <p class="eyebrow" i18n="@@communityGuidelinesEyebrow">OMA VERSTAS community</p>
       }
       @case ('contacts') {
         <h1 id="legal-document-title" i18n="@@contactsTitle">Contacts & privacy requests</h1>
@@ -27,6 +26,7 @@
     <article class="legal-document" aria-labelledby="legal-document-title">
       @switch (document) {
         @case ('terms') {
+          <h2 i18n="@@termsGeneralHeading">General provisions</h2>
           <p i18n="@@termsAuthority">
             The Russian text is authoritative. OMA VERSTAS is operated by the individual Shaltaev
             Oleg Alekseevich. These Terms form the agreement for use of the service.
@@ -157,36 +157,46 @@
           </p>
         }
         @case ('community') {
-          <p i18n="@@communityGuidelinesIntro">
-            Discuss collecting respectfully. Share useful evidence, identify opinion as opinion and
-            respect differences in language, experience, budget and collecting focus.
-          </p>
-          <h2 i18n="@@communityGuidelinesProhibitedHeading">Not allowed</h2>
-          <p i18n="@@communityGuidelinesProhibitedBody">
-            Do not post harassment, threats, hate, sexual exploitation, doxxing, spam, scams,
-            malware, impersonation, unlawful material or content that infringes another person's
-            rights. Do not use exchange interest to misrepresent goods, pressure users or claim
-            platform-backed transaction protection.
-          </p>
-          <h2 i18n="@@communityGuidelinesMediaHeading">Content and media</h2>
-          <p i18n="@@communityGuidelinesMediaBody">
-            You are responsible for what you publish. Avoid personal contact details in public posts
-            and photos. Global Catalogue evidence, corrections and publication use an
-            Owner-administered workflow; attractive media is not automatically factual evidence.
-          </p>
-          <h2 i18n="@@communityGuidelinesToolsHeading">Reports, blocks and moderation</h2>
-          <p i18n="@@communityGuidelinesToolsBody">
-            Use reporting for concrete violations and blocking to stop unwanted interaction.
-            Moderators can review reports and apply only the controls implemented in the service,
-            including content removal and posting restrictions. They cannot access infrastructure or
-            promote roles.
-          </p>
-          <h2 i18n="@@communityGuidelinesExchangeHeading">Exchange safety</h2>
-          <p i18n="@@communityGuidelinesExchangeBody">
-            Exchange offers express intent only. Verify identity and item condition independently,
-            avoid advance payments to unknown parties, keep sensitive details out of public content
-            and stop contact when something feels unsafe.
-          </p>
+          <section>
+            <h2 i18n="@@communityDiscussionTitle">Discussing models</h2>
+            <p i18n="@@communityDiscussionText">
+              Share your experience, cite sources and distinguish facts from opinions. Respect other
+              collectors regardless of language, experience, budget or interests.
+            </p>
+          </section>
+          <section>
+            <h2 i18n="@@communityGuidelinesMediaHeading">Content and media</h2>
+            <p i18n="@@communityMediaText">
+              Publish only material you have the right to share. Check posts and photos for private
+              contact details. If you suggest a catalogue correction, include evidence so the
+              catalogue team can verify it.
+            </p>
+          </section>
+          <section>
+            <h2 i18n="@@communityGuidelinesProhibitedHeading">Not allowed</h2>
+            <p i18n="@@communityProhibitedText">
+              Harassment, threats, hate speech, sexual exploitation, impersonation, sharing anyone’s
+              personal data without consent, spam, scams, malware and illegal or infringing content
+              are prohibited.
+            </p>
+          </section>
+          <section>
+            <h2 i18n="@@communityGuidelinesExchangeHeading">Exchange safety</h2>
+            <p i18n="@@communityExchangeText">
+              You agree on payment and delivery directly with the other collector. OMA VERSTAS does
+              not guarantee transactions. Describe models honestly, check their condition and who
+              you are dealing with. Do not pressure others or claim that the platform protects a
+              deal. Avoid sending money in advance to strangers. Stop if anything seems unsafe.
+            </p>
+          </section>
+          <section>
+            <h2 i18n="@@communityGuidelinesToolsHeading">Reports, blocks and moderation</h2>
+            <p i18n="@@communityReportingText">
+              Report a violation or block someone to stop unwanted contact. Administrators review
+              reports and may remove content or restrict posting. You can request a review of a
+              decision in your privacy settings.
+            </p>
+          </section>
         }
         @case ('contacts') {
           <p i18n="@@contactsOperator">
@@ -197,27 +207,40 @@
             <a [href]="registryUrl">{{ registryNumber }}</a
             >.
           </p>
-          @if (privacyContactEmail(); as email) {
-            <div class="contact-channels">
-              <p class="contact-channel">
-                <span i18n="@@contactsSupportChannel">Product support:</span>
-                <a href="mailto:support@omaverstas.com" i18n="@@contactsSupportAddress"
-                  >support@omaverstas.com</a
-                >
-              </p>
+          <div class="contact-channels">
+            <p class="contact-channel">
+              <span i18n="@@contactsSupportChannel">Product support:</span>
+              <a href="mailto:support@omaverstas.com" i18n="@@contactsSupportAddress"
+                >support@omaverstas.com</a
+              >
+            </p>
+            @if (privacyContactEmail(); as email) {
               <p class="contact-channel">
                 <span i18n="@@contactsPrivacyChannel">Privacy requests:</span>
                 <a [href]="'mailto:' + email">{{ email }}</a>
               </p>
-            </div>
-          } @else if (privacyContactEmail() === null) {
-            <p class="contact-unavailable" role="status" i18n="@@contactsUnavailable">
-              The inbound support channels are temporarily unavailable. Please try this page again
-              later; do not reply to transactional noreply messages.
-            </p>
-          } @else {
-            <p class="contact-loading" role="status" i18n="@@loading">Loading…</p>
-          }
+            } @else if (privacyContactEmail() === null) {
+              <p
+                class="contact-channel contact-unavailable"
+                role="status"
+                i18n="@@contactsUnavailable"
+              >
+                The email address for privacy requests is temporarily unavailable. Please try again
+                later.
+              </p>
+            } @else {
+              <p class="contact-channel contact-loading" role="status" i18n="@@loading">Loading…</p>
+            }
+            <a
+              class="contact-channel"
+              [href]="telegramChannelUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span><ng-container i18n="@@telegramChannel">Telegram channel</ng-container>:</span>
+              {{ telegramChannelHandle }}
+            </a>
+          </div>
           <h2 i18n="@@contactsRequestHeading">What to include</h2>
           <p i18n="@@contactsRequestBody">
             State whether you request access, correction, deletion, export, restriction, withdrawal
@@ -239,7 +262,6 @@
             Changing your password signs out your other devices. A deletion request has a 30-day
             recovery period; permanent erasure follows operator review after that period.
           </p>
-          <a routerLink="/account" i18n="@@accountMyAccountTitle">My account</a>
         }
       }
     </article>

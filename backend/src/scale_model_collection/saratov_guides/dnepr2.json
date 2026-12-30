@@ -1,0 +1,71 @@
+{
+  "item_id": "07a12767-1efe-4e71-8995-c86e579c0fed",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "У «Днепра-2» обратите внимание на почти квадратную фару и цилиндры, выступающие по сторонам двигателя. Справа закреплена коляска. Эти подробности помогают узнать миниатюру опытного мотоцикла среди других «Днепров».",
+    "en": "Look for the nearly square headlight, opposed cylinders and right-hand sidecar. These details help distinguish the experimental Dnepr-2 from other motorcycles."
+  },
+  "generations": [
+    {
+      "key": "sidecar",
+      "period": "",
+      "label": {
+        "ru": "Мотоцикл с коляской",
+        "en": "Sidecar motorcycle"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У «Днепра-2» в синем металлике хорошо видны крепления коляски к раме. Отличительная деталь передней части — почти квадратная фара. У синего экземпляра двигатель окрашен в цвет мотоцикла, у красного он серебристый. Оба сохранились под прозрачными колпаками со скошенными углами.",
+        "en": "The sidecar mountings are easy to see on the metallic blue Dnepr-2. The almost square headlamp gives the front end its distinctive shape. The engine of the blue example matches the body, while the red one has a silver engine. Both survive under clear covers with bevelled corners."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "8da43c22-688b-55d9-9aef-19fd581c8006",
+      "generation": "sidecar",
+      "colour_id": "bb9d9608-62de-54f1-9956-fd758a9c5a43",
+      "colour_key": "metallic-blue",
+      "evidence": "Досье экземпляра 14.12"
+    }
+  ],
+  "options": [
+    {
+      "id": "8da43c22-688b-55d9-9aef-19fd581c8006",
+      "generations": [
+        "sidecar"
+      ],
+      "shades": [
+        {
+          "key": "blue-metallic",
+          "name": {
+            "ru": "Синий металлик",
+            "en": "Metallic blue"
+          },
+          "hex": "#204B87",
+          "generations": [
+            "sidecar"
+          ],
+          "evidence": "Фотографии экземпляра · 25.12.2026 · 03/4–6"
+        },
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "hex": "#BB2223",
+          "generations": [
+            "sidecar"
+          ],
+          "evidence": "Фотографии экземпляра · 25.12.2026 · 03/7"
+        }
+      ],
+      "evidence": "Досье экземпляра 14.12 · Днепр-2"
+    }
+  ]
+}

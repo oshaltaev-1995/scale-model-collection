@@ -1,0 +1,134 @@
+@use 'controls';
+
+:host {
+  display: contents;
+}
+button {
+  min-height: 48px;
+  padding: 10px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #243447;
+  color: #f5efe8;
+  font:
+    600 16px/1.3 'IBM Plex Sans Variable',
+    sans-serif;
+  box-shadow: var(--mila-button-shadow);
+  border-radius: 32px;
+  border: 1px solid #243447;
+}
+button.outline {
+  color: #243447;
+  background: none;
+}
+button:hover:enabled {
+  color: #f5efe8;
+  background: #a8393c;
+  border-color: #a8393c;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+dialog {
+  background: #fbf8f4;
+  border: none;
+  border-radius: 20px;
+  padding: clamp(20px, 4vw, 36px);
+  max-width: min(580px, calc(100vw - 32px));
+  max-height: 88dvh;
+  overflow: auto;
+  color: #192431;
+  overflow-wrap: anywhere;
+  box-shadow: 0 12px 40px #19243144;
+}
+dialog::backdrop {
+  background: #19243199;
+}
+h2 {
+  font:
+    400 28px/1.2 'Russo One',
+    sans-serif;
+  margin: 0 0 15px;
+}
+.offer-question {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 16px;
+}
+.offer-question label {
+  margin: 0;
+  width: auto;
+}
+label,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  font: inherit;
+}
+textarea {
+  margin-top: 8px;
+  resize: vertical;
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid #b9c3cf;
+  color: #243447;
+  background: none;
+}
+p,
+blockquote {
+  margin: 14px 0;
+  color: #516174;
+}
+blockquote {
+  padding-left: 12px;
+  border-left: 3px solid #b9c3cf;
+  white-space: pre-wrap;
+  max-height: 150px;
+  overflow: auto;
+}
+.confirm,
+.panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.panel-actions {
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #243447;
+}
+a,
+[role='alert'] {
+  color: #a8393c;
+}
+
+:host > button.outline {
+  @include controls.model-action;
+  line-height: 1.35;
+  box-shadow: 0 2px 4px #19243130;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+
+  svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

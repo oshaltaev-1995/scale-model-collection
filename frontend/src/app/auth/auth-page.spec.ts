@@ -3,6 +3,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 
+import { ProfileAccessService } from '../core/profile-onboarding.service';
+import { ReleaseFeatures } from '../core/release-features';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { AuthService, AuthUser } from '../core/auth.service';
 import { LocaleService } from '../core/locale.service';
 import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
@@ -27,6 +30,7 @@ async function render(
   sessionUnavailable = false,
   inviteOnly = false,
   returnUrl?: string,
+  welcome = false,
 ): Promise<ComponentFixture<AuthPage>> {
   const auth = {
     handleError: () => 'error',
@@ -44,6 +48,12 @@ async function render(
     imports: [AuthPage],
     providers: [
       provideRouter([]),
+      { provide: ReleaseFeatures, useValue: { socialEnabled: welcome } },
+      { provide: RuntimeCapabilityService, useValue: { loadCommunity: () => of(true) } },
+      {
+        provide: ProfileAccessService,
+        useValue: { ensureLoaded: () => of(false), missing: () => true },
+      },
       { provide: AuthService, useValue: auth },
       {
         provide: LocaleService,
@@ -57,6 +67,7 @@ async function render(
             queryParamMap: convertToParamMap({
               ...(token ? { token } : {}),
               ...(returnUrl ? { returnUrl } : {}),
+              ...(welcome && mode === 'login' ? { welcome: 'profile' } : {}),
               ...(sessionUnavailable ? { session: 'unavailable' } : {}),
             }),
           },
@@ -210,32 +221,41 @@ describe('AuthPage mode-specific submission', () => {
       expect(root.querySelector('.auth-switch a[aria-current="page"]')?.getAttribute('href')).toBe(
         `/${mode}`,
       );
-      expect(root.querySelector('#email')?.getAttribute('autocomplete')).toBe('email');
+      expect(root.querySelector('#email')?.getAttribute('autocomplete')).toBe(
+        mode === 'login' ? 'username' : 'email',
+      );
       expect(root.querySelector('#password')?.getAttribute('autocomplete')).toBe(
         mode === 'login' ? 'current-password' : 'new-password',
       );
     },
   );
 
-  it('preserves an internal return destination between auth pages without copying token or session parameters', async () => {
-    const destination = '/catalogue/search?q=GAZ&page=2';
-    const fixture = await render('login', 'private-verification-token', true, false, destination);
-    const root = fixture.nativeElement as HTMLElement;
-    for (const selector of [
-      '.auth-switch a[routerLink="/register"]',
-      '.auth-links a[routerLink="/forgot-password"]',
-    ]) {
-      const href = root.querySelector(selector)?.getAttribute('href');
-      expect(href).toContain(encodeURIComponent(destination));
-      expect(href).not.toContain('private-verification-token');
-      expect(href).not.toContain('session=');
-    }
-    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
-    fill(fixture, '#email', 'collector@example.com');
-    fill(fixture, '#password', 'correct horse battery staple');
-    submit(fixture);
-    expect(navigate).toHaveBeenCalledExactlyOnceWith(destination);
-  });
+  it.each([
+    '/account#account-settings-title',
+    '/catalogue/search?q=GAZ&page=2',
+    '/collections?view=list',
+    '/collections/new',
+  ])(
+    'preserves %s between auth pages without copying token or session parameters',
+    async (destination) => {
+      const fixture = await render('login', 'private-verification-token', true, false, destination);
+      const root = fixture.nativeElement as HTMLElement;
+      for (const selector of [
+        '.auth-switch a[routerLink="/register"]',
+        '.auth-links a[routerLink="/forgot-password"]',
+      ]) {
+        const href = root.querySelector(selector)?.getAttribute('href');
+        expect(href).toContain(encodeURIComponent(destination));
+        expect(href).not.toContain('private-verification-token');
+        expect(href).not.toContain('session=');
+      }
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+      fill(fixture, '#email', 'collector@example.com');
+      fill(fixture, '#password', 'correct horse battery staple');
+      submit(fixture);
+      expect(navigate).toHaveBeenCalledExactlyOnceWith(destination);
+    },
+  );
 
   it('omits an external return destination from auth links and uses the public Home fallback', async () => {
     const fixture = await render('login', '', false, false, '//external.invalid');
@@ -251,7 +271,7 @@ describe('AuthPage mode-specific submission', () => {
   });
 
   it.each([
-    '/collections?addToCollection=garage',
+    '/collections/local',
     '/items/item-a',
     '/home',
     '/demo',
@@ -271,6 +291,68 @@ describe('AuthPage mode-specific submission', () => {
     expect(navigate).toHaveBeenCalledExactlyOnceWith('/');
   });
 
+  it('enables sign-in on the first password character only for a complete email', async () => {
+    const fixture = await render('login');
+    expect(submitButton(fixture).disabled).toBe(true);
+    fill(fixture, '#email', 'collector@example.test');
+    expect(submitButton(fixture).disabled).toBe(true);
+    fill(fixture, '#password', 'x');
+    expect(submitButton(fixture).disabled).toBe(false);
+    fill(fixture, '#email', 'collector@example');
+    expect(submitButton(fixture).disabled).toBe(true);
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', '');
+    expect(submitButton(fixture).disabled).toBe(true);
+  });
+
+  it.each(['login', 'register'] as const)(
+    'enables %s on silent autofill before a click and disables on clear',
+    async (mode) => {
+      vi.useFakeTimers();
+      const fixture = await render(mode);
+      const root = fixture.nativeElement as HTMLElement;
+      if (mode === 'register') {
+        root.querySelector<HTMLInputElement>('#accept-terms')!.click();
+        root.querySelector<HTMLInputElement>('#acknowledge-privacy')!.click();
+      }
+      const password = root.querySelector<HTMLInputElement>('#password')!;
+      root.querySelector<HTMLInputElement>('#email')!.value = 'collector@example.test';
+      password.value = mode === 'register' ? 'a'.repeat(14) + 'e\u0301' : 'x';
+      await vi.advanceTimersByTimeAsync(300);
+      fixture.detectChanges();
+      expect(submitButton(fixture).disabled).toBe(false);
+      password.value = '';
+      window.dispatchEvent(new Event('pageshow'));
+      fixture.detectChanges();
+      expect(submitButton(fixture).disabled).toBe(true);
+      fixture.destroy();
+    },
+  );
+
+  it('offers optional setup after fresh verification only in the community build', async () => {
+    const fixture = await render('verify', 'synthetic-link', false, false, undefined, true);
+    submit(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.verification-result a')?.getAttribute('href')).toBe(
+      '/login?welcome=profile',
+    );
+    expect(root.textContent).toContain('can also create a public profile');
+    expect(root.textContent).not.toContain('synthetic-link');
+  });
+
+  it('routes a newly verified collector to optional profile setup and keeps the private return route', async () => {
+    const fixture = await render('login', '', false, false, '/wishlist', true);
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', 'x');
+    submit(fixture);
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(navigate.mock.calls[0][0].toString()).toBe(
+      '/profile?returnUrl=%2Fwishlist&welcome=profile',
+    );
+  });
+
   it('requires credentials and two separate unchecked legal acknowledgements', async () => {
     const fixture = await render('register');
     const register = vi.spyOn(TestBed.inject(AuthService), 'register');
@@ -279,8 +361,8 @@ describe('AuthPage mode-specific submission', () => {
       'brand/oma-verstas-auth-car-grey-red-v1.png',
     );
     expect(fixture.nativeElement.querySelector('.auth-card')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).toContain(
-      'Open testing',
+    expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).not.toMatch(
+      /Open testing|invitation|alpha/i,
     );
     expect(fixture.nativeElement.querySelector('.registration-note')?.textContent).toContain(
       'After you register, we will send an email to verify your address.',
@@ -305,9 +387,13 @@ describe('AuthPage mode-specific submission', () => {
     expect(submitButton(fixture).disabled).toBe(true);
     submit(fixture);
     expect(register).not.toHaveBeenCalled();
+    expect(privacy.getAttribute('aria-invalid')).toBe('true');
+    expect(document.activeElement).toBe(privacy);
+    expect(fixture.nativeElement.querySelector('#auth-consent-error')).not.toBeNull();
     privacy.click();
     fixture.detectChanges();
     expect(submitButton(fixture).disabled).toBe(false);
+    expect(fixture.nativeElement.querySelector('#auth-consent-error')).toBeNull();
     expect(fixture.nativeElement.querySelector('a[href="/terms"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('a[href="/privacy-policy"]')).not.toBeNull();
 
@@ -334,15 +420,174 @@ describe('AuthPage mode-specific submission', () => {
     expect(note?.textContent).not.toContain('Open testing');
   });
 
-  it('requires complete valid credentials for login', async () => {
+  it('shows a private review path after a disabled login and returns to a clean form', async () => {
     const fixture = await render('login');
-    fill(fixture, '#email', 'not-an-email');
-    fill(fixture, '#password', 'correct horse battery staple');
+    const root = fixture.nativeElement as HTMLElement;
+    vi.mocked(TestBed.inject(AuthService).login).mockReturnValueOnce(
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 403,
+            error: { detail: { code: 'AUTH_ACCOUNT_DISABLED', reason: 'internal reason' } },
+          }),
+      ),
+    );
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', 'synthetic sign-in password');
+    submit(fixture);
+    await fixture.whenStable();
+    expect(root.querySelector('h1')?.textContent).toContain('Access restricted');
+    expect(root.textContent).not.toContain('internal reason');
+    expect(root.textContent).not.toContain('collector@example.test');
+    expect(root.querySelector('form')).toBeNull();
+    expect(root.querySelector('.auth-switch')).toBeNull();
+    expect(root.querySelector('.access-restricted a')?.getAttribute('href')).toBe('/contacts');
+    expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+    root.querySelector<HTMLButtonElement>('.back-to-login')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector<HTMLInputElement>('#password')?.value).toBe('');
+    expect(root.querySelector<HTMLInputElement>('#email')?.value).toBe('');
+    expect(root.querySelector('.access-restricted')).toBeNull();
     expect(submitButton(fixture).disabled).toBe(true);
+  });
 
+  it('keeps ordinary sign-in failures on the login form', async () => {
+    const fixture = await render('login');
+    vi.mocked(TestBed.inject(AuthService).login).mockReturnValueOnce(
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 403,
+            error: { detail: { code: 'AUTH_INVALID_CREDENTIALS' } },
+          }),
+      ),
+    );
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', 'synthetic sign-in password');
+    submit(fixture);
+    expect(fixture.nativeElement.querySelector('form')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.access-restricted')).toBeNull();
+  });
+
+  it('focuses and explains invalid login fields without making a request', async () => {
+    const fixture = await render('login');
+    const login = TestBed.inject(AuthService).login;
+    const root = fixture.nativeElement as HTMLElement;
+    fill(fixture, '#email', 'not-an-email');
+    submit(fixture);
+    expect(document.activeElement).toBe(root.querySelector('#email'));
+    expect(root.querySelector('#auth-email-error')).not.toBeNull();
     fill(fixture, '#email', 'collector@example.com');
+    submit(fixture);
+    expect(document.activeElement).toBe(root.querySelector('#password'));
+    expect(root.querySelector('#auth-password-hint')?.textContent).toContain(
+      'Enter your password.',
+    );
+    expect(root.querySelector('#password')?.getAttribute('aria-describedby')).toBe(
+      'auth-password-hint',
+    );
+    fill(fixture, '#password', 'X'.repeat(129));
+    submit(fixture);
+    expect(root.querySelector('#auth-password-hint')?.textContent).toContain('128');
+    expect(login).not.toHaveBeenCalled();
+    fill(fixture, '#password', '12345678');
+    expect(root.querySelector('#auth-password-hint')).toBeNull();
+    expect(root.querySelector('#password')?.getAttribute('aria-invalid')).toBeNull();
     expect(submitButton(fixture).disabled).toBe(false);
   });
+
+  it.each(['a', '12345678', '  test  ', 'a'.repeat(128)])(
+    'submits an existing password unchanged, independent of registration length rules',
+    async (password) => {
+      const fixture = await render('login');
+      const login = vi
+        .mocked(TestBed.inject(AuthService).login)
+        .mockReturnValue(new Subject<AuthUser>());
+      fill(fixture, '#email', 'collector@example.test');
+      fill(fixture, '#password', password);
+      submit(fixture);
+      submit(fixture);
+      expect(login).toHaveBeenCalledExactlyOnceWith('collector@example.test', password);
+      expect(submitButton(fixture).disabled).toBe(true);
+    },
+  );
+
+  it.each(['login', 'register'] as const)(
+    'reads silent browser autofill before validating %s',
+    async (mode) => {
+      const fixture = await render(mode);
+      const root = fixture.nativeElement as HTMLElement;
+      const auth = TestBed.inject(AuthService);
+      const register = vi.spyOn(auth, 'register');
+      const login = vi.mocked(auth.login).mockReturnValue(new Subject<AuthUser>());
+      if (mode === 'register') {
+        root.querySelector<HTMLInputElement>('#accept-terms')!.click();
+        root.querySelector<HTMLInputElement>('#acknowledge-privacy')!.click();
+      }
+      root.querySelector<HTMLInputElement>('#email')!.value = 'collector@example.test';
+      const password = 'new filled password';
+      root.querySelector<HTMLInputElement>('#password')!.value = password;
+      submit(fixture);
+      if (mode === 'register') {
+        expect(register).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({
+            email: 'collector@example.test',
+            password,
+            accept_terms: true,
+            acknowledge_privacy_policy: true,
+          }),
+        );
+      } else {
+        expect(login).toHaveBeenCalledExactlyOnceWith('collector@example.test', password);
+      }
+    },
+  );
+
+  it('does not send stale values after a password manager clears the field silently', async () => {
+    const fixture = await render('login');
+    fill(fixture, '#email', 'collector@example.test');
+    fill(fixture, '#password', 'an existing password');
+    fixture.nativeElement.querySelector('#password').value = '';
+    submit(fixture);
+    expect(TestBed.inject(AuthService).login).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('#password').getAttribute('aria-invalid')).toBe(
+      'true',
+    );
+  });
+
+  it.each([true, false])(
+    'counts new password characters and rechecks both consents with invitation mode %s',
+    async (invite) => {
+      const fixture = await render('register', '', false, invite);
+      const register = vi.spyOn(TestBed.inject(AuthService), 'register');
+      const root = fixture.nativeElement as HTMLElement;
+      const terms = root.querySelector<HTMLInputElement>('#accept-terms')!;
+      const privacy = root.querySelector<HTMLInputElement>('#acknowledge-privacy')!;
+      const hint = root.querySelector('#auth-password-hint')!;
+      fill(fixture, '#email', 'collector@example.test');
+      fill(fixture, '#password', 'a'.repeat(12));
+      terms.click();
+      privacy.click();
+      submit(fixture);
+      expect(hint.textContent).toContain('Add 3 more.');
+      expect(document.activeElement).toBe(root.querySelector('#password'));
+      expect(hint.classList).toContain('field-error');
+      expect(register).not.toHaveBeenCalled();
+      fill(fixture, '#password', 'a'.repeat(12) + '🚗' + 'e\u0301');
+      expect(hint.textContent).toContain('Add 1 more.');
+      fill(fixture, '#password', 'a'.repeat(12) + '🚗' + 'e\u0301Z');
+      expect(hint.textContent).not.toContain('more');
+      expect(hint.classList).not.toContain('field-error');
+      terms.click();
+      submit(fixture);
+      expect(document.activeElement).toBe(terms);
+      expect(register).not.toHaveBeenCalled();
+      terms.click();
+      submit(fixture);
+      expect(register).toHaveBeenCalledOnce();
+    },
+  );
 
   it.each([
     ['login', '#email', 'auth-email-error'],
@@ -487,6 +732,9 @@ describe('AuthPage mode-specific submission', () => {
       expect(submitButton(fixture).disabled).toBe(true);
       submit(fixture);
       expect(register).not.toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelector('#password').getAttribute('aria-invalid')).toBe(
+        'true',
+      );
     },
   );
 

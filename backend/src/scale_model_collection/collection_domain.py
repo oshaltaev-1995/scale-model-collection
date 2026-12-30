@@ -6,6 +6,17 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from scale_model_collection.models import DispositionKind, LifecycleStatus
+
+LIFECYCLE_FOR_DISPOSITION: dict[str, str] = {
+    DispositionKind.SALE: LifecycleStatus.SOLD,
+    DispositionKind.EXCHANGE: LifecycleStatus.EXCHANGED,
+    DispositionKind.GIFT: LifecycleStatus.GIFTED,
+    DispositionKind.LOST: LifecycleStatus.LOST,
+    DispositionKind.DISPOSED: LifecycleStatus.DISPOSED,
+    DispositionKind.OTHER: LifecycleStatus.DISPOSED,
+}
+
 COLLECTION_SLUG_MAX_LENGTH = 160
 COLLECTION_SLUG_FALLBACK = "collection"
 

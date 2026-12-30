@@ -20,16 +20,17 @@ from scale_model_collection.catalogue_ingestion import (
     _period_values,
 )
 from scale_model_collection.catalogue_manufacturer_scope import production_is_evidenced
-from scale_model_collection.catalogue_presentation_groups import SARATOV_HISTORICAL_LINEAGE
+from scale_model_collection.catalogue_presentation_groups import public_saratov_item_ids
 from scale_model_collection.catalogue_reviewed_sources import public_reviewed_sources
-from scale_model_collection.catalogue_search import normalize_catalogue_search_text
+from scale_model_collection.catalogue_search import (
+    catalogue_text_matcher,
+    normalize_catalogue_search_text,
+)
 from scale_model_collection.models import (
     CatalogueArticleAssignment,
     CatalogueArticleCode,
     CatalogueItem,
     CatalogueManufacturer,
-    CataloguePresentationGroup,
-    CataloguePresentationGroupItem,
     CatalogueProductionAssignment,
     CatalogueSourceRecord,
     CatalogueVariant,
@@ -156,19 +157,7 @@ def _article_is_evidenced(
 async def public_saratov_facts(
     session: AsyncSession, item_ids: set[UUID] | None = None
 ) -> SaratovFacts:
-    statement = (
-        select(CatalogueItem.id)
-        .join(CatalogueManufacturer)
-        .join(CataloguePresentationGroupItem)
-        .join(CataloguePresentationGroup)
-        .where(
-            CatalogueItem.editorial_state == "published",
-            CatalogueItem.merged_into_id.is_(None),
-            CatalogueManufacturer.editorial_state == "published",
-            CataloguePresentationGroup.editorial_state == "published",
-            CataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
-        )
-    )
+    statement = public_saratov_item_ids()
     if item_ids is not None:
         statement = statement.where(CatalogueItem.id.in_(item_ids))
     ids = set(await session.scalars(statement))
@@ -277,9 +266,11 @@ def matching_saratov_facts(
     number_key = model_number_search_key(query)
     number_query = is_historical_model_number_query(query)
 
+    matches_text = catalogue_text_matcher(query)
+
     def article_matches(code: str) -> bool:
         normalized = normalize_catalogue_search_text(code)
-        return normalized == query if number_query else query in normalized
+        return normalized == query if number_query else matches_text(normalized)
 
     ids: set[UUID] = set()
     matches: dict[UUID, list[MatchedExecution]] = {}
@@ -303,7 +294,7 @@ def matching_saratov_facts(
         # A family-number query must not match A10 or the ending of a word
         # such as «Капот 1-го типа» for «Т-1».
         text_match = not number_query and any(
-            query in normalize_catalogue_search_text(v) for v in values if v and v.strip()
+            matches_text(normalize_catalogue_search_text(v)) for v in values if v and v.strip()
         )
         if text_match or any(
             article_matches(a.code) for a in facts.trade_articles if a.scope == "execution"

@@ -53,6 +53,40 @@ _TOKEN_MAP = {
     "ZIM": "ЗИМ",
 }
 
+# Search variants do not change the stored marque or its display spelling.
+SEARCH_MARQUES = tuple(
+    (ru.casefold(), en.casefold())
+    for en, ru in _TOKEN_MAP.items()
+    if en
+    in {
+        "AMO",
+        "BelAZ",
+        "VAZ",
+        "VIS",
+        "GAZ",
+        "ErAZ",
+        "ZAZ",
+        "ZIL",
+        "ZIM",
+        "ZIS",
+        "IZH",
+        "KAvZ",
+        "KamAZ",
+        "KIM",
+        "KrAZ",
+        "LiAZ",
+        "LuAZ",
+        "MAZ",
+        "NAMI",
+        "NATI",
+        "PAZ",
+        "RAF",
+        "SMZ",
+        "UAZ",
+        "YaAZ",
+    }
+) + (("куаз", "kuaz"), ("газель", "gazelle"))
+
 # Catalogue marque labels are shared reference vocabulary, not personal names or
 # arbitrary release text. Only these already reviewed names have locale forms.
 _BRAND_EN = {russian.casefold(): english for english, russian in _TOKEN_MAP.items()}
@@ -167,15 +201,18 @@ def catalogue_item_display_name(item: Any, locale: str) -> str:
 def reviewed_english_catalogue_search_titles(query: str) -> tuple[str, ...]:
     """Return exact source titles whose reviewed English display matches a query."""
 
-    from scale_model_collection.catalogue_search import normalize_catalogue_search_text
+    from scale_model_collection.catalogue_search import (
+        catalogue_text_matcher,
+        normalize_catalogue_search_text,
+    )
 
     if not query.strip():
         return ()
-    needle = normalize_catalogue_search_text(query)
+    matches = catalogue_text_matcher(normalize_catalogue_search_text(query))
     return tuple(
         source
         for source, english in LEGACY_ENGLISH_CATALOGUE_NAMES.items()
-        if needle in normalize_catalogue_search_text(english)
+        if matches(normalize_catalogue_search_text(english))
     )
 
 

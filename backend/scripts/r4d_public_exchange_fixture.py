@@ -233,6 +233,7 @@ async def _seed(database: Database) -> None:
                 private_notes="R4D PRIVATE SENTINEL",
                 visibility="public",
                 lifecycle_status="owned",
+                holding_role="duplicate",
             )
         )
         session.add_all(

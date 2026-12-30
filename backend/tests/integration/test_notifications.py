@@ -292,7 +292,8 @@ async def test_incomplete_location_consent_suppresses_legacy_notification_projec
                 action="grant",
             )
         )
-    await assert_projection(kind="unavailable", unread_count=0)
+    assert (await client.get("/api/v1/notifications")).status_code == 403
+    assert (await client.get("/api/v1/notifications/unread-count")).status_code == 403
 
     async with database.sessions.begin() as session:
         session.add(

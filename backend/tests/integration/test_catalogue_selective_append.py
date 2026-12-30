@@ -35,6 +35,7 @@ async def prepared(context):
         scale = await CatalogueMutationService(s).resolve_or_create_scale(43)
         scale_id = str(scale.id)
     payload = bundle_payload()
+    payload["target_revision"] = "20261223_0089"
     payload["rows"]["catalogue_manufacturers"][0].update(
         navigation_label_ru=None, navigation_label_en=None
     )
@@ -436,7 +437,7 @@ async def published_media_bundle(context, *, with_brand=False, keep_source=False
             expected_media_sha256_by_item={item_id: exact_media.content_sha256.hex()},
             expected_logo_sha256=exact_logo.content_sha256.hex(),
             storage=storage,
-            target_revision="20261213_0086",
+            target_revision="20261223_0089",
         )
     if keep_source:
         return bundle, owner, unrelated, assets
@@ -515,7 +516,7 @@ async def test_exact_published_media_recomputed_after_append(catalogue_media_con
 
 
 @pytest.mark.integration
-async def test_real_0086_to_0080_projection_preserves_public_media(
+async def test_real_current_schema_to_0080_projection_preserves_public_media(
     catalogue_media_migration_context, tmp_path
 ):
     from scale_model_collection.catalogue_media_review import public_rows_from_cohort_publications

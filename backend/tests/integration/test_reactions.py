@@ -5,7 +5,7 @@ from uuid import UUID
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
-from tests.integration.test_collections_items import _register_verify_login
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_feed import _logout, _set_visibility
 from tests.integration.test_public_collection_views import (
     _create_item,
@@ -95,7 +95,7 @@ async def test_like_is_idempotent_private_and_batch_aggregated_in_feed(
     anonymous = await client.put(f"/api/v1/social/activities/{activity_id}/like", json={})
     assert anonymous.status_code == 401
 
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -162,7 +162,7 @@ async def test_like_is_idempotent_private_and_batch_aggregated_in_feed(
     assert all(value not in feed.text for value in forbidden)
 
     await _logout(client, viewer_headers)
-    second_headers = await _register_verify_login(
+    second_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -180,7 +180,7 @@ async def test_like_is_idempotent_private_and_batch_aggregated_in_feed(
     )
     assert second_like.json()["like_count"] == 2
     await _logout(client, second_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -199,7 +199,7 @@ async def test_like_is_idempotent_private_and_batch_aggregated_in_feed(
             await session.scalar(
                 select(PublicProfile).where(PublicProfile.owner_user_id == viewer.id)
             )
-            is None
+            is not None
         )
         assert (
             await session.scalar(select(func.count()).select_from(SocialActivityLike)) or 0
@@ -247,7 +247,7 @@ async def test_like_survives_unfollow_but_does_not_transfer_to_republication(
         client, database, settings, stem="like-epoch"
     )
     await _logout(client, actor_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -287,7 +287,7 @@ async def test_like_survives_unfollow_but_does_not_transfer_to_republication(
     assert refollowed[0]["viewer_liked"] is True
 
     await _logout(client, viewer_headers)
-    actor_headers = await _register_verify_login(
+    actor_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -296,7 +296,7 @@ async def test_like_survives_unfollow_but_does_not_transfer_to_republication(
     path = f"/api/v1/privacy/items/{item['id']}"
     await _set_visibility(client, actor_headers, path, "private")
     await _logout(client, actor_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -312,7 +312,7 @@ async def test_like_survives_unfollow_but_does_not_transfer_to_republication(
     ).status_code == 404
 
     await _logout(client, viewer_headers)
-    actor_headers = await _register_verify_login(
+    actor_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -320,7 +320,7 @@ async def test_like_survives_unfollow_but_does_not_transfer_to_republication(
     )
     await _set_visibility(client, actor_headers, path, "public")
     await _logout(client, actor_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,

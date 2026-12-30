@@ -1,0 +1,209 @@
+<button
+  type="button"
+  class="garage-toggle"
+  [class.on-image]="detail()"
+  [class.owned]="owned()"
+  [disabled]="resolving()"
+  [attr.aria-label]="label()"
+  [title]="label()"
+  aria-haspopup="dialog"
+  (click)="open()"
+>
+  <app-garage-icon [filled]="owned()" />
+</button>
+<dialog
+  #panel
+  class="shelf-dialog"
+  [attr.aria-label]="label()"
+  (cancel)="busy() ? $event.preventDefault() : close()"
+>
+  <button
+    class="close-dialog"
+    type="button"
+    (click)="close()"
+    [disabled]="busy()"
+    aria-label="Close"
+    i18n-aria-label="@@shelfClose"
+  >
+    ×
+  </button>
+  <app-garage-icon [filled]="owned()" />
+  @if (!auth.user()) {
+    <h2 i18n="@@shelfTitle">My collection</h2>
+    <p i18n="@@shelfGuest">Sign in or create an account to add models to your collection.</p>
+    <div class="shelf-actions">
+      <a
+        class="shelf-button accent"
+        routerLink="/login"
+        [queryParams]="{ returnUrl: router.url }"
+        i18n="@@shelfLogin"
+        >Sign in</a
+      >
+      <a
+        class="shelf-button outline"
+        routerLink="/register"
+        [queryParams]="{ returnUrl: router.url }"
+        i18n="@@shelfRegister"
+        >Register</a
+      >
+    </div>
+  } @else if (checking()) {
+    <p role="status" i18n="@@shelfLoading">Loading collection…</p>
+  } @else if (staleChoice()) {
+    <p role="alert" class="shelf-error" i18n="@@shelfStaleChoice">
+      This version has changed. Refresh the catalogue and choose the model again.
+    </p>
+    <button class="shelf-button" (click)="close()" i18n="@@shelfClose">Close</button>
+  } @else if (failed()) {
+    <p role="alert" class="shelf-error" i18n="@@shelfActionFailed">
+      Could not update your collection. Check your connection and try again.
+    </p>
+    <button class="shelf-button" (click)="checkCopies()" i18n="@@retryAction">Retry</button>
+  } @else if (saved()) {
+    <h2 role="status" i18n="@@shelfAdded">Added to your collection</h2>
+    <p>{{ item().name }}</p>
+    <div class="shelf-actions">
+      <a
+        class="shelf-button accent"
+        [routerLink]="['/collections/models', saved()]"
+        i18n="@@shelfOpenCopy"
+        >View my model</a
+      >
+      <button class="shelf-button outline" (click)="close()" i18n="@@shelfContinue">
+        Continue browsing
+      </button>
+    </div>
+  } @else if (removed()) {
+    <h2 role="status" i18n="@@shelfRemoved">Moved to trash</h2>
+    <p>{{ removed() }}</p>
+    <p i18n="@@shelfTrashIntro">
+      You have 30 days to return a model and its photos to their original section.
+    </p>
+    <div class="shelf-actions">
+      <a
+        class="shelf-button outline"
+        routerLink="/collections"
+        [queryParams]="{ section: 'trash' }"
+        i18n="@@shelfTrashTitle"
+        >Trash</a
+      >
+      <button type="button" class="shelf-button" (click)="close()" i18n="@@shelfContinue">
+        Continue browsing
+      </button>
+    </div>
+  } @else {
+    <h2>{{ item().name }}</h2>
+    <p>
+      {{ catalogueMakerLabel(item()) }}
+      @if (generation()) {
+        · {{ generation()?.label }}
+      }
+      @if (execution()?.name) {
+        · {{ execution()?.name }}
+      }
+      @if (colour()) {
+        · {{ colour()?.name }}
+      }
+    </p>
+    @if (retryingAdd()) {
+      <p role="status" i18n="@@shelfSaveUnconfirmed">
+        Could not confirm the save. Please try again.
+      </p>
+    }
+    @if (copies().length > 1 || more()) {
+      <fieldset class="copies" [disabled]="busy()">
+        <legend i18n="@@shelfChooseCopy">Choose a copy to view or remove</legend>
+        <div class="copy-list">
+          @for (copy of copies(); track copy.id) {
+            <label>
+              <input
+                type="radio"
+                name="garage-copy"
+                [checked]="selection() === copy.id"
+                (change)="selection.set(copy.id)"
+              />
+              <span>
+                <strong>{{ $index + 1 }}. {{ copy.name }}</strong>
+                <small>{{ copy.collection_name }} · {{ copy.created_at | date: 'medium' }}</small>
+              </span>
+            </label>
+          }
+          @if (more()) {
+            <button type="button" class="text-action" (click)="loadMore()" i18n="@@shelfMoreCopies">
+              Show more copies
+            </button>
+          }
+        </div>
+      </fieldset>
+    }
+    <app-copy-history [draft]="details" [expanded]="retryWithHistory()" [disabled]="busy()" />
+    <div class="shelf-actions" [class.manage]="copies().length">
+      @if (selected(); as copy) {
+        <a
+          class="shelf-button"
+          [routerLink]="['/collections/models', copy.id]"
+          i18n="@@shelfOpenCopy"
+          >View my model</a
+        >
+      }
+      <button
+        type="button"
+        class="shelf-button"
+        [class.accent]="!copies().length || retryingAdd()"
+        [class.outline]="copies().length && !retryingAdd()"
+        (click)="add()"
+        [disabled]="busy() || !validHistory(details, false)"
+      >
+        @if (busy() && !reading() && !pending()) {
+          <span i18n="@@shelfSaving">Saving…</span>
+        } @else if (retryingAdd()) {
+          <span i18n="@@retryAction">Retry</span>
+        } @else if (copies().length) {
+          <span i18n="@@shelfAnother">Add another copy</span>
+        } @else {
+          <span i18n="@@shelfAdd">Add to my collection</span>
+        }
+      </button>
+      @if (selected() && !retryingAdd()) {
+        <button
+          type="button"
+          class="text-action remove-copy"
+          aria-haspopup="dialog"
+          (click)="prepareRemoval()"
+          [disabled]="busy()"
+        >
+          @if (reading()) {
+            <span role="status" i18n="@@shelfLoading">Loading collection…</span>
+          } @else {
+            <span i18n="@@shelfRemoveCopy">Remove from collection</span>
+          }
+        </button>
+      }
+    </div>
+    @if (pending(); as row) {
+      <app-confirm-action
+        heading="Move this model to the trash?"
+        i18n-heading="@@shelfTrashHeading"
+        confirmLabel="Move to trash"
+        i18n-confirmLabel="@@shelfTrashAction"
+        [subject]="row.name"
+        [busy]="busy()"
+        (cancelled)="pending.set(null)"
+        (confirmed)="remove()"
+      >
+        <p>
+          {{ labels[sectionOf(row)] }}
+          @if (row.colour) {
+            · {{ row.colour }}
+          }
+          @if (selected(); as copy) {
+            · {{ copy.created_at | date: 'medium' }}
+          }
+        </p>
+        <p i18n="@@shelfRemoveConfirm">
+          Only this copy and its photos will move to the trash. You can restore them for 30 days.
+        </p>
+      </app-confirm-action>
+    }
+  }
+</dialog>

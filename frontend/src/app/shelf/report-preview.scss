@@ -1,0 +1,259 @@
+:host {
+  display: block;
+}
+small,
+.notes {
+  color: #526170;
+  font-size: 15px;
+}
+.notes {
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+.notice {
+  color: #526170;
+  font-size: 16px;
+}
+summary:hover {
+  color: #a8393c;
+}
+.cards {
+  background: #243447;
+  color: #f5efe8;
+  border-radius: 18px;
+  padding: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-bottom: 12px;
+}
+.cards div {
+  display: grid;
+  gap: 4px;
+  padding: 0 6px;
+}
+.cards div + div {
+  border-left: 1px solid #ffffff44;
+}
+.cards span {
+  color: #e5e6e9;
+  font-size: 15px;
+}
+strong {
+  font:
+    400 32px/1.1 'Russo One',
+    sans-serif;
+}
+details {
+  border-bottom: 1px solid #c8cbd0;
+  text-align: left;
+  padding-block: 4px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 44px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+}
+details[open] summary::after {
+  transform: rotate(225deg);
+}
+.scroll {
+  overflow: auto;
+  max-height: 300px;
+}
+table {
+  width: 100%;
+  font-size: 15px;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 10px 8px;
+  vertical-align: top;
+  min-width: 85px;
+}
+th {
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: #e9e3dd;
+}
+td {
+  border-top: 1px solid #ded7ce;
+}
+.num {
+  text-align: right;
+  white-space: nowrap;
+  min-width: unset;
+}
+td.num {
+  font-weight: 600;
+}
+.notes {
+  margin-top: 16px;
+  flex-direction: column;
+  gap: 2px;
+}
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards {
+    row-gap: 16px;
+    padding: 14px 0;
+  }
+  .cards div:nth-child(3) {
+    border: 0;
+  }
+  .cards span {
+    font-size: 14px;
+  }
+  strong {
+    font-size: 26px;
+  }
+}
+@media (max-width: 600px) {
+  .scroll {
+    max-height: 345px;
+  }
+  table,
+  tbody,
+  tr {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  tbody tr {
+    padding: 9px 10px;
+    border-radius: 10px;
+  }
+  tbody tr:nth-child(odd) {
+    background: #ebe5dd;
+  }
+  td,
+  td.num {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    white-space: normal;
+    text-align: right;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    border: 0;
+    padding: 4px 0;
+  }
+  td::before {
+    content: attr(data-column);
+    max-width: 54%;
+    text-align: left;
+    color: #526170;
+    font-size: 14px;
+    font-weight: 400;
+    overflow-wrap: normal;
+    flex-shrink: 0;
+  }
+  td.blank {
+    display: none;
+  }
+}
+
+h3 {
+  font-size: 18px;
+  text-align: left;
+  margin: 0;
+}
+.change {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  text-align: left;
+  margin: 0 4px 10px;
+}
+
+.change b {
+  flex: none;
+  white-space: nowrap;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin: 16px 0 10px;
+  gap: 2px 12px;
+}
+.positions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 0 12px;
+  color: #243447;
+}
+.positions div + div {
+  border-left: 1px solid #c8cbd0;
+}
+dt {
+  font-size: 15px;
+  color: #526170;
+}
+dd {
+  margin: 4px 0 0;
+  font:
+    400 24px/1.25 'Russo One',
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.bounds {
+  display: block;
+  text-align: left;
+  margin-bottom: 12px;
+}
+@media (max-width: 640px) {
+  .positions {
+    display: block;
+  }
+  .positions div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .positions div + div {
+    border: 0;
+  }
+  dt {
+    text-align: left;
+    font-size: 14px;
+  }
+  dd {
+    font-size: 18px;
+  }
+}

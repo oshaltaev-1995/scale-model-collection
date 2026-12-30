@@ -6,7 +6,7 @@ import { englishOrigin, russianOrigin } from './environment';
 const reportId = '68000000-0000-4000-8000-000000000001';
 const reportedAt = '2026-10-01T10:00:00Z';
 
-test('community moderator reviews immutable evidence and records an explicit private decision', async ({
+test('site administrator reviews immutable evidence and records an explicit private decision', async ({
   page,
 }) => {
   let resolved = false;
@@ -27,7 +27,7 @@ test('community moderator reviews immutable evidence and records an explicit pri
   await expect(page.getByRole('heading', { name: 'Reported content' })).toBeVisible();
   await expect(page.getByText('Current edited public text')).toBeVisible();
   await expect(page.locator('.evidence script')).toHaveCount(0);
-  await page.getByLabel('Moderator note').fill('Private moderation context');
+  await page.getByLabel('Administrator note').fill('Private moderation context');
   await page.getByRole('button', { name: 'No action' }).click();
 
   await expect(page.getByText('The report decision was saved.')).toBeVisible();
@@ -55,24 +55,58 @@ test('Russian moderation queue localizes unavailable evidence-only review', asyn
   await expect(page.getByRole('button', { name: 'Без действий' })).toBeEnabled();
 });
 
+test('priority filters all pending reports server-side in both languages', async ({ page }) => {
+  await mockModeration(page, () => false);
+  for (const [locale, width, button, info] of [
+    [russianOrigin, 320, 'Срочные', 'Какие жалобы считаются срочными'],
+    [englishOrigin, 768, 'Priority', 'About priority reports'],
+    [russianOrigin, 1280, 'Срочные', 'Какие жалобы считаются срочными'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto(locale + '/moderation');
+    await expect(page.locator('.report-card')).toBeVisible();
+    const priority = page.getByRole('button', { name: button, exact: true });
+    const request = page.waitForRequest((r) => {
+      const url = new URL(r.url());
+      return (
+        url.pathname.endsWith('/moderation/reports') &&
+        url.searchParams.get('status') === 'priority'
+      );
+    });
+    await priority.click();
+    await request;
+    await expect(priority).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.report-card')).toBeVisible();
+    const help = page.getByRole('button', { name: info });
+    await help.click();
+    await expect(page.locator('.queue-tabs [role=note]')).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(help).toHaveAttribute('aria-expanded', 'false');
+  }
+});
+
 async function mockModeration(
   page: Page,
   resolved: () => boolean,
   unavailable = false,
 ): Promise<void> {
+  await page.route('**/health/live', (route) => route.fulfill({ status: 200, body: '{}' }));
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'p6-8-csrf', url: englishOrigin }]);
   await page.route('**/api/v1/auth/csrf', (route) => route.fulfill(json({ code: 'ready' })));
   await page.route('**/api/v1/auth/me', (route) =>
     route.fulfill(
       json({
         id: '68000000-0000-4000-8000-000000000002',
-        email: 'private-moderator@example.test',
+        email: 'private-admin@example.test',
         preferred_locale: 'en',
         preferred_currency: 'EUR',
         status: 'active',
         default_collection_id: '68000000-0000-4000-8000-000000000003',
         default_collection_name: 'Private shelf',
-        is_catalogue_reviewer: false,
+        is_site_admin: true,
       }),
     ),
   );

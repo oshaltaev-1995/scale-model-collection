@@ -6,10 +6,12 @@ import { map, Observable } from 'rxjs';
 
 import { FeedItem, FeedService } from '../core/feed.service';
 import { SavedContentService } from '../core/saved-content.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
+import { BookmarkIcon } from '../ui/bookmark-icon';
 import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [DatePipe, InfoDisclosure, RouterLink],
+  imports: [CataloguePreview, BookmarkIcon, DatePipe, InfoDisclosure, RouterLink],
   selector: 'app-feed-page',
   styleUrl: './feed-page.scss',
   templateUrl: './feed-page.html',

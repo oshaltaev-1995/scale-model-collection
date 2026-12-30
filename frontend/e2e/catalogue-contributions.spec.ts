@@ -55,7 +55,7 @@ test('R1C keeps historical contributions but removes collector authoring and rev
         status: 'active',
         default_collection_id: '20000000-0000-4000-8000-000000000034',
         default_collection_name: 'My Collection',
-        is_catalogue_reviewer: activeRole === 'reviewer',
+        is_site_admin: activeRole === 'reviewer',
         is_owner_admin: activeRole === 'owner',
       }),
     ),

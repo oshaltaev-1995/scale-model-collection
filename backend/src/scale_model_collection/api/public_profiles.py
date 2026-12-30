@@ -4,12 +4,20 @@ from datetime import datetime
 from typing import Annotated, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Path, Request, status
+from fastapi import APIRouter, Path, Request, Response, status
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.api.community_text import require_community_text
+from scale_model_collection.auth import (
+    CurrentAuth,
+    DBSession,
+    OptionalAuth,
+    UnsafeAuth,
+    audit,
+    auth_error,
+)
 from scale_model_collection.legal import (
     PUBLIC_PROFILE_ALLOWED_FIELDS,
     PUBLIC_PROFILE_CONSENT_VERSION,
@@ -36,7 +44,6 @@ from scale_model_collection.public_profiles import (
     PUBLIC_PROFILE_LOCATION_MAX_LENGTH,
     PublicProfileValidationError,
     clean_profile_interests,
-    clean_profile_links,
     clean_profile_text,
     normalize_public_handle,
 )
@@ -101,6 +108,7 @@ class PublicLinkResponse(BaseModel):
 
 
 class PublicProfileResponse(BaseModel):
+    can_report: bool = Field(default=True, exclude_if=lambda value: value)
     handle: str
     display_name: str
     bio: str | None
@@ -128,7 +136,9 @@ def _validation_error(error: PublicProfileValidationError) -> Exception:
 
 
 def _links_payload(values: list[PublicLink]) -> list[dict[str, str]]:
-    return [{"label": value.label, "url": value.url} for value in values]
+    if values:
+        raise auth_error("EXTERNAL_LINK_NOT_ALLOWED", status.HTTP_422_UNPROCESSABLE_CONTENT)
+    return []
 
 
 def _creation_conflict_code(error: IntegrityError) -> str:
@@ -145,7 +155,7 @@ def _public_response(row: PublicProfile) -> PublicProfileResponse:
         bio=row.bio,
         location=row.location,
         interests=list(row.interests_json),
-        links=[PublicLinkResponse.model_validate(value) for value in row.links_json],
+        links=[],
         joined_at=row.created_at,
     )
 
@@ -163,10 +173,11 @@ def _owner_response(
         consent is not None
         and consent.action == "grant"
         and consent.document_version == PUBLIC_PROFILE_CONSENT_VERSION
-        and set(consent.fields_json) == required_fields
+        and required_fields <= set(consent.fields_json)
     )
     return OwnerPublicProfileResponse(
-        **_public_response(row).model_dump(),
+        **_public_response(row).model_dump(exclude={"links"}),
+        links=[PublicLinkResponse.model_validate(value) for value in row.links_json],
         status=cast(Literal["active", "inactive"], row.status),
         directory_discoverable=row.directory_discoverable,
         incoming_message_policy=cast(
@@ -266,7 +277,8 @@ async def create_public_profile(
             error_code="PUBLIC_PROFILE_LOCATION_INVALID",
         )
         interests = clean_profile_interests(payload.interests)
-        links = clean_profile_links(_links_payload(payload.links))
+        links = _links_payload(payload.links)
+        require_community_text(handle, display_name, bio, location, *interests)
     except PublicProfileValidationError as error:
         raise _validation_error(error) from error
     if display_name is None:
@@ -348,7 +360,7 @@ async def update_public_profile(
             if "interests" in fields:
                 row.interests_json = clean_profile_interests(payload.interests)
             if "links" in fields:
-                row.links_json = clean_profile_links(_links_payload(payload.links))
+                row.links_json = _links_payload(payload.links)
             required_fields = _required_fields(
                 bio=row.bio,
                 location=row.location,
@@ -364,6 +376,10 @@ async def update_public_profile(
             will_be_active = (
                 payload.active if "active" in fields else row.status == PublicProfileStatus.ACTIVE
             )
+            if fields & {"display_name", "bio", "location", "interests"} or (
+                "active" in fields and payload.active
+            ):
+                require_community_text(row.display_name, row.bio, row.location, *row.interests_json)
             consent = current_consent
             if will_be_active and not required_fields <= consent_fields:
                 if payload.publication_consent is None:
@@ -470,6 +486,8 @@ async def revoke_public_profile_consent(
 
 @public_router.get("/{handle}", response_model=PublicProfileResponse)
 async def get_public_profile(
+    auth: OptionalAuth,
+    response: Response,
     handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
     session: DBSession,
 ) -> PublicProfileResponse:
@@ -477,8 +495,9 @@ async def get_public_profile(
         _, normalized_handle = normalize_public_handle(handle)
     except PublicProfileValidationError as error:
         raise auth_error("PUBLIC_PROFILE_NOT_FOUND", status.HTTP_404_NOT_FOUND) from error
-    row = await session.scalar(
-        select(PublicProfile)
+    response.headers["Cache-Control"] = "private, no-store"
+    result = await session.execute(
+        select(PublicProfile, User.is_owner_admin)
         .join(User, User.id == PublicProfile.owner_user_id)
         .where(
             PublicProfile.normalized_handle == normalized_handle,
@@ -487,8 +506,13 @@ async def get_public_profile(
             User.deleted_at.is_(None),
         )
     )
-    if row is None:
+    pair = result.one_or_none()
+    if pair is None:
         raise auth_error("PUBLIC_PROFILE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    row, protected = pair
     if not await public_profile_consent_is_current(session, row):
         raise auth_error("PUBLIC_PROFILE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-    return _public_response(row)
+    profile = _public_response(row)
+    if auth is not None and protected:
+        profile.can_report = False
+    return profile

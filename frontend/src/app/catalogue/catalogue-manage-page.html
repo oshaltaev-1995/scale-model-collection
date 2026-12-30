@@ -4,30 +4,49 @@
     [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
   >
     <header class="editor-hero">
-      <a class="editor-back-link" [routerLink]="returnTree()"
-        ><span aria-hidden="true">←</span
-        ><span i18n="@@catalogueEditorBackToList">Back to list</span></a
-      >
-      <h1 #editorHeading tabindex="-1">{{ editorTitle() }}</h1>
+      <a class="editor-back-link mila-editor-back" [routerLink]="returnTree()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+        @if (returnUrl === '/admin') {
+          <span i18n="@@catalogueArchiveBackManagement">Back to Management</span>
+        } @else {
+          <span i18n="@@catalogueEditorBackToList">Back to list</span>
+        }
+      </a>
+      <h1 class="mila-editor-title" #editorHeading tabindex="-1">{{ editorTitle() }}</h1>
     </header>
     <div class="editor-content">
-      @if (error()) {
-        <div class="inline-error feedback" role="alert">
-          <p>{{ error() }}</p>
-          @if (conflict() || loadFailed()) {
-            <button
-              class="secondary"
-              type="button"
-              (click)="reloadConflict()"
-              i18n="@@catalogueReloadLatest"
-            >
-              Reload latest version
-            </button>
-          }
-        </div>
-      }
-      @if (notice()) {
-        <p class="success feedback" role="status">{{ notice() }}</p>
+      <ng-template #feedback>
+        @if (error() && !confirmingArchive()) {
+          <div
+            class="alert error feedback"
+            role="alert"
+            tabindex="-1"
+            [appCatalogueEditorFeedback]="!loading() && !loadFailed()"
+          >
+            <p>{{ error() }}</p>
+            @if (conflict() || loadFailed()) {
+              <button
+                class="secondary"
+                type="button"
+                (click)="reloadConflict()"
+                i18n="@@catalogueReloadLatest"
+              >
+                Reload latest version
+              </button>
+            }
+          </div>
+        } @else if (notice()) {
+          <p
+            class="alert success feedback"
+            role="status"
+            [appCatalogueEditorFeedback]="!loading() && !loadFailed()"
+          >
+            {{ notice() }}
+          </p>
+        }
+      </ng-template>
+      @if (loading() || loadFailed()) {
+        <ng-container [ngTemplateOutlet]="feedback" />
       }
       @if (loading()) {
         <p role="status" i18n="@@loading">Loading…</p>
@@ -37,26 +56,20 @@
             [disabled]="saving() || logoBusy() || selected()?.editorial_state === 'deleted'"
           >
             <div class="canonical-name-field">
-              <div class="field-label">
+              <div class="canonical-name-label">
                 <label for="record-name" i18n="@@catalogueCanonicalNameLabel">Original name</label>
                 <app-info-disclosure
+                  variant="required"
                   label="Original name"
                   i18n-label="@@catalogueCanonicalNameLabel"
+                  [preferAbove]="true"
                 >
-                  @if (selected()) {
-                    <p i18n="@@catalogueCanonicalNameHint">
-                      The original name is set when the record is created and cannot be changed
-                      afterwards. To change the name shown on the site, use the RU and EN fields
-                      below.
-                    </p>
-                  } @else {
-                    <p i18n="@@catalogueCanonicalNameCreateHint">
-                      Choose the original name carefully. After creation, use the RU and EN fields
-                      to change the name shown on the site.
-                    </p>
-                  }
+                  <p i18n="@@catalogueCanonicalNameHint">
+                    The original name is set when the record is created and cannot be changed
+                    afterwards. To change the name shown on the site, use the RU and EN fields
+                    below.
+                  </p>
                 </app-info-disclosure>
-                <span class="required-label" i18n="@@requiredField">Required</span>
               </div>
               <input
                 id="record-name"
@@ -65,11 +78,6 @@
                 [readonly]="selected() !== null"
                 [(ngModel)]="name"
               />
-              @if (!selected()) {
-                <small class="field-help" i18n="@@catalogueEditorNameImmutableHint"
-                  >Cannot be changed after creation.</small
-                >
-              }
             </div>
             @if (kind() === 'series') {
               <app-searchable-picker
@@ -81,20 +89,16 @@
                 [value]="manufacturerId"
                 [disabled]="selected() !== null || saving() || logoBusy()"
                 [required]="true"
+                requiredHint="Each series belongs to one manufacturer or publisher. You cannot change this choice after creating the series."
+                i18n-requiredHint="@@catalogueSeriesManufacturerHint"
                 (valueChange)="manufacturerId = $event"
               />
             }
-            <div class="field-row">
+            <ng-template #fieldsRu>
               <label for="record-name-ru"
                 ><span i18n="@@catalogueDisplayNameRu">Display name (RU)</span
                 ><input id="record-name-ru" name="recordNameRu" [(ngModel)]="displayNameRu"
               /></label>
-              <label for="record-name-en"
-                ><span i18n="@@catalogueDisplayNameEn">Display name (EN)</span
-                ><input id="record-name-en" name="recordNameEn" [(ngModel)]="displayNameEn"
-              /></label>
-            </div>
-            <div class="field-row">
               <label for="record-description-ru"
                 ><span i18n="@@catalogueDescriptionRu">Description (RU)</span
                 ><textarea
@@ -104,6 +108,12 @@
                   [(ngModel)]="descriptionRu"
                 ></textarea>
               </label>
+            </ng-template>
+            <ng-template #fieldsEn>
+              <label for="record-name-en"
+                ><span i18n="@@catalogueDisplayNameEn">Display name (EN)</span
+                ><input id="record-name-en" name="recordNameEn" [(ngModel)]="displayNameEn"
+              /></label>
               <label for="record-description-en"
                 ><span i18n="@@catalogueDescriptionEn">Description (EN)</span
                 ><textarea
@@ -113,7 +123,16 @@
                   [(ngModel)]="descriptionEn"
                 ></textarea>
               </label>
-            </div>
+            </ng-template>
+            <ng-container [ngTemplateOutlet]="ru ? fieldsRu : fieldsEn" />
+            <details class="translations">
+              <summary>
+                <span i18n="@@setsTranslation">Translation</span> · {{ ru ? 'EN' : 'RU' }}
+              </summary>
+              <div class="advanced-content">
+                <ng-container [ngTemplateOutlet]="ru ? fieldsEn : fieldsRu" />
+              </div>
+            </details>
             @if (kind() === 'manufacturers') {
               <label for="record-website"
                 ><span i18n="@@catalogueOfficialWebsite">Official website</span
@@ -227,19 +246,29 @@
               </details>
             }
           </fieldset>
-          @if (saveDisabledReason(); as reason) {
-            <p id="catalogue-save-requirement" class="field-help" role="status">{{ reason }}</p>
+          @let saveReason = saveDisabledReason();
+          @let missingRequiredFields = saveReason && !saving() && !logoBusy();
+          @if (saveReason) {
+            <p
+              id="catalogue-save-requirement"
+              class="field-help"
+              role="status"
+              [hidden]="missingRequiredFields"
+            >
+              {{ saveReason }}
+            </p>
           }
           @if (metadataDirty()) {
             <p class="field-help" role="status" i18n="@@unsavedChanges">Unsaved changes</p>
           }
+          <ng-container [ngTemplateOutlet]="feedback" />
           <div class="editor-actions">
             <button
               class="primary"
               type="submit"
               [disabled]="!canSave()"
               [attr.aria-busy]="saving()"
-              [attr.aria-describedby]="saveDisabledReason() ? 'catalogue-save-requirement' : null"
+              [attr.aria-describedby]="saveReason ? 'catalogue-save-requirement' : null"
               i18n="@@saveAction"
             >
               Save
@@ -249,6 +278,7 @@
                 class="secondary"
                 type="button"
                 [disabled]="!canSave()"
+                [attr.aria-describedby]="saveReason ? 'catalogue-save-requirement' : null"
                 (click)="save(true)"
                 i18n="@@catalogueSaveAndNext"
               >
@@ -274,70 +304,82 @@
                   Publish
                 </button>
               }
+              @if (
+                current.editorial_state !== 'archived' && current.editorial_state !== 'deleted'
+              ) {
+                <button
+                  class="danger-outline archive-record"
+                  type="button"
+                  data-record-action="archive"
+                  [disabled]="saving() || logoBusy()"
+                  (click)="lifecycle('archive')"
+                  i18n="@@catalogueArchiveRecordHeading"
+                >
+                  Archive record
+                </button>
+              }
             }
           </div>
         </form>
-        @if (selected(); as current) {
-          @if (current.editorial_state === 'archived') {
-            <p class="field-help" i18n="@@catalogueRestoreToEditLogo">
-              Restore this record to edit its logo.
-            </p>
-          } @else if (current.editorial_state !== 'deleted') {
-            @if (logoTargetFailed()) {
-              <div class="feedback inline-error" role="alert">
-                <p i18n="@@catalogueEditorLogoUnavailable">
-                  The logo could not be loaded. Retry to edit the correct Catalogue logo.
-                </p>
+        @if (confirmingArchive() && selected(); as record) {
+          <app-confirm-action
+            heading="Archive this record?"
+            i18n-heading="@@editorArchiveQuestion"
+            confirmLabel="Archive"
+            i18n-confirmLabel="@@archiveAction"
+            [subject]="archiveSubject(record)"
+            [busy]="saving() || logoBusy()"
+            [error]="error()"
+            (cancelled)="confirmingArchive.set(false)"
+            (confirmed)="lifecycle('archive', true)"
+          >
+            <span i18n="@@catalogueArchiveRecordHelp"
+              >Hide this record from the Catalogue. Its data and links will be kept. Published child
+              records must be archived first. Restore records from the Catalogue archive.</span
+            >
+            <ng-container extraAction>
+              @if (conflict()) {
                 <button
                   class="secondary"
                   type="button"
-                  (click)="retryLogoTarget()"
-                  i18n="@@retryAction"
+                  [disabled]="saving()"
+                  (click)="reloadConflict()"
+                  i18n="@@catalogueReloadLatest"
                 >
-                  Retry
+                  Reload latest version
                 </button>
-              </div>
-            } @else if (!logoTargetLoading()) {
-              <section class="editor-card inline-logo">
-                <app-catalogue-localized-logos
-                  [target]="logoTarget(current)"
-                  [authorName]="accountName()"
-                  (busyChange)="logoBusy.set($event)"
-                  (dirtyChange)="logoDirty.set($event)"
-                />
-              </section>
-            }
-          }
-        } @else {
-          <p class="logo-after-save" i18n="@@catalogueLogoAfterRecordSave">
-            Save this record to add its logo here.
-          </p>
+              }
+            </ng-container>
+          </app-confirm-action>
         }
-        @if (selected(); as current) {
-          @if (current.editorial_state !== 'archived' && current.editorial_state !== 'deleted') {
-            <section class="archive-panel">
-              <div class="archive-heading">
-                <h2 i18n="@@catalogueArchiveRecordHeading">Archive record</h2>
-                <app-info-disclosure
-                  label="Archive record"
-                  i18n-label="@@catalogueArchiveRecordHeading"
-                >
-                  <p i18n="@@catalogueArchiveRecordHelp">
-                    Hide this record from the Catalogue. Its data and links will be kept. Published
-                    child records must be archived first. Restore records from the Catalogue
-                    archive.
-                  </p>
-                </app-info-disclosure>
-              </div>
+        @let logoRecord = selected();
+        @if (logoRecord?.editorial_state === 'archived') {
+          <p class="field-help" i18n="@@catalogueRestoreToEditLogo">
+            Restore this record to edit its logo.
+          </p>
+        } @else if (logoRecord?.editorial_state !== 'deleted') {
+          @if (logoTargetFailed()) {
+            <div class="feedback inline-error" role="alert">
+              <p i18n="@@catalogueEditorLogoUnavailable">
+                The logo could not be loaded. Retry to edit the correct Catalogue logo.
+              </p>
               <button
-                class="danger-outline"
+                class="secondary"
                 type="button"
-                [disabled]="saving() || logoBusy()"
-                (click)="lifecycle('archive')"
-                i18n="@@archiveAction"
+                (click)="retryLogoTarget()"
+                i18n="@@retryAction"
               >
-                Archive
+                Retry
               </button>
+            </div>
+          } @else if (!logoTargetLoading()) {
+            <section class="editor-card inline-logo">
+              <app-catalogue-localized-logos
+                [target]="logoTarget(logoRecord)"
+                [authorName]="accountName()"
+                (busyChange)="logoBusy.set($event)"
+                (dirtyChange)="logoDirty.set($event)"
+              />
             </section>
           }
         }

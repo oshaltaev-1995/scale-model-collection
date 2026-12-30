@@ -1,3 +1,5 @@
+import { PeopleNav } from '../ui/people-nav';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -7,7 +9,7 @@ import { FollowingEntry, FollowingPageResponse, FollowService } from '../core/fo
 import { localizedCountNoun } from '../core/localized-count';
 
 @Component({
-  imports: [RouterLink],
+  imports: [PeopleNav, InfoDisclosure, RouterLink],
   selector: 'app-following-page',
   styleUrl: './following-page.scss',
   templateUrl: './following-page.html',

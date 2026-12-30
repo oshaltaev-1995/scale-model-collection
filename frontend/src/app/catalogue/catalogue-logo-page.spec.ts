@@ -1042,8 +1042,44 @@ describe('CatalogueLogoPage', () => {
     return child;
   }
 
+  it.each(['manufacturer', 'series'] as const)(
+    'keeps a staged logo when the new %s receives its ID and clears it on a later switch',
+    async (kind) => {
+      fixture.destroy();
+      api.getTarget.mockClear();
+      const child = await embedded({ ...TARGET, kind, key: '' }, EMPTY_DETAIL, 'ru');
+      const inline = child.componentInstance as unknown as PageHarness;
+      expect(api.getTarget).not.toHaveBeenCalled();
+      const file = pngFile('new-logo.png');
+      inline.chooseFile({ target: { files: [file] } } as unknown as Event);
+      child.detectChanges();
+      expect(inline.selectedFile).toBe(file);
+      expect(child.nativeElement.textContent).not.toContain('Save the record');
+      child.nativeElement.querySelector('.editor-heading .info-trigger').click();
+      child.detectChanges();
+      expect(child.nativeElement.querySelector('[role=note]').textContent).toContain(
+        'Save the record',
+      );
+      child.componentRef.setInput('embeddedTarget', { kind, key: TARGET.key });
+      child.detectChanges();
+      await child.whenStable();
+      child.detectChanges();
+      expect(api.getTarget).toHaveBeenLastCalledWith(kind, TARGET.key, undefined, 'ru');
+      expect(inline.selectedFile).toBe(file);
+      expect(inline.editing()).toBe(true);
+      expect(child.nativeElement.textContent).not.toContain('Save the record');
+      child.componentRef.setInput('embeddedTarget', { kind, key: TARGET_B.key });
+      child.detectChanges();
+      await child.whenStable();
+      expect(inline.selectedFile).toBeNull();
+      child.destroy();
+    },
+  );
+
   it('keeps an inline target fixed and never rewrites its parent metadata route', async () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    // Cancel the standalone picker's debounced search before testing the embedded editor.
+    fixture.destroy();
     api.searchTargets.mockClear();
     const child = await embedded();
     const inline = child.componentInstance as unknown as PageHarness;
@@ -1250,7 +1286,10 @@ describe('CatalogueLogoPage', () => {
       expect.objectContaining({ locale_scope: 'ru', expected_active_logo_id: null }),
     );
     expect(child.nativeElement.querySelector('.current-stage img')).toBeNull();
-    expect(child.nativeElement.querySelector('.empty-logo-preview')).not.toBeNull();
+    expect(
+      child.nativeElement.querySelector('button.empty-logo-preview.upload-tile'),
+    ).not.toBeNull();
+    expect(child.nativeElement.querySelector('.history-section')).toBeNull();
     expect(child.nativeElement.textContent).toContain('Logo deleted');
     expect(inline.canDeleteLogo()).toBe(false);
     child.destroy();
@@ -1260,7 +1299,10 @@ describe('CatalogueLogoPage', () => {
     catalogue.getManufacturer.mockReturnValue(of({ manufacturer: { logo_url: '/stale-ru.webp' } }));
     const child = await embedded(TARGET, { ...EMPTY_DETAIL, cleared: true }, 'ru');
     expect(catalogue.getManufacturer).not.toHaveBeenCalled();
-    expect(child.nativeElement.querySelector('.empty-logo-preview')).not.toBeNull();
+    expect(
+      child.nativeElement.querySelector('button.empty-logo-preview.upload-tile'),
+    ).not.toBeNull();
+    expect(child.nativeElement.querySelector('.history-section')).toBeNull();
     expect(child.nativeElement.querySelector('.current-stage img')).toBeNull();
     child.destroy();
   });

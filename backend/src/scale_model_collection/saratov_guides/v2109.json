@@ -1,0 +1,106 @@
+{
+  "item_id": "42a408dd-d1e5-446e-b5ef-1ba124792742",
+  "number": "",
+  "civilian_execution_id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+  "description": {
+    "ru": "У «девятки» по две двери с каждой стороны. Убедившись в этом, переведите взгляд на переднее крыло. Разница между ранней 2109 и поздней ветвью 21093 заметнее всего там, где крыло встречается с передком.",
+    "en": "With two doors on each side this is the five-door Samara. The joint between front wing and nose helps separate an early 2109 from the later 21093 branch."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "period": "≈1990–1991",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Короткое крыло и узкие шины",
+        "en": "Short wings and narrow tyres"
+      },
+      "text": {
+        "ru": "Сначала ставили колёса от 2105 и 2107. У ранних оснований встречаются различия в отливке. Сравните расположение надписей и крепления осей.",
+        "en": "The first cars used 2105 and 2107 wheels. Compare inscriptions and axle mounts on the different early castings."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "1992–1994/95",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Изменение колёс",
+        "en": "Wheel change"
+      },
+      "text": {
+        "ru": "Появились собственные колёса «Самары» и новые надписи на основании. Кузов с прежним передком продолжал встречаться.",
+        "en": "Samara wheels and new base lettering appeared while the old nose continued."
+      }
+    },
+    {
+      "key": "branch",
+      "period": "≈1995–2001",
+      "label": {
+        "ru": "Ветвь 21093",
+        "en": "21093 branch"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У обновлённой версии изменились крыло и передок. Сопоставьте надпись на дне с самой отливкой, прежде чем записать машинку как 21093. Сравните также рисунок шин и место под фаркоп. Эти детали помогают различить близкие выпуски одной формы.",
+        "en": "Check the revised nose and wing against the base before identifying a 21093. Compare the tyre tread and the tow hitch mounting as well. They can help distinguish releases from the same tooling."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈2002–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Упрощённое оснащение",
+        "en": "Simpler fittings"
+      },
+      "text": {
+        "ru": "У поздних машин проверьте материал кузова изнутри. Описаны и пластмассовые «Самары». Для такой находки особенно важны название предприятия и вкладыш.",
+        "en": "Inspect the inside of the shell. Plastic Samaras are reported, so keep the maker’s details and insert."
+      }
+    }
+  ],
+  "bindings": [],
+  "options": [
+    {
+      "id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+      "generations": [
+        "initial",
+        "transition",
+        "branch",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "silver",
+          "name": {
+            "ru": "Серебристый",
+            "en": "Silver"
+          },
+          "hex": "#B7BAC0",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №53 (E) · L1 · observed"
+        }
+      ],
+      "evidence": "Обычное исполнение базовой модели · ВАЗ-2109",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "previous_id": "guide-civilian"
+    }
+  ]
+}

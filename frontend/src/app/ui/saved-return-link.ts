@@ -12,7 +12,7 @@ import { SavedReturnContextService } from '../core/saved-return-context.service'
   template: `
     @if (query(); as params) {
       <a class="saved-return" routerLink="/saved" [queryParams]="params" i18n="@@savedReturn">
-        ← Back to Saved
+        ← Back to Bookmarks
       </a>
     }
   `,

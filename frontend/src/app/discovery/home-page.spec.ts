@@ -83,7 +83,7 @@ describe('DiscoveryHomePage', () => {
     expect(root.querySelector('.hero-cars')?.getAttribute('aria-hidden')).toBe('true');
     expect(root.querySelector('.hero-copy h1')).not.toBeNull();
     expect(root.querySelector('.hero-copy .hero-description')).not.toBeNull();
-    expect(root.querySelector('.hero-copy .hero-support')?.getAttribute('href')).toBe(
+    expect(root.querySelector('.hero-cars + .hero-support')?.getAttribute('href')).toBe(
       '/support-project',
     );
   });

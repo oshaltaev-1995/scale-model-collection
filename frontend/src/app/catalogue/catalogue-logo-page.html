@@ -127,6 +127,7 @@
     <input
       #fileInput
       class="sr-file"
+      tabindex="-1"
       type="file"
       accept="image/png,image/jpeg,image/webp"
       aria-label="Choose a logo file"
@@ -237,20 +238,27 @@
             </div>
           } @else {
             <div class="no-logo-state current-actions">
-              @if (embeddedLocale) {
-                <div class="image-stage current-stage empty-logo-preview">
-                  <div class="image-empty"><span i18n="@@catalogueLogoNoLogo">No logo</span></div>
+              @if (!embeddedLocale) {
+                <div>
+                  <strong i18n="@@catalogueLogoNoLogo">No logo</strong>
+                  <p class="muted" i18n="@@catalogueLogoAddFirstHint">
+                    Choose a transparent PNG, JPEG or WebP file when it is ready.
+                  </p>
                 </div>
               }
-              <div>
-                @if (!embeddedLocale) {
-                  <strong i18n="@@catalogueLogoNoLogo">No logo</strong>
+              <button
+                type="button"
+                class="primary"
+                [class.upload-tile]="!!embeddedLocale"
+                [class.empty-logo-preview]="!!embeddedLocale"
+                (click)="chooseLogo()"
+                [disabled]="busy()"
+              >
+                @if (embeddedLocale) {
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 4v16M4 12h16" />
+                  </svg>
                 }
-                <p class="muted" i18n="@@catalogueLogoAddFirstHint">
-                  Choose a transparent PNG, JPEG or WebP file when it is ready.
-                </p>
-              </div>
-              <button type="button" class="primary" (click)="chooseLogo()" [disabled]="busy()">
                 <span i18n="@@catalogueLogoAdd">Add logo</span>
               </button>
             </div>
@@ -335,7 +343,7 @@
       @if (editing()) {
         <form class="logo-editor" (ngSubmit)="saveAndActivate()">
           <header class="editor-heading">
-            <div>
+            <div class="editor-help-heading">
               <h2>
                 @if (targetDetail.active || publicPreviewUrl()) {
                   <span i18n="@@catalogueLogoReplace">Replace logo</span>
@@ -343,9 +351,16 @@
                   <span i18n="@@catalogueLogoAdd">Add logo</span>
                 }
               </h2>
-              <p i18n="@@catalogueLogoEditorHint">
-                Review the image and document its permitted use.
-              </p>
+              <app-info-disclosure label="Logo" i18n-label="@@catalogueInlineLogoHeading">
+                <p i18n="@@catalogueLogoEditorHint">
+                  Review the image and document its permitted use.
+                </p>
+                @if (selectedFile && !targetKey) {
+                  <p i18n="@@catalogueLogoAfterRecordSave">
+                    Save the record, then confirm the source and save the logo.
+                  </p>
+                }
+              </app-info-disclosure>
             </div>
             <button
               type="button"
@@ -428,7 +443,7 @@
             </article>
           </section>
 
-          @if (selectedFile && canEditRights()) {
+          @if (selectedFile && targetKey && canEditRights()) {
             <fieldset class="rights-fields" [disabled]="busy()">
               <legend i18n="@@catalogueLogoRightsTitleSimple">Rights and source</legend>
 
@@ -586,8 +601,7 @@
 
               <div class="activation-actions wide">
                 <p i18n="@@catalogueLogoActivationConsequence">
-                  On success, the new logo replaces the public version. Previous versions remain in
-                  history.
+                  The new logo will replace the current one in the Catalogue.
                 </p>
                 <button class="primary" type="submit" [disabled]="!canSubmit()">
                   @if (busy()) {
@@ -602,57 +616,61 @@
         </form>
       }
 
-      <section class="history-section" [attr.aria-labelledby]="elementId('logo-history-title')">
-        <details>
-          <summary>
-            <span [id]="elementId('logo-history-title')" i18n="@@catalogueLogoHistory"
-              >Logo history</span
-            >
-            <span class="history-count">{{ history().length }}</span>
-          </summary>
-          @if (operation(); as latestOperation) {
-            <details class="latest-operation technical-inline">
-              <summary i18n="@@catalogueLogoLatestOperation">Latest operation</summary>
-              <p>{{ operationTitle(latestOperation) }}</p>
-              <p>{{ latestOperation.id }}</p>
-              @if (latestOperation.failure_code) {
-                <p>{{ latestOperation.failure_code }}</p>
-              }
-            </details>
-          }
-          <div class="history-list">
-            @for (row of history(); track row.id) {
-              <article class="history-row">
-                <div>
-                  <strong>{{ row.original_filename }}</strong>
-                  <span
-                    >{{ logoStatusLabel(row.status) }} · {{ rightsLabel(row.rights_basis) }}</span
-                  >
-                  <span>{{ row.actor_label }} · {{ row.created_at | date: 'medium' }}</span>
-                </div>
-                <details class="technical-inline">
-                  <summary i18n="@@technicalDetails">Technical details</summary>
-                  <p>{{ row.id }}</p>
-                  <p>{{ row.technical.content_sha256 || '—' }}</p>
-                </details>
-              </article>
-            } @empty {
-              <p class="empty-state" i18n="@@catalogueLogoNoHistory">No previous logo versions.</p>
-            }
-            @if (historyNextCursor()) {
-              <button
-                type="button"
-                class="secondary"
-                (click)="loadMoreHistory()"
-                [disabled]="busy()"
-                i18n="@@loadMore"
+      @if (targetKey && targetKind === 'manufacturer_group') {
+        <section class="history-section" [attr.aria-labelledby]="elementId('logo-history-title')">
+          <details>
+            <summary>
+              <span [id]="elementId('logo-history-title')" i18n="@@catalogueLogoHistory"
+                >Logo history</span
               >
-                Load more
-              </button>
+              <span class="history-count">{{ history().length }}</span>
+            </summary>
+            @if (operation(); as latestOperation) {
+              <details class="latest-operation technical-inline">
+                <summary i18n="@@catalogueLogoLatestOperation">Latest operation</summary>
+                <p>{{ operationTitle(latestOperation) }}</p>
+                <p>{{ latestOperation.id }}</p>
+                @if (latestOperation.failure_code) {
+                  <p>{{ latestOperation.failure_code }}</p>
+                }
+              </details>
             }
-          </div>
-        </details>
-      </section>
+            <div class="history-list">
+              @for (row of history(); track row.id) {
+                <article class="history-row">
+                  <div>
+                    <strong>{{ row.original_filename }}</strong>
+                    <span
+                      >{{ logoStatusLabel(row.status) }} · {{ rightsLabel(row.rights_basis) }}</span
+                    >
+                    <span>{{ row.actor_label }} · {{ row.created_at | date: 'medium' }}</span>
+                  </div>
+                  <details class="technical-inline">
+                    <summary i18n="@@technicalDetails">Technical details</summary>
+                    <p>{{ row.id }}</p>
+                    <p>{{ row.technical.content_sha256 || '—' }}</p>
+                  </details>
+                </article>
+              } @empty {
+                <p class="empty-state" i18n="@@catalogueLogoNoHistory">
+                  No previous logo versions.
+                </p>
+              }
+              @if (historyNextCursor()) {
+                <button
+                  type="button"
+                  class="secondary"
+                  (click)="loadMoreHistory()"
+                  [disabled]="busy()"
+                  i18n="@@loadMore"
+                >
+                  Load more
+                </button>
+              }
+            </div>
+          </details>
+        </section>
+      }
     } @else {
       <section class="initial-empty">
         <h2 i18n="@@catalogueLogoStartTitle">Choose a Catalogue target</h2>
@@ -688,8 +706,7 @@
           <strong>{{ detail()?.target?.label }}</strong>
         </p>
         <p i18n="@@catalogueLogoDeleteConfirmText">
-          The logo for this language will be removed from the Catalogue. Previous versions remain in
-          history.
+          The logo for this language will be removed from the Catalogue.
         </p>
         <div class="dialog-actions">
           <button type="button" class="secondary" (click)="closeDisableDialog()" i18n="@@cancel">

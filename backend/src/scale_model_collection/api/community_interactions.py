@@ -32,6 +32,7 @@ from scale_model_collection.api.community_posts import (
     _settings,
     _write_error,
 )
+from scale_model_collection.api.community_text import require_community_text
 from scale_model_collection.auth import (
     DBSession,
     audit,
@@ -49,6 +50,7 @@ from scale_model_collection.community_reports import (
     create_community_report,
 )
 from scale_model_collection.community_trust import (
+    PUBLIC_TEXT_REVIEWER,
     CommunityContentKind,
     CommunityModerationDecision,
     assess_community_submission,
@@ -59,6 +61,7 @@ from scale_model_collection.models import (
     Notification,
     NotificationType,
     Post,
+    PostAudience,
     PostComment,
     PostReaction,
     PostReactionKind,
@@ -71,6 +74,7 @@ from scale_model_collection.models import (
 from scale_model_collection.public_profile_consent import (
     current_public_profile_consent_predicate,
 )
+from scale_model_collection.report_subjects import submit_subject
 from scale_model_collection.saved_posts import (
     readable_saved_post_contexts,
     remove_saved_post_for_post,
@@ -134,6 +138,7 @@ class CommentResponse(BaseModel):
     updated_at: datetime
     edited_at: datetime | None
     is_owner: bool
+    can_report: bool
 
 
 class CommentPage(BaseModel):
@@ -351,6 +356,7 @@ def _comment_response(
     profile: PublicProfile | None,
     *,
     viewer_user_id: UUID | None,
+    can_report: bool = False,
 ) -> CommentResponse:
     if row.moderation_removed_at is not None:
         state: Literal["available", "deleted", "moderation_removed"] = "moderation_removed"
@@ -374,6 +380,7 @@ def _comment_response(
         created_at=row.created_at,
         updated_at=row.updated_at,
         edited_at=row.edited_at if state == "available" else None,
+        can_report=can_report and state == "available" and row.author_user_id != viewer_user_id,
         is_owner=viewer_user_id is not None and row.author_user_id == viewer_user_id,
     )
 
@@ -437,13 +444,20 @@ async def create_comment(
                 event_type=CommunityAbuseEventType.COMMUNITY_COMMENT_CREATED,
                 apply_posting_restriction=True,
             )
+            require_community_text(payload.body)
             assessment = await assess_community_submission(
                 session,
                 user_id=auth.user.id,
                 content_kind=CommunityContentKind.COMMENT,
+                public_comment=post.audience == PostAudience.PUBLIC,
+                provider=PUBLIC_TEXT_REVIEWER if post.audience == PostAudience.PUBLIC else None,
                 body=payload.body,
                 target_post_id=post.id,
             )
+            if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
+                raise auth_error(
+                    "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
+                )
             if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
                 raise _reject_unsafe_comment(
                     request,
@@ -458,7 +472,10 @@ async def create_comment(
             )
             session.add(row)
             await session.flush()
-            if assessment.decision == CommunityModerationDecision.REVIEW:
+            if (
+                assessment.decision == CommunityModerationDecision.REVIEW
+                and not auth.user.is_owner_admin
+            ):
                 automated = await create_automated_review(
                     session,
                     _settings(request),
@@ -558,8 +575,28 @@ async def list_comments(
         else []
     )
     rows = [*root_rows, *reply_rows]
+    protected = (
+        set(
+            await session.scalars(
+                select(User.id).where(
+                    User.id.in_([row.author_user_id for row, _ in rows]),
+                    User.is_owner_admin.is_(True),
+                )
+            )
+        )
+        if rows
+        else set()
+    )
     return CommentPage(
-        items=[_comment_response(row, profile, viewer_user_id=viewer_id) for row, profile in rows],
+        items=[
+            _comment_response(
+                row,
+                profile,
+                viewer_user_id=viewer_id,
+                can_report=row.author_user_id is not None and row.author_user_id not in protected,
+            )
+            for row, profile in rows
+        ],
         next_cursor=(
             _cursor(root_rows[-1][0].created_at, root_rows[-1][0].id)
             if has_more and root_rows
@@ -590,7 +627,9 @@ async def update_comment(
             )
             if row is None:
                 raise _neutral_not_found()
-            await _readable_post(session, post_id=row.post_id, viewer_user_id=auth.user.id)
+            post, _, _ = await _readable_post(
+                session, post_id=row.post_id, viewer_user_id=auth.user.id
+            )
             if row.updated_at != payload.expected_updated_at:
                 raise auth_error("COMMUNITY_COMMENT_STALE", status.HTTP_409_CONFLICT)
             await enforce_community_interaction(
@@ -599,14 +638,21 @@ async def update_comment(
                 event_type=CommunityAbuseEventType.COMMUNITY_COMMENT_EDITED,
                 apply_posting_restriction=True,
             )
+            require_community_text(payload.body)
             assessment = await assess_community_submission(
                 session,
                 user_id=auth.user.id,
                 content_kind=CommunityContentKind.COMMENT,
+                public_comment=post.audience == PostAudience.PUBLIC,
+                provider=PUBLIC_TEXT_REVIEWER if post.audience == PostAudience.PUBLIC else None,
                 body=payload.body,
                 target_post_id=row.post_id,
                 exclude_content_id=row.id,
             )
+            if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
+                raise auth_error(
+                    "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
+                )
             if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
                 raise _reject_unsafe_comment(
                     request,
@@ -616,17 +662,19 @@ async def update_comment(
             row.edited_at = utcnow()
             await session.flush()
             profile = await session.get(PublicProfile, row.author_public_profile_id)
-            if assessment.decision == CommunityModerationDecision.REVIEW:
-                post = await session.get(Post, row.post_id)
-                if post is not None:
-                    automated = await create_automated_review(
-                        session,
-                        _settings(request),
-                        target_kind="comment",
-                        post=post,
-                        comment=row,
-                        rule=assessment.rule or "low_information",
-                    )
+            if (
+                assessment.decision == CommunityModerationDecision.REVIEW
+                and not auth.user.is_owner_admin
+            ):
+                automated = await create_automated_review(
+                    session,
+                    _settings(request),
+                    target_kind="comment",
+                    post=post,
+                    comment=row,
+                    rule=assessment.rule or "low_information",
+                )
+                if automated.created:
                     audit(
                         session,
                         action="community.automated_review_created",
@@ -877,6 +925,52 @@ async def report_comment(
                 resource_id=result.report.id,
                 request_id=getattr(request.state, "request_id", None),
             )
+        return ReportCreated(report_id=result.report.id, created=result.created)
+    except CommunityReportError as exc:
+        raise _report_error(exc) from exc
+    except (CommunityPostingRestrictedError, CommunityRateLimitedError) as exc:
+        raise _interaction_error(exc) from exc
+
+
+@router.post("/reports/{kind}/{identity}", response_model=ReportCreated, status_code=201)
+async def report_subject(
+    kind: Literal["profile", "offer", "post_photo", "showcase_photo", "offer_photo"],
+    identity: str,
+    payload: ReportCreate,
+    request: Request,
+    auth: ParticipantUnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+    position: int = -1,
+) -> ReportCreated:
+    try:
+        try:
+            target: UUID | str = identity if kind == "profile" else UUID(identity)
+        except ValueError as exc:
+            raise CommunityReportError("COMMUNITY_REPORT_TARGET_UNAVAILABLE") from exc
+        async with session.begin():
+            result = await submit_subject(
+                session,
+                storage,
+                _settings(request),
+                reporter=auth.user.id,
+                kind=kind,
+                identity=target,
+                position=position,
+                reason=payload.reason,
+                details=payload.details,
+            )
+            if result.created:
+                audit(
+                    session,
+                    action="community.subject_reported",
+                    actor_user_id=auth.user.id,
+                    target_user_id=None,
+                    resource_type="community_content_report",
+                    resource_id=result.report.id,
+                    request_id=getattr(request.state, "request_id", None),
+                    metadata={"kind": kind},
+                )
         return ReportCreated(report_id=result.report.id, created=result.created)
     except CommunityReportError as exc:
         raise _report_error(exc) from exc

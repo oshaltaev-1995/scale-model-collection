@@ -29,29 +29,86 @@ h1 {
   font-size: clamp(2rem, 5vw, 3.2rem);
 }
 
-.search-panel,
 .directory-state {
   padding: 1rem;
 }
 
-.search-panel {
-  display: grid;
-  gap: 0.45rem;
-}
-
 .search-panel label {
-  font-weight: 700;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .search-row {
-  display: grid;
-  grid-template-columns: minmax(12rem, 1fr) auto auto;
-  gap: 0.65rem;
+  display: flex;
+  align-items: center;
+  padding-inline-end: 4px;
+  border: 1px solid #b9c3cf;
+  border-radius: 12px;
+  background: #fff;
 }
 
-.search-row input,
-.search-row button {
-  min-height: 2.75rem;
+.search-row:focus-within {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.search-panel .search-row input[type='search'] {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 0 12px 16px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 16px;
+}
+
+input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.search-row .quiet-action {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.search-row .quiet-action[type='submit'] {
+  order: 1;
+  color: var(--navy);
+}
+
+.search-row .quiet-action:is(:hover, :focus-visible) {
+  color: var(--red);
+  background: var(--paper);
+}
+
+.search-row svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+#collector-query-error {
+  margin: 10px 0 0;
+  color: var(--red);
 }
 
 .directory-state {
@@ -63,6 +120,7 @@ h1 {
 .results-heading h2,
 .results-heading p {
   margin: 0.2rem 0;
+  overflow-wrap: anywhere;
 }
 
 .directory-message {
@@ -155,14 +213,6 @@ h1 {
     gap: 0.75rem;
   }
 
-  .search-row {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .search-row input {
-    grid-column: 1 / -1;
-  }
-
   .collector-initial {
     width: 2.75rem;
   }
@@ -170,15 +220,5 @@ h1 {
   .collector-card .secondary-link {
     grid-column: 1 / -1;
     justify-self: start;
-  }
-}
-
-@media (max-width: 22rem) {
-  .search-row {
-    grid-template-columns: 1fr;
-  }
-
-  .search-row input {
-    grid-column: auto;
   }
 }

@@ -1,3 +1,5 @@
+import { PeopleNav } from '../ui/people-nav';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { DatePipe, Location } from '@angular/common';
 import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -17,7 +19,7 @@ import {
 } from '../core/followers-return-context.service';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [PeopleNav, InfoDisclosure, DatePipe, RouterLink],
   selector: 'app-followers-page',
   styleUrl: './followers-page.scss',
   templateUrl: './followers-page.html',

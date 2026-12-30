@@ -1,3 +1,4 @@
+import { groupingLabel } from './grouping-label';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -29,7 +30,11 @@ import {
   throwError,
 } from 'rxjs';
 
+import { CatalogueEditorFeedback } from './catalogue-editor-feedback';
+import { CataloguePreview, catalogueViewerUrl } from '../ui/catalogue-preview';
+import { ConfirmAction } from '../ui/confirm-action';
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import {
   authoringDisplayName,
@@ -44,22 +49,18 @@ import {
   CatalogueIllustrationItemPublicationState,
   CatalogueIllustrationMediaHistoryEntry,
   CatalogueIllustrationReviewDetail,
-  CatalogueMediaContentKind,
   CatalogueMediaDeclaration,
-  CatalogueMediaPrototypeGranularity,
   CatalogueQuickPublishIntent,
   CatalogueMediaRightsBasis,
   CatalogueMediaService,
   CatalogueMediaStatus,
   CatalogueMediaSubmission,
-  CatalogueMediaSubmissionRightsBasis,
 } from '../core/catalogue-media.service';
 import {
   CatalogueBrand,
   CatalogueItemReference,
   CatalogueScale,
   CatalogueService,
-  SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import {
   CatalogueTimelinePage,
@@ -67,6 +68,8 @@ import {
 } from '../core/catalogue-timeline.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
+import { PhotoFrame, PhotoPositions } from '../ui/photo-frame';
+import { CatalogueImageActions } from '../ui/catalogue-image-actions';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 import {
@@ -116,13 +119,19 @@ const PROCESSING_STATUSES = new Set<CatalogueMediaStatus>([
 const MAX_PROCESSING_POLLS = 18;
 
 @Component({
+  providers: [PhotoPositions],
   imports: [
+    CataloguePreview,
+    PhotoFrame,
+    CatalogueImageActions,
     CatalogueItemGroupMemberships,
     EditorUnsavedChangesDialog,
     CatalogueMediaPlaceholder,
     CatalogueTimelinePanel,
     CommonModule,
     FormsModule,
+    ConfirmAction,
+    CatalogueEditorFeedback,
     InfoDisclosure,
     PhotoViewer,
     RouterLink,
@@ -141,10 +150,12 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly locale = inject(LOCALE_ID);
+  protected readonly ru = this.locale.startsWith('ru');
 
-  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  protected readonly isOwner = computed(() => canAdministerSite(this.auth.user()));
   protected readonly loading = signal(true);
   protected readonly busy = signal(false);
+  protected readonly feedbackTarget = signal<'page' | 'photo' | 'editor'>('page');
   protected readonly error = signal('');
   protected readonly notice = signal('');
   protected readonly record = signal<AuthoringRecord | null>(null);
@@ -156,11 +167,12 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected readonly initialTimeline = signal<CatalogueTimelinePage | null>(null);
   protected readonly tombstoneTimeline = signal<CatalogueTimelinePage | null>(null);
   protected readonly activeCandidateId = signal('');
+  private readonly requestedCandidateId = signal('');
   protected readonly publicImageLoaded = signal(false);
   protected readonly publicImageFailed = signal(false);
   protected readonly failedMediaImages = signal<ReadonlySet<string>>(new Set());
   protected readonly verificationPending = signal(false);
-  protected readonly showUpload = signal(false);
+  private readonly frames = inject(PhotoPositions);
   protected readonly uploadError = signal('');
   protected readonly uploadStage = signal<'idle' | 'uploading' | 'processing'>('idle');
   protected readonly quickPublishDraftConfirmed = signal(false);
@@ -177,33 +189,17 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected readonly scales = signal<CatalogueScale[]>([]);
   protected readonly presentationGroups = signal<CataloguePresentationGroup[]>([]);
   protected readonly presentationGroupsError = signal('');
-  private restoreLifecycleFocus: RecordLifecycleAction | null = null;
-  @ViewChild('lifecycleConfirmTitle') set lifecycleConfirmTitle(
-    element: ElementRef<HTMLElement> | undefined,
-  ) {
-    if (element) queueMicrotask(() => element.nativeElement.focus());
-  }
-  @ViewChild('lifecycleActions') set lifecycleActions(
-    element: ElementRef<HTMLElement> | undefined,
-  ) {
-    if (!element || !this.restoreLifecycleFocus) return;
-    const action = this.restoreLifecycleFocus;
-    this.restoreLifecycleFocus = null;
-    queueMicrotask(() =>
-      element.nativeElement.querySelector<HTMLElement>(`[data-record-action="${action}"]`)?.focus(),
-    );
-  }
+  protected readonly lifecycleText = {
+    archive: {
+      heading: $localize`:@@catalogueArchiveConfirmation:Archive this model?`,
+      button: $localize`:@@archiveAction:Archive`,
+    },
+    delete: {
+      heading: $localize`:@@catalogueDeleteConfirmation:Delete this model from the Catalogue?`,
+      button: $localize`:@@catalogueDeleteConfirmAction:Delete model`,
+    },
+  };
   @ViewChild('candidateStrip') private candidateStrip?: ElementRef<HTMLElement>;
-  @ViewChild('uploadInput') set uploadInput(element: ElementRef<HTMLInputElement> | undefined) {
-    if (!element || !this.uploadEntryPending) return;
-    this.uploadEntryPending = false;
-    queueMicrotask(() => {
-      if (this.destroyed || !this.showUpload() || !element.nativeElement.isConnected) return;
-      element.nativeElement.scrollIntoView?.({ block: 'center' });
-      element.nativeElement.focus({ preventScroll: true });
-    });
-  }
-
   protected itemId = '';
   protected returnUrl = '/catalogue/manage';
   protected openHistoryInitially = false;
@@ -230,19 +226,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected selectedFile: File | null = null;
   protected filePreviewUrl = '';
-  protected contentKind: CatalogueMediaContentKind | '' = 'prototype_illustration';
-  protected prototypeGranularity: CatalogueMediaPrototypeGranularity = 'exact_modification';
-  protected rightsBasis: CatalogueMediaSubmissionRightsBasis | '' = 'generated';
-  protected sourceUrl = '';
-  protected licenceName = '';
-  protected licenceUrl = '';
-  protected permissionReference = '';
-  protected evidenceNote =
-    'File supplied directly by the catalogue administrator through the model editor.';
-  protected attributionRequired = false;
-  protected publicAttribution = '';
-  protected caption = '';
-  protected rightsConfirmed = false;
   protected decisionComment = '';
   protected revokeReason = '';
 
@@ -250,7 +233,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected readonly localeNavigation = inject(PendingLocaleNavigationService);
   private readonly localeGuard = this.localeNavigation.register(() => this.canDeactivate());
   private formBaseline: string | null = null;
-  private imageBaseline: string | null = null;
   private uploadReturnFocus: HTMLElement | null = null;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
@@ -266,7 +248,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   private routeUpload = false;
   private creationRouteKey = '';
   private creationContext: Pick<WorkspaceRouteState, 'manufacturer' | 'series'> | null = null;
-  private uploadEntryPending = false;
   private transitioningCreatedItemId: string | null = null;
   private readonly subscriptions = new Subscription();
 
@@ -350,7 +331,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       (this.busy() ||
         this.hasMetadataChanges() ||
         this.selectedFile ||
-        (this.imageBaseline !== null && this.imageSnapshot() !== this.imageBaseline) ||
         this.decisionComment.trim() ||
         this.revokeReason.trim()),
     );
@@ -384,23 +364,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     });
   }
 
-  private imageSnapshot(): string {
-    return JSON.stringify([
-      this.contentKind,
-      this.prototypeGranularity,
-      this.rightsBasis,
-      this.sourceUrl,
-      this.licenceName,
-      this.licenceUrl,
-      this.permissionReference,
-      this.evidenceNote,
-      this.attributionRequired,
-      this.publicAttribution,
-      this.caption,
-      this.quickPublishDraftConfirmed(),
-    ]);
-  }
-
   protected creationGroupLabel(): string {
     if (!this.isNew() || !this.presentationGroupKey) return '';
     const group = this.presentationGroups().find(
@@ -417,6 +380,24 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
   protected isNew(): boolean {
     return !this.itemId;
+  }
+
+  protected workspaceUnavailable(): boolean {
+    return (
+      !this.isNew() &&
+      !this.record() &&
+      !this.review() &&
+      !this.tombstoneTimeline() &&
+      this.recordState() !== 'deleted'
+    );
+  }
+
+  protected retryWorkspace(): void {
+    if (this.loading() || !this.workspaceUnavailable()) return;
+    this.error.set('');
+    const candidate = this.route.snapshot.queryParamMap.get('candidate') || undefined;
+    if (this.openHistoryInitially) this.loadHistoryEntry(candidate);
+    else this.loadWorkspace(true, candidate);
   }
 
   protected recordState(): CatalogueRecordStatus {
@@ -447,7 +428,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
         this.review()?.name ??
         this.initialTimeline()?.item.name ??
         this.name.trim()) ||
-      $localize`:@@catalogueWorkspaceNewModel:New Catalogue model`
+      (this.isNew()
+        ? $localize`:@@catalogueWorkspaceNewModel:New Catalogue model`
+        : $localize`:@@catalogueContextEditModel:Edit model`)
     );
   }
 
@@ -476,6 +459,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   protected canSaveRecord(): boolean {
     return Boolean(
       this.isOwner() &&
+      (this.isNew() || !!this.record()) &&
       this.recordState() !== 'deleted' &&
       this.name.trim() &&
       this.manufacturerId &&
@@ -508,13 +492,13 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected saveRecord(createAnother = false): void {
-    if (!this.canSaveRecord()) return;
+    if (!this.canSaveRecord() || (createAnother && this.selectedFile)) return;
     const existing = this.record();
     const generation = this.viewGeneration;
     const itemId = this.itemId;
     const input = this.recordInput();
     const group = this.presentationGroupKey;
-    this.startMutation();
+    this.startMutation('editor');
     const request = existing
       ? this.authoring.update('items', existing, input)
       : this.authoring.create('items', input);
@@ -543,13 +527,16 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           this.populateRecordForm(saved);
           this.recordConflict.set(false);
           this.notice.set(
-            created
+            created && !this.selectedFile
               ? $localize`:@@catalogueWorkspaceDraftSaved:Draft saved. You can add its image without leaving this workspace.`
               : $localize`:@@catalogueAuthoringSaved:Catalogue record saved.`,
           );
           if (created) {
             this.transitioningCreatedItemId = saved.id;
-            this.openUpload();
+            if (this.selectedFile) {
+              this.feedbackTarget.set('photo');
+              this.focusPhoto();
+            }
             void this.router.navigate(['/catalogue/manage/items', saved.id], {
               queryParams: { return: this.returnUrl },
               replaceUrl: true,
@@ -606,6 +593,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           if (!this.isCurrentView(generation, itemId)) return;
           this.record.set(record);
           this.populateRecordForm(record);
+          this.confirmRecordLifecycle.set(null);
           this.recordConflict.set(false);
           this.error.set('');
         },
@@ -622,7 +610,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (!record || record.editorial_state === 'deleted' || !this.isOwner() || this.busy()) return;
     const generation = this.viewGeneration;
     const itemId = this.itemId;
-    this.startMutation();
+    this.startMutation(this.nextAction() === 'publish_record' ? 'photo' : 'editor');
     this.authoring
       .action('items', record, 'publish')
       .pipe(
@@ -650,6 +638,12 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       });
   }
 
+  protected openRecordLifecycle(action: RecordLifecycleAction): void {
+    this.error.set('');
+    this.recordConflict.set(false);
+    this.confirmRecordLifecycle.set(action);
+  }
+
   protected changeRecordLifecycle(action: RecordLifecycleAction): void {
     const record = this.record();
     if (
@@ -663,7 +657,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     }
     const generation = this.viewGeneration;
     const itemId = this.itemId;
-    this.startMutation();
+    this.startMutation('editor');
     this.authoring
       .action('items', record, action)
       .pipe(
@@ -696,7 +690,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected cancelRecordLifecycle(): void {
-    this.restoreLifecycleFocus = this.confirmRecordLifecycle();
     this.confirmRecordLifecycle.set(null);
     this.error.set('');
     this.recordConflict.set(false);
@@ -732,10 +725,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected groupName(group: CataloguePresentationGroup): string {
-    if (group.key === SARATOV_HISTORICAL_LINEAGE_GROUP || group.key === 'saratov-lineage') {
-      return $localize`:@@cataloguePublicMakerSaratov:Saratov line`;
-    }
-    return this.locale.startsWith('ru') ? group.display_name_ru : group.display_name_en;
+    return groupingLabel(group.key, this.ru ? group.display_name_ru : group.display_name_en);
   }
 
   private displayRecordName(record: AuthoringRecord): string {
@@ -753,7 +743,14 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected chooseCandidate(entry: CatalogueIllustrationMediaHistoryEntry): void {
-    if (entry.source !== 'catalogue_media' || this.busy()) return;
+    if (
+      entry.source !== 'catalogue_media' ||
+      this.busy() ||
+      this.uploadStage() !== 'idle' ||
+      this.quickPublishIsRunning()
+    )
+      return;
+    this.requestedCandidateId.set(entry.id);
     this.activeCandidateId.set(entry.id);
     this.loadCandidate(entry.id);
     void this.router.navigate([], {
@@ -799,18 +796,20 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected viewerImages(): PhotoViewerImage[] {
+    if (this.filePreviewUrl) return [{ id: 'local', src: this.filePreviewUrl, alt: this.title() }];
     const images: PhotoViewerImage[] = [];
+    const published = this.publicItem()?.primary_image;
     const publicUrl = this.publicImageUrl();
     const candidateUrl = this.candidateImageUrl();
-    if (publicUrl) {
+    if (publicUrl && published) {
       images.push({
         id: 'public',
-        src: publicUrl,
+        src: catalogueViewerUrl(published),
         alt: this.title(),
         caption: $localize`:@@catalogueWorkspaceVisibleInCatalogue:Visible in Catalogue`,
       });
     }
-    if (candidateUrl && (!publicUrl || this.isReplacement())) {
+    if (candidateUrl && (!publicUrl || this.showComparison())) {
       images.push({
         id: 'candidate',
         src: candidateUrl,
@@ -823,7 +822,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     return images;
   }
 
-  protected openViewer(id: 'public' | 'candidate'): void {
+  protected openViewer(id: 'public' | 'candidate' | 'local'): void {
     if (!this.viewerImages().some((image) => image.id === id)) return;
     this.viewerInitialId.set(id);
   }
@@ -841,16 +840,6 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     });
   }
 
-  protected taskEyebrow(): string {
-    if (this.nextAction() === 'quick_publish' || this.quickPublishNeedsReview()) {
-      return $localize`:@@catalogueQuickPublishEyebrow:Quick Publish`;
-    }
-    if (this.nextAction() === 'replace') {
-      return $localize`:@@catalogueWorkspacePublishedEyebrow:Published`;
-    }
-    return $localize`:@@catalogueWorkspaceCurrentStep:Current step`;
-  }
-
   protected factoryLineageSelected(): boolean {
     return Boolean(
       this.review()?.selection?.attempt_id &&
@@ -858,13 +847,25 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     );
   }
 
+  // The first historical option is preselected for the carousel. It is not
+  // a proposed replacement until the editor chooses it or opens its link.
+  protected showComparison(): boolean {
+    return (
+      this.isReplacement() &&
+      (this.requestedCandidateId() === this.activeCandidateId() ||
+        this.catalogueCandidates().length < 2 ||
+        this.nextAction() !== 'select')
+    );
+  }
+
   protected isReplacement(): boolean {
-    const publication = this.publication();
+    const publishedId =
+      this.publication()?.published_media_id ?? this.publicItem()?.primary_image?.media_id;
     return Boolean(
       this.publicImageUrl() &&
+      publishedId &&
       this.activeCandidateId() &&
-      publication?.published_media_id &&
-      publication.published_media_id !== this.activeCandidateId(),
+      publishedId !== this.activeCandidateId(),
     );
   }
 
@@ -1134,15 +1135,32 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     return labels[blocker] ?? blocker.replaceAll('_', ' ');
   }
 
+  @ViewChild('draftFile') private draftFile?: ElementRef<HTMLInputElement>;
+
+  protected discardLocalPhoto(): void {
+    if (this.busy() || this.pendingFinalizeMode() || !this.selectedFile) return;
+    this.resetUploadForm();
+    this.closeUpload();
+  }
+
   protected beginPhotoUpload(event?: Event): void {
+    if (!this.isOwner() || this.busy() || this.pendingFinalizeMode()) return;
     this.rememberUploadFocus(event);
-    if (!this.isOwner() || this.busy() || this.showUpload()) return;
-    if (this.isNew()) {
-      // A real stable record is required before the existing upload flow can start.
-      this.saveRecord();
-      return;
-    }
-    this.openUpload();
+    this.draftFile?.nativeElement.click();
+  }
+
+  private focusPhoto(): void {
+    afterNextRender(
+      () => {
+        if (this.destroyed) return;
+        const control = this.host.nativeElement.querySelector<HTMLElement>(
+          '.photo-save input, .photo-save button, .photo-edit-action, .photo-add-action',
+        );
+        control?.scrollIntoView?.({ block: 'center' });
+        control?.focus({ preventScroll: true });
+      },
+      { injector: this.injector },
+    );
   }
 
   private rememberUploadFocus(event?: Event): void {
@@ -1156,13 +1174,12 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected closeUpload(): void {
-    this.showUpload.set(false);
     const trigger = this.uploadReturnFocus;
     const generation = this.viewGeneration;
     this.uploadReturnFocus = null;
     afterNextRender(
       () => {
-        if (this.destroyed || this.showUpload() || generation !== this.viewGeneration) return;
+        if (this.destroyed || generation !== this.viewGeneration) return;
         const fallback = this.host.nativeElement.querySelector<HTMLElement>(
           '.photo-edit-action, .photo-add-action',
         );
@@ -1172,26 +1189,20 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     );
   }
 
-  protected openUpload(event?: Event): void {
-    if (this.showUpload()) return;
-    this.rememberUploadFocus(event);
-    this.uploadEntryPending = true;
-    this.showUpload.set(true);
-  }
-
   protected selectFile(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0] ?? null;
-    if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
-    this.filePreviewUrl = '';
-    this.selectedFile = null;
-    this.rightsConfirmed = false;
-    this.clientRequestId = null;
-    this.transferredSubmission = null;
-    this.uploadError.set('');
     if (!file) return;
+    if (this.pendingFinalizeMode() || this.busy()) return;
+    this.uploadError.set('');
     try {
       this.uploadMediaType(file);
     } catch {
+      this.uploadError.set(
+        $localize`:@@catalogueWorkspaceInvalidFileType:Choose a JPEG, PNG or WebP image.`,
+      );
+      return;
+    }
+    if (!file.size) {
       this.uploadError.set(
         $localize`:@@catalogueWorkspaceInvalidFileType:Choose a JPEG, PNG or WebP image.`,
       );
@@ -1203,6 +1214,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       );
       return;
     }
+    this.resetUploadForm();
     this.selectedFile = file;
     this.clientRequestId = crypto.randomUUID();
     this.filePreviewUrl = URL.createObjectURL(file);
@@ -1212,43 +1224,11 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     return this.transferredSubmission?.mode ?? null;
   }
 
-  protected contentKindChanged(): void {
-    this.rightsBasis = this.contentKind === 'photograph' ? 'own_work' : 'generated';
-    this.rightsConfirmed = false;
-  }
-
   protected uploadDisabledReason(mode: UploadMode = 'candidate'): string {
     if (this.transferredSubmission && mode !== this.transferredSubmission.mode) {
       return $localize`:@@catalogueWorkspaceUploadModeChanged:Continue with the original save option, or choose the file again to start a new upload.`;
     }
     if (!this.selectedFile) return $localize`:@@catalogueWorkspaceChooseFile:Choose an image file.`;
-    if (!this.contentKind) {
-      return $localize`:@@catalogueWorkspaceChooseImageType:Choose whether this is a photograph or an illustration.`;
-    }
-    if (!this.rightsBasis) {
-      return $localize`:@@catalogueWorkspaceChooseImageSource:Choose how the image was obtained.`;
-    }
-    if (
-      this.rightsBasis === 'licensed' &&
-      (!this.sourceUrl.trim() || !this.licenceName.trim() || !this.licenceUrl.trim())
-    ) {
-      return $localize`:@@catalogueMediaErrorLicence:Provide the source, licence name, and licence URL.`;
-    }
-    if (this.rightsBasis === 'rights_holder_permission' && !this.permissionReference.trim()) {
-      return $localize`:@@catalogueMediaErrorPermission:Provide the rights-holder permission reference.`;
-    }
-    if (
-      this.rightsBasis === 'public_domain' &&
-      (!this.sourceUrl.trim() || !this.evidenceNote.trim())
-    ) {
-      return $localize`:@@catalogueMediaErrorPublicDomain:Provide the source and the basis for the public-domain claim.`;
-    }
-    if (this.contentKind === 'prototype_illustration' && !this.evidenceNote.trim()) {
-      return $localize`:@@catalogueWorkspaceIllustrationEvidence:Describe the illustration source and generation or preparation evidence.`;
-    }
-    if (this.attributionRequired && !this.publicAttribution.trim()) {
-      return $localize`:@@catalogueMediaErrorAttribution:Provide the public attribution required by the licence.`;
-    }
     if (
       mode === 'quick_publish' &&
       this.recordState() === 'draft' &&
@@ -1260,15 +1240,10 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   protected async uploadCandidate(mode: UploadMode = 'candidate'): Promise<void> {
-    if (!this.isOwner()) return;
-    // The explicit save action confirms this exact file; no separate provenance gate.
-    this.rightsConfirmed = true;
     const file = this.selectedFile;
-    const contentKind = this.contentKind;
     if (
       !this.isOwner() ||
       !file ||
-      !contentKind ||
       !this.itemId ||
       this.uploadDisabledReason(mode) ||
       this.busy()
@@ -1299,9 +1274,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
                     this.record()?.lock_version ?? this.review()?.item_lock_version ?? 0,
                   authorizeRecordPublication: this.recordState() === 'draft',
                   idempotencyKey,
-                  contentKind,
-                  prototypeGranularity:
-                    contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
+                  contentKind: 'photograph',
+                  prototypeGranularity: null,
                 },
               ),
             )
@@ -1311,9 +1285,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           ? null
           : await firstValueFrom(
               this.media.createUploadIntent(itemId, file.name, this.uploadMediaType(file), null, {
-                contentKind,
-                prototypeGranularity:
-                  contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
+                contentKind: 'photograph',
+                prototypeGranularity: null,
                 clientRequestId: idempotencyKey,
               }),
             );
@@ -1348,8 +1321,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
           ? ''
           : $localize`:@@catalogueWorkspaceUploadTransferred:Upload complete. Server processing is still running; nothing has been published.`,
       );
+      this.frames.saved(this.filePreviewUrl, finalized.id);
       this.resetUploadForm();
-      this.showUpload.set(false);
       this.loadWorkspace(false, finalized.id);
       const activeQuickIntent =
         mode === 'quick_publish' ? (quick?.intent ?? this.quickIntent()) : null;
@@ -1515,6 +1488,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     const comment = this.decisionComment.trim();
     if (!review?.selection || !this.isOwner() || this.busy()) return;
     if (decision === 'replacement_required' && !comment) {
+      this.feedbackTarget.set('photo');
       this.error.set(
         $localize`:@@catalogueIllustrationReplacementCommentRequired:Explain what must be replaced.`,
       );
@@ -1655,6 +1629,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
       creationRouteKey !== this.creationRouteKey;
     const identityChanged = state.itemId !== this.routeIdentity || creationContextChanged;
     this.creationRouteKey = creationRouteKey;
+    this.requestedCandidateId.set(state.candidate || '');
     this.openRecordDetails.set(state.edit);
     const uploadChanged = state.upload !== this.routeUpload;
     this.routeUpload = state.upload;
@@ -1667,8 +1642,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
 
     if (!identityChanged) {
       if (uploadChanged && this.isOwner()) {
-        this.uploadEntryPending = state.upload;
-        this.showUpload.set(state.upload);
+        if (state.upload) this.focusPhoto();
       }
       if (historyChanged && state.history && !this.initialTimeline()) {
         this.loadHistoryEntry(state.candidate || undefined, false);
@@ -1693,8 +1667,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.itemId = state.itemId;
     if (!createdTransition) this.resetItemView();
     if (state.upload && this.isOwner()) {
-      this.uploadEntryPending = true;
-      this.showUpload.set(true);
+      this.focusPhoto();
     }
 
     if (!this.itemId) {
@@ -1716,6 +1689,7 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   private resetItemView(): void {
+    this.feedbackTarget.set('page');
     this.viewGeneration += 1;
     if (this.pollTimer) clearTimeout(this.pollTimer);
     this.pollTimer = undefined;
@@ -1738,12 +1712,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     this.publicImageFailed.set(false);
     this.failedMediaImages.set(new Set());
     this.verificationPending.set(false);
-    this.uploadEntryPending = false;
-    this.showUpload.set(false);
     this.uploadStage.set('idle');
     this.confirmRecordPublication.set(false);
     this.confirmRecordLifecycle.set(null);
-    this.restoreLifecycleFocus = null;
     this.confirmImagePublication.set(false);
     this.showRevoke.set(false);
     this.viewerInitialId.set('');
@@ -1949,6 +1920,11 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   private loadCandidate(id: string): void {
+    // A previous photo’s approval and publication controls must not follow a new preview.
+    if (this.candidate()?.id !== id) {
+      this.candidate.set(null);
+      this.confirmImagePublication.set(false);
+    }
     const generation = this.viewGeneration;
     const itemId = this.itemId;
     this.media.getForReview(id).subscribe({
@@ -2148,7 +2124,8 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     };
   }
 
-  private startMutation(): void {
+  private startMutation(target: 'editor' | 'photo' = 'photo'): void {
+    this.feedbackTarget.set(target);
     this.busy.set(true);
     this.error.set('');
     this.notice.set('');
@@ -2166,18 +2143,10 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
   }
 
   private mediaDeclaration(): CatalogueMediaDeclaration {
-    if (!this.rightsBasis) throw new Error('CATALOGUE_MEDIA_RIGHTS_BASIS_REQUIRED');
     return {
-      rights_basis: this.rightsBasis,
-      rights_confirmed: this.rightsConfirmed,
-      source_url: this.sourceUrl.trim() || undefined,
-      licence_name: this.licenceName.trim() || undefined,
-      licence_url: this.licenceUrl.trim() || undefined,
-      permission_reference: this.permissionReference.trim() || undefined,
-      evidence_note: this.evidenceNote.trim() || undefined,
-      attribution_required: this.attributionRequired,
-      public_attribution: this.publicAttribution.trim() || undefined,
-      caption: this.caption.trim() || undefined,
+      rights_basis: 'own_work',
+      rights_confirmed: true,
+      attribution_required: false,
     };
   }
 
@@ -2186,24 +2155,9 @@ export class CatalogueItemWorkspacePage implements OnInit, OnDestroy {
     if (this.filePreviewUrl) URL.revokeObjectURL(this.filePreviewUrl);
     this.filePreviewUrl = '';
     this.selectedFile = null;
-    this.rightsConfirmed = false;
     this.clientRequestId = null;
     this.transferredSubmission = null;
-    this.contentKind = 'prototype_illustration';
-    this.prototypeGranularity = 'exact_modification';
-    this.rightsBasis = 'generated';
-    this.sourceUrl = '';
-    this.licenceName = '';
-    this.licenceUrl = '';
-    this.permissionReference = '';
-    this.evidenceNote =
-      'File supplied directly by the catalogue administrator through the model editor.';
-    this.attributionRequired = false;
-    this.publicAttribution = '';
-    this.caption = '';
-    this.rightsConfirmed = false;
     this.quickPublishDraftConfirmed.set(false);
-    this.imageBaseline = this.imageSnapshot();
   }
 
   private uploadMediaType(file: File): string {

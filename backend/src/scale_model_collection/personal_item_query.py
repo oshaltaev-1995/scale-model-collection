@@ -13,8 +13,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.auth import auth_error
+from scale_model_collection.catalogue_search import vehicle_text_predicate
 from scale_model_collection.models import (
     Acquisition,
+    CatalogueItem,
+    CatalogueManufacturer,
     Collection,
     CollectionCategory,
     CollectionItem,
@@ -24,7 +27,7 @@ from scale_model_collection.models import (
 )
 from scale_model_collection.tag_domain import item_tag_filter_predicates
 
-ItemView = Literal["all", "current", "former", "archive", "deleted"]
+ItemView = Literal["all", "current", "former", "archive", "deleted", "departed"]
 ItemSort = Literal[
     "name",
     "created_at",
@@ -84,21 +87,36 @@ class OwnerItemQueryResult:
 def _text_predicate(value: str | None) -> ColumnElement[bool] | None:
     if not value or not (term := value.strip()):
         return None
-    escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-    pattern = f"%{escaped}%"
+    matches = vehicle_text_predicate(term)
+    # Keep a renamed copy discoverable by its current public catalogue title.
+    titles = (
+        select(CatalogueItem.id)
+        .join(CatalogueManufacturer, CatalogueItem.manufacturer_id == CatalogueManufacturer.id)
+        .where(
+            CatalogueItem.merged_into_id.is_(None),
+            CatalogueItem.editorial_state == "published",
+            CatalogueManufacturer.editorial_state == "published",
+            or_(
+                matches(CatalogueItem.name),
+                matches(CatalogueItem.display_name_ru),
+                matches(CatalogueItem.display_name_en),
+            ),
+        )
+    )
     return or_(
-        CollectionItem.name.ilike(pattern, escape="\\"),
-        CollectionItem.prototype_brand.ilike(pattern, escape="\\"),
-        CollectionItem.prototype_model.ilike(pattern, escape="\\"),
-        CollectionItem.model_manufacturer.ilike(pattern, escape="\\"),
-        CollectionItem.model_number.ilike(pattern, escape="\\"),
-        CollectionItem.issue_number.ilike(pattern, escape="\\"),
-        CollectionItem.article_number.ilike(pattern, escape="\\"),
-        CollectionItem.series.ilike(pattern, escape="\\"),
-        CollectionItem.scale.ilike(pattern, escape="\\"),
-        CollectionItem.vehicle_type.ilike(pattern, escape="\\"),
-        CollectionItem.description.ilike(pattern, escape="\\"),
-        CollectionItem.private_notes.ilike(pattern, escape="\\"),
+        CollectionItem.catalogue_item_id.in_(titles),
+        matches(CollectionItem.name),
+        matches(CollectionItem.prototype_brand),
+        matches(CollectionItem.prototype_model),
+        matches(CollectionItem.model_manufacturer),
+        matches(CollectionItem.model_number),
+        matches(CollectionItem.issue_number),
+        matches(CollectionItem.article_number),
+        matches(CollectionItem.series),
+        matches(CollectionItem.scale),
+        matches(CollectionItem.vehicle_type),
+        matches(CollectionItem.description),
+        matches(CollectionItem.private_notes),
     )
 
 
@@ -259,6 +277,14 @@ async def query_owner_items(
             [
                 CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
                 CollectionItem.archived_at.is_(None),
+                CollectionItem.deleted_at.is_(None),
+            ]
+        )
+    elif filters.view == "departed":
+        # The garage archive also includes legacy dispositions that were never hidden.
+        predicates.extend(
+            [
+                CollectionItem.lifecycle_status != LifecycleStatus.OWNED,
                 CollectionItem.deleted_at.is_(None),
             ]
         )

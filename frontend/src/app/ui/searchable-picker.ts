@@ -11,7 +11,9 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+import { vehicleSearch } from '../core/marque-search';
 import { localizedCountNoun } from '../core/localized-count';
+import { InfoDisclosure } from './info-disclosure';
 
 export interface SearchablePickerOption {
   value: string;
@@ -20,7 +22,7 @@ export interface SearchablePickerOption {
 }
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, InfoDisclosure],
   selector: 'app-searchable-picker',
   styleUrl: './searchable-picker.scss',
   templateUrl: './searchable-picker.html',
@@ -34,6 +36,7 @@ export class SearchablePicker {
   @Input() value = '';
   @Input() disabled = false;
   @Input() required = false;
+  @Input() requiredHint = '';
   @Input() remote = false;
   @Input() loading = false;
   @Input() hasMore = false;
@@ -59,8 +62,9 @@ export class SearchablePicker {
     if (this.remote) return this.options;
     const query = this.query.trim().toLocaleLowerCase();
     if (!query) return this.options;
+    const matches = vehicleSearch(query);
     return this.options.filter((option) =>
-      `${option.label} ${option.description ?? ''}`.toLocaleLowerCase().includes(query),
+      matches(`${option.label} ${option.description ?? ''}`.toLocaleLowerCase()),
     );
   }
 

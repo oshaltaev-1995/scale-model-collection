@@ -20,7 +20,9 @@ from scale_model_collection.api.closed_alpha_auth import (
     OptionalParticipantAuth,
     ParticipantUnsafeAuth,
 )
+from scale_model_collection.api.community_text import require_community_text
 from scale_model_collection.auth import DBSession, audit, auth_error
+from scale_model_collection.catalogue_display_names import requested_locale
 from scale_model_collection.community_abuse import (
     CommunityPostingRestrictedError,
     CommunityRateLimitedError,
@@ -38,6 +40,7 @@ from scale_model_collection.community_links import (
 )
 from scale_model_collection.community_media import post_media_keys
 from scale_model_collection.community_trust import (
+    PUBLIC_TEXT_REVIEWER,
     CommunityContentKind,
     CommunityModerationDecision,
     assess_community_submission,
@@ -182,6 +185,7 @@ class PostResponse(BaseModel):
     viewer_reacted: bool
     viewer_saved: bool
     is_owner: bool
+    can_report: bool
 
 
 class PostPage(BaseModel):
@@ -425,7 +429,7 @@ async def _project_posts(
         )
     )
     link_projections = await community_link_resolvers.project_links(
-        session, storage, _settings(request), links
+        session, storage, _settings(request), links, locale=requested_locale(request)
     )
     media_rows = (
         await session.execute(
@@ -589,6 +593,7 @@ async def _project_posts(
                 viewer_reacted=post.id in reacted,
                 viewer_saved=post.id in saved,
                 is_owner=owner,
+                can_report=not owner and _author is not None and not _author.is_owner_admin,
             )
         )
     return result
@@ -609,13 +614,19 @@ async def create_post(
                 user_id=auth.user.id,
                 event_type=CommunityAbuseEventType.COMMUNITY_POST_CREATED,
             )
+            require_community_text(payload.body)
             assessment = await assess_community_submission(
                 session,
                 user_id=auth.user.id,
                 content_kind=CommunityContentKind.POST,
                 body=payload.body,
+                provider=PUBLIC_TEXT_REVIEWER if payload.audience == "public" else None,
                 linked_object_count=len(payload.links),
             )
+            if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
+                raise auth_error(
+                    "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
+                )
             if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
                 raise _reject_unsafe_submission(
                     request,
@@ -647,7 +658,10 @@ async def create_post(
             )
             await session.flush()
             await rebuild_post_interests(session, [row.id])
-            if assessment.decision == CommunityModerationDecision.REVIEW:
+            if (
+                assessment.decision == CommunityModerationDecision.REVIEW
+                and not auth.user.is_owner_admin
+            ):
                 from scale_model_collection.community_reports import create_automated_review
 
                 automated = await create_automated_review(
@@ -728,7 +742,14 @@ async def update_post(
                 event_type=CommunityAbuseEventType.COMMUNITY_POST_EDITED,
             )
             assessment = None
-            if "body" in payload.model_fields_set and payload.body is not None:
+            # Changing from followers-only to public must also review the existing text.
+            next_audience = payload.audience or row.audience
+            publishing = (
+                row.audience != PostAudience.PUBLIC and next_audience == PostAudience.PUBLIC
+            )
+            candidate = payload.body if payload.body is not None else row.body
+            require_community_text(candidate)
+            if candidate is not None and ("body" in payload.model_fields_set or publishing):
                 linked_object_count = (
                     len(payload.links or [])
                     if "links" in payload.model_fields_set
@@ -747,10 +768,15 @@ async def update_post(
                     session,
                     user_id=auth.user.id,
                     content_kind=CommunityContentKind.POST,
-                    body=payload.body,
+                    body=candidate,
+                    provider=PUBLIC_TEXT_REVIEWER if next_audience == PostAudience.PUBLIC else None,
                     linked_object_count=linked_object_count,
                     exclude_content_id=row.id,
                 )
+                if assessment.decision == CommunityModerationDecision.REJECT_DIRECT_ATTACK:
+                    raise auth_error(
+                        "COMMUNITY_WORDING_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT
+                    )
                 if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
                     raise _reject_unsafe_submission(
                         request,
@@ -783,7 +809,11 @@ async def update_post(
                 await rebuild_post_interests(session, [row.id])
             row.edited_at = utcnow()
             await session.flush()
-            if assessment is not None and assessment.decision == CommunityModerationDecision.REVIEW:
+            if (
+                assessment is not None
+                and assessment.decision == CommunityModerationDecision.REVIEW
+                and not auth.user.is_owner_admin
+            ):
                 from scale_model_collection.community_reports import create_automated_review
 
                 automated = await create_automated_review(
@@ -794,15 +824,16 @@ async def update_post(
                     comment=None,
                     rule=assessment.rule or "low_information",
                 )
-                audit(
-                    session,
-                    action="community.automated_review_created",
-                    target_user_id=auth.user.id,
-                    resource_type="community_content_report",
-                    resource_id=automated.report.id,
-                    request_id=_request_id(request),
-                    metadata={"rule": assessment.rule or "review", "target_kind": "post"},
-                )
+                if automated.created:
+                    audit(
+                        session,
+                        action="community.automated_review_created",
+                        target_user_id=auth.user.id,
+                        resource_type="community_content_report",
+                        resource_id=automated.report.id,
+                        request_id=_request_id(request),
+                        metadata={"rule": assessment.rule or "review", "target_kind": "post"},
+                    )
             profile = await session.get(PublicProfile, row.author_public_profile_id)
             audit(
                 session,

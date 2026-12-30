@@ -91,7 +91,7 @@ test('reviewer previews while Owner Admin alone consolidates a duplicate Catalog
         status: 'active',
         default_collection_id: '20000000-0000-4000-8000-000000000036',
         default_collection_name: 'My Collection',
-        is_catalogue_reviewer: activeRole === 'reviewer',
+        is_site_admin: activeRole === 'reviewer',
         is_owner_admin: activeRole === 'owner',
       }),
     ),

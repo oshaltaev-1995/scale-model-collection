@@ -7,6 +7,7 @@ from uuid import UUID, uuid4
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_comments import _comments_path, _public_item
 from tests.integration.test_discussion_structure import _profile_author
@@ -288,7 +289,7 @@ async def test_report_limit_counts_only_new_successful_reports_and_duplicate_is_
         assert response.status_code == 201
         comments.append(response.json())
     await _logout(client, author_headers)
-    reporter_headers = await _register_verify_login(
+    reporter_headers = await sign_in_member(
         client, database, settings, email="abuse-report-reporter@example.com"
     )
     first, concurrent_duplicate = await asyncio.gather(

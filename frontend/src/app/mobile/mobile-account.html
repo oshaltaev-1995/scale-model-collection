@@ -1,0 +1,361 @@
+<section class="oma-account">
+  <a class="back" [routerLink]="mobile ? '/settings' : '/collections'">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+    @if (mobile) {
+      <span i18n="@@phoneSettings">Settings</span>
+    } @else {
+      <span i18n="@@shelfTitle">My collection</span>
+    }
+  </a>
+  <h1 i18n="@@phoneAccount">OMA account</h1>
+  @if (connection.restoring() && !account.user()) {
+    <p role="status" i18n="@@nativeConnecting">Checking your sign-in…</p>
+  } @else if (account.user(); as user) {
+    <section class="panel">
+      <div class="identity">
+        <strong dir="auto">{{ user.email }}</strong>
+        <button
+          type="button"
+          class="logout"
+          [disabled]="busy()"
+          (click)="logout()"
+          i18n="@@logoutAction"
+        >
+          Log out
+        </button>
+      </div>
+      <p class="hint" i18n="@@nativeLogoutHint">
+        Signing out stops sync. The collection and photos stay on this device.
+      </p>
+    </section>
+    <section class="panel">
+      <h2 i18n="@@nativeSyncHeading">Collection sync</h2>
+      <p class="pair">
+        <span><small i18n="@@storageChoiceDevice">On this device</small>{{ current() }}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-5-5m5 13H3l5 5" /></svg>
+        <span
+          ><small i18n="@@nativeDomain">omaverstas.com</small
+          >{{ user.default_collection_name }}</span
+        >
+      </p>
+      @if (sync.status() === 'other-account') {
+        <p role="alert" i18n="@@nativeBound">
+          This collection is linked to another account. Sign in with that account or select a
+          different local collection.
+        </p>
+      } @else if (sync.status() === 'other-collection') {
+        <p role="alert" i18n="@@nativeOther">
+          This account is linked to another collection on this device. Open it in Storage and
+          backups.
+        </p>
+      } @else {
+        @if (!sync.enabled()) {
+          <p i18n="@@nativeConsent">
+            Sync links this collection to your account and combines your models and photos. Changes
+            sync automatically when you are online.
+          </p>
+          <p class="hint" i18n="@@nativeVisibility">
+            Only you can see new models. Changes to models you’ve shared will be visible to their
+            existing audience.
+          </p>
+          @if (sync.imported()) {
+            <p class="hint" i18n="@@nativeCopies">
+              This collection was imported from a ZIP. If the same models are already on the
+              website, some may be copied twice.
+            </p>
+          }
+        }
+        <div role="status" aria-live="polite">
+          @switch (sync.status()) {
+            @case ('syncing') {
+              <p i18n="@@nativeSyncing">Syncing…</p>
+            }
+            @case ('offline') {
+              <p i18n="@@nativeWaiting">
+                Offline. Your changes are on this device. Sync will resume when you reconnect.
+              </p>
+            }
+            @case ('error') {
+              <p class="warning" appRevealNotice>
+                @switch (sync.errorCode()) {
+                  @case ('quota') {
+                    <span i18n="@@nativeQuota"
+                      >Not enough storage. Free up space and try again.</span
+                    >
+                  }
+                  @case ('invalid') {
+                    <span i18n="@@nativeInvalid"
+                      >Some changes could not be saved. Check your model details and photos.</span
+                    >
+                  }
+                  @case ('expired') {
+                    <span i18n="@@nativeExpired"
+                      >Your session has expired. Sign in again to continue syncing.</span
+                    >
+                  }
+                  @case ('processing') {
+                    <span i18n="@@nativeProcessing"
+                      >The website is processing photos. Sync will retry automatically.</span
+                    >
+                  }
+                  @case ('unavailable') {
+                    <span i18n="@@nativeUnavailable"
+                      >Sync is unavailable on the website. Your local collection is still
+                      available.</span
+                    >
+                  }
+                  @default {
+                    <span i18n="@@nativeRetry"
+                      >Sync was interrupted. Try again when you are online.</span
+                    >
+                  }
+                }
+              </p>
+            }
+            @case ('synced') {
+              <p class="done" i18n="@@nativeDone">Changes synced</p>
+            }
+          }
+          @if (sync.enabled() && sync.lastSync(); as last) {
+            <p class="hint"><span i18n="@@nativeLast">Last sync</span> · {{ formatTime(last) }}</p>
+          }
+        </div>
+        @if (sync.enabled() && sync.conflicts().length) {
+          <h3 i18n="@@nativeChoose">Choose which version to keep</h3>
+          <p i18n="@@nativeConflictNotice">
+            Both copies changed. The version you choose will replace the other one, including its
+            photos.
+          </p>
+          @for (item of sync.conflicts(); track item.id) {
+            <fieldset #conflictRow>
+              <legend>{{ item.name }}</legend>
+              @for (side of ['local', 'remote']; track side) {
+                @let time = side === 'local' ? item.localTime : item.remoteTime;
+                <button
+                  class="choice"
+                  type="button"
+                  [disabled]="blocked()"
+                  (click)="sync.resolve(item.id, side === 'local' ? 'local' : 'remote')"
+                >
+                  @if (side === 'local') {
+                    <span i18n="@@storageChoiceDevice">On this device</span>
+                  } @else {
+                    <span i18n="@@nativeSite">On the website</span>
+                  }
+                  @if (time) {
+                    <small>{{ formatTime(time) }}</small>
+                  } @else {
+                    <small i18n="@@nativeDeleted">Deleted</small>
+                  }
+                </button>
+              }
+            </fieldset>
+          }
+        }
+        <div class="actions">
+          @if (sync.enabled()) {
+            <button
+              type="button"
+              class="primary"
+              [disabled]="blocked()"
+              (click)="sync.sync()"
+              i18n="@@nativeSyncNow"
+            >
+              Sync now
+            </button>
+            <button
+              type="button"
+              class="pause"
+              [disabled]="blocked()"
+              (click)="toggle()"
+              i18n="@@nativeDisable"
+            >
+              Turn off sync
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="primary enable"
+              [disabled]="blocked() || !current()"
+              (click)="toggle()"
+              i18n="@@nativeEnable"
+            >
+              Enable sync
+            </button>
+          }
+        </div>
+      }
+    </section>
+  } @else {
+    <section class="panel">
+      @if (connection.needsRetry()) {
+        <h2 i18n="@@nativeRestoreFailed">Could not check your session.</h2>
+        @if (connection.storageUnavailable()) {
+          <p i18n="@@nativeStorage">
+            Could not access secure storage on this device. Please try again.
+          </p>
+        } @else {
+          <p i18n="@@nativeReconnect">
+            Try again when you are online, or sign out on this device to use a different account.
+            Your collection stays here.
+          </p>
+        }
+        <div class="actions">
+          <button
+            type="button"
+            class="primary"
+            [disabled]="busy()"
+            (click)="refresh()"
+            i18n="@@retryAction"
+          >
+            Retry
+          </button>
+          <button
+            type="button"
+            class="logout"
+            [disabled]="busy()"
+            (click)="logout()"
+            i18n="@@nativeSignOutHere"
+          >
+            Sign out on this device
+          </button>
+        </div>
+      } @else {
+        @if (sync.expired()) {
+          <p role="alert" i18n="@@nativeExpired">
+            Your session has expired. Sign in again to continue syncing.
+          </p>
+        }
+        <h2 i18n="@@nativeSignIn">Sign in with your website account</h2>
+        <p i18n="@@nativeOptional">
+          You can keep using the app offline. You choose whether to sync after signing in.
+        </p>
+        <form (submit)="$event.preventDefault(); login()" novalidate>
+          <label for="native-email" i18n="@@emailLabel">Email</label>
+          <input
+            id="native-email"
+            type="email"
+            name="email"
+            [formControl]="email"
+            [readOnly]="busy()"
+            autocomplete="username"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="254"
+          />
+          <app-account-password-field
+            label="Password"
+            i18n-label="@@passwordLabel"
+            inputId="native-password"
+            [control]="password"
+            [readonly]="busy()"
+          />
+          <button type="submit" [disabled]="busy()" class="primary">
+            @if (connection.busy()) {
+              <span i18n="@@nativeSending">Signing in…</span>
+            } @else {
+              <span i18n="@@loginAction">Sign in</span>
+            }
+          </button>
+        </form>
+        <div class="auth-links">
+          <button
+            type="button"
+            class="link"
+            [disabled]="busy()"
+            (click)="open('recover')"
+            i18n="@@forgotLink"
+          >
+            Forgot password?
+          </button>
+          <button
+            type="button"
+            class="link"
+            [disabled]="busy()"
+            (click)="open('register')"
+            i18n="@@milaAuthRegisterTitle"
+          >
+            Create an account
+          </button>
+        </div>
+      }
+    </section>
+  }
+  @if (error()) {
+    <p appRevealNotice class="panel warning" role="alert">
+      @switch (error()) {
+        @case ('invalid') {
+          <span i18n="@@nativeFields">Enter your email address and password.</span>
+        }
+        @case ('AUTH_INVALID_CREDENTIALS') {
+          <span i18n="@@nativeLoginFailed">Check your email address and password.</span>
+        }
+        @case ('AUTH_RATE_LIMITED') {
+          <span i18n="@@nativeSlow">Too many attempts. Please wait before trying again.</span>
+        }
+        @case ('AUTH_EMAIL_NOT_VERIFIED') {
+          <span i18n="@@nativeUnverified">Confirm your email address before signing in.</span>
+        }
+        @case ('AUTH_ACCOUNT_DISABLED') {
+          <span i18n="@@accountRestrictedHelp">
+            Sign-in is disabled for this account. If you think this is a mistake, contact support
+            and ask for a review.
+          </span>
+          <button
+            type="button"
+            class="link review-contact"
+            [disabled]="busy()"
+            (click)="open('contacts')"
+            i18n="@@accountReviewContact"
+          >
+            Contact support
+          </button>
+        }
+        @case ('NATIVE_STORAGE') {
+          <span i18n="@@nativeStorage"
+            >Could not access secure storage on this device. Please try again.</span
+          >
+        }
+        @case ('NATIVE_LOGOUT_OFFLINE') {
+          <span i18n="@@nativeLogoutPending"
+            >Signed out on this device. The website could not confirm the end of your session.</span
+          >
+        }
+        @case ('NATIVE_OFFLINE') {
+          <span i18n="@@phoneAccountOffline"
+            >Connect to the internet to open your account. You can still use the local collection
+            offline.</span
+          >
+        }
+        @default {
+          <span i18n="@@phoneAccountFailed">Could not open your account. Please try again.</span>
+        }
+      }
+    </p>
+  }
+  <section class="panel more">
+    <a class="row" routerLink="/library"
+      ><span i18n="@@localStorageAndBackups">Storage &amp; backups</span
+      ><span aria-hidden="true">›</span></a
+    >
+    <button class="row account-open" type="button" [disabled]="busy()" (click)="open('account')">
+      <span i18n="@@nativeAccountWeb">Account on the website</span><span aria-hidden="true">↗</span>
+    </button>
+    <details>
+      <summary i18n="@@accountDeleteTitle">Delete account</summary>
+      <p i18n="@@phoneAccountRemoval">
+        In account settings, choose Delete account and confirm with your password. You have 30 days
+        to recover your account. Your collection on this device stays here.
+      </p>
+      <button
+        class="link"
+        type="button"
+        [disabled]="busy()"
+        (click)="open('delete')"
+        i18n="@@phoneAccountDeletionLink"
+      >
+        Go to account deletion
+      </button>
+    </details>
+  </section>
+</section>

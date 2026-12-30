@@ -28,6 +28,7 @@ from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from scale_model_collection.database import Base
+from scale_model_collection.media_frame import FRAME_CONSTRAINT, PhotoFrameMixin
 
 
 class UserStatus(StrEnum):
@@ -82,6 +83,11 @@ class AuthorRecommendationPreferenceKind(StrEnum):
 
 
 class CommunityReportTargetKind(StrEnum):
+    PROFILE = "profile"
+    OFFER = "offer"
+    POST_PHOTO = "post_photo"
+    SHOWCASE_PHOTO = "showcase_photo"
+    OFFER_PHOTO = "offer_photo"
     POST = "post"
     COMMENT = "comment"
 
@@ -465,12 +471,13 @@ class User(TimestampMixin, Base):
     is_catalogue_reviewer: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default=text("false"), nullable=False
     )
-    is_community_moderator: Mapped[bool] = mapped_column(
-        Boolean, default=False, server_default=text("false"), nullable=False
-    )
     is_owner_admin: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default=text("false"), nullable=False
     )
+    is_site_admin: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false"), nullable=False
+    )
+
     closed_alpha_participant: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default=text("false"), nullable=False
     )
@@ -478,6 +485,14 @@ class User(TimestampMixin, Base):
     onboarding_outcome: Mapped[str | None] = mapped_column(String(16))
     onboarding_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    @property
+    def can_administer_site(self) -> bool:
+        return bool(
+            (self.is_owner_admin or self.is_site_admin)
+            and self.status == UserStatus.ACTIVE
+            and self.deleted_at is None
+        )
 
 
 class AccountEmailChange(Base):
@@ -1230,7 +1245,24 @@ class AuthorRecommendationPreference(TimestampMixin, Base):
 class CommunityContentReport(TimestampMixin, Base):
     __tablename__ = "community_content_reports"
     __table_args__ = (
-        CheckConstraint("target_kind IN ('post', 'comment')", name="ck_community_reports_kind"),
+        CheckConstraint(
+            "target_kind IN ('post','comment','profile','offer','post_photo','showcase_photo','offer_photo')",
+            name="ck_community_reports_kind",
+        ),
+        CheckConstraint(
+            "(target_kind IN ('post','comment') AND subject_id IS NULL AND subject_version IS NULL AND photo_position = -1) OR (target_kind NOT IN ('post','comment') AND post_id IS NULL AND comment_id IS NULL AND subject_id IS NOT NULL AND subject_version IS NOT NULL AND ((target_kind = 'offer_photo' AND photo_position >= 0) OR (target_kind <> 'offer_photo' AND photo_position = -1)))",
+            name="ck_report_subject",
+        ),
+        Index(
+            "uq_report_public_subject",
+            "reporter_user_id",
+            "target_kind",
+            "subject_id",
+            "photo_position",
+            "subject_version",
+            unique=True,
+            postgresql_where=text("subject_id IS NOT NULL"),
+        ),
         CheckConstraint(
             "(target_kind = 'post' AND post_id IS NOT NULL AND comment_id IS NULL) OR "
             "(target_kind = 'comment' AND post_id IS NULL AND comment_id IS NOT NULL) OR "
@@ -1317,6 +1349,11 @@ class CommunityContentReport(TimestampMixin, Base):
         String(20), default=CommunityReportSource.USER_REPORT, nullable=False
     )
     automated_rule: Mapped[str | None] = mapped_column(String(64))
+    subject_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    subject_version: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    photo_position: Mapped[int] = mapped_column(
+        Integer, nullable=False, server_default="-1", default=-1
+    )
     target_kind: Mapped[str] = mapped_column(String(16), nullable=False)
     post_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
@@ -1350,6 +1387,44 @@ class CommunityContentReport(TimestampMixin, Base):
     )
     moderator_note: Mapped[str | None] = mapped_column(Text)
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ModerationAppeal(Base):
+    __tablename__ = "moderation_appeals"
+    __table_args__ = (
+        UniqueConstraint("channel", "report_id", name="uq_appeal_original"),
+        CheckConstraint(
+            "explanation IS NULL OR (decision IS NOT NULL AND explanation IN "
+            "('context_confirmed','context_changed','wrong_subject','missing_evidence'))",
+            name="ck_appeal_explanation",
+        ),
+        Index("ix_appeals_pending", "decided_at", "created_at", "id"),
+        CheckConstraint(
+            "channel IN ('community','discussion','direct_message','restriction')",
+            name="ck_appeal_channel",
+        ),
+        CheckConstraint(
+            "basis IN ('wrong_context','wrong_target','missed_violation')", name="ck_appeal_basis"
+        ),
+        CheckConstraint(
+            "(decision IS NULL AND decided_at IS NULL AND reviewer_id IS NULL) OR (decision IS NOT NULL AND decision IN ('upheld','overturned','insufficient_evidence') AND decided_at IS NOT NULL AND (reviewer_id IS NULL OR reviewer_id <> appellant_id))",
+            name="ck_appeal_decision",
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    channel: Mapped[str] = mapped_column(String(20))
+    report_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True))
+    appellant_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL")
+    )
+    basis: Mapped[str] = mapped_column(String(26))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    reviewer_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL")
+    )
+    decision: Mapped[str | None] = mapped_column(String(24))
+    explanation: Mapped[str | None] = mapped_column(String(32))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class CommunityReportMediaEvidence(Base):
@@ -1431,9 +1506,21 @@ class DirectConversation(TimestampMixin, Base):
         ),
         CheckConstraint("last_sequence > 0", name="ck_direct_conversations_last_sequence"),
         CheckConstraint(
+            "NOT contact_request OR last_sequence = 1",
+            name="ck_direct_conversations_contact_request",
+        ),
+        CheckConstraint(
+            "participant_1_delivered_sequence BETWEEN 0 AND last_sequence",
+            name="ck_dm_delivered_1",
+        ),
+        CheckConstraint(
             "participant_1_last_read_sequence >= 0 AND "
             "participant_1_last_read_sequence <= last_sequence",
             name="ck_direct_conversations_participant_1_read_sequence",
+        ),
+        CheckConstraint(
+            "participant_2_delivered_sequence BETWEEN 0 AND last_sequence",
+            name="ck_dm_delivered_2",
         ),
         CheckConstraint(
             "participant_2_last_read_sequence >= 0 AND "
@@ -1494,10 +1581,19 @@ class DirectConversation(TimestampMixin, Base):
     )
     participant_1_erased_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     participant_2_erased_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    contact_request: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("false")
+    )
     last_sequence: Mapped[int] = mapped_column(BigInteger, nullable=False)
     last_message_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    participant_1_delivered_sequence: Mapped[int] = mapped_column(
+        BigInteger, nullable=False, default=0, server_default=text("0")
+    )
     participant_1_last_read_sequence: Mapped[int] = mapped_column(
         BigInteger, default=0, server_default=text("0"), nullable=False
+    )
+    participant_2_delivered_sequence: Mapped[int] = mapped_column(
+        BigInteger, nullable=False, default=0, server_default=text("0")
     )
     participant_2_last_read_sequence: Mapped[int] = mapped_column(
         BigInteger, default=0, server_default=text("0"), nullable=False
@@ -1541,6 +1637,10 @@ class DirectMessage(Base):
             "client_message_id",
             name="uq_direct_messages_sender_client_id",
         ),
+        CheckConstraint(
+            "(attachment_name IS NULL AND attachment_data IS NULL AND attachment_preview IS NULL) OR (attachment_name IS NOT NULL AND attachment_data IS NOT NULL AND octet_length(attachment_data) BETWEEN 1 AND 8388608 AND moderation_removed_at IS NULL)",
+            name="ck_dm_attachment",
+        ),
         Index("ix_direct_messages_exchange_offer", "exchange_offer_id"),
     )
 
@@ -1571,6 +1671,16 @@ class DirectMessage(Base):
             ondelete="SET NULL",
         ),
     )
+
+    attachment_name: Mapped[str | None] = mapped_column(String(160))
+    attachment_data: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
+    attachment_preview: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
+    attachment_size: Mapped[int | None] = mapped_column(Integer)
+    attachment_photo: Mapped[bool | None] = mapped_column(Boolean)
+
+    def remove_attachment(self) -> None:
+        self.attachment_name = self.attachment_data = self.attachment_preview = None
+        self.attachment_size = self.attachment_photo = None
 
 
 class DirectMessageReport(Base):
@@ -1748,6 +1858,30 @@ class DirectMessageReportResolution(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )
+
+
+class CreateRequestReceipt(Base):
+    """Deduplicate a command for one actor, including retries after resource deletion."""
+
+    __tablename__ = "create_request_receipts"
+    __table_args__ = (
+        CheckConstraint(
+            "operation IN ('collection_item', 'presentation_group', 'collection_media')",
+            name="ck_create_request_receipts_operation",
+        ),
+        CheckConstraint(
+            "octet_length(request_fingerprint) = 32",
+            name="ck_create_request_receipts_fingerprint",
+        ),
+    )
+
+    actor_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    operation: Mapped[str] = mapped_column(String(32), primary_key=True)
+    client_request_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    request_fingerprint: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    resource_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
 
 
 class Collection(TimestampMixin, Base):
@@ -3066,6 +3200,7 @@ class CollectionItem(TimestampMixin, Base):
             ondelete="SET NULL",
         ),
     )
+    catalogue_selection: Mapped[dict[str, object] | None] = mapped_column(JSONB(none_as_null=True))
     name: Mapped[str] = mapped_column(String(240), nullable=False)
     lifecycle_status: Mapped[str] = mapped_column(
         String(20), default=LifecycleStatus.OWNED, nullable=False
@@ -3125,6 +3260,7 @@ class CollectionItemExchangeOffer(TimestampMixin, Base):
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    presentation: Mapped[dict[str, object] | None] = mapped_column(JSONB(none_as_null=True))
 
 
 class PublicItemComment(Base):
@@ -6251,7 +6387,7 @@ class CustomEvent(TimestampMixin, Base):
     voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
-class Media(TimestampMixin, Base):
+class Media(PhotoFrameMixin, TimestampMixin, Base):
     __tablename__ = "media"
     __table_args__ = (
         UniqueConstraint("id", "owner_user_id", name="uq_media_id_owner"),
@@ -6274,6 +6410,7 @@ class Media(TimestampMixin, Base):
             "'packaging', 'marking', 'defect', 'other')",
             name="ck_media_photo_type",
         ),
+        CheckConstraint(FRAME_CONSTRAINT, name="ck_media_frame"),
         CheckConstraint("sort_order >= 0", name="ck_media_sort_order"),
         CheckConstraint("byte_size IS NULL OR byte_size >= 0", name="ck_media_byte_size"),
         CheckConstraint("width IS NULL OR width > 0", name="ck_media_width"),
@@ -6325,6 +6462,35 @@ class Media(TimestampMixin, Base):
     upload_expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     objects_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class MediaReplacement(PhotoFrameMixin, Base):
+    """Quarantined candidate for one occupied photo slot. Never a gallery entry."""
+
+    __tablename__ = "media_replacements"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["target_id", "collection_item_id", "owner_user_id"],
+            ["media.id", "media.collection_item_id", "media.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        UniqueConstraint("target_id", name="uq_media_replacement_target"),
+        CheckConstraint(FRAME_CONSTRAINT, name="ck_media_replacements_frame"),
+    )
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    target_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True))
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True))
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True))
+    original_filename: Mapped[str] = mapped_column(String(255))
+    declared_media_type: Mapped[str] = mapped_column(String(100))
+    upload_expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    processing_status: Mapped[str] = mapped_column(String(24))
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    byte_size: Mapped[int | None] = mapped_column(Integer)
+
+    @property
+    def quarantine_storage_key(self) -> str:
+        return f"quarantine/{self.owner_user_id}/{self.id}/upload"
 
 
 class PublicShowcasePhoto(Base):

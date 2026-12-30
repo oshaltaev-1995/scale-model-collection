@@ -22,7 +22,7 @@ async def test_reviewer_apply_is_denied_before_replay_or_mutation(decision: str)
     session.get.return_value = SimpleNamespace(
         id=reviewer_id,
         status="active",
-        is_catalogue_reviewer=True,
+        can_administer_site=True,
         is_owner_admin=False,
     )
     session.add = MagicMock()
@@ -54,7 +54,7 @@ async def test_reviewer_preview_can_replay_existing_event_without_writes() -> No
     session.get.return_value = SimpleNamespace(
         id=reviewer_id,
         status="active",
-        is_catalogue_reviewer=True,
+        can_administer_site=True,
         is_owner_admin=False,
     )
     session.scalars.return_value = [

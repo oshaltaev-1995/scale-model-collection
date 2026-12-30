@@ -11,7 +11,6 @@
           "/index.html",
           "/*.css",
           "/*.js",
-          "!/demo.routes-*.js",
           "/*.webmanifest",
           "/theme-init.js",
           "/favicon.ico",
@@ -20,14 +19,6 @@
           "/icons/**",
           "/brand/**"
         ]
-      }
-    },
-    {
-      "name": "oma-verstas-demo",
-      "installMode": "lazy",
-      "updateMode": "lazy",
-      "resources": {
-        "files": ["/demo.routes-*.js", "/demo-assets/v1/**"]
       }
     }
   ],

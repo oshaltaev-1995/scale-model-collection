@@ -160,24 +160,10 @@
               </div>
               <div class="path-grid">
                 <a
-                  class="path-card import-path"
-                  routerLink="/transfers"
-                  [queryParams]="{ gettingStarted: 1 }"
-                >
-                  <span class="path-number" aria-hidden="true">01</span>
-                  <h2 i18n="@@onboardingImportTitle">Upload an existing collection</h2>
-                  <p i18n="@@onboardingImportBody">
-                    Use an Excel .xlsx or UTF-8 .csv file, up to 20 MiB. Map its columns and review
-                    every result before any items are created.
-                  </p>
-                  <strong i18n="@@onboardingImportAction">Open private import</strong>
-                </a>
-                <a
                   class="path-card manual-path"
                   routerLink="/collections"
                   [queryParams]="{ quickAdd: 1, gettingStarted: 1 }"
                 >
-                  <span class="path-number" aria-hidden="true">02</span>
                   <h2 i18n="@@onboardingManualTitle">Create a collection from scratch</h2>
                   <p i18n="@@onboardingManualBody">
                     Your private default collection is ready. Add the first model with only its

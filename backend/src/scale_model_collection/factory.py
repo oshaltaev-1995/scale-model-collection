@@ -1,6 +1,7 @@
 """FastAPI application factory."""
 
 from collections.abc import AsyncIterator
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Request, status
@@ -44,7 +45,10 @@ from scale_model_collection.api.catalogue_quick_publish import (
     router as catalogue_quick_publish_router,
 )
 from scale_model_collection.api.catalogue_timeline import router as catalogue_timeline_router
-from scale_model_collection.api.closed_alpha_auth import require_alpha_participant
+from scale_model_collection.api.closed_alpha_auth import (
+    require_alpha_participant,
+    require_community_profile,
+)
 from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.collector_directory import router as collector_directory_router
 from scale_model_collection.api.comments import comment_router
@@ -75,6 +79,8 @@ from scale_model_collection.api.history import router as history_router
 from scale_model_collection.api.legal import router as legal_router
 from scale_model_collection.api.media import router as media_router
 from scale_model_collection.api.moderation import router as moderation_router
+from scale_model_collection.api.moderation_appeals import router as appeal_router
+from scale_model_collection.api.native_sync import router as native_sync_router
 from scale_model_collection.api.notification_preferences import (
     router as notification_preferences_router,
 )
@@ -138,7 +144,7 @@ def create_app(
     )
 
     @asynccontextmanager
-    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         logger.info("application started")
         try:
             if resolved_settings.storage_configured and resolved_settings.s3_manage_bucket:
@@ -147,6 +153,8 @@ def create_app(
                 )
             yield
         finally:
+            if not resolved_settings.private_web_release:
+                application.state.sync_photos.shutdown(wait=False, cancel_futures=True)
             await resolved_database.dispose()
             logger.info("application stopped")
 
@@ -166,6 +174,10 @@ def create_app(
     app.state.settings = resolved_settings
     app.state.database = resolved_database
     app.state.storage = resolved_storage
+    # Decoding several 48 MP originals in parallel can exhaust an API worker.
+    # This lazy, single-thread queue also bounds work if a caller disconnects.
+    if not resolved_settings.private_web_release:
+        app.state.sync_photos = ThreadPoolExecutor(max_workers=1, thread_name_prefix="sync-photo")
     app.state.logger = logger
     app.state.supported_schema_revision = supported_schema_revision()
     app.add_middleware(
@@ -213,52 +225,67 @@ def create_app(
     app.include_router(catalogue_merges_router)
     app.include_router(analytics_router)
     app.include_router(collections_router)
-    app.include_router(comments_item_router)
-    app.include_router(comment_router)
-    alpha_extension = [Depends(require_alpha_participant)]
-    community_extension = [Depends(require_community_network_enabled)]
-    app.include_router(community_abuse_router, dependencies=community_extension)
-    app.include_router(community_posts_router, dependencies=community_extension)
-    app.include_router(community_author_router, dependencies=community_extension)
-    app.include_router(community_feeds_router, dependencies=community_extension)
-    app.include_router(community_interactions_router, dependencies=community_extension)
-    app.include_router(
-        community_moderation_router,
-        dependencies=[*community_extension, Depends(require_alpha_participant)],
-    )
-    app.include_router(reports_comment_router, dependencies=alpha_extension)
-    app.include_router(reports_state_router, dependencies=alpha_extension)
-    interactive_extension = [
-        Depends(require_messaging_exchange_enabled),
-        Depends(require_alpha_participant),
-    ]
-    app.include_router(direct_conversation_router, dependencies=interactive_extension)
-    app.include_router(direct_message_router, dependencies=interactive_extension)
-    app.include_router(dm_report_state_router, dependencies=interactive_extension)
-    # Moderators must retain access to pre-existing abuse reports while the user-facing
-    # Messaging/Exchange switch is off; Closed Alpha participation still applies.
-    app.include_router(dm_moderation_router, dependencies=alpha_extension)
-    app.include_router(exchange_offers_router, dependencies=interactive_extension)
-    messaging_extension = [Depends(require_messaging_exchange_enabled)]
-    app.include_router(public_exchange_catalogue_router, dependencies=messaging_extension)
-    app.include_router(public_exchange_public_router, dependencies=messaging_extension)
-    app.include_router(follows_router, dependencies=alpha_extension)
-    app.include_router(collector_directory_router)
-    app.include_router(feed_router, dependencies=alpha_extension)
     app.include_router(history_router)
     app.include_router(media_router)
-    app.include_router(moderation_router, dependencies=alpha_extension)
-    app.include_router(notification_preferences_router, dependencies=alpha_extension)
-    app.include_router(notifications_router, dependencies=alpha_extension)
-    app.include_router(public_profile_owner_router, dependencies=alpha_extension)
-    app.include_router(public_profile_public_router)
-    app.include_router(public_collection_views_router)
-    app.include_router(privacy_router)
-    app.include_router(reactions_router, dependencies=alpha_extension)
-    app.include_router(saved_content_router, dependencies=alpha_extension)
-    app.include_router(share_links_owner_router)
-    app.include_router(share_links_public_router)
     app.include_router(tags_router)
     app.include_router(wishlist_router)
     app.include_router(transfers_router)
+    # This release has no native sync, sharing or social endpoints, even for
+    # previously published resources, existing sessions or site administrators.
+    if resolved_settings.private_web_release:
+        return app
+
+    app.include_router(native_sync_router)
+    # Members must always be able to create, reactivate or withdraw their
+    # own profile, switch off sharing, manage preferences and appeal decisions.
+    alpha_extension = [Depends(require_alpha_participant)]
+    app.include_router(public_profile_owner_router, dependencies=alpha_extension)
+    app.include_router(privacy_router)
+    app.include_router(share_links_owner_router)
+    app.include_router(notification_preferences_router, dependencies=alpha_extension)
+    app.include_router(appeal_router, dependencies=alpha_extension)
+    # Staff reviewing evidence do not need to publish a personal identity.
+    app.include_router(moderation_router, dependencies=alpha_extension)
+    app.include_router(dm_moderation_router, dependencies=alpha_extension)
+    community_access = [Depends(require_community_network_enabled), *alpha_extension]
+    app.include_router(community_moderation_router, dependencies=community_access)
+    app.include_router(community_abuse_router, dependencies=community_access)
+
+    member = [Depends(require_community_profile)]
+    for router in (
+        public_profile_public_router,
+        public_collection_views_router,
+        share_links_public_router,
+        comments_item_router,
+        comment_router,
+        reports_comment_router,
+        reports_state_router,
+        follows_router,
+        collector_directory_router,
+        feed_router,
+        notifications_router,
+        reactions_router,
+        saved_content_router,
+    ):
+        app.include_router(router, dependencies=member)
+    for router in (
+        community_posts_router,
+        community_author_router,
+        community_feeds_router,
+        community_interactions_router,
+    ):
+        app.include_router(
+            router, dependencies=[Depends(require_community_network_enabled), *member]
+        )
+    for router in (
+        direct_conversation_router,
+        direct_message_router,
+        dm_report_state_router,
+        exchange_offers_router,
+        public_exchange_catalogue_router,
+        public_exchange_public_router,
+    ):
+        app.include_router(
+            router, dependencies=[Depends(require_messaging_exchange_enabled), *member]
+        )
     return app

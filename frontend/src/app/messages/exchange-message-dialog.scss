@@ -23,15 +23,14 @@
 }
 
 .exchange-compose > header,
-.compose-actions,
+.exchange-message-label,
 .recipient {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.exchange-compose > header,
-.compose-actions {
+.exchange-compose > header {
   justify-content: space-between;
 }
 
@@ -101,14 +100,8 @@
   gap: 0.4rem;
 }
 
-.exchange-compose textarea {
-  width: 100%;
-}
-
-.character-count {
-  color: var(--smc-muted);
-  font-size: 0.78rem;
-  text-align: right;
+.exchange-compose form {
+  min-width: 0;
 }
 
 .compose-error {
@@ -116,11 +109,6 @@
   border-radius: var(--ov-radius-sm);
   background: var(--ov-error-surface);
   color: var(--ov-error);
-}
-
-.compose-actions {
-  margin-top: 0.5rem;
-  justify-content: flex-end;
 }
 
 @media (max-width: 25rem) {

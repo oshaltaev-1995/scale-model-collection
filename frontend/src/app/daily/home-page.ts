@@ -1,3 +1,4 @@
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -24,7 +25,7 @@ type DashboardList = 'recent' | 'series' | 'catalogue';
 type ImageOccurrence = 'recent' | 'results';
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [CataloguePreview, FormsModule, RouterLink],
   selector: 'app-home-page',
   styleUrl: './home-page.scss',
   templateUrl: './home-page.html',

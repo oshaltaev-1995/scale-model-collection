@@ -1,0 +1,58 @@
+// Edit actions use the same palette on the collection, the guide and catalogue photos.
+@mixin appearance {
+  box-sizing: border-box;
+  border: 1px solid #d8d5d0;
+  background: #f5efe8;
+  color: #243447;
+  cursor: pointer;
+  text-decoration: none;
+
+  svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #a8393c;
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: #243447;
+      border-color: #243447;
+      color: #f5efe8;
+      text-decoration: none;
+    }
+  }
+
+  &:active:not(:disabled) {
+    background: #192431;
+    border-color: #192431;
+    color: #f5efe8;
+  }
+}
+
+@mixin icon($size: 48px) {
+  @include appearance;
+  display: grid;
+  place-items: center;
+  flex: 0 0 $size;
+  width: $size;
+  height: $size;
+  min-width: $size;
+  min-height: $size;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}

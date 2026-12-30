@@ -115,9 +115,8 @@ async def _authenticated_users(
                 )
             )
         }
-        users["catalogue-export-reviewer@example.com"].is_catalogue_reviewer = True
+        users["catalogue-export-reviewer@example.com"].is_site_admin = True
         owner_user = users["catalogue-export-owner@example.com"]
-        owner_user.is_catalogue_reviewer = True
         owner_user.is_owner_admin = True
     return reviewer_headers, owner_headers
 

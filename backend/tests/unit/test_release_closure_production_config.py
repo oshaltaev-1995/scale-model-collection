@@ -40,6 +40,7 @@ def test_environment_is_exact_digest_pinned_and_fail_closed() -> None:
     assert values["SMC_MESSAGING_EXCHANGE_ENABLED"] == "false"
     assert values["SMC_COMMUNITY_NETWORK_ENABLED"] == "false"
     assert values["SMC_CLOSED_ALPHA_ENFORCED"] == "true"
+    assert values["SMC_REGISTRATION_INVITE_ONLY"] == "true"
     assert values["SMC_TRUSTED_PROXY_IP"] == "172.29.77.2"
     assert values["SMC_DB_HOST"] == "postgres"
     assert values["SMC_EMAIL_PROVIDER"] == "mailganer"
@@ -79,6 +80,7 @@ def test_social_activation_is_explicit_and_requires_a_verified_contact() -> None
     assert values["SMC_COMMUNITY_NETWORK_ENABLED"] == "true"
     assert values["SMC_MESSAGING_EXCHANGE_ENABLED"] == "true"
     assert values["SMC_CLOSED_ALPHA_ENFORCED"] == "true"
+    assert values["SMC_REGISTRATION_INVITE_ONLY"] == "true"
     assert values["SMC_PRIVACY_CONTACT_EMAIL"] == "privacy@omaverstas.com"
 
 

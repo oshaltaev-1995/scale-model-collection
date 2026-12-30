@@ -110,10 +110,33 @@ export interface AuthoringInput {
   aliases?: string[];
 }
 
-export interface CataloguePresentationGroup {
-  key: string;
+export interface CatalogueGroupingDetails {
   display_name_en: string;
   display_name_ru: string;
+  description_en?: string | null;
+  description_ru?: string | null;
+}
+
+export interface CatalogueGroupingMember {
+  id: string;
+  name: string;
+  editorial_state: CatalogueRecordStatus;
+  position: number;
+}
+
+export interface CatalogueGroupingPage {
+  group: CataloguePresentationGroup;
+  items: CatalogueGroupingMember[];
+  total: number;
+  page: number;
+  page_size: number;
+}
+
+export type GroupingAction = 'archive' | 'restore' | 'delete';
+
+export interface CataloguePresentationGroup extends CatalogueGroupingDetails {
+  editorial_state?: 'published' | 'draft' | 'archived';
+  key: string;
   lock_version: number;
   item_count: number;
   member_position: number | null;
@@ -192,11 +215,43 @@ export class CatalogueAuthoringService {
     );
   }
 
-  presentationGroups(itemId?: string): Observable<CataloguePresentationGroup[]> {
-    const params = itemId ? new HttpParams().set('item_id', itemId) : undefined;
+  presentationGroups(
+    itemId?: string,
+    includeArchived = false,
+  ): Observable<CataloguePresentationGroup[]> {
+    let params = new HttpParams();
+    if (itemId) params = params.set('item_id', itemId);
+    if (includeArchived) params = params.set('include_archived', 'true');
     return this.http.get<CataloguePresentationGroup[]>(`${this.root}/presentation-groups`, {
       params,
     });
+  }
+
+  saveGrouping(
+    details: CatalogueGroupingDetails & { client_request_id?: string },
+    group: CataloguePresentationGroup | null,
+  ) {
+    const url = this.root + '/presentation-groups';
+    return group
+      ? this.http.put<CataloguePresentationGroup>(url + '/' + encodeURIComponent(group.key), {
+          ...details,
+          expected_lock_version: group.lock_version,
+        })
+      : this.http.post<CataloguePresentationGroup>(url, details);
+  }
+
+  changeGroupingState(group: CataloguePresentationGroup, action: GroupingAction) {
+    return this.http.post<void>(
+      this.root + '/presentation-groups/' + encodeURIComponent(group.key) + '/lifecycle',
+      { action, expected_lock_version: group.lock_version },
+    );
+  }
+
+  groupingMembers(key: string, page: number) {
+    return this.http.get<CatalogueGroupingPage>(
+      this.root + '/presentation-groups/' + encodeURIComponent(key) + '/items',
+      { params: { page, page_size: 100 } },
+    );
   }
 
   updatePresentationMembership(

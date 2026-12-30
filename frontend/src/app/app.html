@@ -6,7 +6,7 @@
   >Skip to main content</a
 >
 
-@if (!demoActive() && !pwa.online()) {
+@if (!pwa.online()) {
   <aside class="network-status offline" role="status">
     @if (release.personalCollectionsEnabled) {
       <span i18n="@@offlineStatusMessage">
@@ -140,7 +140,7 @@
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      ><span class="nav-icon" aria-hidden="true"></span><span i18n="@@navSaved">Saved</span></a
+      ><span class="nav-icon" aria-hidden="true"></span><span i18n="@@navSaved">Bookmarks</span></a
     >
     @if (capabilities.messagingExchangeEnabled()) {
       <a
@@ -189,7 +189,7 @@
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
       ><span class="nav-icon" aria-hidden="true"></span
-      ><span i18n="@@navTransfers">Import & export</span></a
+      ><span i18n="@@navTransfers">Export and backups</span></a
     >
     <a
       data-nav-icon="profile"
@@ -209,14 +209,16 @@
       ><span class="nav-icon" aria-hidden="true"></span
       ><span i18n="@@navPrivacySharing">Privacy & sharing</span></a
     >
-    <a
-      data-nav-icon="apps"
-      routerLink="/apps"
-      routerLinkActive="active"
-      ariaCurrentWhenActive="page"
-      (click)="mobile && closeMobileMenu(false)"
-      ><span class="nav-icon" aria-hidden="true"></span><span i18n="@@navApps">Apps</span></a
-    >
+    @if (release.appsEnabled) {
+      <a
+        data-nav-icon="apps"
+        routerLink="/apps"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="mobile && closeMobileMenu(false)"
+        ><span class="nav-icon" aria-hidden="true"></span><span i18n="@@navApps">Apps</span></a
+      >
+    }
     @if (moderation.canModerate()) {
       <a
         data-nav-icon="moderation"
@@ -228,7 +230,7 @@
         ><span i18n="@@navModeration">Moderation</span></a
       >
     }
-    @if (auth.user()?.is_owner_admin) {
+    @if (canAdministerSite(auth.user())) {
       <a
         data-nav-icon="admin"
         routerLink="/admin"
@@ -242,9 +244,7 @@
   </div>
 </ng-template>
 
-@if (demoActive() && release.legacyWorkspaceEnabled) {
-  <main id="main-content" tabindex="-1"><router-outlet /></main>
-} @else if (publicDesign()) {
+@if (publicDesign()) {
   <app-public-shell
     ><main id="main-content" class="mila-main" tabindex="-1"><router-outlet /></main
   ></app-public-shell>
@@ -451,7 +451,9 @@
         />
         <nav aria-label="Product information" i18n-aria-label="@@productInformationNavigation">
           <span class="footer-group">
-            <a routerLink="/apps" i18n="@@navApps">Apps</a>
+            @if (release.appsEnabled) {
+              <a routerLink="/apps" i18n="@@navApps">Apps</a>
+            }
           </span>
           <span class="footer-group">
             <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
@@ -536,7 +538,9 @@
   <main id="main-content" tabindex="-1"><router-outlet /></main>
   <footer class="site-footer">
     <nav aria-label="Legal information" i18n-aria-label="@@legalNavigation">
-      <a routerLink="/apps" i18n="@@navApps">Apps</a>
+      @if (release.appsEnabled) {
+        <a routerLink="/apps" i18n="@@navApps">Apps</a>
+      }
       <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
       <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
       <a routerLink="/contacts" i18n="@@contactsLink">Contacts &amp; privacy requests</a>
@@ -576,7 +580,9 @@
       <a routerLink="/login" i18n="@@navLogin">Log in</a>
       <a routerLink="/register" i18n="@@navRegister">Register</a>
       <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>
-      <a routerLink="/apps" i18n="@@navApps">Apps</a>
+      @if (release.appsEnabled) {
+        <a routerLink="/apps" i18n="@@navApps">Apps</a>
+      }
       <a
         [href]="locale.url('en')"
         lang="en"
@@ -643,7 +649,9 @@
         <a routerLink="/catalogue" (click)="closePublicMenu(false)" i18n="@@navCatalogueBrowse"
           >Catalogue</a
         >
-        <a routerLink="/apps" (click)="closePublicMenu(false)" i18n="@@navApps">Apps</a>
+        @if (release.appsEnabled) {
+          <a routerLink="/apps" (click)="closePublicMenu(false)" i18n="@@navApps">Apps</a>
+        }
         <a
           class="public-support-link"
           routerLink="/support-project"
@@ -704,7 +712,9 @@
     </div>
     <nav aria-label="Legal information" i18n-aria-label="@@legalNavigation">
       <span class="footer-group">
-        <a routerLink="/apps" i18n="@@navApps">Apps</a>
+        @if (release.appsEnabled) {
+          <a routerLink="/apps" i18n="@@navApps">Apps</a>
+        }
       </span>
       <span class="footer-group">
         <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>

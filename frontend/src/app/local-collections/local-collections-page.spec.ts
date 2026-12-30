@@ -44,8 +44,15 @@ describe('LocalCollectionsPage native shell', () => {
     movePhoto: ReturnType<typeof vi.fn>;
     deletePhoto: ReturnType<typeof vi.fn>;
     stats: ReturnType<typeof vi.fn>;
+    restoreFromTrash: ReturnType<typeof vi.fn>;
+    inspectPortableZip: ReturnType<typeof vi.fn>;
+    importPortableZip: ReturnType<typeof vi.fn>;
   };
-  let native: { isNative: boolean; openExternal: ReturnType<typeof vi.fn> };
+  let native: {
+    pickPortableZip: ReturnType<typeof vi.fn>;
+    isNative: boolean;
+    openExternal: ReturnType<typeof vi.fn>;
+  };
 
   beforeEach(async () => {
     localStorage.removeItem(selectionKey);
@@ -60,9 +67,13 @@ describe('LocalCollectionsPage native shell', () => {
       movePhoto: vi.fn().mockResolvedValue([]),
       deletePhoto: vi.fn().mockResolvedValue(undefined),
       stats: vi.fn().mockResolvedValue(null),
+      restoreFromTrash: vi.fn(),
+      inspectPortableZip: vi.fn(),
+      importPortableZip: vi.fn(),
     };
     native = {
       isNative: true,
+      pickPortableZip: vi.fn(),
       openExternal: vi.fn().mockResolvedValue(true),
     };
     await TestBed.configureTestingModule({
@@ -76,6 +87,62 @@ describe('LocalCollectionsPage native shell', () => {
   });
 
   afterEach(() => localStorage.removeItem(selectionKey));
+
+  it('clears a verified preview before inspecting a second, invalid file or cancelling the picker', async () => {
+    native.pickPortableZip
+      .mockResolvedValueOnce({ file: new File(['ok'], 'ready.zip') })
+      .mockResolvedValueOnce({ file: new File(['bad'], 'invalid.zip') })
+      .mockResolvedValueOnce(null);
+    storage.inspectPortableZip
+      .mockResolvedValueOnce({ version: '1.3', collections: 2, items: 3, photos: 4 })
+      .mockRejectedValueOnce(new Error('LOCAL_RESTORE_FORMAT'));
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const picker = root.querySelector<HTMLButtonElement>('.native-file-choice button')!;
+    for (const expected of [true, false, false]) {
+      picker.click();
+      await vi.waitFor(() => expect(localPage(fixture).busy()).toBe(false));
+      fixture.detectChanges();
+      expect(!!root.querySelector('.restore-preview button')).toBe(expected);
+      if (expected)
+        expect(root.querySelector('.preview-counts')?.textContent).toMatch(/Collections\s+2/u);
+      if (localPage(fixture).error()) {
+        expect(root.querySelector('.restore-panel [role="alert"]')?.textContent).toContain(
+          'Choose another ZIP',
+        );
+      }
+    }
+    expect(storage.importPortableZip).not.toHaveBeenCalled();
+    expect(root.textContent).not.toContain('ready.zip');
+  });
+
+  it('restores a trashed duplicate to the main list without editing or copying it', async () => {
+    const item = localItem('dup', 'RAF');
+    item.holdingRole = 'duplicate';
+    item.characteristics = { 'oma.deletedAt': '2026-01-03', 'oma.deletionId': 'abc' };
+    storage.listCollections.mockResolvedValue([{ id: 'collection-a', name: 'A' }]);
+    storage.listItems.mockResolvedValue([item]);
+    fixture = TestBed.createComponent(LocalCollectionsPage);
+    fixture.detectChanges();
+    await fixture.componentInstance.ngOnInit();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.local-item-card')).toBeNull();
+    expect(root.querySelector('.local-trash')?.textContent).toContain('RAF');
+    storage.listItems.mockResolvedValue([{ ...item, characteristics: {} }]);
+    root.querySelector<HTMLButtonElement>('.local-trash button')!.click();
+    await vi.waitFor(() => expect(localPage(fixture).busy()).toBe(false));
+    fixture.detectChanges();
+    expect(storage.restoreFromTrash).toHaveBeenCalledWith(item);
+    expect(root.querySelector('.local-trash')).toBeNull();
+    expect(root.querySelector('.local-item-card')?.textContent).toContain('Duplicate');
+    expect(storage.saveItem).not.toHaveBeenCalled();
+  });
 
   it('uses native file controls and explains the local/account boundary without a duplicate CTA', async () => {
     fixture = TestBed.createComponent(LocalCollectionsPage);
@@ -188,7 +255,7 @@ describe('LocalCollectionsPage native shell', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('.collection-summary .local-stat-grid > span')?.textContent).toBe(
-      '0items',
+      '0Models',
     );
     root.querySelector<HTMLButtonElement>('.add-item-action')?.click();
     fixture.detectChanges();

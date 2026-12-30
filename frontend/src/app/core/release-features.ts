@@ -1,3 +1,4 @@
+import { communityPreview } from './community-preview';
 import { inject, Injectable } from '@angular/core';
 
 import { NativeRuntimeService } from './native-runtime.service';
@@ -7,14 +8,17 @@ import { NativeRuntimeService } from './native-runtime.service';
 export class ReleaseFeatures {
   private readonly native = inject(NativeRuntimeService);
 
+  /** Legacy multi-collection picker. The web shelf uses the default collection. */
   readonly personalCollectionsEnabled = this.native.isNative;
   readonly legacyWorkspaceEnabled = this.native.isNative;
-  readonly socialEnabled = false;
-  readonly exchangeEnabled = false;
+  readonly appsEnabled = communityPreview || this.native.isNative;
+  readonly socialEnabled = communityPreview && !this.native.isNative;
+  readonly exchangeEnabled = this.socialEnabled;
 }
 
 const DEFERRED_ROOTS = new Set([
   'home',
+  'apps',
   'demo',
   'getting-started',
   'collections',
@@ -34,7 +38,6 @@ const DEFERRED_ROOTS = new Set([
   'moderation',
   's',
   'u',
-  'apps',
 ]);
 const DEFERRED_CATALOGUE_PAGES = new Set(['contributions', 'media', 'media-review', 'duplicates']);
 const LOCAL_ORIGIN = 'https://release-navigation.invalid';
@@ -75,8 +78,36 @@ function localReleaseUrl(value: string | null | undefined): ReleaseUrl | null {
   }
 }
 
+const communityRoots = new Set([
+  'profile',
+  'privacy',
+  'following',
+  'followers',
+  'collectors',
+  'saved',
+  'community',
+  'messages',
+  'notifications',
+  'moderation',
+  'u',
+]);
+
+export function headerSearchScope(path: string): 'catalogue' | 'models' | 'collectors' {
+  const section = localReleaseUrl(path)?.segments[0];
+  if (section === 'catalogue') return 'catalogue';
+  return section && communityRoots.has(section) ? 'collectors' : 'models';
+}
+
 function deferred(url: ReleaseUrl): boolean {
-  const [section, page] = url.segments;
+  const [section, page, id] = url.segments;
+  if (communityPreview && (section === 'apps' || communityRoots.has(section))) return false;
+  if (
+    section === 'collections' &&
+    (url.segments.length === 1 ||
+      (page === 'new' && url.segments.length === 2) ||
+      (page === 'models' && !!id && url.segments.length === 3))
+  )
+    return false;
   return (
     DEFERRED_ROOTS.has(section ?? '') ||
     (section === 'catalogue' &&

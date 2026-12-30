@@ -1,17 +1,23 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AdminAuditEvent, AdminInvitation, AdminService, AdminUser } from '../core/admin.service';
 import { AuthService } from '../core/auth.service';
-import { ReleaseFeatures } from '../core/release-features';
+
 import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { AdminPage } from './admin-page';
 
 describe('AdminPage', () => {
   let fixture: ComponentFixture<AdminPage>;
-  const release = { socialEnabled: false };
+  function openSection(section: 'users' | 'invitations' | 'audit'): HTMLElement {
+    fixture.destroy();
+    TestBed.inject(ActivatedRoute).snapshot.data = { section };
+    fixture = TestBed.createComponent(AdminPage);
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
   const owner: AdminUser = {
     id: 'owner-id',
     email: 'owner@example.com',
@@ -19,8 +25,6 @@ describe('AdminPage', () => {
     email_verified_at: '2026-10-18T10:00:00Z',
     is_owner_admin: true,
     closed_alpha_participant: true,
-    is_catalogue_reviewer: true,
-    is_community_moderator: true,
     created_at: '2026-10-18T09:00:00Z',
     deleted_at: null,
   };
@@ -29,10 +33,9 @@ describe('AdminPage', () => {
     id: 'participant-id',
     email: 'participant@example.com',
     is_owner_admin: false,
-    is_catalogue_reviewer: false,
-    is_community_moderator: false,
   };
   const admin = {
+    registrationControls: vi.fn(() => of({ inviteOnly: true, participation: true })),
     listUsers: vi.fn(() => of({ users: [owner, participant], page: 1, page_size: 25, total: 2 })),
     listInvitations: vi.fn(() =>
       of({ invitations: [] as AdminInvitation[], page: 1, page_size: 25, total: 0 }),
@@ -44,8 +47,6 @@ describe('AdminPage', () => {
       of({
         user_id: participant.id,
         closed_alpha_participant: true,
-        is_catalogue_reviewer: true,
-        is_community_moderator: true,
       }),
     ),
     updateStatus: vi.fn(() => of({ ...participant, status: 'disabled' as const })),
@@ -56,7 +57,6 @@ describe('AdminPage', () => {
 
   beforeEach(async () => {
     vi.clearAllMocks();
-    release.socialEnabled = false;
     admin.listUsers.mockReturnValue(
       of({ users: [{ ...owner }, { ...participant }], page: 1, page_size: 25, total: 2 }),
     );
@@ -66,7 +66,6 @@ describe('AdminPage', () => {
         provideRouter([]),
         { provide: AdminService, useValue: admin },
         { provide: AuthService, useValue: { user: () => ({ id: owner.id }) } },
-        { provide: ReleaseFeatures, useValue: release },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(AdminPage);
@@ -77,33 +76,135 @@ describe('AdminPage', () => {
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('owner@example.com');
     expect(text).toContain('participant@example.com');
-    expect(text).toContain('Owner/Admin');
+    expect(text).toContain('The owner has full access');
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('h1')?.textContent?.trim()).toBe('Management');
+    expect(root.querySelector('h1')?.textContent?.trim()).toBe('Users');
     expect(root.querySelector('a[href="/catalogue/media-review"]')).toBeNull();
     expect(root.querySelector('a[href="/moderation"]')).toBeNull();
     const ownerCard = root.querySelector<HTMLDetailsElement>('.user-card.owner');
     expect(ownerCard?.open).toBe(false);
     expect(ownerCard?.querySelector<HTMLFieldSetElement>('fieldset')?.disabled).toBe(true);
-    expect(text).toContain('No invitations yet.');
+    expect(root.querySelector('.invitation-form')).toBeNull();
+    expect(admin.listInvitations).not.toHaveBeenCalled();
+    expect(admin.listAudit).not.toHaveBeenCalled();
     expect(text).not.toContain('Community moderator');
-    expect(root.querySelectorAll('.user-card:not(.owner) input[type=checkbox]')).toHaveLength(2);
+    expect(root.querySelectorAll('.user-card:not(.owner) input[type=checkbox]')).toHaveLength(1);
   });
 
-  it('opens the public catalogue and contextual creation routes from Management', () => {
+  it('keeps invitations and audit pages independent of the accounts screen', () => {
+    admin.listInvitations.mockReturnValueOnce(
+      of({ invitations: [], page: 1, page_size: 10, total: 15 }),
+    );
+    const root = openSection('invitations');
+    expect(root.querySelector('.user-card')).toBeNull();
+    expect(root.querySelector('app-catalogue-pagination nav')).not.toBeNull();
+    root.querySelector<HTMLButtonElement>('app-catalogue-pagination .step:last-of-type')!.click();
+    expect(admin.listInvitations).toHaveBeenLastCalledWith(2);
+    admin.listUsers.mockClear();
+    const audit = openSection('audit');
+    expect(audit.querySelector('.invitation-form')).toBeNull();
+    expect(admin.listUsers).not.toHaveBeenCalled();
+  });
+
+  it('redirects an old invitations link without loading any addresses during open registration', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    admin.registrationControls.mockReturnValueOnce(of({ inviteOnly: false, participation: true }));
+    const root = openSection('invitations');
+    expect(root.querySelector('.invitation-form')).toBeNull();
+    expect(admin.listInvitations).not.toHaveBeenCalled();
+    expect(navigate).toHaveBeenCalledWith('/admin', { replaceUrl: true });
+    navigate.mockRestore();
+  });
+
+  it('uses community language for open sign-up and hides the role when participation is unrestricted', () => {
+    for (const participation of [true, false]) {
+      admin.registrationControls.mockReturnValueOnce(of({ inviteOnly: false, participation }));
+      admin.listInvitations.mockClear();
+      openSection('users');
+      const root = fixture.nativeElement as HTMLElement;
+      expect(root.textContent).not.toContain('Closed Alpha');
+      expect(root.textContent?.includes('Community access')).toBe(participation);
+      const card = root.querySelector('.user-card:not(.owner)')!;
+      expect(card.querySelectorAll('input[type=checkbox]')).toHaveLength(participation ? 1 : 0);
+      expect(card.querySelector('button.secondary')).not.toBeNull();
+      if (!participation) {
+        expect(card.querySelector('fieldset')).toBeNull();
+        expect(card.querySelector('button.primary')).toBeNull();
+      }
+      expect(admin.listInvitations).not.toHaveBeenCalled();
+    }
+  });
+
+  it('paginates the submitted search and protects a role draft before changing pages', async () => {
     const root = fixture.nativeElement as HTMLElement;
-    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.management-actions a'));
-    expect(links.map((link) => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
-      ['Open Catalogue', '/catalogue'],
-      ['New manufacturer', '/catalogue/manage?kind=manufacturers&create=1'],
-      ['New series', '/catalogue/manage?kind=series&create=1'],
-      ['New model', '/catalogue/manage/items/new'],
-      ['Catalogue archive', '/admin/catalogue-archive'],
-    ]);
+    const search = root.querySelector<HTMLInputElement>('#admin-user-search')!;
+    search.value = 'example.com';
+    search.dispatchEvent(new Event('input'));
+    admin.listUsers.mockReturnValueOnce(
+      of({
+        users: [{ ...participant }],
+        page: 1,
+        total: 26,
+        page_size: 25,
+      }),
+    );
+    root.querySelector<HTMLButtonElement>('.search-submit')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const next = root.querySelector<HTMLButtonElement>('.user-pages button:last-child')!;
+    root.querySelector<HTMLInputElement>('.user-card input')!.click();
+    fixture.detectChanges();
+    next.click();
+    fixture.detectChanges();
+    expect(root.querySelector('[role=alertdialog]')).not.toBeNull();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(admin.listUsers).toHaveBeenCalledTimes(2);
+    search.value = 'unsubmitted';
+    search.dispatchEvent(new Event('input'));
+    next.click();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('[role=alertdialog] .danger-outline')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(admin.listUsers).toHaveBeenLastCalledWith('example.com', 2, 10);
+    expect(admin.updateRoles).not.toHaveBeenCalled();
   });
 
-  it('saves the three delegated capabilities independently only in an explicitly enabled future fixture', async () => {
-    release.socialEnabled = true;
+  it('only submits an administrator appointment after the owner confirms the account', async () => {
+    const auth = TestBed.inject(AuthService);
+    const actor = vi
+      .spyOn(auth, 'user')
+      .mockReturnValue({ id: owner.id, is_owner_admin: true } as ReturnType<typeof auth.user>);
+    const confirm = vi.spyOn(globalThis, 'confirm').mockReturnValue(false);
+    try {
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const root = fixture.nativeElement as HTMLElement;
+      const checkbox = root.querySelector<HTMLInputElement>('[name=site-admin]')!;
+      checkbox.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const save = root.querySelector<HTMLButtonElement>(
+        '.user-card:not(.owner) .card-actions .primary',
+      )!;
+      save.click();
+      expect(confirm).toHaveBeenCalledWith(expect.stringContaining(participant.email));
+      expect(admin.updateRoles).not.toHaveBeenCalled();
+      confirm.mockReturnValue(true);
+      save.click();
+      expect(admin.updateRoles).toHaveBeenCalledWith(
+        participant.id,
+        expect.objectContaining({ is_site_admin: true }),
+      );
+    } finally {
+      confirm.mockRestore();
+      actor.mockRestore();
+    }
+  });
+
+  it('does not offer moderator roles in the user list', async () => {
     fixture.destroy();
     fixture = TestBed.createComponent(AdminPage);
     fixture.detectChanges();
@@ -113,51 +214,15 @@ describe('AdminPage', () => {
     participantCard.querySelector('summary')?.click();
     fixture.detectChanges();
     const checkboxes = participantCard.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    expect(checkboxes).toHaveLength(1);
+    expect(participantCard.textContent).not.toMatch(/moderator/i);
     checkboxes.forEach((checkbox) => checkbox.click());
     fixture.detectChanges();
     participantCard.querySelector<HTMLButtonElement>('button')?.click();
     expect(admin.updateRoles).toHaveBeenCalledWith(participant.id, {
       closed_alpha_participant: false,
-      is_catalogue_reviewer: true,
-      is_community_moderator: true,
     });
   });
-
-  it.each([false, true])(
-    'preserves a hidden moderator capability %s when visible roles are saved',
-    async (moderator) => {
-      admin.listUsers.mockReturnValueOnce(
-        of({
-          users: [{ ...owner }, { ...participant, is_community_moderator: moderator }],
-          page: 1,
-          page_size: 25,
-          total: 2,
-        }),
-      );
-      fixture.destroy();
-      fixture = TestBed.createComponent(AdminPage);
-      fixture.detectChanges();
-      await fixture.whenStable();
-      const card = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(
-        '.user-card:not(.owner)',
-      )!;
-      const checkboxes = card.querySelectorAll<HTMLInputElement>('input[type=checkbox]');
-      expect(checkboxes).toHaveLength(2);
-      expect(card.textContent).not.toContain('Community moderator');
-      checkboxes.forEach((checkbox) => checkbox.click());
-      fixture.detectChanges();
-      await fixture.whenStable();
-      card.querySelector<HTMLButtonElement>('.primary')!.click();
-      expect(admin.updateRoles).toHaveBeenCalledExactlyOnceWith(participant.id, {
-        closed_alpha_participant: false,
-        is_catalogue_reviewer: true,
-      });
-      const user = (fixture.componentInstance as unknown as { users(): AdminUser[] })
-        .users()
-        .find((row) => row.id === participant.id)!;
-      expect(user.is_community_moderator).toBe(moderator);
-    },
-  );
 
   it.each([
     [0, '0 recorded actions'],
@@ -169,9 +234,7 @@ describe('AdminPage', () => {
     admin.listAudit.mockReturnValueOnce(
       of({ events: [], page: 1, page_size: 25, total: total as number }),
     );
-    fixture.destroy();
-    fixture = TestBed.createComponent(AdminPage);
-    fixture.detectChanges();
+    openSection('audit');
     const heading = (fixture.nativeElement as HTMLElement).querySelector(
       '#admin-audit-heading',
     )!.parentElement!;
@@ -212,19 +275,19 @@ describe('AdminPage', () => {
         total: 1,
       }),
     );
-    fixture.destroy();
-    fixture = TestBed.createComponent(AdminPage);
-    fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
+    const invitations = openSection('invitations');
+    expect(invitations.querySelector('.invitation-record summary')?.textContent).not.toContain('@');
+    invitations.querySelector<HTMLElement>('.invitation-record summary')?.click();
+    expect(invitations.querySelector('.invitation-record[open] code')?.textContent).toBe(
+      'invitation-id',
+    );
+    const root = openSection('audit');
     const button = (label: string) =>
       Array.from(root.querySelectorAll('button')).find((row) => row.textContent?.trim() === label);
     expect(root.querySelectorAll('.audit-list li')).toHaveLength(3);
     expect(root.querySelector('.audit-list summary')?.textContent).toContain('Invitation revoked');
     expect(root.querySelector('.audit-list summary')?.textContent).not.toContain(event.action);
     expect(root.querySelector('.audit-list details[open]')).toBeNull();
-    expect(root.querySelector('.invitation-record summary')?.textContent).not.toContain('@');
-    root.querySelector<HTMLElement>('.invitation-record summary')?.click();
-    expect(root.querySelector('.invitation-record[open] code')?.textContent).toBe('invitation-id');
 
     button('Show all')?.click();
     fixture.detectChanges();
@@ -281,11 +344,7 @@ describe('AdminPage', () => {
         total: 5,
       }),
     );
-    fixture.destroy();
-    fixture = TestBed.createComponent(AdminPage);
-    fixture.detectChanges();
-
-    const root = fixture.nativeElement as HTMLElement;
+    const root = openSection('invitations');
     const records = Array.from(root.querySelectorAll('.invitation-record'));
     const summary = (index: number) => records[index].querySelector('summary')?.textContent;
     expect(records).toHaveLength(5);
@@ -306,8 +365,8 @@ describe('AdminPage', () => {
     const root = fixture.nativeElement as HTMLElement;
     const navigation = TestBed.inject(PendingLocaleNavigationService);
     const card = root.querySelector<HTMLElement>('.user-card:not(.owner)')!;
-    const reviewer = card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[1];
-    reviewer.click();
+    const participation = card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0];
+    participation.click();
     fixture.detectChanges();
     await fixture.whenStable();
     const decision = navigation.request();
@@ -318,7 +377,7 @@ describe('AdminPage', () => {
     root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
     fixture.detectChanges();
     expect(await decision).toBe(false);
-    expect(reviewer.checked).toBe(true);
+    expect(participation.checked).toBe(false);
     expect(root.querySelector('.admin-page')?.hasAttribute('inert')).toBe(false);
     card.querySelector<HTMLButtonElement>('.primary')!.click();
     fixture.detectChanges();
@@ -328,13 +387,12 @@ describe('AdminPage', () => {
     navigation.cancel();
   });
 
-  it('ignores hidden moderator values and user-search filters when deciding whether locale navigation is safe', async () => {
+  it('ignores user-search filters when deciding whether locale navigation is safe', async () => {
     const root = fixture.nativeElement as HTMLElement;
     const component = fixture.componentInstance as unknown as {
       users(): AdminUser[];
       search: string;
     };
-    component.users()[1].is_community_moderator = !component.users()[1].is_community_moderator;
     component.search = 'collector filter';
     const navigation = TestBed.inject(PendingLocaleNavigationService);
     expect(navigation.request()).toBe(true);
@@ -348,7 +406,7 @@ describe('AdminPage', () => {
     const root = fixture.nativeElement as HTMLElement;
     admin.updateRoles.mockReturnValueOnce(throwError(() => new Error('offline')));
     const card = root.querySelector<HTMLElement>('.user-card:not(.owner)')!;
-    card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[1].click();
+    card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0].click();
     fixture.detectChanges();
     await fixture.whenStable();
     card.querySelector<HTMLButtonElement>('.primary')!.click();
@@ -361,12 +419,12 @@ describe('AdminPage', () => {
     fixture.detectChanges();
     root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
     expect(await decision).toBe(false);
-    expect(card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[1].checked).toBe(true);
+    expect(card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0].checked).toBe(false);
     expect(admin.updateRoles).toHaveBeenCalledTimes(1);
   });
 
   it('requires an explicit leave decision for an invitation draft and consumes only its approved unload', async () => {
-    const root = fixture.nativeElement as HTMLElement;
+    const root = openSection('invitations');
     const component = fixture.componentInstance as unknown as { invitationEmail: string };
     component.invitationEmail = 'invited@example.com';
     fixture.detectChanges();
@@ -391,19 +449,17 @@ describe('AdminPage', () => {
     const response = new Subject<{
       user_id: string;
       closed_alpha_participant: boolean;
-      is_catalogue_reviewer: boolean;
-      is_community_moderator: boolean;
     }>();
     admin.updateRoles.mockReturnValueOnce(response);
     const root = fixture.nativeElement as HTMLElement;
     const card = root.querySelector<HTMLElement>('.user-card:not(.owner)')!;
-    const reviewer = card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[1];
-    reviewer.click();
+    const participation = card.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[0];
+    participation.click();
     fixture.detectChanges();
     await fixture.whenStable();
     card.querySelector<HTMLButtonElement>('.primary')!.click();
     fixture.detectChanges();
-    reviewer.click();
+    participation.click();
     fixture.detectChanges();
     await fixture.whenStable();
     const navigation = TestBed.inject(PendingLocaleNavigationService);
@@ -414,9 +470,7 @@ describe('AdminPage', () => {
     ).toBe(true);
     response.next({
       user_id: participant.id,
-      closed_alpha_participant: true,
-      is_catalogue_reviewer: true,
-      is_community_moderator: false,
+      closed_alpha_participant: false,
     });
     response.complete();
     fixture.detectChanges();
@@ -425,10 +479,10 @@ describe('AdminPage', () => {
     const reload = new Event('beforeunload', { cancelable: true });
     window.dispatchEvent(reload);
     expect(reload.defaultPrevented).toBe(true);
-    expect(reviewer.checked).toBe(false);
+    expect(participation.checked).toBe(true);
   });
   it('clears only a successfully submitted invitation and preserves a failed draft', async () => {
-    const root = fixture.nativeElement as HTMLElement;
+    const root = openSection('invitations');
     const component = fixture.componentInstance as unknown as {
       invitationEmail: string;
       createInvitation(): void;

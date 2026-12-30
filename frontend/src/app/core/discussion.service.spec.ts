@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
@@ -24,6 +24,29 @@ describe('DiscussionService', () => {
   afterEach(() => {
     http.verify();
     TestBed.resetTestingModule();
+  });
+
+  it('asks the author to edit problematic wording without implying an account restriction', () => {
+    const error = new HttpErrorResponse({
+      status: 422,
+      error: { detail: { code: 'COMMUNITY_WORDING_REJECTED' } },
+    });
+    expect(service.errorMessage(error)).toBe(
+      'This wording could be read as a threat or harassment. Please rephrase it before publishing.',
+    );
+  });
+
+  it('shows the restriction deadline and handles a missing or invalid date', () => {
+    const message = (expires_at?: string) =>
+      service.errorMessage(
+        new HttpErrorResponse({
+          status: 403,
+          error: { detail: { code: 'COMMUNITY_POSTING_RESTRICTED', expires_at } },
+        }),
+      );
+    expect(message('2027-01-03T11:15:00Z')).toContain('Posting is restricted until Jan 3, 2027');
+    expect(message()).toContain('temporarily');
+    expect(message('bad date')).toBe(message());
   });
 
   it('uses the canonical public Item route for bounded anonymous reads and creates', () => {

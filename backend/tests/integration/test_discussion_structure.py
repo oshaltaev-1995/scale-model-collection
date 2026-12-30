@@ -82,8 +82,8 @@ async def test_shallow_replies_require_public_identity_and_reject_reply_to_reply
         headers=no_profile_headers,
         json={"body": "No public author"},
     )
-    assert no_profile.status_code == 409
-    assert no_profile.json()["detail"]["code"] == "COMMENT_PUBLIC_PROFILE_REQUIRED"
+    assert no_profile.status_code == 403
+    assert no_profile.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
     await _logout(client, no_profile_headers)
 
     reply_headers = await _profile_author(
@@ -287,6 +287,7 @@ async def test_root_delete_and_author_lifecycle_use_detail_free_tombstones(
 @pytest.mark.integration
 async def test_profile_erasure_preserves_foreign_replies_and_reply_erasure_preserves_thread(
     public_views_context: tuple[AsyncClient, Database, Settings, object],
+    member_viewer: AsyncClient,
 ) -> None:
     client, database, settings, _storage = public_views_context
     target_headers, item = await _public_item(
@@ -325,7 +326,7 @@ async def test_profile_erasure_preserves_foreign_replies_and_reply_erasure_prese
         )
         assert root_profile is not None
         root_profile.status = PublicProfileStatus.INACTIVE
-    inactive_root = (await client.get(path)).json()["comments"][0]
+    inactive_root = (await member_viewer.get(path)).json()["comments"][0]
     assert inactive_root["kind"] == "unavailable"
     assert "Root identity removed" not in str(inactive_root)
     async with database.sessions.begin() as session:
@@ -338,7 +339,7 @@ async def test_profile_erasure_preserves_foreign_replies_and_reply_erasure_prese
         assert root_profile is not None and reply_profile is not None
         root_profile.status = PublicProfileStatus.ACTIVE
         reply_profile.status = PublicProfileStatus.INACTIVE
-    hidden_reply = (await client.get(path)).json()["comments"][0]
+    hidden_reply = (await member_viewer.get(path)).json()["comments"][0]
     assert hidden_reply["kind"] == "comment"
     assert hidden_reply["reply_count"] == 0
     async with database.sessions.begin() as session:
@@ -351,7 +352,7 @@ async def test_profile_erasure_preserves_foreign_replies_and_reply_erasure_prese
         assert reply_profile is not None and root_user is not None
         reply_profile.status = PublicProfileStatus.ACTIVE
         root_user.status = UserStatus.DISABLED
-    disabled_root = (await client.get(path)).json()["comments"][0]
+    disabled_root = (await member_viewer.get(path)).json()["comments"][0]
     assert disabled_root["kind"] == "unavailable"
     async with database.sessions.begin() as session:
         root_user = await session.scalar(
@@ -359,7 +360,7 @@ async def test_profile_erasure_preserves_foreign_replies_and_reply_erasure_prese
         )
         assert root_user is not None
         root_user.status = UserStatus.ACTIVE
-    restored_root = (await client.get(path)).json()["comments"][0]
+    restored_root = (await member_viewer.get(path)).json()["comments"][0]
     assert restored_root["kind"] == "comment"
     assert restored_root["replies"][0]["body"] == "Reply remains"
     async with database.sessions.begin() as session:
@@ -368,7 +369,7 @@ async def test_profile_erasure_preserves_foreign_replies_and_reply_erasure_prese
         )
         assert root_profile is not None
         await session.delete(root_profile)
-    erased_root = (await client.get(path)).json()["comments"][0]
+    erased_root = (await member_viewer.get(path)).json()["comments"][0]
     assert erased_root["kind"] == "unavailable"
     assert erased_root["replies"][0]["body"] == "Reply remains"
     async with database.sessions() as session:
@@ -383,7 +384,7 @@ async def test_profile_erasure_preserves_foreign_replies_and_reply_erasure_prese
         )
         assert reply_profile is not None
         await session.delete(reply_profile)
-    assert (await client.get(path)).json()["total"] == 0
+    assert (await member_viewer.get(path)).json()["total"] == 0
     async with database.sessions() as session:
         assert await session.get(PublicItemComment, UUID(root.json()["id"])) is not None
         assert await session.get(PublicItemComment, UUID(reply.json()["id"])) is not None

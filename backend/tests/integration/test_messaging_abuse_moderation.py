@@ -14,6 +14,7 @@ from scale_model_collection.database import Database
 from scale_model_collection.direct_message_reports import (
     DirectMessageModeratorForbiddenError,
     DirectMessageReportForbiddenError,
+    DirectMessageReportNotFoundError,
     DirectMessageReportTargetUnavailableError,
     get_direct_message_moderation_report,
     list_direct_message_moderation_reports,
@@ -86,7 +87,7 @@ async def _seed_user(
             preferred_locale="en",
             preferred_currency="EUR",
             status=UserStatus.ACTIVE,
-            is_community_moderator=moderator,
+            is_site_admin=moderator,
         )
     )
     await session.flush()
@@ -1021,3 +1022,70 @@ async def test_report_rejects_already_tombstoned_message_without_evidence_copy(
                 reason=DiscussionReportReason.SPAM,
                 details=None,
             )
+
+
+async def test_protected_sender_can_be_blocked_and_only_an_independent_admin_can_decide(
+    m2_database: Database,
+) -> None:
+    owner, reporter, delegate = (UUID(int=n) for n in (41, 52, 63))
+    await _seed_users(
+        m2_database, (owner, True, None), (reporter, True, None), (delegate, True, None)
+    )
+    async with m2_database.sessions.begin() as session:
+        protected = await session.get(User, owner)
+        assert protected
+        protected.is_owner_admin = True
+        protected.is_site_admin = False
+    _, first = await _message(m2_database, sender=owner, recipient=reporter, body="From owner")
+    _, second = await _message(
+        m2_database, sender=delegate, recipient=reporter, body="From delegate"
+    )
+    async with m2_database.sessions.begin() as session:
+        with pytest.raises(DirectMessageReportForbiddenError):
+            await report_direct_message(
+                session,
+                reporter_user_id=reporter,
+                direct_message_id=first,
+                reason=DiscussionReportReason.SPAM,
+                details=None,
+            )
+        assert (
+            await create_block(session, blocker_user_id=reporter, blocked_user_id=owner)
+        ).changed
+        assert (
+            await remove_block(session, blocker_user_id=reporter, blocked_user_id=owner)
+        ).changed
+        report = await report_direct_message(
+            session,
+            reporter_user_id=reporter,
+            direct_message_id=second,
+            reason=DiscussionReportReason.SPAM,
+            details=None,
+        )
+        for actor in (reporter, delegate):
+            queue = await list_direct_message_moderation_reports(
+                session, moderator_user_id=actor, queue_status="all", page=1, page_size=25
+            )
+            assert queue.total == 0 and not queue.reports
+            with pytest.raises(DirectMessageReportNotFoundError):
+                await get_direct_message_moderation_report(
+                    session, moderator_user_id=actor, report_id=report.report.id
+                )
+            with pytest.raises(DirectMessageReportNotFoundError):
+                await resolve_direct_message_report(
+                    session,
+                    moderator_user_id=actor,
+                    report_id=report.report.id,
+                    outcome=DirectMessageReportResolutionOutcome.NO_ACTION,
+                    note=None,
+                    request_id=None,
+                )
+        _, created = await resolve_direct_message_report(
+            session,
+            moderator_user_id=owner,
+            report_id=report.report.id,
+            outcome=DirectMessageReportResolutionOutcome.NO_ACTION,
+            note=None,
+            request_id=None,
+        )
+        assert created

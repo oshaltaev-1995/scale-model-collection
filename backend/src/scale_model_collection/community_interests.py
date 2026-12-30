@@ -253,7 +253,7 @@ async def _term_ids(
 
 
 async def rebuild_post_interests(session: AsyncSession, post_ids: list[UUID]) -> int:
-    """Replace derived Post terms set-wise; source Posts and links are never modified."""
+    """Reconcile derived Post terms set-wise without rewriting shared, unchanged rows."""
 
     unique_ids = list(dict.fromkeys(post_ids))
     if not unique_ids:
@@ -279,26 +279,55 @@ async def rebuild_post_interests(session: AsyncSession, post_ids: list[UUID]) ->
         terms_by_post[post_id] = terms
         all_terms.update(terms)
     ids = await _term_ids(session, all_terms)
-    await session.execute(delete(PostInterestTerm).where(PostInterestTerm.post_id.in_(unique_ids)))
-    values = [
-        {
-            "id": uuid4(),
-            "post_id": post_id,
-            "term_id": ids[term],
-            "extractor_version": EXTRACTOR_VERSION,
-        }
+    desired = {
+        (post_id, ids[term])
         for post_id, terms in terms_by_post.items()
-        for term in sorted(terms)
+        for term in terms
         if term in ids
-    ]
-    if values:
-        await session.execute(pg_insert(PostInterestTerm).values(values))
-    return len(values)
+    }
+    existing = await session.execute(
+        select(
+            PostInterestTerm.id,
+            PostInterestTerm.post_id,
+            PostInterestTerm.term_id,
+            PostInterestTerm.extractor_version,
+        ).where(PostInterestTerm.post_id.in_(unique_ids))
+    )
+    missing = desired.copy()
+    obsolete: list[UUID] = []
+    for row_id, post_id, term_id, version in existing:
+        if version == EXTRACTOR_VERSION and (post_id, term_id) in desired:
+            missing.discard((post_id, term_id))
+        else:
+            obsolete.append(row_id)
+    if obsolete:
+        await session.execute(delete(PostInterestTerm).where(PostInterestTerm.id.in_(obsolete)))
+    if missing:
+        # Another reader may have filled the same gap since the SELECT.
+        await session.execute(
+            pg_insert(PostInterestTerm)
+            .values(
+                [
+                    {
+                        "id": uuid4(),
+                        "post_id": post_id,
+                        "term_id": term_id,
+                        "extractor_version": EXTRACTOR_VERSION,
+                    }
+                    for post_id, term_id in sorted(missing)
+                ]
+            )
+            .on_conflict_do_nothing(constraint="uq_post_interest_terms_post_term")
+        )
+    return len(desired)
 
 
 async def rebuild_user_interests(session: AsyncSession, user_id: UUID) -> int:
     """Reconcile one private derived profile from current authoritative source rows."""
 
+    # Serialize the delete/insert of one viewer's signals across their tabs.
+    # PostgreSQL FOR NO KEY UPDATE leaves foreign-key references available.
+    await session.execute(select(User.id).where(User.id == user_id).with_for_update(key_share=True))
     related_post_ids = set(
         await session.scalars(select(SavedPost.post_id).where(SavedPost.user_id == user_id))
     )

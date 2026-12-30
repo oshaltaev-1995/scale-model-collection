@@ -16,7 +16,8 @@ from scale_model_collection.auth import (
 from scale_model_collection.closed_alpha import is_alpha_participant
 from scale_model_collection.config import Settings
 from scale_model_collection.legal import PRIVACY_POLICY_VERSION, TERMS_VERSION
-from scale_model_collection.models import LegalAcceptance
+from scale_model_collection.models import LegalAcceptance, PublicProfile, PublicProfileStatus
+from scale_model_collection.public_profile_consent import current_public_profile_consent_predicate
 
 
 async def enforce_alpha_participant(
@@ -77,3 +78,18 @@ ParticipantUnsafeAuth = Annotated[AuthenticatedContext, Depends(require_alpha_pa
 OptionalParticipantAuth = Annotated[
     AuthenticatedContext | None, Depends(optional_alpha_participant)
 ]
+
+
+async def require_community_profile(auth: ParticipantAuth, session: DBSession) -> None:
+    """Check the viewer's live grant before resolving a social resource or its owner."""
+    # Do not leave an implicit transaction open for the endpoint's writes.
+    async with session.begin():
+        active = await session.scalar(
+            select(PublicProfile.id).where(
+                PublicProfile.owner_user_id == auth.user.id,
+                PublicProfile.status == PublicProfileStatus.ACTIVE,
+                current_public_profile_consent_predicate(PublicProfile),
+            )
+        )
+        if active is None:
+            raise auth_error("COMMUNITY_PROFILE_REQUIRED", status.HTTP_403_FORBIDDEN)

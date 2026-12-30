@@ -16,6 +16,7 @@ import {
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 
 type ImageState =
@@ -49,11 +50,12 @@ class CatalogueGalleryGrants {
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'span[appCatalogueGalleryImage]',
   exportAs: 'catalogueGalleryImage',
-  imports: [CatalogueMediaPlaceholder],
+  imports: [CataloguePreview, CatalogueMediaPlaceholder],
   template: `
     @let delivery = state();
     @if (delivery.kind === 'image') {
       <img
+        [appCataloguePreview]="delivery.grant"
         [src]="delivery.grant.url"
         [alt]="delivery.grant.alt_text"
         [attr.width]="delivery.grant.width"

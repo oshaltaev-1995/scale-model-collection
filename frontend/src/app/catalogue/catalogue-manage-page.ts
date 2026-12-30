@@ -11,12 +11,16 @@ import {
   ViewChild,
   computed,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { finalize, Subscription } from 'rxjs';
 
 import { AccountApiService } from '../account/account-api.service';
+import { CatalogueEditorFeedback } from './catalogue-editor-feedback';
+import { ConfirmAction } from '../ui/confirm-action';
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
 import { CatalogueService } from '../core/catalogue.service';
 import {
@@ -41,6 +45,9 @@ type EditorKind = 'manufacturers' | 'series';
 @Component({
   imports: [
     FormsModule,
+    NgTemplateOutlet,
+    ConfirmAction,
+    CatalogueEditorFeedback,
     RouterLink,
     SearchablePicker,
     InfoDisclosure,
@@ -60,6 +67,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly locale = inject(LOCALE_ID);
+  protected readonly ru = this.locale.startsWith('ru');
   private readonly subscriptions = new Subscription();
   private recordRequest?: Subscription;
   private focusTimer?: ReturnType<typeof setTimeout>;
@@ -76,13 +84,14 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   protected readonly logoTargetLoading = signal(false);
   protected readonly logoTargetFailed = signal(false);
   private groupLoadVersion = 0;
-  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  protected readonly isOwner = computed(() => canAdministerSite(this.auth.user()));
   protected readonly kind = signal<EditorKind>('manufacturers');
   protected readonly selected = signal<AuthoringRecord | null>(null);
   protected readonly manufacturers = signal<AuthoringRecord[]>([]);
   protected readonly loading = signal(true);
   protected readonly loadFailed = signal(false);
   protected readonly saving = signal(false);
+  protected readonly confirmingArchive = signal(false);
   protected readonly logoBusy = signal(false);
   protected readonly logoDirty = signal(false);
   protected readonly error = signal('');
@@ -372,16 +381,16 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
         });
       return;
     }
-    if (
-      action === 'archive' &&
-      !globalThis.confirm(
-        $localize`:@@catalogueArchiveConfirm:Archive ${record.name}:RECORD_NAME:?`,
-      )
-    )
+    if (action === 'archive' && !this.confirmingArchive()) {
+      this.error.set('');
+      this.conflict.set(false);
+      this.confirmingArchive.set(true);
       return;
+    }
     const generation = this.generation;
     this.saving.set(true);
     this.error.set('');
+    this.notice.set('');
     this.conflict.set(false);
     this.subscriptions.add(
       this.api
@@ -394,6 +403,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
         .subscribe({
           next: (result) => {
             if (generation !== this.generation) return;
+            this.confirmingArchive.set(false);
             if (this.metadataDirty()) this.selected.set(result);
             else this.populate(result);
             this.notice.set(
@@ -409,7 +419,12 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
     );
   }
 
+  protected archiveSubject(record: AuthoringRecord): string {
+    return authoringDisplayName(record, this.locale);
+  }
+
   protected reloadConflict(): void {
+    this.confirmingArchive.set(false);
     if (this.editId) this.loadRecord(this.editId);
   }
   protected manufacturerOptions(): SearchablePickerOption[] {
@@ -449,14 +464,14 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
       }),
     );
   }
-  protected logoTarget(record: AuthoringRecord): {
+  protected logoTarget(record: AuthoringRecord | null): {
     kind: 'manufacturer' | 'series' | 'manufacturer_group';
     key: string;
   } {
     const group = this.logoGroup();
     return group
       ? { kind: 'manufacturer_group', key: group }
-      : { kind: this.kind() === 'series' ? 'series' : 'manufacturer', key: record.id };
+      : { kind: this.kind() === 'series' ? 'series' : 'manufacturer', key: record?.id ?? '' };
   }
 
   private loadRecord(id: string): void {
@@ -522,6 +537,7 @@ export class CatalogueManagePage implements OnInit, AfterViewInit, OnDestroy {
   private resetForm(): void {
     this.recordRequest?.unsubscribe();
     this.selected.set(null);
+    this.confirmingArchive.set(false);
     this.name = '';
     this.displayNameEn = '';
     this.displayNameRu = '';

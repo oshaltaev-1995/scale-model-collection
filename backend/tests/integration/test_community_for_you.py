@@ -1,5 +1,6 @@
 """COMMUNITY-4 interest extraction, cold start, ranking, and privacy acceptance."""
 
+import asyncio
 import base64
 import json
 from collections.abc import AsyncIterator
@@ -103,6 +104,38 @@ async def _create_linked_post(
     )
     assert response.status_code == 201, response.text
     return response.json()
+
+
+@pytest.mark.integration
+async def test_parallel_feed_reads_keep_shared_post_terms_and_private_signals(
+    for_you_context: tuple[
+        AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
+    ],
+) -> None:
+    first, second, _anonymous, database, settings, _storage = for_you_context
+    item_id, _other = await _catalogue_fixture(database)
+    posts = []
+    for client, handle in ((first, "first-reader"), (second, "second-reader")):
+        headers = await _create_profile(
+            client, database, settings, email=f"{handle}@example.com", handle=handle
+        )
+        posts.append(
+            await _create_linked_post(client, headers, body=handle, catalogue_item_id=item_id)
+        )
+
+    # Two tabs per reader. Both see the same candidates and each owns one post.
+    pages = await asyncio.gather(
+        *(client.get("/api/v1/community/feed/for-you") for client in (first, second, first, second))
+    )
+    for page, other in zip(pages, (posts[1], posts[0], posts[1], posts[0]), strict=True):
+        assert page.status_code == 200, page.text
+        assert [row["id"] for row in page.json()["items"]] == [other["id"]]
+    async with database.sessions() as session:
+        terms = list(await session.scalars(select(PostInterestTerm)))
+        signals = list(await session.scalars(select(UserInterestSignal)))
+        assert {str(term.post_id) for term in terms} == {post["id"] for post in posts}
+        assert len({signal.user_id for signal in signals}) == 2
+        assert {signal.term_id for signal in signals} == {term.term_id for term in terms}
 
 
 @pytest.mark.integration

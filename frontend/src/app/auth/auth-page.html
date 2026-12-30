@@ -6,7 +6,7 @@
     <img src="brand/oma-verstas-auth-car-grey-red-v1.png" width="1671" height="941" alt="" />
   </div>
   <section class="auth-card">
-    @if (mode === 'login' || mode === 'register') {
+    @if (!accountDisabled() && (mode === 'login' || mode === 'register')) {
       <nav class="auth-switch" aria-label="Account links" i18n-aria-label="@@accountLinksLabel">
         <a
           routerLink="/login"
@@ -39,7 +39,37 @@
         </button>
       </div>
     }
-    @switch (mode) {
+    @switch (accountDisabled() ? 'restricted' : mode) {
+      @case ('restricted') {
+        <div class="access-restricted">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="12" rx="3" />
+            <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2" />
+          </svg>
+          <h1 #signInTarget tabindex="-1" i18n="@@accountRestrictedHeading">Access restricted</h1>
+          <p i18n="@@accountRestrictedHelp">
+            Sign-in is disabled for this account. If you think this is a mistake, contact support
+            and ask for a review.
+          </p>
+          <p class="hint" i18n="@@accountReviewSafety">
+            Send your request from the email address linked to the account. Never include your
+            password or sign-in codes.
+          </p>
+          <div class="verification-result">
+            <a class="button-link primary" routerLink="/contacts" i18n="@@accountReviewContact">
+              Contact support
+            </a>
+            <button
+              type="button"
+              class="back-to-login"
+              (click)="showAccountRestriction(false)"
+              i18n="@@returnLogin"
+            >
+              Return to sign in
+            </button>
+          </div>
+        </div>
+      }
       @case ('register') {
         <h1 i18n="@@milaAuthRegisterTitle">Create an account</h1>
         @if (!success()) {
@@ -51,9 +81,6 @@
                 registration.
               </span>
             } @else {
-              @if (inviteOnly() === false) {
-                <strong i18n="@@openRegistrationTitle">Open testing</strong>
-              }
               <span i18n="@@registrationVerificationNote">
                 After you register, we will send an email to verify your address.
               </span>
@@ -85,6 +112,9 @@
       }
       @default {
         <h1 i18n="@@milaAuthLoginTitle">Sign in</h1>
+        @if (signedOut && form.pristine) {
+          <p class="hint" role="status" i18n="@@circleSignedOut">You have signed out.</p>
+        }
       }
     }
 
@@ -92,11 +122,21 @@
       @if (verificationFinished()) {
         <div class="verification-result">
           <p class="message success" role="status">{{ success() }}</p>
+          @if (offerProfile()) {
+            <p class="hint" i18n="@@profileAfterVerification">
+              Sign in to manage your collection. You can also create a public profile to join the
+              community.
+            </p>
+          }
           <a
             #verificationTarget
             class="button-link primary"
             routerLink="/login"
-            [queryParams]="authLinkQuery"
+            [queryParams]="
+              offerProfile()
+                ? { returnUrl: authLinkQuery.returnUrl, welcome: 'profile' }
+                : authLinkQuery
+            "
             i18n="@@loginAction"
           >
             Sign in
@@ -195,14 +235,24 @@
           Sign in
         </a>
       </div>
-    } @else {
-      <form [formGroup]="form" (ngSubmit)="submit()">
+    } @else if (!accountDisabled()) {
+      <form
+        #entryForm
+        [formGroup]="form"
+        (change)="syncCredentials(entryForm)"
+        (focusin)="syncCredentials(entryForm)"
+        (ngSubmit)="submit(entryForm)"
+      >
         @if (mode === 'login' || mode === 'register' || mode === 'forgot') {
           <label for="email" i18n="@@emailLabel">Email</label>
           <input
+            #signInTarget
             id="email"
+            name="email"
             type="email"
-            autocomplete="email"
+            [attr.autocomplete]="mode === 'login' ? 'username' : 'email'"
+            autocapitalize="none"
+            spellcheck="false"
             [formControl]="form.controls.email"
             [attr.aria-invalid]="
               form.controls.email.touched && form.controls.email.invalid ? 'true' : null
@@ -228,10 +278,31 @@
             i18n-label="@@passwordLabel"
             [control]="form.controls.password"
             [autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
+            [maxLength]="null"
+            [invalid]="passwordInvalid"
+            [describedBy]="mode !== 'login' || passwordInvalid ? 'auth-password-hint' : null"
           />
-          @if (mode !== 'login' && !verificationFinished()) {
-            <p class="hint" i18n="@@passwordHint">
-              15–128 characters; no forced symbol or uppercase rules.
+          @if (mode !== 'login') {
+            <p
+              id="auth-password-hint"
+              class="hint"
+              [class.field-error]="passwordInvalid"
+              aria-live="polite"
+            >
+              <span i18n="@@authNewPasswordHint"
+                >Use 15–128 characters. Uppercase letters, numbers and symbols are optional.</span
+              >
+              @if (form.controls.password.getError('remaining'); as remaining) {
+                <span i18n="@@authAddMoreCharacters">Add {{ remaining }} more.</span>
+              }
+            </p>
+          } @else if (passwordInvalid) {
+            <p id="auth-password-hint" class="field-error" role="alert">
+              @if (form.controls.password.hasError('tooLong')) {
+                <span i18n="@@authPasswordMaximum">Use at most 128 characters.</span>
+              } @else {
+                <span i18n="@@authPasswordRequired">Enter your password.</span>
+              }
             </p>
           }
         }
@@ -245,6 +316,12 @@
               id="accept-terms"
               type="checkbox"
               [formControl]="form.controls.acceptTerms"
+              [attr.aria-invalid]="
+                consentMissing && form.controls.acceptTerms.invalid ? 'true' : null
+              "
+              [attr.aria-describedby]="
+                consentMissing && form.controls.acceptTerms.invalid ? 'auth-consent-error' : null
+              "
               required
             />
             <span i18n="@@registrationTermsAcceptance">
@@ -256,13 +333,39 @@
               id="acknowledge-privacy"
               type="checkbox"
               [formControl]="form.controls.acknowledgePrivacy"
+              [attr.aria-invalid]="
+                consentMissing && form.controls.acknowledgePrivacy.invalid ? 'true' : null
+              "
+              [attr.aria-describedby]="
+                consentMissing && form.controls.acknowledgePrivacy.invalid
+                  ? 'auth-consent-error'
+                  : null
+              "
               required
             />
-            <span i18n="@@registrationPrivacyAcknowledgement">
-              I have read the <a routerLink="/privacy-policy">Privacy Policy</a> (version
-              {{ privacyPolicyVersion }}). Publishing my profile requires separate consent.
+            <span>
+              <span i18n="@@accountAcknowledgePrivacy"
+                >I have read the
+                <a routerLink="/privacy-policy">Personal Data Processing Policy</a> (version
+                {{ privacyPolicyVersion }}).</span
+              >
+              @if (communityEnabled) {
+                <span class="consent-note" i18n="@@profileSeparateConsent">
+                  Publishing my profile requires separate consent.</span
+                >
+              }
             </span>
           </label>
+          @if (consentMissing) {
+            <p
+              id="auth-consent-error"
+              class="field-error"
+              role="alert"
+              i18n="@@authBothChecksRequired"
+            >
+              Both checkboxes are required to create an account.
+            </p>
+          }
         }
 
         @if (error()) {
@@ -303,8 +406,9 @@
     }
 
     @if (
-      mode === 'login' ||
-      (mode !== 'register' && !verificationFinished() && !(mode === 'reset' && success()))
+      !accountDisabled() &&
+      (mode === 'login' ||
+        (mode !== 'register' && !verificationFinished() && !(mode === 'reset' && success())))
     ) {
       <nav class="auth-links" aria-label="Account links" i18n-aria-label="@@accountLinksLabel">
         @if (mode !== 'login') {

@@ -266,6 +266,69 @@ describe('AuthService session expiry', () => {
   });
 });
 
+describe('AuthService sign-out across tabs', () => {
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    vi.unstubAllGlobals();
+  });
+
+  function setup() {
+    const navigate = vi.fn().mockResolvedValue(true);
+    const channel = {
+      postMessage: vi.fn(),
+      close: vi.fn(),
+      onmessage: null as null | ((event: { data: string }) => void),
+    };
+    vi.stubGlobal(
+      'BroadcastChannel',
+      class {
+        constructor() {
+          return channel;
+        }
+      },
+    );
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: Router, useValue: { navigate, url: '/saved' } },
+        { provide: API_BASE_URL, useValue: '/api/v1' },
+      ],
+    });
+    const auth = TestBed.inject(AuthService);
+    auth.user.set(user);
+    return { auth, channel, navigate, http: TestBed.inject(HttpTestingController) };
+  }
+
+  it('signals other tabs only after a successful logout', async () => {
+    const { auth, channel, http } = setup();
+    const failure = firstValueFrom(auth.endSession());
+    http.expectOne('/api/v1/auth/logout').flush({}, { status: 503, statusText: 'Unavailable' });
+    await expect(failure).rejects.toBeDefined();
+    expect(channel.postMessage).not.toHaveBeenCalled();
+    expect(auth.user()).toBe(user);
+    const retry = firstValueFrom(auth.endSession());
+    http.expectOne('/api/v1/auth/logout').flush({ code: 'AUTH_LOGGED_OUT' });
+    await retry;
+    expect(channel.postMessage).toHaveBeenCalledExactlyOnceWith('signed-out');
+    expect(auth.user()).toBeNull();
+  });
+
+  it('leaves the private page once without re-sending a logout request', () => {
+    const { auth, channel, navigate, http } = setup();
+    channel.onmessage?.({ data: 'other' });
+    expect(auth.user()).toBe(user);
+    channel.onmessage?.({ data: 'signed-out' });
+    channel.onmessage?.({ data: 'signed-out' });
+    expect(auth.user()).toBeNull();
+    expect(navigate).toHaveBeenCalledExactlyOnceWith(['/login']);
+    expect(channel.postMessage).not.toHaveBeenCalled();
+    http.verify();
+    TestBed.resetTestingModule();
+    expect(channel.close).toHaveBeenCalledOnce();
+  });
+});
+
 describe('AuthService initialization', () => {
   afterEach(() => TestBed.resetTestingModule());
 

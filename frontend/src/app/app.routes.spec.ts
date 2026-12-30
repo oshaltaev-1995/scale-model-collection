@@ -4,7 +4,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, UrlTree } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { firstValueFrom, Observable, of } from 'rxjs';
+import { firstValueFrom, Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import {
@@ -14,15 +14,17 @@ import {
   catalogueItemWorkspaceGuard,
   catalogueManagerGuard,
   communityNetworkGuard,
-  communityModeratorGuard,
+  communityModerationGuard,
   guestOnlyGuard,
   messagingExchangeGuard,
   ownerAdminGuard,
+  pendingChangesGuard,
+  profileMemberGuard,
   routes,
 } from './app.routes';
 import { AccountApiService } from './account/account-api.service';
 import { AccountPage } from './account/account-page';
-import { AuthService, AuthUser } from './core/auth.service';
+import { AuthService, AuthUser, SignOutNavigation } from './core/auth.service';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 import { ReleaseFeatures } from './core/release-features';
@@ -38,6 +40,12 @@ describe('Catalogue editor navigation', () => {
       const route = routes.find((candidate) => candidate.path === path);
       expect(route?.canDeactivate).toContain(catalogueEditorPendingChangesGuard);
       expect(route?.runGuardsAndResolvers).toBe('paramsOrQueryParamsChange');
+    }
+    for (const section of ['users', 'invitations', 'audit']) {
+      const route = routes.find((candidate) => candidate.path === 'admin/' + section);
+      expect(route?.canActivate).toContain(ownerAdminGuard);
+      expect(route?.canDeactivate).toContain(pendingChangesGuard);
+      expect(route?.data?.['section']).toBe(section);
     }
     expect(routes.find((route) => route.path === 'admin/catalogue-archive')?.canActivate).toContain(
       ownerAdminGuard,
@@ -62,6 +70,110 @@ describe('guestOnlyGuard', () => {
   it('protects every guest-only authentication route', () => {
     for (const path of ['login', 'register', 'verify-email', 'forgot-password', 'reset-password']) {
       expect(routes.find((route) => route.path === path)?.canActivate).toContain(guestOnlyGuard);
+    }
+  });
+
+  it('only signs out after leaving the editor is confirmed and allows retry on failure', async () => {
+    let canLeave = false;
+    const endSession = vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => new Error('Offline')))
+      .mockReturnValueOnce(of({ code: 'AUTH_LOGGED_OUT' }));
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'edit', component: CurrentReleasePage, canDeactivate: [() => canLeave] },
+          {
+            path: 'login',
+            component: LegacyReleasePage,
+            canActivate: [guestOnlyGuard],
+            data: { mode: 'login' },
+          },
+        ]),
+        { provide: AuthService, useValue: { user: () => user, endSession } },
+      ],
+    });
+    await RouterTestingHarness.create('/edit');
+    const router = TestBed.inject(Router);
+    const cancelled = new SignOutNavigation(user.id);
+    expect(await router.navigate(['/login'], { info: cancelled })).toBe(false);
+    expect(cancelled.failed).toBe(false);
+    expect(endSession).not.toHaveBeenCalled();
+    expect(router.url).toBe('/edit');
+
+    canLeave = true;
+    const failed = new SignOutNavigation(user.id);
+    expect(await router.navigate(['/login'], { info: failed })).toBe(false);
+    expect(failed.failed).toBe(true);
+    expect(router.url).toBe('/edit');
+    expect(endSession).toHaveBeenCalledTimes(1);
+
+    expect(await router.navigate(['/login'], { info: new SignOutNavigation(user.id) })).toBe(true);
+    expect(endSession).toHaveBeenCalledTimes(2);
+    expect(router.url).toBe('/login');
+  });
+
+  it('completes sign-out if a second link is followed before the server replies', async () => {
+    const viewer = signal<AuthUser | null>(user);
+    const reply = new Subject<void>();
+    const endSession = vi.fn(() => reply);
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: '', component: CurrentReleasePage },
+          { path: 'catalogue', component: CurrentReleasePage },
+          {
+            path: 'login',
+            component: LegacyReleasePage,
+            canActivate: [guestOnlyGuard],
+            data: { mode: 'login' },
+          },
+        ]),
+        {
+          provide: AuthService,
+          useValue: { user: viewer, ensureInitialized: () => of(viewer()), endSession },
+        },
+      ],
+    });
+    await RouterTestingHarness.create('/');
+    const router = TestBed.inject(Router);
+    const signingOut = router.navigate(['/login'], { info: new SignOutNavigation(user.id) });
+    await vi.waitFor(() => expect(endSession).toHaveBeenCalledOnce());
+    await router.navigate(['/catalogue']);
+    expect(await signingOut).toBe(false);
+    expect(reply.observed).toBe(true);
+    viewer.set(null);
+    reply.next();
+    reply.complete();
+    await vi.waitFor(() => expect(router.url).toBe('/login'));
+    expect(endSession).toHaveBeenCalledOnce();
+  });
+
+  it('ignores plain login navigation and sign-out requests for another account', async () => {
+    const endSession = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: '', component: CurrentReleasePage },
+          {
+            path: 'login',
+            component: LegacyReleasePage,
+            canActivate: [guestOnlyGuard],
+            data: { mode: 'login' },
+          },
+        ]),
+        {
+          provide: AuthService,
+          useValue: { user: () => user, ensureInitialized: () => of(user), endSession },
+        },
+      ],
+    });
+    await RouterTestingHarness.create('/');
+    const router = TestBed.inject(Router);
+    for (const info of [undefined, { userId: user.id }, new SignOutNavigation('user-b')]) {
+      await router.navigate(['/login'], { info });
+      expect(router.url).toBe('/');
+      expect(endSession).not.toHaveBeenCalled();
     }
   });
 
@@ -116,6 +228,9 @@ describe('communityNetworkGuard', () => {
       ],
     });
     expect(routes.find((route) => route.path === 'community')?.canActivate).toContain(
+      communityNetworkGuard,
+    );
+    expect(routes.find((route) => route.path === 'collectors')?.canActivate).toContain(
       communityNetworkGuard,
     );
     expect(routes.find((route) => route.path === 'community/posts/:postId')?.canActivate).toContain(
@@ -206,7 +321,14 @@ describe('authenticatedGuard', () => {
     expect(
       routes.find((route) => route.path === 'catalogue/items/:catalogueItemId')?.canActivate,
     ).toBeUndefined();
-    expect(routes.find((route) => route.path === 'u/:handle')?.canActivate).toBeUndefined();
+    for (const path of ['u/:handle', 'community', 'messages', 'saved', 'notifications']) {
+      const guards = routes.find((route) => route.path === path)?.canActivate;
+      expect(guards).toContain(authenticatedGuard);
+      expect(guards).toContain(profileMemberGuard);
+    }
+    expect(routes.find((route) => route.path === 'profile')?.canActivate).not.toContain(
+      profileMemberGuard,
+    );
     expect(
       await firstValueFrom(
         TestBed.runInInjectionContext(() =>
@@ -346,7 +468,7 @@ describe('messagingExchangeGuard', () => {
 describe('catalogueManagerGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('allows an authenticated Catalogue reviewer', async () => {
+  it('allows a site administrator', async () => {
     TestBed.configureTestingModule({
       providers: [
         {
@@ -361,7 +483,7 @@ describe('catalogueManagerGuard', () => {
                 status: 'active',
                 default_collection_id: 'collection-a',
                 default_collection_name: 'Collection',
-                is_catalogue_reviewer: true,
+                is_site_admin: true,
               }),
           },
         },
@@ -377,7 +499,7 @@ describe('catalogueManagerGuard', () => {
     ).toBe(true);
   });
 
-  it('redirects a normal authenticated user away from merge review', async () => {
+  it.each([true, false])('rejects a user regardless of legacy grant %s', async (legacy) => {
     const tree = {} as UrlTree;
     const router = { createUrlTree: vi.fn(() => tree) };
     TestBed.configureTestingModule({
@@ -394,7 +516,7 @@ describe('catalogueManagerGuard', () => {
                 status: 'active',
                 default_collection_id: 'collection-a',
                 default_collection_name: 'Collection',
-                is_catalogue_reviewer: false,
+                is_catalogue_reviewer: legacy,
               }),
           },
         },
@@ -518,13 +640,16 @@ describe('catalogueItemWorkspaceGuard', () => {
   });
 });
 
-describe('communityModeratorGuard', () => {
+describe('communityModerationGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it('protects the moderation route with the dedicated server capability', async () => {
     TestBed.configureTestingModule({
       providers: [
-        { provide: AuthService, useValue: { ensureInitialized: () => of({ id: 'moderator' }) } },
+        {
+          provide: AuthService,
+          useValue: { ensureInitialized: () => of({ id: 'admin', is_site_admin: true }) },
+        },
         {
           provide: ModerationService,
           useValue: { loadCapabilities: () => of({ can_moderate_community: true }) },
@@ -534,12 +659,12 @@ describe('communityModeratorGuard', () => {
     });
 
     expect(routes.find((route) => route.path === 'moderation')?.canActivate).toContain(
-      communityModeratorGuard,
+      communityModerationGuard,
     );
     expect(
       await firstValueFrom(
         TestBed.runInInjectionContext(() =>
-          communityModeratorGuard({} as never, {} as never),
+          communityModerationGuard({} as never, {} as never),
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(true);
@@ -567,7 +692,7 @@ describe('communityModeratorGuard', () => {
     expect(
       await firstValueFrom(
         TestBed.runInInjectionContext(() =>
-          communityModeratorGuard({} as never, {} as never),
+          communityModerationGuard({} as never, {} as never),
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(tree);
@@ -587,7 +712,6 @@ class LegacyReleasePage {}
 const DEFERRED_DESTINATIONS = [
   '/demo/collections',
   '/getting-started',
-  '/collections',
   '/collections/local',
   '/collections/old-list',
   '/items/item-a',
@@ -612,7 +736,6 @@ const DEFERRED_DESTINATIONS = [
   '/u/collector',
   '/u/collector/collections/garage',
   '/u/collector/items/item-a',
-  '/apps',
   '/catalogue/contributions',
   '/catalogue/media',
   '/catalogue/media-review',
@@ -622,7 +745,7 @@ const DEFERRED_DESTINATIONS = [
   '/catalogue/logos/legacy',
   '/catalogue/contributions/legacy',
   '/catalogue/duplicates/legacy',
-  '/%63ollections;view=all',
+  '/%63ollections/local;view=all',
 ];
 
 describe('Catalogue-only web release routing', () => {
@@ -675,6 +798,16 @@ describe('Catalogue-only web release routing', () => {
       demoLoad,
     };
   }
+
+  it.each(['/collections', '/collections/new', '/collections/models/abc'])(
+    'requires sign-in on %s and preserves the return URL',
+    async (path) => {
+      const { harness, router } = await prepare(null);
+      await harness.navigateByUrl(path);
+      expect(router.url.split('?')[0]).toBe('/login');
+      expect(router.parseUrl(router.url).queryParams['returnUrl']).toBe(path);
+    },
+  );
 
   it.each([null, { id: 'ordinary' }, { id: 'owner', is_owner_admin: true }])(
     'blocks legacy pages before component, auth or capability calls for %j',

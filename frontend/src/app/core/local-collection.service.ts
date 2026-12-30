@@ -1,8 +1,14 @@
+import type { ShelfDeparture } from './collection.service';
+import { recordsWithDisposition } from './local-dispositions';
+import { vehicleSearch } from './marque-search';
 import { Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
+import type { SyncBinding, SyncItem, SyncLink, SyncVersion } from './collection-sync.types';
 import { strFromU8, strToU8, unzipSync, Zip, ZipPassThrough } from 'fflate';
 
-const DATABASE_NAME = 'oma-verstas-local';
-const DATABASE_VERSION = 1;
+import { openDesktopLibrary, openLibrary } from './desktop-library';
+import { desktopRuntimeAvailable } from './native-runtime.service';
+import { legacyPhotoPosition, validPhotoPosition, type PhotoFramePosition } from './photo-position';
 const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
 const MAX_EXPANDED_BYTES = 2 * 1024 * 1024 * 1024;
 const MAX_ARCHIVE_MEMBERS = 20_000;
@@ -30,6 +36,8 @@ type PortableTableName = (typeof REQUIRED_TABLES)[number];
 type JsonRecord = Record<string, unknown>;
 
 export interface LocalCollection {
+  // Local-only. Neither the account binding nor replay metadata belong in portable ZIPs.
+  sync?: SyncBinding;
   id: string;
   name: string;
   description: string;
@@ -39,6 +47,9 @@ export interface LocalCollection {
 }
 
 export interface LocalCollectionItem {
+  sync?: SyncLink;
+  photoVersion?: string;
+  framesOnly?: true;
   id: string;
   collectionId: string;
   name: string;
@@ -48,6 +59,7 @@ export interface LocalCollectionItem {
   scale: string;
   condition: string;
   lifecycleStatus: string;
+  archivedAt?: string | null;
   holdingRole: string;
   price: string | null;
   currency: string | null;
@@ -65,6 +77,10 @@ export interface LocalCollectionItem {
 export interface LocalPhoto {
   id: string;
   itemId: string;
+  // Undefined identifies a pre-49 record. Null is an image without a chosen crop.
+  frame?: PhotoFramePosition | null;
+  // The server replaces originals under a new ID. Never export this local sync link.
+  syncMediaId?: string;
   filename: string;
   mediaType: string;
   byteSize: number;
@@ -103,19 +119,24 @@ interface PortableArchive {
 @Injectable({ providedIn: 'root' })
 export class LocalCollectionService {
   private database?: Promise<IDBDatabase>;
+  readonly localChanges = new Subject<void>();
+  readonly remoteChanges = new Subject<void>();
 
   async requestPersistentStorage(): Promise<boolean | null> {
     if (!navigator.storage?.persist) return null;
-    return navigator.storage.persist();
+    return navigator.storage.persist().catch(() => null);
   }
 
   async storageEstimate(): Promise<StorageEstimate | null> {
     if (!navigator.storage?.estimate) return null;
-    return navigator.storage.estimate();
+    return navigator.storage.estimate().catch(() => null);
   }
 
   async listCollections(): Promise<LocalCollection[]> {
-    return this.all<LocalCollection>('collections');
+    const rows = await this.all<LocalCollection>('collections');
+    return rows.sort(
+      (a, b) => a.createdAt.localeCompare(b.createdAt) || a.name.localeCompare(b.name),
+    );
   }
 
   async createCollection(name: string, description = ''): Promise<LocalCollection> {
@@ -129,7 +150,9 @@ export class LocalCollectionService {
       createdAt: now,
       updatedAt: now,
     };
-    await this.put('collections', collection);
+    await this.write(['collections'], (tx) => {
+      tx.objectStore('collections').add(collection);
+    });
     return collection;
   }
 
@@ -139,53 +162,106 @@ export class LocalCollectionService {
   ): Promise<LocalCollection> {
     const value = patch.name.trim();
     if (!value) throw new Error('LOCAL_COLLECTION_NAME_REQUIRED');
-    const updated = {
-      ...collection,
-      name: value,
-      description: patch.description.trim(),
-      updatedAt: new Date().toISOString(),
-    };
-    await this.put('collections', updated);
-    return updated;
+    return this.write(['collections'], async (tx) => {
+      const store = tx.objectStore('collections');
+      const current: LocalCollection | undefined = await requestResult(store.get(collection.id));
+      if (!current) throw new Error('LOCAL_COLLECTION_MISSING');
+      const updated = {
+        ...current,
+        name: value,
+        description: patch.description.trim(),
+        updatedAt: new Date().toISOString(),
+      };
+      store.put(updated);
+      return updated;
+    });
   }
 
   async deleteCollection(collectionId: string): Promise<void> {
-    const items = await this.listItems(collectionId);
-    for (const item of items) await this.deleteItem(item.id);
-    await this.remove('collections', collectionId);
+    await this.deleteRows({ collectionId });
   }
 
   async listItems(collectionId: string, search = ''): Promise<LocalCollectionItem[]> {
     const items = await this.byIndex<LocalCollectionItem>('items', 'collectionId', collectionId);
-    const query = search.trim().toLocaleLowerCase();
+    const matches = vehicleSearch(search);
     return items
+      .map(normalizeStoredItem)
       .filter((item) =>
-        !query
-          ? true
-          : [item.name, item.modelManufacturer, item.issueNumber, item.series, item.scale]
-              .join(' ')
-              .toLocaleLowerCase()
-              .includes(query),
+        matches(
+          [item.name, item.modelManufacturer, item.issueNumber, item.series, item.scale]
+            .join(' ')
+            .toLocaleLowerCase(),
+        ),
       )
       .sort((left, right) => right.createdAt.localeCompare(left.createdAt));
   }
 
   async getItem(itemId: string): Promise<LocalCollectionItem | undefined> {
-    return this.get<LocalCollectionItem>('items', itemId);
+    const item = await this.get<LocalCollectionItem>('items', itemId);
+    return item && normalizeStoredItem(item);
+  }
+
+  async restoreFromTrash(item: LocalCollectionItem): Promise<LocalCollectionItem> {
+    return this.write(['items'], async (tx) => {
+      const store = tx.objectStore('items');
+      const row: LocalCollectionItem | undefined = await requestResult(store.get(item.id));
+      const current = row && normalizeStoredItem(row);
+      if (
+        !current ||
+        current.collectionId !== item.collectionId ||
+        !current.characteristics['oma.deletedAt'] ||
+        current.characteristics['oma.deletedAt'] !== item.characteristics['oma.deletedAt'] ||
+        current.characteristics['oma.deletionId'] !== item.characteristics['oma.deletionId']
+      )
+        throw new Error('STALE_DELETION');
+      delete current.characteristics['oma.deletedAt'];
+      delete current.characteristics['oma.deletionId'];
+      const restored = this.itemRecord(current.collectionId, current, current);
+      store.put(restored);
+      return restored;
+    });
   }
 
   async saveItem(
     collectionId: string,
     input: Partial<LocalCollectionItem> & Pick<LocalCollectionItem, 'name'>,
+    departure?: ShelfDeparture | null,
   ): Promise<LocalCollectionItem> {
+    return this.write(['collections', 'items'], async (tx) => {
+      if (!(await requestResult(tx.objectStore('collections').getKey(collectionId))))
+        throw new Error('LOCAL_COLLECTION_MISSING');
+      const store = tx.objectStore('items');
+      const row: LocalCollectionItem | undefined = input.id
+        ? await requestResult(store.get(input.id))
+        : undefined;
+      const existing = row && normalizeStoredItem(row);
+      if (existing && existing.collectionId !== collectionId) throw new Error('LOCAL_ITEM_SCOPE');
+      if (input.id && (!existing || (input.updatedAt && existing.updatedAt !== input.updatedAt)))
+        throw new Error('STALE_ITEM');
+      const item = this.itemRecord(collectionId, { ...existing, ...input }, existing, departure);
+      if (existing) store.put(item);
+      else store.add(item);
+      return item;
+    });
+  }
+
+  private itemRecord(
+    collectionId: string,
+    input: Partial<LocalCollectionItem> & Pick<LocalCollectionItem, 'name'>,
+    existing?: LocalCollectionItem,
+    departure?: ShelfDeparture | null,
+  ): LocalCollectionItem {
     const name = input.name.trim();
     if (!name) throw new Error('LOCAL_ITEM_NAME_REQUIRED');
     const issueNumber = input.issueNumber?.trim() ?? '';
     if (issueNumber.length > 64) throw new Error('LOCAL_ISSUE_NUMBER_TOO_LONG');
-    const existing = input.id ? await this.getItem(input.id) : undefined;
-    if (existing && existing.collectionId !== collectionId) throw new Error('LOCAL_ITEM_SCOPE');
-    const now = new Date().toISOString();
+    // updatedAt is the editor revision, including two saves within one clock tick.
+    const last = existing ? Date.parse(existing.updatedAt) : 0;
+    const now = new Date(Math.max(Date.now(), (last || 0) + 1)).toISOString();
     const item: LocalCollectionItem = {
+      ...(existing?.sync ? { sync: existing.sync } : {}),
+      ...(existing?.photoVersion ? { photoVersion: existing.photoVersion } : {}),
+      ...(existing?.framesOnly ? { framesOnly: true } : {}),
       id: existing?.id ?? crypto.randomUUID(),
       collectionId,
       name,
@@ -202,33 +278,96 @@ export class LocalCollectionService {
       notes: input.notes?.trim() ?? '',
       catalogueItemId: input.catalogueItemId ?? null,
       characteristics: input.characteristics ?? {},
-      portableRecords: input.portableRecords,
+      portableRecords: input.portableRecords ?? existing?.portableRecords,
       catalogueReference: input.catalogueReference,
       portableSource: input.portableSource,
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
     };
-    await this.put('items', item);
+    item.archivedAt = item.lifecycleStatus === 'owned' ? null : (input.archivedAt ?? null);
+    if (departure?.kind === 'sale') {
+      const amount = normalizeMoney(departure.amount);
+      const currency = amount === null ? null : normalizeCurrency(departure.currency);
+      if (amount !== null && !currency) throw new Error('LOCAL_CURRENCY_INVALID');
+      departure = { ...departure, amount, currency };
+    }
+    item.portableRecords = recordsWithDisposition(item, departure);
     return item;
   }
 
   async deleteItem(itemId: string): Promise<void> {
-    for (const photo of await this.listPhotos(itemId)) await this.deletePhoto(photo);
-    await this.remove('items', itemId);
+    await this.deleteRows({ itemId });
+  }
+
+  // Remove parent and child rows together. Keep the originals until commit succeeds.
+  private async deleteRows(target: { collectionId: string } | { itemId: string }): Promise<void> {
+    const files = await this.write(['collections', 'items', 'photos'], async (tx) => {
+      const items = tx.objectStore('items');
+      const photos = tx.objectStore('photos');
+      const ids =
+        'itemId' in target
+          ? [target.itemId]
+          : await requestResult(items.index('collectionId').getAllKeys(target.collectionId));
+      const files: string[] = [];
+      if ('itemId' in target) {
+        const row: LocalCollectionItem | undefined = await requestResult(items.get(target.itemId));
+        if (row?.sync?.id && !row.sync.missing) {
+          const store = tx.objectStore('collections');
+          const library: LocalCollection = await requestResult(store.get(row.collectionId));
+          if (library.sync) {
+            library.sync.removed[row.sync.id] = {
+              localId: row.id,
+              revision: row.sync.revision,
+              acknowledged: false,
+            };
+            store.put(library);
+          }
+        }
+      }
+      for (const id of ids) {
+        const children: LocalPhoto[] = await requestResult(photos.index('itemId').getAll(id));
+        for (const child of children) {
+          photos.delete(child.id);
+          if (child.storage === 'opfs') files.push(child.id);
+        }
+        items.delete(id);
+      }
+      if ('collectionId' in target) tx.objectStore('collections').delete(target.collectionId);
+      return files;
+    });
+    for (const id of files) await this.deleteOpfs(id);
   }
 
   async addPhoto(itemId: string, file: File): Promise<LocalPhoto> {
-    if (!file.type.startsWith('image/')) throw new Error('LOCAL_PHOTO_TYPE');
     if (!(await this.getItem(itemId))) throw new Error('LOCAL_ITEM_SCOPE');
-    const existing = await this.listPhotos(itemId);
+    const photo = await this.stagePhoto(itemId, file);
+    try {
+      return await this.write(['collections', 'items', 'photos'], async (tx) => {
+        // OPFS may finish after a second editor has deleted the item or added another photo.
+        await this.touchPhotos(tx, itemId);
+        const store = tx.objectStore('photos');
+        photo.sortOrder = await requestResult(store.index('itemId').count(itemId));
+        photo.isPrimary = photo.sortOrder === 0;
+        store.add(photo);
+        return photo;
+      });
+    } catch (error) {
+      if (photo.storage === 'opfs') await this.deleteOpfs(photo.id);
+      throw error;
+    }
+  }
+
+  private async stagePhoto(itemId: string, file: File): Promise<LocalPhoto> {
+    validatePhoto(file);
     const photo: LocalPhoto = {
       id: crypto.randomUUID(),
       itemId,
+      frame: null,
       filename: file.name || 'photo',
       mediaType: file.type,
       byteSize: file.size,
-      sortOrder: existing.length,
-      isPrimary: existing.length === 0,
+      sortOrder: 0,
+      isPrimary: false,
       storage: 'indexeddb',
       createdAt: new Date().toISOString(),
     };
@@ -237,19 +376,142 @@ export class LocalCollectionService {
     } else {
       photo.body = (await blobBytes(file)).slice().buffer as ArrayBuffer;
     }
-    try {
-      await this.put('photos', photo);
-    } catch (error) {
-      if (photo.storage === 'opfs') await this.deleteOpfs(photo.id);
-      if (isQuotaError(error)) throw new Error('LOCAL_STORAGE_QUOTA', { cause: error });
-      throw error;
-    }
     return photo;
+  }
+
+  async replacePhoto(itemId: string, id: string, file: File): Promise<LocalPhoto> {
+    validatePhoto(file);
+    const body = (await blobBytes(file)).slice().buffer as ArrayBuffer;
+    let removeFile = false;
+    const updated = await this.mutatePhotos(itemId, (photos) => {
+      const current = photos.find((p) => p.id === id);
+      if (!current) throw new Error('LOCAL_PHOTO_SCOPE');
+      removeFile = current.storage === 'opfs';
+      return photos.map((p) =>
+        p.id !== id
+          ? p
+          : {
+              ...p,
+              storage: 'indexeddb',
+              frame: null,
+              syncMediaId: undefined,
+              body,
+              filename: file.name || 'photo',
+              mediaType: file.type,
+              byteSize: file.size,
+            },
+      );
+    });
+    if (removeFile) await this.deleteOpfs(id);
+    return updated.find((p) => p.id === id)!;
   }
 
   async listPhotos(itemId: string): Promise<LocalPhoto[]> {
     const photos = await this.byIndex<LocalPhoto>('photos', 'itemId', itemId);
     return normalizePhotos(photos);
+  }
+
+  async setPhotoFrame(
+    itemId: string,
+    photoId: string,
+    frame: PhotoFramePosition,
+  ): Promise<LocalPhoto> {
+    if (!validPhotoPosition(frame)) throw new Error('LOCAL_PHOTO_FRAME');
+    const { x, y } = frame;
+    return this.write(['collections', 'items', 'photos'], async (tx) => {
+      const store = tx.objectStore('photos');
+      const photo: LocalPhoto | undefined = await requestResult(store.get(photoId));
+      if (!photo || photo.itemId !== itemId) throw new Error('LOCAL_PHOTO_SCOPE');
+      if (photo.frame?.x === x && photo.frame.y === y) return photo;
+      await this.touchPhotos(tx, itemId, true);
+      photo.frame = { x, y };
+      store.put(photo);
+      return photo;
+    });
+  }
+
+  // Builds 46–48 stored only a percentage pair keyed by the local photo UUID.
+  // Inspect those keys, not every original in the library. Don't mark a stale
+  // item dirty before the incoming revision and its server crop are checked.
+  async migratePhotoFrames(
+    collectionId: string,
+    ownerId: string,
+    remote: ReadonlyMap<string, SyncItem>,
+    check: () => void,
+  ) {
+    const prefix = 'oma.photoFrame.';
+    let keys: string[];
+    try {
+      keys = Object.keys(localStorage).filter((key) => key.startsWith(prefix));
+    } catch {
+      return;
+    }
+    if (!keys.length) return;
+    const migrated = await this.write(
+      ['collections', 'items', 'photos'],
+      async (tx) => {
+        const library: LocalCollection | undefined = await requestResult(
+          tx.objectStore('collections').get(collectionId),
+        );
+        if (!library?.sync?.enabled || library.sync.ownerId !== ownerId)
+          throw new Error('SYNC_INACTIVE');
+        const photos = tx.objectStore('photos');
+        const moved = [];
+        const dirty = new Set<string>();
+        for (const key of keys) {
+          check();
+          const id = key.slice(prefix.length);
+          const legacy = legacyPhotoPosition(id);
+          if (!legacy) continue;
+          const photo: LocalPhoto | undefined = await requestResult(photos.get(id));
+          if (!photo || photo.frame !== undefined) continue;
+          const row: LocalCollectionItem | undefined = await requestResult(
+            tx.objectStore('items').get(photo.itemId),
+          );
+          if (!row || row.collectionId !== collectionId) continue;
+          const server = row.sync && remote.get(row.sync.id);
+          if (
+            row.sync &&
+            (!server || server.media_pending || server.revision !== row.sync.revision)
+          )
+            continue;
+          // Only the unchanged, linked gallery has a trustworthy one-to-one order.
+          const ref =
+            server && row.sync?.photoVersion === row.photoVersion
+              ? [...server.media].sort((a, b) => a.sort_order - b.sort_order)[photo.sortOrder]
+              : undefined;
+          if (ref) {
+            if (ref.filename !== photo.filename || ref.byte_size !== photo.byteSize) continue;
+            photo.syncMediaId = ref.id;
+          }
+          if (ref?.frame != null) {
+            if (!validPhotoPosition(ref.frame)) throw new Error('SYNC_MEDIA');
+            photo.frame = { x: ref.frame.x, y: ref.frame.y };
+          } else {
+            if (!ref && server?.media.some((p) => p.frame)) continue;
+            photo.frame = legacy;
+            dirty.add(row.id);
+          }
+          check();
+          photos.put(photo);
+          moved.push({ key, legacy, id });
+        }
+        for (const id of dirty) await this.touchPhotos(tx, id, true);
+        check();
+        return moved;
+      },
+      false,
+    );
+    for (const { key, legacy, id } of migrated) {
+      const current = legacyPhotoPosition(id);
+      if (current?.x === legacy.x && current.y === legacy.y) {
+        try {
+          localStorage.removeItem(key);
+        } catch {
+          /* IndexedDB is authoritative now. */
+        }
+      }
+    }
   }
 
   async setPrimaryPhoto(itemId: string, photoId: string): Promise<LocalPhoto[]> {
@@ -287,13 +549,17 @@ export class LocalCollectionService {
 
   async photoBlob(photo: LocalPhoto): Promise<Blob> {
     if (photo.storage === 'indexeddb' && photo.body) {
+      if (!photo.body.byteLength || photo.body.byteLength !== photo.byteSize)
+        throw new Error('LOCAL_PHOTO_MISSING');
       return new Blob([photo.body], { type: photo.mediaType });
     }
     const root = await this.opfsRoot();
     if (!root) throw new Error('LOCAL_PHOTO_MISSING');
     try {
       const handle = await root.getFileHandle(photo.id);
-      return handle.getFile();
+      const file = await handle.getFile();
+      if (!file.size || file.size !== photo.byteSize) throw new Error('LOCAL_PHOTO_MISSING');
+      return file;
     } catch {
       throw new Error('LOCAL_PHOTO_MISSING');
     }
@@ -305,14 +571,17 @@ export class LocalCollectionService {
   }
 
   async stats(collectionId: string): Promise<LocalCollectionStats> {
-    const items = await this.listItems(collectionId);
-    const totals = new Map<string, number>();
+    const items = (await this.listItems(collectionId)).filter((item) => !isLocalTrash(item));
+    const totals = new Map<string, bigint>();
     let unknownPrices = 0;
     for (const item of items) {
       if (item.price === null || item.currency === null) {
         unknownPrices += 1;
       } else {
-        totals.set(item.currency, (totals.get(item.currency) ?? 0) + Number(item.price));
+        // Add ten-thousandths exactly, including values beyond Number.MAX_SAFE_INTEGER.
+        const [whole, fraction = ''] = item.price.split('.');
+        const amount = BigInt(whole + fraction.padEnd(4, '0'));
+        totals.set(item.currency, (totals.get(item.currency) ?? 0n) + amount);
       }
     }
     return {
@@ -321,14 +590,17 @@ export class LocalCollectionService {
       duplicate: items.filter((item) => item.holdingRole === 'duplicate').length,
       former: items.filter((item) => item.lifecycleStatus !== 'owned').length,
       knownPrices: Object.fromEntries(
-        [...totals].map(([currency, total]) => [currency, total.toFixed(2)]),
+        [...totals].map(([currency, total]) => [currency, formatMoneyTotal(total)]),
       ),
       unknownPrices,
     };
   }
 
   async inspectPortableZip(file: File): Promise<LocalRestorePreview> {
-    const archive = await inspectArchive(file);
+    const archive = await inspectArchive(file).catch((error: unknown) => {
+      if (error instanceof Error && error.message.startsWith('LOCAL_RESTORE_')) throw error;
+      throw new Error('LOCAL_RESTORE_FORMAT', { cause: error });
+    });
     const tables = archive.data['tables'] as Record<string, JsonRecord[]>;
     return {
       version: String(archive.manifest['version']),
@@ -343,19 +615,29 @@ export class LocalCollectionService {
   async importPortableZip(
     file: File,
   ): Promise<{ collections: number; items: number; photos: number }> {
+    const { collectionIds, items, photos } = await this.restorePortableCollections(file);
+    return { collections: collectionIds.length, items, photos };
+  }
+
+  // IndexedDB lists rows in random UUID order. Preserve the order in the backup.
+  async restorePortableCollections(file: File) {
     const archive = await inspectArchive(file);
     const tables = archive.data['tables'] as Record<PortableTableName, JsonRecord[]>;
     const collectionMap = new Map<string, string>();
     const itemMap = new Map<string, string>();
-    const createdCollections: string[] = [];
-    const createdItems: string[] = [];
+    const createdCollections: LocalCollection[] = [];
+    const createdItems: LocalCollectionItem[] = [];
     const createdPhotos: LocalPhoto[] = [];
     try {
       for (const source of tables.Collections) {
-        const collection = await this.createCollection(
-          `${String(source['name'] || 'Imported')} — imported`,
-          String(source['description'] ?? ''),
-        );
+        const now = new Date().toISOString();
+        const collection: LocalCollection = {
+          id: crypto.randomUUID(),
+          name: String(source['name'] ?? '').trim() || 'OMA VERSTAS',
+          description: String(source['description'] ?? '').trim(),
+          createdAt: now,
+          updatedAt: now,
+        };
         collection.portableTables = {
           Tags: tables.Tags,
           Categories: tables.Categories.filter(
@@ -365,9 +647,8 @@ export class LocalCollectionService {
             (row) => String(row['collection_id']) === String(source['id']),
           ),
         };
-        await this.put('collections', collection);
         collectionMap.set(String(source['id']), collection.id);
-        createdCollections.push(collection.id);
+        createdCollections.push(collection);
       }
       const catalogue = new Map(
         tables.CatalogueReferences.map((row) => [
@@ -385,7 +666,7 @@ export class LocalCollectionService {
         const catalogueId = source['catalogue_item_id']
           ? String(source['catalogue_item_id'])
           : null;
-        const item = await this.saveItem(collectionId, {
+        const item = this.itemRecord(collectionId, {
           name: String(source['name'] || 'Imported item'),
           modelManufacturer: String(source['model_manufacturer'] ?? ''),
           issueNumber: String(source['issue_number'] ?? ''),
@@ -393,19 +674,23 @@ export class LocalCollectionService {
           scale: String(source['scale'] ?? ''),
           condition: String(source['condition'] ?? 'unknown'),
           lifecycleStatus: String(source['lifecycle_status'] ?? 'owned'),
+          archivedAt: typeof source['archived_at'] === 'string' ? source['archived_at'] : null,
           holdingRole: String(source['holding_role'] ?? 'collection'),
           price: acquisition?.['price'] == null ? null : String(acquisition['price']),
           currency: acquisition?.['currency'] == null ? null : String(acquisition['currency']),
           acquisitionDate:
             acquisition?.['date_start'] == null ? null : String(acquisition['date_start']),
-          notes: String(source['private_notes'] ?? source['description'] ?? ''),
+          notes: String(
+            ('private_notes' in source ? source['private_notes'] : source['description']) ?? '',
+          ),
           catalogueItemId: catalogueId,
           catalogueReference: catalogueId ? catalogue.get(catalogueId) : undefined,
+          characteristics: importedCharacteristics(source),
           portableRecords: related,
-          portableSource: source,
+          portableSource: itemMetadata(source),
         });
         itemMap.set(sourceId, item.id);
-        createdItems.push(item.id);
+        createdItems.push(item);
       }
       const importedPhotos = new Map<
         string,
@@ -416,7 +701,7 @@ export class LocalCollectionService {
         const path = String(source['archive_path'] ?? '');
         const body = archive.files[path];
         if (!targetItem || !body) throw new Error('LOCAL_RESTORE_MEDIA');
-        const photo = await this.addPhoto(
+        const photo = await this.stagePhoto(
           targetItem,
           new File(
             [body.slice().buffer as ArrayBuffer],
@@ -435,26 +720,40 @@ export class LocalCollectionService {
         group.push({ photo, source, sourceIndex });
         importedPhotos.set(targetItem, group);
       }
-      for (const [targetItem, group] of importedPhotos) {
+      for (const group of importedPhotos.values()) {
         const ordered = [...group].sort((left, right) => {
           const leftOrder = portablePhotoOrder(left.source['sort_order'], left.sourceIndex);
           const rightOrder = portablePhotoOrder(right.source['sort_order'], right.sourceIndex);
           return leftOrder - rightOrder || left.sourceIndex - right.sourceIndex;
         });
-        await this.reorderPhotos(
-          targetItem,
-          ordered.map(({ photo }) => photo.id),
-        );
         const primary = ordered.find(({ source }) => source['is_primary'] === true) ?? ordered[0];
-        if (primary) await this.setPrimaryPhoto(targetItem, primary.photo.id);
+        ordered.forEach(({ photo }, index) => {
+          photo.sortOrder = index;
+          photo.isPrimary = primary.photo === photo;
+        });
       }
+      // Stage file writes first. A reader must never see a partially imported library.
+      await this.write(['collections', 'items', 'photos'], async (tx) => {
+        const store = tx.objectStore('collections');
+        const existing: LocalCollection[] = await requestResult(store.getAll());
+        const names = new Set(existing.map((collection) => collection.name));
+        for (const collection of createdCollections) {
+          const base = collection.name;
+          for (let n = 2; names.has(collection.name); n++) collection.name = base + ' (' + n + ')';
+          names.add(collection.name);
+          store.add(collection);
+        }
+        for (const item of createdItems) tx.objectStore('items').add(item);
+        for (const photo of createdPhotos) tx.objectStore('photos').add(photo);
+      });
       return {
-        collections: createdCollections.length,
+        collectionIds: createdCollections.map((row) => row.id),
         items: createdItems.length,
         photos: createdPhotos.length,
       };
     } catch (error) {
-      for (const collectionId of createdCollections) await this.deleteCollection(collectionId);
+      for (const photo of createdPhotos)
+        if (photo.storage === 'opfs') await this.deleteOpfs(photo.id);
       throw error;
     }
   }
@@ -487,13 +786,26 @@ export class LocalCollectionService {
     }
     const photoBodies: Record<string, Uint8Array> = {};
     const photoManifest: JsonRecord[] = [];
+    const catalogueReferences = new Set<string>();
     for (const item of items) {
+      const deleted = item.characteristics['oma.deletedAt'] || null;
+      const attributes = { ...item.characteristics };
+      if (collection.sync && item.sync?.id) {
+        attributes[portableMatchKey] = await portableMatch(collection.sync.remoteId, item.sync.id);
+      }
       tables.CollectionItems.push({
-        ...(item.portableSource ?? {}),
+        ...itemMetadata(item.portableSource ?? {}),
+        deleted_at: deleted,
+        purge_after: deleted ? localPurgeAfter(deleted) : null,
+        archived_at:
+          item.lifecycleStatus === 'owned'
+            ? null
+            : (item.archivedAt ?? (deleted ? item.updatedAt : null)),
         id: item.id,
         collection_id: collection.id,
         catalogue_item_id: item.catalogueItemId,
-        category_id: null,
+        category_id: item.portableSource?.['category_id'] ?? null,
+        ...(Object.keys(attributes).length ? { oma_local_characteristics: attributes } : {}),
         name: item.name,
         model_manufacturer: item.modelManufacturer || null,
         issue_number: item.issueNumber || null,
@@ -507,10 +819,15 @@ export class LocalCollectionService {
         created_at: item.createdAt,
         updated_at: item.updatedAt,
       });
-      if (item.catalogueItemId && item.catalogueReference) {
+      if (
+        item.catalogueItemId &&
+        item.catalogueReference &&
+        !catalogueReferences.has(item.catalogueItemId)
+      ) {
+        catalogueReferences.add(item.catalogueItemId);
         tables.CatalogueReferences.push(item.catalogueReference);
       }
-      appendPortableRecords(tables, item.portableRecords, item.id, collection.id);
+      appendPortableRecords(tables, recordsWithDisposition(item), item.id, collection.id);
       const sourceAcquisition = item.portableRecords?.Acquisitions?.[0];
       if (
         sourceAcquisition ||
@@ -518,15 +835,24 @@ export class LocalCollectionService {
         item.currency !== null ||
         item.acquisitionDate !== null
       ) {
+        const dateChanged = (sourceAcquisition?.['date_start'] ?? null) !== item.acquisitionDate;
         tables.Acquisitions.push({
           ...(sourceAcquisition ?? {}),
           id: sourceAcquisition?.['id'] ?? crypto.randomUUID(),
           collection_item_id: item.id,
           acquisition_type: sourceAcquisition?.['acquisition_type'] ?? 'purchase',
           date_start: item.acquisitionDate,
-          date_precision: item.acquisitionDate
-            ? (sourceAcquisition?.['date_precision'] ?? 'exact_day')
-            : 'unknown',
+          ...(dateChanged
+            ? {
+                date_precision: item.acquisitionDate ? 'exact_day' : 'unknown',
+                date_end: null,
+                date_display_text: null,
+              }
+            : {
+                date_precision:
+                  sourceAcquisition?.['date_precision'] ??
+                  (item.acquisitionDate ? 'exact_day' : 'unknown'),
+              }),
           price: item.price,
           currency: item.currency,
         });
@@ -599,31 +925,193 @@ export class LocalCollectionService {
     return new Blob([archive.slice().buffer as ArrayBuffer], { type: 'application/zip' });
   }
 
+  // Photo edits do not change the editor's updatedAt token. Track them separately so that
+  // a pull can never replace a newer gallery, including a replacement with the same name and size.
+  private async touchPhotos(tx: IDBTransaction, itemId: string, frameOnly = false) {
+    const store = tx.objectStore('items');
+    const row: LocalCollectionItem | undefined = await requestResult(store.get(itemId));
+    if (!row) throw new Error('LOCAL_ITEM_SCOPE');
+    const library: LocalCollection = await requestResult(
+      tx.objectStore('collections').get(row.collectionId),
+    );
+    if (!library.sync) return;
+    if (!frameOnly) delete row.framesOnly;
+    else if (row.sync && row.sync.photoVersion === row.photoVersion) row.framesOnly = true;
+    row.photoVersion = new Date(
+      Math.max(Date.now(), Date.parse(row.photoVersion ?? '') + 1 || 0),
+    ).toISOString();
+    store.put(row);
+  }
+
+  async disconnectSync(ownerId?: string, id?: string) {
+    return this.write(
+      ['collections'],
+      async (tx) => {
+        const store = tx.objectStore('collections');
+        const libraries: LocalCollection[] = await requestResult(store.getAll());
+        for (const row of libraries) {
+          if (row.sync && (!ownerId || row.sync.ownerId === ownerId) && (!id || row.id === id)) {
+            row.sync.enabled = false;
+            store.put(row);
+          }
+        }
+      },
+      false,
+    );
+  }
+
+  async connectSync(id: string, ownerId: string, remoteId: string) {
+    return this.write(
+      ['collections'],
+      async (tx) => {
+        const store = tx.objectStore('collections');
+        const libraries: LocalCollection[] = await requestResult(store.getAll());
+        const library = libraries.find((c) => c.id === id);
+        if (!library) throw new Error('LOCAL_COLLECTION_MISSING');
+        if (library.sync && library.sync.ownerId !== ownerId) throw new Error('SYNC_OWNER');
+        if (
+          (library.sync && library.sync.remoteId !== remoteId) ||
+          libraries.some(
+            (c) => c.id !== id && c.sync?.ownerId === ownerId && c.sync.remoteId === remoteId,
+          )
+        )
+          throw new Error('SYNC_COLLECTION');
+        library.sync ??= { ownerId, remoteId, enabled: true, removed: {} };
+        library.sync.enabled = true;
+        store.put(library);
+        return library.sync;
+      },
+      false,
+    );
+  }
+
+  // Local changes made while waiting for the server survive. The next sync sees the new version.
+  async updateSync(
+    id: string,
+    ownerId: string,
+    change: (binding: SyncBinding, item?: LocalCollectionItem) => void,
+    localId?: string,
+  ) {
+    return this.write(
+      ['collections', 'items'],
+      async (tx) => {
+        const store = tx.objectStore('collections');
+        const library: LocalCollection | undefined = await requestResult(store.get(id));
+        if (!library?.sync || library.sync.ownerId !== ownerId || !library.sync.enabled)
+          throw new Error('SYNC_INACTIVE');
+        const items = tx.objectStore('items');
+        const item: LocalCollectionItem | undefined = localId
+          ? await requestResult(items.get(localId))
+          : undefined;
+        if (item && item.collectionId !== id) throw new Error('LOCAL_ITEM_SCOPE');
+        change(library.sync, item);
+        if (item) items.put(item);
+        store.put(library);
+        return library.sync;
+      },
+      false,
+    );
+  }
+
+  // Stage new originals before changing any live records. Recheck the item, gallery, account
+  // binding and caller's session in the same commit, then retire only superseded OPFS files.
+  async applySyncItem(
+    ownerId: string,
+    expected: SyncVersion | undefined,
+    row: LocalCollectionItem & { sync: SyncLink },
+    images: {
+      source: File | LocalPhoto;
+      primary: boolean;
+      frame?: PhotoFramePosition | null;
+      syncMediaId?: string;
+    }[],
+    check: () => void,
+  ) {
+    const staged: LocalPhoto[] = [];
+    const originals = new Set<string>();
+    const photos: LocalPhoto[] = [];
+    try {
+      for (const { source, primary, frame, syncMediaId } of images) {
+        check();
+        if (frame != null && !validPhotoPosition(frame)) throw new Error('SYNC_MEDIA');
+        let photo: LocalPhoto;
+        if (source instanceof File) {
+          photo = await this.stagePhoto(row.id, source);
+          staged.push(photo);
+        } else {
+          photo = source;
+          originals.add(photo.id);
+        }
+        photos.push({
+          ...photo,
+          isPrimary: primary,
+          sortOrder: photos.length,
+          frame: frame === undefined ? photo.frame : frame && { x: frame.x, y: frame.y },
+          syncMediaId: syncMediaId ?? photo.syncMediaId,
+        });
+      }
+      const retired = await this.write(
+        ['collections', 'items', 'photos'],
+        async (tx) => {
+          const libraries = tx.objectStore('collections');
+          const library: LocalCollection | undefined = await requestResult(
+            libraries.get(row.collectionId),
+          );
+          if (!library?.sync?.enabled || library.sync.ownerId !== ownerId)
+            throw new Error('SYNC_INACTIVE');
+          const items = tx.objectStore('items');
+          const current: LocalCollectionItem | undefined = await requestResult(items.get(row.id));
+          if (
+            current?.updatedAt !== expected?.updatedAt ||
+            current?.photoVersion !== expected?.photoVersion ||
+            (current && current.collectionId !== row.collectionId)
+          )
+            throw new Error('SYNC_STALE');
+          const store = tx.objectStore('photos');
+          const old: LocalPhoto[] = await requestResult(store.index('itemId').getAll(row.id));
+          check();
+          for (const photo of old) if (!originals.has(photo.id)) store.delete(photo.id);
+          for (const photo of photos) {
+            if (originals.has(photo.id)) {
+              if (photo.itemId !== row.id || !old.some((p) => p.id === photo.id))
+                throw new Error('LOCAL_PHOTO_SCOPE');
+              store.put(photo);
+            } else store.add(photo);
+          }
+          if (library.sync.removed[row.sync.id]) {
+            delete library.sync.removed[row.sync.id];
+            libraries.put(library);
+          }
+          items.put(row);
+          return old.filter((p) => p.storage === 'opfs' && !originals.has(p.id));
+        },
+        false,
+      );
+      for (const photo of retired) await this.deleteOpfs(photo.id);
+    } catch (error) {
+      for (const photo of staged) if (photo.storage === 'opfs') await this.deleteOpfs(photo.id);
+      throw error;
+    }
+  }
+
   private async open(): Promise<IDBDatabase> {
     if (!this.database) {
-      this.database = new Promise((resolve, reject) => {
-        const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION);
-        request.onupgradeneeded = () => {
-          const database = request.result;
-          if (!database.objectStoreNames.contains('collections')) {
-            database.createObjectStore('collections', { keyPath: 'id' });
-          }
-          if (!database.objectStoreNames.contains('items')) {
-            const store = database.createObjectStore('items', { keyPath: 'id' });
-            store.createIndex('collectionId', 'collectionId');
-          }
-          if (!database.objectStoreNames.contains('photos')) {
-            const store = database.createObjectStore('photos', { keyPath: 'id' });
-            store.createIndex('itemId', 'itemId');
-          }
-        };
-        request.onerror = () => reject(request.error);
-        request.onblocked = () => reject(new Error('LOCAL_DATABASE_BLOCKED'));
-        request.onsuccess = () => {
-          request.result.onversionchange = () => request.result.close();
-          resolve(request.result);
-        };
-      });
+      const connection = desktopRuntimeAvailable()
+        ? openDesktopLibrary((row) => this.photoBlob(row))
+        : openLibrary();
+      this.database = connection
+        .then((db) => {
+          const reset = () => {
+            this.database = undefined;
+          };
+          db.addEventListener('close', reset, { once: true });
+          db.addEventListener('versionchange', reset, { once: true });
+          return db;
+        })
+        .catch((error) => {
+          this.database = undefined;
+          throw error;
+        });
     }
     return this.database;
   }
@@ -638,18 +1126,30 @@ export class LocalCollectionService {
     return requestResult<T | undefined>(db.transaction(store).objectStore(store).get(key));
   }
 
-  private async put<T>(store: string, value: T): Promise<void> {
-    const db = await this.open();
-    const transaction = db.transaction(store, 'readwrite');
-    transaction.objectStore(store).put(value);
-    await transactionDone(transaction);
-  }
-
-  private async remove(store: string, key: IDBValidKey): Promise<void> {
-    const db = await this.open();
-    const transaction = db.transaction(store, 'readwrite');
-    transaction.objectStore(store).delete(key);
-    await transactionDone(transaction);
+  // Await only requests from this transaction inside the callback. In particular,
+  // file I/O must happen outside the IndexedDB transaction for WebKit.
+  private async write<T>(
+    stores: string[],
+    change: (tx: IDBTransaction) => T | Promise<T>,
+    notify = true,
+  ): Promise<T> {
+    const tx = (await this.open()).transaction(stores, 'readwrite');
+    const done = transactionDone(tx);
+    try {
+      const result = await change(tx);
+      await done;
+      if (notify) this.localChanges.next();
+      return result;
+    } catch (error) {
+      try {
+        tx.abort();
+      } catch {
+        /* The browser may have aborted the transaction already. */
+      }
+      await done.catch(() => undefined);
+      if (isQuotaError(error)) throw new Error('LOCAL_STORAGE_QUOTA', { cause: error });
+      throw error;
+    }
   }
 
   private async byIndex<T>(store: string, index: string, key: IDBValidKey): Promise<T[]> {
@@ -661,63 +1161,35 @@ export class LocalCollectionService {
     itemId: string,
     mutation: (photos: LocalPhoto[]) => LocalPhoto[],
   ): Promise<LocalPhoto[]> {
-    const db = await this.open();
-    return new Promise((resolve, reject) => {
-      const transaction = db.transaction('photos', 'readwrite');
-      const store = transaction.objectStore('photos');
-      const request = store.index('itemId').getAll(itemId);
-      let result: LocalPhoto[] = [];
-      request.onsuccess = () => {
-        try {
-          const current = normalizePhotos(request.result as LocalPhoto[]);
-          result = normalizePhotos(
-            mutation(current).map((photo, sortOrder) => ({ ...photo, sortOrder })),
-          );
-          if (
-            result.length !== current.length ||
-            new Set(result.map((photo) => photo.id)).size !== current.length ||
-            result.some((photo) => photo.itemId !== itemId)
-          ) {
-            throw new Error('LOCAL_PHOTO_SCOPE');
-          }
-          for (const photo of result) store.put(photo);
-        } catch (error) {
-          transaction.abort();
-          reject(error);
-        }
-      };
-      request.onerror = () => reject(request.error);
-      transaction.oncomplete = () => resolve(result);
-      transaction.onerror = () => reject(transaction.error);
-      transaction.onabort = () => reject(transaction.error ?? new Error('LOCAL_DATABASE_ABORTED'));
+    return this.write(['collections', 'items', 'photos'], async (tx) => {
+      await this.touchPhotos(tx, itemId);
+      const store = tx.objectStore('photos');
+      const current = normalizePhotos(await requestResult(store.index('itemId').getAll(itemId)));
+      const result = normalizePhotos(
+        mutation(current).map((photo, sortOrder) => ({ ...photo, sortOrder })),
+      );
+      if (
+        result.length !== current.length ||
+        new Set(result.map((photo) => photo.id)).size !== current.length ||
+        result.some((photo) => photo.itemId !== itemId)
+      )
+        throw new Error('LOCAL_PHOTO_SCOPE');
+      for (const photo of result) store.put(photo);
+      return result;
     });
   }
 
   private async deletePhotoRecord(itemId: string, photoId: string): Promise<LocalPhoto> {
-    const db = await this.open();
-    return new Promise((resolve, reject) => {
-      const transaction = db.transaction('photos', 'readwrite');
-      const store = transaction.objectStore('photos');
-      const request = store.index('itemId').getAll(itemId);
-      let removed: LocalPhoto | undefined;
-      request.onsuccess = () => {
-        try {
-          const photos = normalizePhotos(request.result as LocalPhoto[]);
-          removed = photos.find((photo) => photo.id === photoId);
-          if (!removed) throw new Error('LOCAL_PHOTO_SCOPE');
-          store.delete(photoId);
-          for (const photo of normalizePhotos(photos.filter((row) => row.id !== photoId))) {
-            store.put(photo);
-          }
-        } catch (error) {
-          transaction.abort();
-          reject(error);
-        }
-      };
-      request.onerror = () => reject(request.error);
-      transaction.oncomplete = () => resolve(removed!);
-      transaction.onerror = () => reject(transaction.error);
-      transaction.onabort = () => reject(transaction.error ?? new Error('LOCAL_DATABASE_ABORTED'));
+    return this.write(['collections', 'items', 'photos'], async (tx) => {
+      await this.touchPhotos(tx, itemId);
+      const store = tx.objectStore('photos');
+      const photos = normalizePhotos(await requestResult(store.index('itemId').getAll(itemId)));
+      const removed = photos.find((photo) => photo.id === photoId);
+      if (!removed) throw new Error('LOCAL_PHOTO_SCOPE');
+      store.delete(photoId);
+      for (const photo of normalizePhotos(photos.filter((row) => row.id !== photoId)))
+        store.put(photo);
+      return removed;
     });
   }
 
@@ -736,13 +1208,16 @@ export class LocalCollectionService {
   private async writeOpfs(id: string, blob: Blob): Promise<boolean> {
     const root = await this.opfsRoot();
     if (!root) return false;
+    let writable: FileSystemWritableFileStream | undefined;
     try {
       const handle = await root.getFileHandle(id, { create: true });
-      const writable = await handle.createWritable();
+      writable = await handle.createWritable();
       await writable.write(blob);
       await writable.close();
       return true;
     } catch (error) {
+      await writable?.abort().catch(() => undefined);
+      await this.deleteOpfs(id);
       if (isQuotaError(error)) throw new Error('LOCAL_STORAGE_QUOTA', { cause: error });
       return false;
     }
@@ -759,9 +1234,12 @@ export class LocalCollectionService {
   }
 }
 
-async function inspectArchive(file: File): Promise<PortableArchive> {
-  if (file.size > MAX_ARCHIVE_BYTES) throw new Error('LOCAL_RESTORE_TOO_LARGE');
-  const source = await blobBytes(file);
+// The website wraps the portable file in a ZIP with human-readable PDF reports.
+const reportFiles = new Set(['report.pdf', 'collection.pdf', 'duplicates.pdf', 'archive.pdf']);
+
+function unpack(source: Uint8Array, allowReports: boolean) {
+  if (source.length > MAX_ARCHIVE_BYTES) throw new Error('LOCAL_RESTORE_TOO_LARGE');
+  let stored = true;
   let members = 0;
   let expanded = 0;
   const names = new Set<string>();
@@ -779,9 +1257,33 @@ async function inspectArchive(file: File): Promise<PortableArchive> {
       ) {
         throw new Error('LOCAL_RESTORE_COMPRESSION_LIMIT');
       }
-      return true;
+      if (info.compression !== 0 || info.originalSize !== info.size) stored = false;
+      return !reportFiles.has(info.name);
     },
   });
+  if (names.has('backup.zip')) {
+    if (
+      !allowReports ||
+      !stored ||
+      !names.has('report.pdf') ||
+      [...names].some((name) => name !== 'backup.zip' && !reportFiles.has(name))
+    ) {
+      throw new Error('LOCAL_RESTORE_FORMAT');
+    }
+  } else if (names.size !== Object.keys(files).length) {
+    throw new Error('LOCAL_RESTORE_FILE_SET');
+  }
+  return files;
+}
+
+async function inspectArchive(file: File): Promise<PortableArchive> {
+  if (file.size > MAX_ARCHIVE_BYTES) throw new Error('LOCAL_RESTORE_TOO_LARGE');
+  let source = await blobBytes(file);
+  let files = unpack(source, true);
+  if (files['backup.zip']) {
+    source = files['backup.zip'];
+    files = unpack(source, false);
+  }
   const manifest = jsonFile(files, 'manifest.json');
   if (manifest['format'] !== 'scale-model-collection-portable-export') {
     if (files['account-data.json']) throw new Error('LOCAL_RESTORE_ACCOUNT_DATA_UNSUPPORTED');
@@ -821,13 +1323,87 @@ async function inspectArchive(file: File): Promise<PortableArchive> {
   return { manifest, data, files, sourceSha256: await sha256(source) };
 }
 
+export function isLocalTrash(item: LocalCollectionItem): boolean {
+  return !!item.characteristics?.['oma.deletedAt'];
+}
+
+export function localPurgeAfter(deleted: string): string {
+  return new Date(Date.parse(deleted) + 30 * 86400000).toISOString();
+}
+
+// Keep the live trash state in exactly one place so a later restore survives re-export.
+function itemMetadata(source: JsonRecord): JsonRecord {
+  const metadata = { ...source };
+  delete metadata['deleted_at'];
+  delete metadata['purge_after'];
+  delete metadata['deletion_generation_id'];
+  delete metadata['oma_local_characteristics'];
+  return metadata;
+}
+
+function importedCharacteristics(source: JsonRecord): Record<string, string> {
+  const attrs = localCharacteristics(source['oma_local_characteristics']);
+  delete attrs['oma.deletionId'];
+  if (source['deleted_at'] != null || attrs['oma.deletedAt']) {
+    // As on the server, each restored copy starts its own recovery period.
+    attrs['oma.deletedAt'] = new Date().toISOString();
+    attrs['oma.deletionId'] = crypto.randomUUID();
+  }
+  return attrs;
+}
+
+// Earlier imports kept server deletion fields only in portableSource. The copy's
+// original local creation time and ID are stable until its first explicit write.
+function normalizeStoredItem(item: LocalCollectionItem): LocalCollectionItem {
+  const source = item.portableSource;
+  if (item.archivedAt === undefined && item.lifecycleStatus !== 'owned') {
+    item.archivedAt =
+      typeof source?.['archived_at'] === 'string'
+        ? source['archived_at']
+        : item.characteristics?.['oma.desktop.v2']
+          ? item.updatedAt
+          : null;
+  }
+  if (source?.['deleted_at'] != null && !isLocalTrash(item)) {
+    item.characteristics = {
+      ...item.characteristics,
+      'oma.deletedAt': item.createdAt,
+      'oma.deletionId': item.id,
+    };
+  }
+  if (source && ('deleted_at' in source || 'oma_local_characteristics' in source)) {
+    item.portableSource = itemMetadata(source);
+  }
+  return item;
+}
+
+function localCharacteristics(raw: unknown): Record<string, string> {
+  if (!isRecord(raw)) return {};
+  return Object.fromEntries(
+    Object.entries(raw).filter((entry): entry is [string, string] => typeof entry[1] === 'string'),
+  );
+}
+
 function validateRelationships(tables: Record<string, JsonRecord[]>, manifest: JsonRecord): void {
   const collections = new Set(tables['Collections'].map((row) => String(row['id'])));
   const items = new Set(tables['CollectionItems'].map((row) => String(row['id'])));
-  if (collections.size === 0 || collections.has('undefined'))
+  // Primary keys drive the import's remapping. Repeated names are fine, but a
+  // repeated key makes the destination of related history and photos ambiguous.
+  if (
+    !collections.size ||
+    collections.size !== tables['Collections'].length ||
+    items.size !== tables['CollectionItems'].length ||
+    [...tables['Collections'], ...tables['CollectionItems']].some(
+      (row) => row['id'] == null || row['id'] === '',
+    )
+  ) {
     throw new Error('LOCAL_RESTORE_RELATIONSHIP');
+  }
   for (const row of tables['CollectionItems']) {
-    if (!items.has(String(row['id'])) || !collections.has(String(row['collection_id']))) {
+    if ((row['deleted_at'] != null) !== (row['purge_after'] != null)) {
+      throw new Error('LOCAL_RESTORE_FORMAT');
+    }
+    if (!collections.has(String(row['collection_id']))) {
       throw new Error('LOCAL_RESTORE_RELATIONSHIP');
     }
   }
@@ -986,10 +1562,20 @@ function jsonFile(files: Record<string, Uint8Array>, name: string): JsonRecord {
 }
 
 function normalizeMoney(value: string | null | undefined): string | null {
-  if (value == null || value === '') return null;
-  const normalized = value.trim().replace(',', '.');
-  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) throw new Error('LOCAL_MONEY_INVALID');
-  return Number(normalized).toFixed(2);
+  if (value == null || value.trim() === '') return null;
+  // Portable ZIP stores the server's NUMERIC(20, 4) as a decimal string.
+  const normalized = value
+    .trim()
+    .replace(',', '.')
+    .replace(/^0+(?=\d)/u, '');
+  if (!/^\d{1,16}(?:\.\d{1,4})?$/u.test(normalized)) throw new Error('LOCAL_MONEY_INVALID');
+  const [whole, fraction = ''] = normalized.split('.');
+  return `${whole}.${fraction.padEnd(2, '0')}`;
+}
+
+function formatMoneyTotal(total: bigint): string {
+  const fraction = (total % 10000n).toString().padStart(4, '0').replace(/0+$/u, '').padEnd(2, '0');
+  return `${total / 10000n}.${fraction}`;
 }
 
 function normalizeCurrency(value: string | null | undefined): string | null {
@@ -997,6 +1583,11 @@ function normalizeCurrency(value: string | null | undefined): string | null {
   const normalized = value.trim().toUpperCase();
   if (!/^[A-Z]{3}$/.test(normalized)) throw new Error('LOCAL_CURRENCY_INVALID');
   return normalized;
+}
+
+function validatePhoto(file: File): void {
+  if (!file.type.startsWith('image/')) throw new Error('LOCAL_PHOTO_TYPE');
+  if (!file.size) throw new Error('LOCAL_PHOTO_MISSING');
 }
 
 function normalizePhotos(photos: LocalPhoto[]): LocalPhoto[] {
@@ -1057,7 +1648,14 @@ function isQuotaError(error: unknown): boolean {
   );
 }
 
-async function sha256(value: Uint8Array): Promise<string> {
+// The opaque hint is for comparing imported copies only. Never transfer an
+// account ID, sync permission, pending write or live binding in a ZIP file.
+export const portableMatchKey = 'oma.portableMatch.v1';
+export function portableMatch(collection: string, item: string) {
+  return sha256(strToU8([portableMatchKey, collection, item].join('/')));
+}
+
+export async function sha256(value: Uint8Array): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', value as BufferSource);
   return [...new Uint8Array(digest)].map((part) => part.toString(16).padStart(2, '0')).join('');
 }
@@ -1072,7 +1670,6 @@ function requestResult<T>(request: IDBRequest<T>): Promise<T> {
 function transactionDone(transaction: IDBTransaction): Promise<void> {
   return new Promise((resolve, reject) => {
     transaction.oncomplete = () => resolve();
-    transaction.onerror = () => reject(transaction.error);
     transaction.onabort = () => reject(transaction.error ?? new Error('LOCAL_DATABASE_ABORTED'));
   });
 }
@@ -1095,7 +1692,7 @@ function xmlEscape(value: string): string {
     .replaceAll('"', '&quot;');
 }
 
-function blobBytes(blob: Blob): Promise<Uint8Array> {
+export function blobBytes(blob: Blob): Promise<Uint8Array> {
   if (typeof blob.arrayBuffer === 'function') {
     return blob.arrayBuffer().then((buffer) => new Uint8Array(buffer));
   }

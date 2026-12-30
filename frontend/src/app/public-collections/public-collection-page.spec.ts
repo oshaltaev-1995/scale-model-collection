@@ -159,9 +159,11 @@ describe('PublicCollectionPage', () => {
       '.save-action',
     );
     expect(button?.getAttribute('aria-pressed')).toBe('false');
+    expect(button?.textContent).toContain('Add to bookmarks');
     button?.click();
     fixture.detectChanges();
     expect(saved.saveCollection).toHaveBeenCalledWith('collector-43', 'soviet-models');
     expect(button?.getAttribute('aria-pressed')).toBe('true');
+    expect(button?.textContent).toContain('Remove from bookmarks');
   });
 });

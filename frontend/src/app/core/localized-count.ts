@@ -19,7 +19,7 @@ const RU_FORMS: Record<CountNoun, readonly [string, string, string]> = {
   model: ['модель', 'модели', 'моделей'],
   profile: ['профиль', 'профиля', 'профилей'],
   record: ['позиция', 'позиции', 'позиций'],
-  saved_entry: ['сохранённое', 'сохранённых', 'сохранённых'],
+  saved_entry: ['закладка', 'закладки', 'закладок'],
   variant: ['вариант', 'варианта', 'вариантов'],
 };
 
@@ -32,7 +32,7 @@ const EN_FORMS: Record<CountNoun, readonly [string, string]> = {
   model: ['model', 'models'],
   profile: ['profile', 'profiles'],
   record: ['record', 'records'],
-  saved_entry: ['saved entry', 'saved entries'],
+  saved_entry: ['bookmark', 'bookmarks'],
   variant: ['variant', 'variants'],
 };
 

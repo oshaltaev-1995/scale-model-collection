@@ -1,3 +1,4 @@
+import { ProfileAccessService } from './core/profile-onboarding.service';
 import { afterNextRender, Component, ElementRef, signal, viewChild } from '@angular/core';
 import {
   Event as RouterEvent,
@@ -19,6 +20,7 @@ import { NavigationScrollService } from './core/navigation-scroll.service';
 import { NativeRuntimeService } from './core/native-runtime.service';
 import { NotificationService } from './core/notification.service';
 import { PwaStatusService } from './core/pwa-status.service';
+import { ReleaseFeatures } from './core/release-features';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 
 @Component({ selector: 'app-home-test', template: '<h1>Home test page</h1>' })
@@ -132,6 +134,15 @@ describe('App', () => {
             messagingExchangeEnabled: extensionEnabled,
             communityNetworkEnabled: communityEnabled,
             load: () => of(extensionEnabled()),
+          },
+        },
+        {
+          provide: ProfileAccessService,
+          useValue: {
+            active: signal(true),
+            postponed: () => false,
+            missing: () => false,
+            ensureLoaded: () => of(true),
           },
         },
         { provide: NavigationScrollService, useValue: navigationScroll },
@@ -427,7 +438,6 @@ describe('App', () => {
       expect(root.querySelector('.app-sidebar')).toBeNull();
       expect(root.querySelector('.mobile-header')).toBeNull();
       for (const legacy of [
-        '/collections',
         '/collections/local',
         '/transfers',
         '/analytics',
@@ -435,12 +445,12 @@ describe('App', () => {
         '/privacy',
         '/messages',
         '/feed',
-        '/apps',
       ])
         expect(root.querySelector(`a[routerlink="${legacy}"]`)).toBeNull();
-      expect(
-        root.querySelector('.utility-navigation a[aria-label="Account"]')?.getAttribute('href'),
-      ).toBe('/account');
+      const account = root.querySelector<HTMLButtonElement>('.user-zone > button')!;
+      if (account.getAttribute('aria-expanded') !== 'true') account.click();
+      fixture.detectChanges();
+      expect(root.querySelector('.user-menu a[href="/account"]')).not.toBeNull();
     }
   });
 
@@ -470,6 +480,33 @@ describe('App', () => {
     ).toBe('/admin');
   });
 
+  it('waits for community access before loading the account badge and clears it when disabled', () => {
+    TestBed.overrideProvider(ReleaseFeatures, {
+      useValue: { socialEnabled: true, exchangeEnabled: false },
+    });
+    communityEnabled.set(false);
+    user.set({
+      id: 'collector-a',
+      email: 'collector@example.test',
+      preferred_locale: 'en',
+      preferred_currency: 'EUR',
+      status: 'active',
+      default_collection_id: 'collection-a',
+      default_collection_name: 'My Collection',
+      is_catalogue_reviewer: false,
+    });
+    const fixture = TestBed.createComponent(App);
+    const notifications = TestBed.inject(NotificationService);
+    fixture.detectChanges();
+    expect(notifications.loadUnreadCount).not.toHaveBeenCalled();
+    communityEnabled.set(true);
+    fixture.detectChanges();
+    expect(notifications.loadUnreadCount).toHaveBeenCalledTimes(1);
+    communityEnabled.set(false);
+    fixture.detectChanges();
+    expect(notifications.reset).toHaveBeenCalledTimes(1);
+  });
+
   it('omits Messages navigation and unread work when the capability is off', async () => {
     extensionEnabled.set(false);
     user.set({
@@ -488,7 +525,7 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('a[routerlink="/messages"]')).toBeNull();
   });
 
-  it('keeps the public Catalogue navigation for every role and exposes Management only to Owner', async () => {
+  it('only routes site administrators and owners to Management', async () => {
     user.set({
       id: 'collector-a',
       email: 'collector@example.test',
@@ -507,12 +544,18 @@ describe('App', () => {
       { is_catalogue_reviewer: false, is_owner_admin: false },
       { is_catalogue_reviewer: true, is_owner_admin: false },
       { is_catalogue_reviewer: false, is_owner_admin: true },
+      { is_catalogue_reviewer: false, is_owner_admin: false, is_site_admin: true },
     ]) {
       user.set({ ...user()!, ...role });
       fixture.detectChanges();
       expect(root.querySelector('.main-navigation a[routerlink="/catalogue"]')).not.toBeNull();
       expect(root.querySelector('.app-sidebar')).toBeNull();
-      expect(Boolean(root.querySelector('.management-link'))).toBe(role.is_owner_admin);
+      expect(Boolean(root.querySelector('.management-link[routerlink="/admin"]'))).toBe(
+        Boolean(role.is_owner_admin || role.is_site_admin),
+      );
+      expect(Boolean(root.querySelector('.management-link[routerlink="/catalogue/review"]'))).toBe(
+        false,
+      );
       expect(root.querySelector('a[routerlink="/catalogue/contributions"]')).toBeNull();
     }
   });
@@ -578,7 +621,9 @@ describe('App', () => {
     expect(root.querySelector('#mila-public-navigation')).not.toBeNull();
     expect(root.querySelector('#mobile-navigation')).toBeNull();
     expect(root.querySelector('.mila-header')?.hasAttribute('inert')).toBe(true);
-    expect(root.querySelector('#mila-public-navigation a[routerlink="/collections"]')).toBeNull();
+    expect(
+      root.querySelector('#mila-public-navigation a[routerlink="/collections"]'),
+    ).not.toBeNull();
     root
       .querySelector<HTMLElement>('#mila-public-navigation')!
       .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

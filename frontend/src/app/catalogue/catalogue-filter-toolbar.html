@@ -1,5 +1,45 @@
+@if (compact) {
+  <form class="phone-search" (ngSubmit)="submitted.emit()">
+    <input
+      #queryInput
+      type="search"
+      maxlength="200"
+      name="query"
+      enterkeyhint="search"
+      [ngModel]="search"
+      (ngModelChange)="updateSearch($event)"
+      (search)="!search && submitted.emit()"
+      placeholder="Search models"
+      aria-label="Search models"
+      i18n-placeholder="@@phoneSearch"
+      i18n-aria-label="@@phoneSearch"
+    />
+    <button type="submit" aria-label="Search" i18n-aria-label="@@searchAction">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 7 7" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      aria-label="Filters and layout"
+      i18n-aria-label="@@phoneOptions"
+      [class.applied]="activeFilters"
+      [attr.aria-expanded]="expanded"
+      aria-controls="phone-filters"
+      (click)="expandedChange.emit(!expanded)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
+        <circle cx="8.5" cy="7" r="2.5" />
+        <circle cx="15.5" cy="17" r="2.5" />
+      </svg>
+    </button>
+  </form>
+}
 <details
   #filterDetails
+  [attr.id]="compact ? 'phone-filters' : null"
   class="catalogue-filter-toolbar"
   [open]="expanded"
   (toggle)="onToggle($event)"
@@ -12,28 +52,57 @@
   </summary>
   <div class="toolbar-content">
     <form (ngSubmit)="submitted.emit()">
-      <div class="search-row">
-        <label [for]="idPrefix + '-query'">
-          @if (scopedSearch) {
-            <span i18n="@@catalogueSectionSearchLabel">Search in this section</span>
-          } @else {
-            <span i18n="@@catalogueSearchLabel">Search Catalogue</span>
-          }
-          <input
-            #queryInput
-            [id]="idPrefix + '-query'"
-            [name]="idPrefix + '-query'"
-            type="search"
-            maxlength="200"
-            [ngModel]="search"
-            (ngModelChange)="updateSearch($event)"
-            placeholder="Model or number"
-            i18n-placeholder="@@catalogueSearchPlaceholder"
-          />
-        </label>
-        <button type="submit" class="search-button" i18n="@@searchAction">Search</button>
-      </div>
-
+      @if (searchScopeLabel) {
+        <div
+          class="search-scopes"
+          role="group"
+          aria-label="Search"
+          i18n-aria-label="@@searchAction"
+        >
+          <button
+            type="button"
+            [attr.aria-pressed]="scopedSearch"
+            (click)="scopedSearchChange.emit(true)"
+          >
+            {{ searchScopeLabel }}
+          </button>
+          <button
+            type="button"
+            [attr.aria-pressed]="!scopedSearch"
+            (click)="scopedSearchChange.emit(false)"
+            i18n="@@shelfSearchCatalogue"
+          >
+            In the catalogue
+          </button>
+        </div>
+      }
+      @if (!compact) {
+        <div class="search-row">
+          <label [for]="idPrefix + '-query'">
+            @if (scopedSearch) {
+              <span [class.sr-only]="searchScopeLabel" i18n="@@catalogueSectionSearchLabel"
+                >Search in this section</span
+              >
+            } @else {
+              <span [class.sr-only]="searchScopeLabel" i18n="@@catalogueSearchLabel"
+                >Search Catalogue</span
+              >
+            }
+            <input
+              #queryInput
+              [id]="idPrefix + '-query'"
+              [name]="idPrefix + '-query'"
+              type="search"
+              maxlength="200"
+              [ngModel]="search"
+              (ngModelChange)="updateSearch($event)"
+              placeholder="Model or number"
+              i18n-placeholder="@@catalogueSearchPlaceholder"
+            />
+          </label>
+          <button type="submit" class="search-button" i18n="@@searchAction">Search</button>
+        </div>
+      }
       <div class="filters-row" [class.with-manufacturer]="hasManufacturerFilter">
         <ng-content select="[catalogueManufacturerFilter]" />
         <label [for]="idPrefix + '-sort'">
@@ -91,8 +160,8 @@
         i18n-label="@@catalogueIllustrationDisclosureLabel"
       >
         <p i18n="@@catalogueIllustrationDisclosure">
-          The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a
-          specific scale model.
+          Catalogue illustrations are generated from photos of scale models. Some details may differ
+          from your model.
         </p>
       </app-info-disclosure>
     </div>

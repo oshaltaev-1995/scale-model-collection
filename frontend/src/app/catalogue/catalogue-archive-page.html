@@ -1,27 +1,66 @@
 @if (isOwner()) {
-  <section class="catalogue-archive">
+  <section class="catalogue-archive" [attr.inert]="restoreRecord() ? '' : null">
+    <a class="management-back" routerLink="/admin">
+      <span aria-hidden="true">←</span>
+      <span i18n="@@catalogueArchiveBackManagement">Back to Management</span>
+    </a>
     <header class="archive-header">
-      <a class="button-link" routerLink="/admin" i18n="@@catalogueArchiveBackManagement"
-        >Back to Management</a
-      >
-      <h1 i18n="@@catalogueArchiveTitle">Catalogue archive</h1>
-      <p i18n="@@catalogueArchiveIntro">
-        Find archived manufacturers, series and models, then restore them to the Catalogue.
-      </p>
+      <div class="archive-title">
+        <h1 i18n="@@catalogueArchiveTitle">Catalogue archive</h1>
+        <app-info-disclosure label="How archiving works" i18n-label="@@catalogueArchiveHelpTitle">
+          <p i18n="@@archiveOrder">
+            Archive models first, then series and manufacturers. Data and links are preserved.
+          </p>
+          <p i18n="@@restoreOrder">
+            Restore the manufacturer first, then the series and models. Each record is published
+            separately.
+          </p>
+        </app-info-disclosure>
+      </div>
+      <form class="search-form" role="search" (ngSubmit)="applySearch()">
+        <input
+          #searchInput
+          id="catalogue-archive-search"
+          name="catalogueArchiveSearch"
+          type="search"
+          maxlength="200"
+          aria-label="Search the archive"
+          i18n-aria-label="@@catalogueArchiveSearchLabel"
+          placeholder="Search the archive"
+          i18n-placeholder="@@catalogueArchiveSearchLabel"
+          [(ngModel)]="search"
+          [disabled]="restoring()"
+          autocomplete="off"
+        />
+        @if (search || hasSearch()) {
+          <button
+            type="button"
+            class="search-clear"
+            [disabled]="restoring()"
+            (click)="clearSearch(); searchInput.focus()"
+            aria-label="Clear search"
+            i18n-aria-label="@@clearSearch"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        }
+        <button
+          type="submit"
+          class="search-submit"
+          [disabled]="restoring()"
+          aria-label="Search"
+          i18n-aria-label="@@searchAction"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 7 7" />
+          </svg>
+        </button>
+      </form>
     </header>
     <div class="archive-content">
-      <details class="archive-help">
-        <summary i18n="@@catalogueArchiveHelpTitle">How archiving works</summary>
-        <p i18n="@@catalogueArchiveHierarchyHelp">
-          Archiving does not cascade. A manufacturer can be archived only after its published series
-          and models without a series; a series only after its published models. Archived records
-          keep their data and links.
-        </p>
-        <p i18n="@@catalogueArchiveRestoreHelp">
-          Restore publishes the selected record again. Restore its manufacturer and series first
-          when needed; child records are restored separately.
-        </p>
-      </details>
       <nav
         class="archive-tabs"
         aria-label="Record type"
@@ -29,53 +68,38 @@
       >
         <button
           type="button"
-          [class.primary]="kind() === 'manufacturers'"
           [attr.aria-pressed]="kind() === 'manufacturers'"
           [disabled]="restoring()"
           (click)="setKind('manufacturers')"
-          i18n="@@catalogueManufacturers"
         >
-          Manufacturers
+          <span i18n="@@catalogueManufacturers">Manufacturers</span>
+          @if (kind() === 'manufacturers' && !loading() && !error()) {
+            <span class="archive-count">{{ total() }}</span>
+          }
         </button>
         <button
           type="button"
-          [class.primary]="kind() === 'series'"
           [attr.aria-pressed]="kind() === 'series'"
           [disabled]="restoring()"
           (click)="setKind('series')"
-          i18n="@@catalogueSeriesTitle"
         >
-          Series
+          <span i18n="@@catalogueSeriesTitle">Series</span>
+          @if (kind() === 'series' && !loading() && !error()) {
+            <span class="archive-count">{{ total() }}</span>
+          }
         </button>
         <button
           type="button"
-          [class.primary]="kind() === 'items'"
           [attr.aria-pressed]="kind() === 'items'"
           [disabled]="restoring()"
           (click)="setKind('items')"
-          i18n="@@catalogueModelsTab"
         >
-          Models
+          <span i18n="@@catalogueModelsTab">Models</span>
+          @if (kind() === 'items' && !loading() && !error()) {
+            <span class="archive-count">{{ total() }}</span>
+          }
         </button>
       </nav>
-      <form class="archive-search" (ngSubmit)="applySearch()">
-        <label for="catalogue-archive-search" i18n="@@catalogueArchiveSearchLabel"
-          >Search the archive</label
-        >
-        <div>
-          <input
-            id="catalogue-archive-search"
-            name="catalogueArchiveSearch"
-            type="search"
-            maxlength="200"
-            [(ngModel)]="search"
-            [disabled]="restoring()"
-          />
-          <button type="submit" class="primary" [disabled]="restoring()" i18n="@@searchAction">
-            Search
-          </button>
-        </div>
-      </form>
       @if (notice()) {
         <p class="feedback success" role="status">{{ notice() }}</p>
       }
@@ -84,41 +108,61 @@
       } @else if (error()) {
         <div class="feedback error" role="alert">
           <p>{{ error() }}</p>
-          <button type="button" (click)="retry()" i18n="@@retryAction">Retry</button>
+          <button type="button" class="action" (click)="retry()" i18n="@@retryAction">Retry</button>
         </div>
       } @else {
-        <p class="archive-count">
+        <span class="assistive" role="status">
           <span i18n="@@catalogueArchiveCountLabel">Records found:</span> {{ total() }}
-        </p>
+        </span>
         <ul class="archive-records">
           @for (record of records(); track record.id) {
-            <li>
-              <div class="record-copy">
-                <h2>{{ recordName(record) }}</h2>
-              </div>
-              <div class="record-actions">
-                <a
-                  class="button-link"
-                  [routerLink]="editorRoute(record)"
-                  [queryParams]="editorQuery(record)"
-                  i18n="@@catalogueArchiveOpenEditor"
-                  >Open editor</a
-                >
-                <button
-                  type="button"
-                  class="primary"
-                  [disabled]="restoring()"
-                  (click)="openRestore(record)"
-                  i18n="@@catalogueArchiveRestoreAction"
-                >
-                  Restore
-                </button>
-              </div>
+            <li class="record-actions">
+              <a
+                class="edit-record"
+                [routerLink]="editorRoute(record)"
+                [queryParams]="editorQuery(record)"
+                title="Open editor"
+                i18n-title="@@catalogueArchiveOpenEditor"
+              >
+                <span class="assistive" i18n="@@catalogueArchiveOpenEditor">Open editor</span>
+                <span class="record-name">{{ recordName(record) }}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m4 15 12-12 5 5-12 12-6 1 1-6zm9-9 5 5" />
+                </svg>
+                @if (kind() === 'items' && (record.article_number || record.colour_name)) {
+                  <small
+                    >{{ record.article_number
+                    }}{{ record.article_number && record.colour_name ? ' · ' : ''
+                    }}{{ record.colour_name }}</small
+                  >
+                }
+              </a>
+              <button
+                type="button"
+                #restoreButton
+                class="restore-action"
+                [disabled]="restoring()"
+                (click)="openRestore(record, restoreButton)"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m8 5-5 5 5 5m-5-5h12a5 5 0 0 1 0 10h-3" />
+                </svg>
+                <span i18n="@@catalogueArchiveRestoreAction">Restore</span>
+                <span class="assistive">{{ recordName(record) }}</span>
+              </button>
             </li>
           } @empty {
             <li class="archive-empty">
               @if (hasSearch()) {
                 <p i18n="@@catalogueArchiveNoMatches">No archived records match this search.</p>
+                <button
+                  type="button"
+                  class="action"
+                  (click)="clearSearch(); searchInput.focus()"
+                  i18n="@@clearSearch"
+                >
+                  Clear search
+                </button>
               } @else {
                 <p i18n="@@catalogueArchiveEmpty">No archived records in this category.</p>
               }
@@ -156,9 +200,9 @@
           Restore and publish this record?
         </h2>
         <strong class="restore-name">{{ recordName(record) }}</strong>
-        <p i18n="@@catalogueArchiveRestoreConfirmBody">
-          The record will become published again. Child records are restored separately. This does
-          not create a new image publication.
+        <p i18n="@@archivePublishNote">
+          Only this record will return to the catalogue. Linked records and images will not be
+          published automatically.
         </p>
         @if (restoreError()) {
           <p class="feedback error" role="alert">{{ restoreError() }}</p>

@@ -4,6 +4,7 @@ import base64
 import hashlib
 import hmac
 import json
+import re
 import secrets
 import unicodedata
 from datetime import UTC, datetime
@@ -22,7 +23,32 @@ COMMON_PASSWORDS = {
     "correcthorsebatterystaple",
     "passwordpassword",
     "qwertyqwertyqwerty",
+    "password123456789",
+    "qwerty123456789",
+    "123456789qwerty",
+    "qwertyuiopasdfghjkl",
+    "qwertyuiopasdfghjklzxcvbnm",
+    "abcdefghijklmnopqrstuvwxyz",
+    "йцукенгшщзхъфывапролджэячсмитьбю",
+    "пароль123456789",
+    "omaverstaspassword",
 }
+
+
+def _common_password(folded: str) -> bool:
+    # Normalize only the denylist comparison. Actual passwords retain spaces
+    # and Unicode, and existing hashes continue to verify with NFC.
+    comparable = unicodedata.normalize("NFKC", folded)
+    compact = "".join(c for c in comparable if c.isalnum())
+    if any(comparable[:size] * (len(comparable) // size) == comparable for size in range(1, 7)):
+        return True
+    if len(compact) < 8:
+        return False
+    if compact in COMMON_PASSWORDS:
+        return True
+    if re.fullmatch(r"(?:password|пароль|qwerty|йцукен|omaverstas|letmein)\d*", compact):
+        return True
+    return compact in "1234567890" * 14 or compact in "0987654321" * 14
 
 
 class PasswordPolicyError(ValueError):
@@ -48,7 +74,7 @@ def normalize_password(raw: str, *, email: str | None = None) -> str:
         raise PasswordPolicyError("AUTH_PASSWORD_LENGTH")
     folded = password.casefold()
     email_local = email.split("@", 1)[0].casefold() if email and "@" in email else None
-    if folded in COMMON_PASSWORDS or (
+    if _common_password(folded) or (
         email_local and len(email_local) >= 4 and email_local in folded
     ):
         raise PasswordPolicyError("AUTH_PASSWORD_BLOCKED")

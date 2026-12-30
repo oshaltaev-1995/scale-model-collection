@@ -5,10 +5,11 @@
   position: relative;
 }
 
-.info-trigger {
+:host .info-trigger {
+  box-shadow: none;
   align-items: center;
   background: transparent;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 50%;
   color: var(--smc-muted);
   cursor: pointer;
@@ -21,7 +22,7 @@
   width: 1.75rem;
 }
 
-.info-trigger span[aria-hidden='true'] {
+.info-trigger .info-icon {
   align-items: center;
   border: 1.5px solid currentcolor;
   border-radius: 50%;
@@ -47,11 +48,37 @@
   width: 1px;
 }
 
-.info-trigger:hover,
-.info-trigger[aria-expanded='true'] {
-  background: var(--smc-surface-subtle);
-  border-color: var(--smc-border);
+:host .info-trigger:is(:hover, :active, [aria-expanded='true']) {
+  background: transparent;
+  box-shadow: none;
   color: var(--brand-link);
+}
+
+// The glyph stays compact while the whole button remains a touch target.
+:host .info-trigger.required-trigger {
+  appearance: none;
+  background: transparent;
+  border-radius: 0;
+  color: #d11f34;
+  -webkit-tap-highlight-color: transparent;
+
+  &:is(:hover, :focus-visible, [aria-expanded='true']) {
+    color: #b11227;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible .required-mark {
+    text-decoration: underline 2px;
+    text-underline-offset: -0.07em;
+  }
+}
+.required-mark {
+  font: 700 1.375rem/1 var(--ov-font-ui);
+}
+.required-title {
+  display: block;
+  margin-bottom: var(--ov-space-1);
 }
 
 :host(.catalogue-info) .info-trigger {
@@ -64,13 +91,34 @@
   box-shadow: none;
 }
 
+:host(.split-info) .info-trigger {
+  align-self: stretch;
+  width: 100%;
+  height: auto;
+  border-radius: 0 999px 999px 0;
+}
+
+:host(.copy-info) .info-trigger {
+  width: 44px;
+  height: 44px;
+  margin: -7px;
+  box-shadow: none;
+  border-color: transparent;
+  background: transparent;
+}
+
+:host(.copy-info) .info-trigger:is(:hover, [aria-expanded='true']) {
+  color: var(--brand-link);
+}
+
 .info-trigger:focus-visible {
-  outline: 3px solid var(--smc-focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--smc-focus);
+  outline-offset: -2px;
+  border-radius: 6px;
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .info-trigger {
+  :host .info-trigger {
     min-height: 2.75rem;
     min-width: 2.75rem;
     // Keep the existing inline icon position while enlarging its touch area.
@@ -89,6 +137,7 @@
   box-shadow: var(--ov-shadow-raised);
   color: var(--smc-graphite);
   font-size: var(--ov-text-sm);
+  font-weight: 400;
   left: 1rem;
   line-height: 1.5;
   margin: 0;

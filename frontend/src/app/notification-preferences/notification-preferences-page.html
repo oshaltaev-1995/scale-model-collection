@@ -1,17 +1,24 @@
 <section class="preferences-page">
-  <header class="page-heading">
-    <p class="ui-eyebrow" i18n="@@notificationPreferencesEyebrow">Private account settings</p>
-    <h1 i18n="@@notificationPreferencesHeading">Notification settings</h1>
-    <p i18n="@@notificationPreferencesScope">
-      Choose which discussion events create notifications and whether email copies are sent.
-    </p>
+  <app-account-nav />
+  <header>
+    <div class="settings-title">
+      <h1 i18n="@@notificationPreferencesHeading">Notification settings</h1>
+      <app-info-disclosure
+        class="copy-info"
+        label="Notification settings"
+        i18n-label="@@notificationPreferencesHeading"
+        ><p i18n="@@notificationPreferencesScope">
+          Choose which discussion events create notifications and whether email copies are sent.
+        </p></app-info-disclosure
+      >
+    </div>
   </header>
 
   @if (error()) {
     <p class="workspace-message error" role="alert">{{ error() }}</p>
   }
   @if (status()) {
-    <p class="workspace-message success" role="status" aria-live="polite">{{ status() }}</p>
+    <p class="sr-only" role="status" aria-live="polite">{{ status() }}</p>
   }
 
   @if (loading()) {
@@ -23,87 +30,105 @@
       <button type="button" (click)="load()" i18n="@@retryAction">Retry</button>
     </div>
   } @else if (preferences(); as settings) {
-    <div class="preference-list ui-surface">
-      <label class="preference-row" for="item-comment-notifications">
-        <span>
-          <strong i18n="@@notificationPreferenceItemComments">Comments on my items</strong>
-          <small id="item-comment-description" i18n="@@notificationPreferenceItemCommentsHelp">
-            Receive an in-app notification when someone comments on one of your public items.
-          </small>
-        </span>
-        <input
-          id="item-comment-notifications"
-          type="checkbox"
-          role="switch"
-          [checked]="settings.item_comment_created"
-          [disabled]="pending() !== null"
-          aria-describedby="item-comment-description"
-          (change)="setPreference('item_comment_created', $event)"
-        />
-      </label>
+    <div class="preference-grid">
+      <section class="preference-list" aria-labelledby="discussion-heading">
+        <h2 id="discussion-heading" i18n="@@notificationDiscussionHeading">Discussions</h2>
+        <label class="preference-row" for="item-comment-notifications">
+          <span>
+            <strong i18n="@@notificationPreferenceItemComments">Comments on my items</strong>
+            <small
+              class="sr-only"
+              id="item-comment-description"
+              i18n="@@notificationPreferenceItemCommentsHelp"
+            >
+              Receive an in-app notification when someone comments on one of your public items.
+            </small>
+          </span>
+          <input
+            id="item-comment-notifications"
+            type="checkbox"
+            role="switch"
+            [checked]="settings.item_comment_created"
+            [disabled]="pending() !== null"
+            aria-describedby="item-comment-description"
+            (change)="setPreference('item_comment_created', $event)"
+          />
+        </label>
 
-      <label class="preference-row" for="comment-reply-notifications">
-        <span>
-          <strong i18n="@@notificationPreferenceReplies">Replies to my comments</strong>
-          <small id="comment-reply-description" i18n="@@notificationPreferenceRepliesHelp">
-            Receive an in-app notification when someone replies to one of your comments.
-          </small>
-        </span>
-        <input
-          id="comment-reply-notifications"
-          type="checkbox"
-          role="switch"
-          [checked]="settings.comment_reply_created"
-          [disabled]="pending() !== null"
-          aria-describedby="comment-reply-description"
-          (change)="setPreference('comment_reply_created', $event)"
-        />
-      </label>
+        <label class="preference-row" for="comment-reply-notifications">
+          <span>
+            <strong i18n="@@notificationPreferenceReplies">Replies to my comments</strong>
+            <small
+              class="sr-only"
+              id="comment-reply-description"
+              i18n="@@notificationPreferenceRepliesHelp"
+            >
+              Receive an in-app notification when someone replies to one of your comments.
+            </small>
+          </span>
+          <input
+            id="comment-reply-notifications"
+            type="checkbox"
+            role="switch"
+            [checked]="settings.comment_reply_created"
+            [disabled]="pending() !== null"
+            aria-describedby="comment-reply-description"
+            (change)="setPreference('comment_reply_created', $event)"
+          />
+        </label>
 
-      <label class="preference-row" for="mention-notifications">
-        <span>
-          <strong i18n="@@notificationPreferenceMentions">Mentions</strong>
-          <small id="mention-description" i18n="@@notificationPreferenceMentionsHelp">
-            Receive an in-app notification when someone mentions your public profile in a
-            discussion.
-          </small>
-        </span>
-        <input
-          id="mention-notifications"
-          type="checkbox"
-          role="switch"
-          [checked]="settings.mention_created"
-          [disabled]="pending() !== null"
-          aria-describedby="mention-description"
-          (change)="setPreference('mention_created', $event)"
-        />
-      </label>
-    </div>
+        <label class="preference-row" for="mention-notifications">
+          <span>
+            <strong i18n="@@notificationPreferenceMentions">Mentions</strong>
+            <small
+              class="sr-only"
+              id="mention-description"
+              i18n="@@notificationPreferenceMentionsHelp"
+            >
+              Receive an in-app notification when someone mentions your public profile in a
+              discussion.
+            </small>
+          </span>
+          <input
+            id="mention-notifications"
+            type="checkbox"
+            role="switch"
+            [checked]="settings.mention_created"
+            [disabled]="pending() !== null"
+            aria-describedby="mention-description"
+            (change)="setPreference('mention_created', $event)"
+          />
+        </label>
+      </section>
 
-    <section class="delivery-settings ui-surface" aria-labelledby="email-delivery-heading">
-      <div class="delivery-heading">
+      <section class="delivery-settings" aria-labelledby="email-delivery-heading">
         <h2 id="email-delivery-heading" i18n="@@notificationEmailHeading">Email notifications</h2>
-        <p i18n="@@notificationEmailScope">
-          Email copies are sent only for the discussion notifications enabled above.
+
+        <label class="preference-row" for="email-delivery-notifications">
+          <span>
+            <strong i18n="@@notificationEmailPreference">Send email copies</strong>
+            <small
+              class="sr-only"
+              id="email-delivery-description"
+              i18n="@@notificationEmailPreferenceHelp"
+            >
+              Send email copies of your enabled discussion notifications.
+            </small>
+          </span>
+          <input
+            id="email-delivery-notifications"
+            type="checkbox"
+            role="switch"
+            [checked]="settings.email_delivery_enabled"
+            [disabled]="pending() !== null"
+            aria-describedby="email-delivery-description"
+            (change)="setPreference('email_delivery', $event)"
+          />
+        </label>
+        <p i18n="@@notificationEmailEnabledOnly">
+          You’ll receive emails only for the discussions you’ve selected.
         </p>
-      </div>
-      <label class="preference-row" for="email-delivery-notifications">
-        <span>
-          <strong i18n="@@notificationEmailPreference">Send email copies</strong>
-          <small id="email-delivery-description" i18n="@@notificationEmailPreferenceHelp">
-            Send email copies of your enabled discussion notifications.
-          </small>
-        </span>
-        <input
-          id="email-delivery-notifications"
-          type="checkbox"
-          role="switch"
-          [checked]="settings.email_delivery_enabled"
-          [disabled]="pending() !== null"
-          aria-describedby="email-delivery-description"
-          (change)="setPreference('email_delivery', $event)"
-        />
-      </label>
-    </section>
+      </section>
+    </div>
   }
 </section>

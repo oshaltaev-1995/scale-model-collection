@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, Page, test } from '@playwright/test';
 
+import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
 
 const profile = {
@@ -49,28 +50,23 @@ test('owner explicitly creates and edits a stable public identity', async ({ pag
   });
 
   await page.goto(`${englishOrigin}/profile`);
-  await expect(page.getByText('Not created — nothing is public.')).toBeVisible();
+  await expect(page.getByText(/A public profile is optional/u)).toBeVisible();
+  await expect(page.locator('app-account-nav a')).toHaveCount(3);
+  await expect(page.locator('.utility-navigation a[href$="/community"]')).toHaveCount(0);
   await page.getByRole('textbox', { name: 'Public handle' }).fill('collector-43');
   await page.getByRole('textbox', { name: 'Display name' }).fill('Коллекционер 43');
   await page.getByRole('textbox', { name: 'Short bio' }).fill(profile.bio);
   await page.getByRole('textbox', { name: 'Location' }).fill(profile.location);
   await page.getByRole('textbox', { name: 'Collecting interests' }).fill('Soviet models\nАвтобусы');
-  await page
-    .getByRole('textbox', { name: 'Public links' })
-    .fill('Reference | https://example.com/collector');
-  for (const field of [
-    'Public handle',
-    'Display name',
-    'Biography',
-    'Location',
-    'Interests',
-    'Links',
-  ]) {
+  await expect(page.getByRole('textbox', { name: 'Public links' })).toHaveCount(0);
+  for (const field of ['Public handle', 'Display name', 'Biography', 'Location', 'Interests']) {
     await page.getByRole('checkbox', { name: field, exact: true }).check();
   }
   await page.getByRole('checkbox', { name: /I voluntarily consent to publication/u }).check();
   await page.getByRole('button', { name: 'Create public profile' }).click();
   await expect(page.getByText('Your public profile was saved.')).toBeVisible();
+  await expect(page.locator('app-account-nav a')).toHaveCount(4);
+  await expect(page.locator('.utility-navigation a[href$="/community"]')).toHaveCount(1);
   await expect(page.getByRole('textbox', { name: 'Public handle' })).toHaveAttribute(
     'readonly',
     '',
@@ -90,8 +86,82 @@ test('owner explicitly creates and edits a stable public identity', async ({ pag
   await expectNoSeriousAxeViolations(page);
 });
 
-test('anonymous RU route exposes public identity only and remains phone-safe', async ({ page }) => {
+for (const [origin, locale] of [
+  [englishOrigin, 'en'],
+  [russianOrigin, 'ru'],
+] as const) {
+  test('optional setup after verification can be postponed in ' + locale, async ({ page }) => {
+    await mockSharedAuthenticatedApis(page);
+    await mockAnonymousSession(page);
+    let writes = 0;
+    await page.route('**/api/v1/auth/verify-email', (route) =>
+      route.fulfill(json({ code: 'AUTH_EMAIL_VERIFIED' })),
+    );
+    await page.route('**/api/v1/auth/login', (route) =>
+      route.fulfill(
+        json({
+          id: 'new-owner',
+          email: 'new-owner@example.test',
+          preferred_locale: locale,
+          status: 'active',
+          default_collection_id: 'synthetic-collection',
+        }),
+      ),
+    );
+    await page.route('**/api/v1/public-profile', async (route) => {
+      if (route.request().method() !== 'GET') writes += 1;
+      await route.fulfill(json({ detail: { code: 'PUBLIC_PROFILE_NOT_FOUND' } }, 404));
+    });
+    await page.route('**/api/v1/account/profile', (route) =>
+      route.fulfill(json({ email: 'new-owner@example.test', account_name: null })),
+    );
+    await page.route('**/api/v1/wishlist*', (route) => route.fulfill(json({ total: 0 })));
+    await page.goto(origin + '/verify-email?token=synthetic-link-from-email&returnUrl=%2Faccount');
+    await page.locator('.auth-card button[type=submit]').click();
+    await page.locator('.verification-result a').click();
+    await page.locator('#email').fill('new-owner@example.test');
+    await page.locator('#password').fill('synthetic-password');
+    await page.locator('.auth-card button[type=submit]').click();
+    const dialog = page.locator('app-confirm-action dialog');
+    await expect(dialog).toContainText(
+      locale === 'ru' ? 'Публичный профиль необязателен' : 'A public profile is optional',
+    );
+    await expectNoOverflow(page);
+    await dialog.locator('.cancel').click();
+    await expect(dialog).toContainText(
+      locale === 'ru' ? 'Продолжить без публичного профиля?' : 'Continue without a public profile?',
+    );
+    await dialog.locator('.confirm').click();
+    await expect(page).toHaveURL(origin + '/account');
+    await expect(page.locator('.profile-reminder')).toContainText(
+      locale === 'ru'
+        ? '«Настройки» → «Создать публичный профиль»'
+        : 'Settings → Create public profile',
+    );
+    await expect(page.locator('app-account-nav a')).toHaveCount(3);
+    await page.locator('.user-zone > button').click();
+    await expect(page.locator('.user-menu a, .user-menu button')).toHaveCount(2);
+    await expectNoOverflow(page);
+    expect(writes).toBe(0);
+  });
+}
+
+test('anonymous RU route requests sign-in before loading a collector profile', async ({ page }) => {
   await mockAnonymousSession(page);
+  let profileRequests = 0;
+  await page.route('**/api/v1/public-profiles/**', async (route) => {
+    profileRequests += 1;
+    await route.abort();
+  });
+  await page.goto(russianOrigin + '/u/collector-43');
+  await expect(page).toHaveURL(russianOrigin + '/login?returnUrl=%2Fu%2Fcollector-43');
+  expect(profileRequests).toBe(0);
+});
+
+test('active collector sees only the public RU identity and shared collections', async ({
+  page,
+}) => {
+  await mockAuthenticatedSession(page);
   await page.route('**/api/v1/public-profiles/collector-43/content*', (route) =>
     route.fulfill(json(publicContent)),
   );
@@ -147,14 +217,19 @@ test('anonymous RU route exposes public identity only and remains phone-safe', a
 
   await page.goto(`${russianOrigin}/u/collector-43`);
   await expect(page.getByRole('heading', { name: profile.display_name })).toBeVisible();
-  await expect(page.getByText('Профиль коллекционера')).toBeVisible();
+  await expect(page.locator('.profile-identity .ui-eyebrow')).toBeHidden();
   await expect(page.getByText('@collector-43').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Интересы в коллекционировании' })).toBeVisible();
+  await expect(page.locator('a[href="https://example.com/collector"]')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Публикации' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(page.getByText('A public collector journal entry.')).toBeVisible();
+  await page.getByRole('button', { name: 'Коллекция', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Публичные коллекции' })).toBeVisible();
   await expect(page.getByText('Public Numbered Models')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Публичные модели' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Публикации' })).toBeVisible();
-  await expect(page.getByText('A public collector journal entry.')).toBeVisible();
   await expect(page.getByText('Standalone public model')).toBeVisible();
   await expect(page.getByText('private-owner@example.com')).toHaveCount(0);
   await expect(page.getByText('Secret model')).toHaveCount(0);
@@ -173,6 +248,7 @@ test('anonymous RU route exposes public identity only and remains phone-safe', a
   await page.getByRole('link', { name: /Public Numbered Models/u }).click();
   await expect(page.getByRole('heading', { name: 'Public Numbered Models' })).toBeVisible();
   await page.goto(`${russianOrigin}/u/collector-43`);
+  await page.getByRole('button', { name: 'Коллекция', exact: true }).click();
   await page.getByRole('link', { name: /Standalone public model/u }).click();
   await expect(page.getByRole('heading', { name: 'Standalone public model' })).toBeVisible();
   await expect(page.getByText('Private parent shelf')).toHaveCount(0);
@@ -235,6 +311,10 @@ const publicContent = {
 };
 
 async function mockAuthenticatedSession(page: Page): Promise<void> {
+  await mockSharedAuthenticatedApis(page);
+  await page.route('**/api/v1/runtime-capabilities', (route) =>
+    route.fulfill(json({ messaging_exchange_enabled: false, community_network_enabled: true })),
+  );
   await page
     .context()
     .addCookies([{ name: 'XSRF-TOKEN', value: 'profile-csrf', url: englishOrigin }]);

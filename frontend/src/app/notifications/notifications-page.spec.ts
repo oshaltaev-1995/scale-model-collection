@@ -432,6 +432,9 @@ describe('NotificationsPage', () => {
     expect((empty.fixture.nativeElement as HTMLElement).textContent).toContain(
       'No notifications yet',
     );
+    const root = empty.fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.mark-all')).toBeNull();
+    expect(root.querySelector('a[href="/notifications/preferences"]')).not.toBeNull();
     empty.fixture.destroy();
     TestBed.resetTestingModule();
 
@@ -442,6 +445,7 @@ describe('NotificationsPage', () => {
     expect((failed.fixture.nativeElement as HTMLElement).textContent).toContain(
       'Unable to load notifications',
     );
+    expect(failed.fixture.nativeElement.querySelector('.empty-state')).toBeNull();
   });
 
   it('replays bounded pages and fences queued focus after a newer route visit', async () => {

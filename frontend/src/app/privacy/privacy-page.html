@@ -1,17 +1,24 @@
 <section class="privacy-workspace">
-  <header class="ui-page-header">
-    <div>
-      <p class="ui-eyebrow" i18n="@@privacyEyebrow">Exposure overview</p>
+  <app-account-nav />
+  <header>
+    <div class="settings-title">
       <h1 i18n="@@privacyHeading">Privacy & sharing</h1>
-      <p i18n="@@privacyIntro">
-        See what is public, review active share links, and reduce access without changing unrelated
-        collection details.
-      </p>
+      <app-info-disclosure class="copy-info" label="Privacy & sharing" i18n-label="@@privacyHeading"
+        ><p i18n="@@privacyIntroCompact">
+          See what visitors can access. Making a collection private does not hide models you have
+          shared individually.
+        </p></app-info-disclosure
+      >
     </div>
   </header>
 
   @if (error()) {
-    <p class="workspace-message error" role="alert">{{ error() }}</p>
+    <p class="workspace-message error" role="alert">
+      {{ error() }}
+      @if (!loading() && !overview()) {
+        <button type="button" (click)="load()" i18n="@@retryAction">Retry</button>
+      }
+    </p>
   }
   @if (notice()) {
     <p class="workspace-message success" role="status">{{ notice() }}</p>
@@ -22,90 +29,84 @@
       Loading privacy and sharing settings…
     </p>
   } @else if (overview(); as state) {
-    <section class="privacy-section ui-surface" aria-labelledby="privacy-profile-heading">
-      <div class="section-heading">
-        <div>
-          <h2 id="privacy-profile-heading" i18n="@@privacyPublicProfileHeading">Public profile</h2>
-          @if (!state.profile.exists) {
-            <p i18n="@@privacyProfileAbsent">
-              No public profile exists. Public settings are saved, but canonical public pages stay
-              unavailable.
-            </p>
-          } @else if (state.profile.status === 'active') {
-            <p>
-              <strong i18n="@@privacyProfileActiveLabel">Active</strong>
-              <span> · {{ state.profile.display_name }} · /u/{{ state.profile.handle }}</span>
-            </p>
-          } @else {
-            <p i18n="@@privacyProfileInactiveExplanation">
-              Inactive. Your public settings are saved, but your profile, public Collections, and
-              public Items are unavailable.
-            </p>
-          }
-        </div>
-        <div class="section-actions">
-          <a class="secondary-link" routerLink="/profile" i18n="@@managePublicProfile"
-            >Manage public profile</a
-          >
-          @if (state.profile.status === 'active' && state.profile.handle) {
-            <a
-              class="secondary-link"
-              [routerLink]="['/u', state.profile.handle]"
-              i18n="@@viewPublicProfile"
-              >View public profile</a
-            >
-          }
-        </div>
-      </div>
-      <p class="important-note" i18n="@@privacyProfileShareIndependence">
-        Turning off your public profile hides your public profile, Collections, and Items, but
-        active share links continue to work until you revoke them.
-      </p>
-      @if (state.profile.status !== 'active' && state.active_share_link_count > 0) {
-        <p class="warning-note" role="status" i18n="@@privacyInactiveProfileActiveLinks">
-          You still have active share links. They remain accessible even while your public profile
-          is turned off.
-        </p>
-      }
-    </section>
-
-    <section class="privacy-section ui-surface" aria-labelledby="privacy-content-heading">
-      <div class="section-heading">
-        <div>
-          <h2 id="privacy-content-heading" i18n="@@privacyPublicContentHeading">Public content</h2>
-          <p i18n="@@privacyPublicContentIntro">
-            Public profile activation does not publish content automatically. Only resources you
-            explicitly mark Public appear on canonical public pages.
+    <div class="summary-grid">
+      <section class="privacy-section" aria-labelledby="privacy-profile-heading">
+        <h2 id="privacy-profile-heading" i18n="@@privacyPublicProfileHeading">Public profile</h2>
+        @if (!state.profile.exists) {
+          <p i18n="@@privacyNoProfileSummary">
+            No profile yet. Your visibility settings are saved, but your public pages are hidden.
           </p>
-        </div>
-        <div
-          class="exposure-counts"
-          aria-label="Public exposure counts"
-          i18n-aria-label="@@privacyExposureCounts"
-        >
-          <span
-            ><strong>{{ state.public_collection_count }}</strong>
-            <span i18n="@@privacyPublicCollectionsCount">public Collections</span></span
+        } @else if (state.profile.status === 'active' && state.profile.handle) {
+          <a class="profile-view" [routerLink]="['/u', state.profile.handle]">
+            <span i18n="@@privacyViewProfile">View profile</span>
+            <bdi>{{ '@' + state.profile.handle }}</bdi>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </a>
+        } @else {
+          <p i18n="@@privacyInactiveSummary">
+            Your profile and public pages are hidden. Your visibility settings are saved.
+          </p>
+        }
+        @if (state.profile.status !== 'active' && state.active_share_link_count > 0) {
+          <p class="warning-note" role="status" i18n="@@privacyInactiveShareAlert">
+            Active share links remain accessible until revoked.
+          </p>
+        } @else if (state.profile.status === 'active') {
+          <p i18n="@@privacyActiveShareAlert">
+            Hiding your profile also hides its pages. Active share links continue to work until
+            revoked.
+          </p>
+        }
+        @if (state.profile.status === 'active' && messagingEnabled()) {
+          <a
+            class="profile-view"
+            routerLink="/profile"
+            fragment="message-preference-heading"
+            i18n="@@privacyMessageRequests"
+            >Who can message me first</a
           >
-          <span
-            ><strong>{{ state.public_item_count }}</strong>
-            <span i18n="@@privacyPublicItemsCount">public Items</span></span
+        }
+      </section>
+      <section class="privacy-section" aria-labelledby="privacy-wishlist-heading">
+        <h2 id="privacy-wishlist-heading" i18n="@@privacyWishlistHeading">Favourites privacy</h2>
+        <p i18n="@@privacyWishlistSummary">Only you can see your favourites and price limits.</p>
+        @if (state.wishlist.visibility === 'public') {
+          <p i18n="@@privacyWishlistSavedOnly">
+            Your public setting is saved. There is no public favourites page.
+          </p>
+        }
+      </section>
+    </div>
+    <section class="privacy-section" aria-labelledby="privacy-content-heading">
+      <div class="section-heading">
+        <div class="title-group">
+          <h2 id="privacy-content-heading" i18n="@@privacyShowcase">Collections and models</h2>
+          <app-info-disclosure
+            class="copy-info"
+            label="Public content"
+            i18n-label="@@privacyPublicContentHeading"
           >
+            <p i18n="@@privacyContentHint">
+              Only the collections and models you make public appear on your active profile. A
+              public collection can still include private models that only you see.
+            </p>
+            <p i18n="@@privacyImageHint">
+              Public and shared pages can show catalogue images. Your private photos stay private.
+            </p>
+          </app-info-disclosure>
         </div>
+        <a routerLink="/collections" i18n="@@privacyOpenCollections">My collections</a>
       </div>
-
       @if (hasPublicItemsInPrivateCollections(state)) {
-        <p class="warning-note" role="status" i18n="@@privacyStandalonePublicItemsWarning">
-          Some Items are public even though their Collections are private. These Items remain
-          available through their standalone public pages.
+        <p class="warning-note" role="status" i18n="@@privacyIndependentItems">
+          Some models from private collections have their own public pages.
         </p>
       }
-
       <div class="content-group">
-        <div class="group-heading">
-          <h3 i18n="@@publicCollectionsHeading">Public Collections</h3>
-          <a routerLink="/collections" i18n="@@manageCollections">Manage Collections</a>
-        </div>
+        <h3>
+          <span i18n="@@publicCollectionsHeading">Public Collections</span>
+          <span class="count">{{ state.public_collection_count }}</span>
+        </h3>
         @if (state.public_collections.length) {
           <ul class="management-list">
             @for (collection of state.public_collections; track collection.id) {
@@ -117,7 +118,6 @@
                     >{{ collection.public_item_count }} public Items</span
                   >
                   <span class="resource-fact">
-                    <span i18n="@@privacyLinkAccessLabel">Link access:</span>
                     @if (collection.active_share_link) {
                       <strong i18n="@@privacyActiveShareLink">Active share link</strong>
                     } @else {
@@ -145,47 +145,27 @@
               </li>
             }
           </ul>
-          <nav
-            class="pagination"
-            aria-label="Public Collections pages"
-            i18n-aria-label="@@privacyCollectionsPagination"
-          >
-            <button
-              type="button"
-              [disabled]="state.collections_page <= 1"
-              (click)="changeCollectionsPage(state.collections_page - 1)"
-              i18n="@@previousPage"
-            >
-              Previous
-            </button>
-            <span i18n="@@currentPage">Page {{ state.collections_page }}</span>
-            <button
-              type="button"
-              [disabled]="
-                !hasNext(
-                  state.collections_page,
-                  state.collections_page_size,
-                  state.public_collection_count
-                )
-              "
-              (click)="changeCollectionsPage(state.collections_page + 1)"
-              i18n="@@nextPage"
-            >
-              Next
-            </button>
-          </nav>
-        } @else {
-          <p class="ui-empty-state" i18n="@@privacyNoPublicCollections">
-            No Collections are marked Public. Publish one from its Collection settings when ready.
-          </p>
+        }
+        @if (
+          state.collections_page > 1 || state.public_collection_count > state.collections_page_size
+        ) {
+          <ng-container
+            [ngTemplateOutlet]="pagination"
+            [ngTemplateOutletContext]="{
+              kind: 'collections',
+              page: state.collections_page,
+              pageSize: state.collections_page_size,
+              total: state.public_collection_count,
+              label: collectionPages,
+            }"
+          />
         }
       </div>
-
       <div class="content-group">
-        <div class="group-heading">
-          <h3 i18n="@@publicItemsHeading">Public Items</h3>
-          <a routerLink="/collections" i18n="@@manageItems">Manage Items</a>
-        </div>
+        <h3>
+          <span i18n="@@publicItemsHeading">Public Items</span>
+          <span class="count">{{ state.public_item_count }}</span>
+        </h3>
         @if (state.public_items.length) {
           <ul class="management-list">
             @for (item of state.public_items; track item.id) {
@@ -201,7 +181,6 @@
                     }
                   </span>
                   <span class="resource-fact">
-                    <span i18n="@@privacyLinkAccessLabel">Link access:</span>
                     @if (item.active_share_link) {
                       <strong i18n="@@privacyActiveShareLink">Active share link</strong>
                     } @else {
@@ -217,7 +196,9 @@
                       >View public page</a
                     >
                   }
-                  <a [routerLink]="['/items', item.id]" i18n="@@manageAction">Manage</a>
+                  <a [routerLink]="['/collections/models', item.id]" i18n="@@manageAction"
+                    >Manage</a
+                  >
                   <button
                     type="button"
                     [disabled]="pendingKey() === 'item:' + item.id"
@@ -230,54 +211,37 @@
               </li>
             }
           </ul>
-          <nav
-            class="pagination"
-            aria-label="Public Items pages"
-            i18n-aria-label="@@privacyItemsPagination"
-          >
-            <button
-              type="button"
-              [disabled]="state.items_page <= 1"
-              (click)="changeItemsPage(state.items_page - 1)"
-              i18n="@@previousPage"
-            >
-              Previous
-            </button>
-            <span i18n="@@currentPage">Page {{ state.items_page }}</span>
-            <button
-              type="button"
-              [disabled]="
-                !hasNext(state.items_page, state.items_page_size, state.public_item_count)
-              "
-              (click)="changeItemsPage(state.items_page + 1)"
-              i18n="@@nextPage"
-            >
-              Next
-            </button>
-          </nav>
-        } @else {
-          <p class="ui-empty-state" i18n="@@privacyNoPublicItems">
-            No Items are marked Public. Publish an Item from its detail page when ready.
-          </p>
+        }
+        @if (state.items_page > 1 || state.public_item_count > state.items_page_size) {
+          <ng-container
+            [ngTemplateOutlet]="pagination"
+            [ngTemplateOutletContext]="{
+              kind: 'items',
+              page: state.items_page,
+              pageSize: state.items_page_size,
+              total: state.public_item_count,
+              label: itemPages,
+            }"
+          />
         }
       </div>
     </section>
-
-    <section class="privacy-section ui-surface" aria-labelledby="privacy-links-heading">
-      <div class="section-heading">
-        <div>
-          <h2 id="privacy-links-heading" i18n="@@privacyShareLinksHeading">Share links</h2>
-          <p i18n="@@privacyShareLinksIntro">
-            Share links are unlisted and independent from Public visibility. Anyone with an active
-            link can view the safe read-only page until you revoke it.
+    <section class="privacy-section" aria-labelledby="privacy-links-heading">
+      <div class="title-group">
+        <h2 id="privacy-links-heading">
+          <span i18n="@@privacyShareLinksHeading">Share links</span>
+          <span class="count">{{ state.active_share_link_count }}</span>
+        </h2>
+        <app-info-disclosure
+          class="copy-info"
+          label="Share links"
+          i18n-label="@@privacyShareLinksHeading"
+        >
+          <p i18n="@@privacyShareHint">
+            Anyone with the link can view the page until you revoke it. The link does not add the
+            page to your profile.
           </p>
-        </div>
-        <div class="exposure-counts">
-          <span
-            ><strong>{{ state.active_share_link_count }}</strong>
-            <span i18n="@@privacyActiveLinksCount">active links</span></span
-          >
-        </div>
+        </app-info-disclosure>
       </div>
       @if (state.active_share_links.length) {
         <ul class="management-list">
@@ -346,91 +310,66 @@
             </li>
           }
         </ul>
-        <nav
-          class="pagination"
-          aria-label="Share-link pages"
-          i18n-aria-label="@@privacyShareLinksPagination"
-        >
-          <button
-            type="button"
-            [disabled]="state.share_links_page <= 1"
-            (click)="changeShareLinksPage(state.share_links_page - 1)"
-            i18n="@@previousPage"
-          >
-            Previous
-          </button>
-          <span i18n="@@currentPage">Page {{ state.share_links_page }}</span>
-          <button
-            type="button"
-            [disabled]="
-              !hasNext(
-                state.share_links_page,
-                state.share_links_page_size,
-                state.active_share_link_count
-              )
-            "
-            (click)="changeShareLinksPage(state.share_links_page + 1)"
-            i18n="@@nextPage"
-          >
-            Next
-          </button>
-        </nav>
-        <p class="important-note" i18n="@@shareSecretUnavailable">
-          For security, the original address is shown only when created. Create a new link if you
-          need another copy.
-        </p>
-      } @else {
-        <p class="ui-empty-state" i18n="@@privacyNoShareLinks">
-          No active share links. Create one from a Collection or Item only when you need unlisted
-          access.
-        </p>
+
+        @if (!generatedShareUrl()) {
+          <p class="link-note" i18n="@@privacyLinkHintOnce">
+            The original address is shown only when you create the link.
+          </p>
+        }
+      } @else if (state.active_share_link_count === 0) {
+        <p i18n="@@privacyNoActiveLinks">You have no active share links.</p>
+      }
+      @if (
+        state.share_links_page > 1 || state.active_share_link_count > state.share_links_page_size
+      ) {
+        <ng-container
+          [ngTemplateOutlet]="pagination"
+          [ngTemplateOutletContext]="{
+            kind: 'links',
+            page: state.share_links_page,
+            pageSize: state.share_links_page_size,
+            total: state.active_share_link_count,
+            label: linkPages,
+          }"
+        />
       }
     </section>
-
-    <section class="privacy-section ui-surface" aria-labelledby="privacy-wishlist-heading">
-      <h2 id="privacy-wishlist-heading" i18n="@@privacyWishlistHeading">Favourites privacy</h2>
-      <p>
-        <strong i18n="@@visibilityLabel">Visibility</strong>:
-        @if (state.wishlist.visibility === 'public') {
-          <span i18n="@@visibilityPublic">Public</span>
-        } @else {
-          <span i18n="@@visibilityPrivate">Private</span>
-        }
-      </p>
-      <p i18n="@@privacyWishlistUnavailable">
-        There is no public Favourites page yet. This preference is preserved, but it does not
-        publish Favourites entries or maximum-price planning.
-      </p>
-    </section>
-
-    <section class="privacy-section ui-surface" aria-labelledby="privacy-help-heading">
-      <h2 id="privacy-help-heading" i18n="@@privacyHelpHeading">How access works</h2>
-      <dl class="access-explanations">
-        <div>
-          <dt i18n="@@visibilityPrivate">Private</dt>
-          <dd i18n="@@privacyPrivateExplanation">
-            Only you can use the normal owner pages, unless you separately created a share link.
-          </dd>
-        </div>
-        <div>
-          <dt i18n="@@visibilityPublic">Public</dt>
-          <dd i18n="@@privacyPublicExplanation">
-            Available through your public profile and canonical public routes while your profile is
-            active. A public Collection does not publish private Items inside it.
-          </dd>
-        </div>
-        <div>
-          <dt i18n="@@privacySharedByLink">Shared by link</dt>
-          <dd i18n="@@privacySharedByLinkExplanation">
-            Unlisted read-only access for anyone who has the active link. It does not make the
-            resource public or discoverable on your profile.
-          </dd>
-        </div>
-      </dl>
-      <p class="important-note" i18n="@@privacyPrivateMediaExplanation">
-        Your private Item photos are not published by Public visibility or share links. Public and
-        shared pages use approved Catalogue imagery where available.
-      </p>
-    </section>
+    @if (messagingEnabled()) {
+      <app-blocked-collectors />
+    }
+    @if (showReviews) {
+      <app-moderation-decisions [restrictionView]="true" />
+      <app-moderation-decisions />
+    }
   }
+  <ng-template
+    #pagination
+    let-kind="kind"
+    let-page="page"
+    let-pageSize="pageSize"
+    let-total="total"
+    let-label="label"
+  >
+    <nav class="pagination" [attr.aria-label]="label">
+      <button
+        type="button"
+        class="quiet-action"
+        [disabled]="loading() || page <= 1"
+        (click)="changePage(kind, page - 1)"
+        i18n="@@previousPage"
+      >
+        Previous
+      </button>
+      <span i18n="@@currentPage">Page {{ page }}</span>
+      <button
+        type="button"
+        class="quiet-action"
+        [disabled]="loading() || page * pageSize >= total"
+        (click)="changePage(kind, page + 1)"
+        i18n="@@nextPage"
+      >
+        Next
+      </button>
+    </nav>
+  </ng-template>
 </section>

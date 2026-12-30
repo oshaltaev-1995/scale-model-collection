@@ -438,3 +438,89 @@ async def test_cohort_publish_rechecks_membership_after_an_item_writer_commits(
             )
             is None
         )
+
+
+@pytest.mark.integration
+async def test_group_details_and_public_order(
+    catalogue_context: tuple[AsyncClient, Database, Settings],  # noqa: F811
+) -> None:
+    client, database, settings = catalogue_context
+    headers = await _owner(client, database, settings)
+    names = {"display_name_en": "Trucks", "display_name_ru": "  Грузовики  "}
+    bad = await client.post(GROUPS, headers=headers, json={**names, "display_name_ru": " "})
+    assert bad.status_code == 422
+    created = await client.post(GROUPS, headers=headers, json=names)
+    assert created.status_code == 201
+    group = created.json()
+    key = group["key"]
+    assert group["display_name_ru"] == "Грузовики" and group["item_count"] == 0
+    assert (await client.get(ITEMS, params={"presentation_group": key})).json()["items"] == []
+    update = {**names, "description_ru": "Грузовые автомобили", "expected_lock_version": 1}
+    url = f"{GROUPS}/{key}"
+    edited = await client.put(url, headers=headers, json=update)
+    assert edited.json()["description_ru"] == update["description_ru"]
+    assert (await client.put(url, headers=headers, json=update)).status_code == 409
+    async with database.sessions.begin() as session:
+        maker = await CatalogueMutationService(session).create_manufacturer("Workshop")
+        rows = [
+            CatalogueItem(
+                manufacturer_id=maker.id, name=n, normalized_name=n, editorial_state="published"
+            )
+            for n in ("one", "two")
+        ]
+        session.add_all(rows)
+        await session.flush()
+        ids = [str(row.id) for row in rows]
+    version = edited.json()["lock_version"]
+    for i in [*ids, ids[1]]:
+        body = {"expected_lock_version": version}
+        if version == 4:
+            body["position"] = 1
+        member = await client.put(f"{url}/items/{i}", headers=headers, json=body)
+        assert member.status_code == 200
+        version = member.json()["lock_version"]
+    public = (await client.get(ITEMS, params={"presentation_group": key})).json()
+    assert [row["id"] for row in public["items"]] == ids[::-1]
+    result = await client.request(
+        "DELETE",
+        f"{url}/items/{ids[1]}",
+        headers=headers,
+        params={"expected_lock_version": version},
+        json={},
+    )
+    assert result.json()["item_count"] == 1
+    assert (await client.get(ITEMS)).json()["total"] == 2
+
+    lifecycle = f"{url}/lifecycle"
+    version = result.json()["lock_version"]
+    for action in ("archive", "restore", "archive", "delete"):
+        stale = await client.post(
+            lifecycle,
+            headers=headers,
+            json={"action": action, "expected_lock_version": version - 1},
+        )
+        assert stale.status_code == 409
+        changed = await client.post(
+            lifecycle, headers=headers, json={"action": action, "expected_lock_version": version}
+        )
+        assert changed.status_code == 204, changed.text
+        version += 1
+        groups = (await client.get(GROUPS)).json()
+        assert any(row["key"] == key for row in groups) == (action == "restore")
+        history = (await client.get(GROUPS, params={"include_archived": True})).json()
+        assert any(row["key"] == key for row in history) == (action != "delete")
+        assert {row["id"] for row in (await client.get(ITEMS)).json()["items"]} == set(ids)
+        public_page = await client.get(ITEMS, params={"presentation_group": key})
+        if action == "restore":
+            assert [row["id"] for row in public_page.json()["items"]] == ids[:1]
+        else:
+            assert public_page.status_code == 422
+        if action == "archive":
+            current = (await client.get(f"{url}/items")).json()
+            assert current["group"]["editorial_state"] == "archived"
+            assert current["items"][0]["id"] == ids[0]
+            assert (
+                await client.put(
+                    url, headers=headers, json={**update, "expected_lock_version": version}
+                )
+            ).status_code == 404

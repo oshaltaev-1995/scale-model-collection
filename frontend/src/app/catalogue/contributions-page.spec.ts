@@ -62,7 +62,7 @@ describe('ContributionsPage', () => {
       status: 'active',
       default_collection_id: 'collection-a',
       default_collection_name: 'My Collection',
-      is_catalogue_reviewer: options.reviewer ?? false,
+      is_site_admin: options.reviewer ?? false,
       is_owner_admin: options.owner ?? false,
     });
     api = {
@@ -114,7 +114,7 @@ describe('ContributionsPage', () => {
     expect(api.withdraw).toHaveBeenCalledWith(pending.id);
   });
 
-  it('lets a reviewer inspect and reject but never render canonical approval', async () => {
+  it('lets an administrator inspect and reject but never render canonical approval', async () => {
     const pending = contribution();
     await configure({ reviewer: true, pending: [pending] });
     const element = fixture.nativeElement as HTMLElement;

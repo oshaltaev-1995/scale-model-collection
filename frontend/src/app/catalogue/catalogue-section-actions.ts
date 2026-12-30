@@ -2,7 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { AuthService } from '../core/auth.service';
-import { WorkspaceScope } from '../core/workspace-scope';
+import { canAdministerSite } from '../core/catalogue-access';
 
 @Component({
   selector: 'app-catalogue-section-actions',
@@ -46,10 +46,7 @@ export class CatalogueSectionActions {
   readonly groupKey = input('');
   readonly returnUrl = input.required<string>();
   private readonly auth = inject(AuthService);
-  private readonly workspace = inject(WorkspaceScope);
-  protected readonly allowed = computed(
-    () => !this.workspace.demo && !!this.auth.user()?.is_owner_admin,
-  );
+  protected readonly allowed = computed(() => canAdministerSite(this.auth.user()));
 
   protected creationQuery() {
     const context = { return: this.returnUrl() };

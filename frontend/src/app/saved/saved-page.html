@@ -1,64 +1,35 @@
 <section class="saved-page">
-  <header class="page-heading">
-    <div>
-      <p class="ui-eyebrow" i18n="@@savedEyebrow">Your private references</p>
-      <h1 tabindex="-1" i18n="@@savedHeading">Saved</h1>
-      <p i18n="@@savedIntroduction">
-        Items, Collections and Posts you want to return to. Favourites remain for models you may
-        want to acquire.
-      </p>
-    </div>
-    @if (result(); as page) {
-      <p class="saved-count" aria-live="polite">
-        <strong>{{ page.total }}</strong> <span>{{ countNoun(page.total) }}</span>
-      </p>
-    }
+  <header class="saved-heading">
+    <h1 tabindex="-1" i18n="@@savedHeading">Bookmarks</h1>
+    <app-info-disclosure label="About bookmarks" i18n-label="@@savedHelpLabel">
+      <span i18n="@@savedHelp"
+        >Only you can see your bookmarks. Bookmarking a collection adds a link to it. Use the heart
+        in the catalogue for models you want to buy.</span
+      >
+    </app-info-disclosure>
   </header>
 
-  <div class="toolbar ui-surface">
-    <nav class="filters" aria-label="Saved content filters" i18n-aria-label="@@savedFilters">
+  <nav class="saved-tabs" aria-label="Bookmark filters" i18n-aria-label="@@savedFilters">
+    @for (tab of filters; track tab.kind) {
       <a
-        [class.active]="filter() === 'all'"
-        [attr.aria-current]="filter() === 'all' ? 'page' : null"
+        [attr.aria-current]="filter() === tab.kind ? 'page' : null"
         [routerLink]="[]"
-        [queryParams]="{ kind: 'all' }"
-        i18n="@@allFilter"
-        >All</a
+        [queryParams]="{ kind: tab.kind }"
       >
-      <a
-        [class.active]="filter() === 'items'"
-        [attr.aria-current]="filter() === 'items' ? 'page' : null"
-        [routerLink]="[]"
-        [queryParams]="{ kind: 'items' }"
-        i18n="@@itemsFilter"
-        >Items</a
-      >
-      <a
-        [class.active]="filter() === 'collections'"
-        [attr.aria-current]="filter() === 'collections' ? 'page' : null"
-        [routerLink]="[]"
-        [queryParams]="{ kind: 'collections' }"
-        i18n="@@collectionsFilter"
-        >Collections</a
-      >
-      <a
-        [class.active]="filter() === 'posts'"
-        [attr.aria-current]="filter() === 'posts' ? 'page' : null"
-        [routerLink]="[]"
-        [queryParams]="{ kind: 'posts' }"
-        i18n="@@savedPostsFilter"
-        >Posts</a
-      >
-    </nav>
-    <button
-      type="button"
-      class="secondary-action refresh-action"
-      (click)="refresh()"
-      i18n="@@savedRefresh"
-    >
-      Refresh
-    </button>
-  </div>
+        {{ tab.label }}
+        @if (filter() === tab.kind && result(); as page) {
+          <span class="saved-count" aria-hidden="true"
+            ><strong>{{ page.total }}</strong></span
+          >
+        }
+      </a>
+    }
+  </nav>
+  <span class="sr-only" role="status">
+    @if (result(); as page) {
+      {{ page.total }} {{ countNoun(page.total) }}
+    }
+  </span>
 
   @if (error()) {
     <div class="workspace-message error" role="alert">
@@ -89,14 +60,41 @@
   }
 
   @if (loading()) {
-    <p class="state-card ui-surface" role="status" i18n="@@savedLoading">Loading Saved content…</p>
+    <p class="state-card ui-surface" role="status" i18n="@@savedLoading">Loading bookmarks…</p>
   } @else if (result(); as page) {
     @if (page.items.length === 0 && !error()) {
       <section class="state-card ui-surface empty-state">
-        <h2 i18n="@@savedEmptyHeading">Nothing saved here yet</h2>
-        <p i18n="@@savedEmptyBody">
-          Save a public Item, Collection or Community Post to find it here later.
-        </p>
+        <h2 i18n="@@savedEmptyHeading">No bookmarks here yet</h2>
+        @if (cursor()) {
+          <p i18n="@@savedEmptyPage">Return to an earlier page to see your other bookmarks.</p>
+        } @else {
+          @switch (filter()) {
+            @case ('items') {
+              <p i18n="@@savedEmptyItems">
+                Open a physical item in another collector’s profile and select “Add to bookmarks”.
+              </p>
+            }
+            @case ('collections') {
+              <p i18n="@@savedEmptyCollections">
+                Open another collector’s public collection and select “Add to bookmarks”.
+              </p>
+            }
+            @case ('posts') {
+              <p i18n="@@savedEmptyPosts">
+                Select “Add to bookmarks” below a post to find it here later.
+              </p>
+            }
+            @default {
+              <p i18n="@@savedEmptyAll">
+                Select “Add to bookmarks” on a physical item, collection or post to find it here
+                later.
+              </p>
+            }
+          }
+          @if (filter() !== 'posts') {
+            <a class="explore" routerLink="/collectors" i18n="@@navCollectors">Find collectors</a>
+          }
+        }
       </section>
     } @else if (page.items.length) {
       @if (allUnavailable(page)) {
@@ -107,6 +105,7 @@
       <ul class="saved-grid">
         @for (entry of page.items; track entryKey(entry)) {
           <li
+            #card
             class="saved-card ui-surface"
             [class.unavailable]="!entry.available"
             [class.no-media]="!imageAvailable(entry)"
@@ -116,6 +115,7 @@
               @if (imageAvailable(entry)) {
                 <div class="image-frame">
                   <img
+                    [appCataloguePreview]="entry.item?.catalogue?.primary_image"
                     [src]="image(entry) ?? ''"
                     [alt]="imageAlt(entry)"
                     (error)="imageFailed(entry)"
@@ -184,19 +184,34 @@
             }
             <button
               type="button"
-              class="remove-action secondary-action"
+              class="remove-action quiet-action"
               [disabled]="removing().has(entryKey(entry))"
-              (click)="remove(entry)"
-              i18n="@@savedRemoveAction"
+              (click)="remove(entry, card)"
+              i18n-title="@@savedRemoveAction"
+              title="Remove from bookmarks"
             >
-              Remove from Saved
+              <app-bookmark-icon [filled]="true" />
+              <span class="sr-only" i18n="@@savedRemoveAction">Remove from bookmarks</span>
             </button>
+            @if (removalErrors().get(entryKey(entry)); as message) {
+              <div class="workspace-message error remove-error" role="alert">
+                <p>{{ message }}</p>
+                <button
+                  type="button"
+                  class="secondary-action"
+                  (click)="remove(entry, card)"
+                  i18n="@@savedRetry"
+                >
+                  Retry
+                </button>
+              </div>
+            }
           </li>
         }
       </ul>
     }
     @if (page.next_cursor || cursor()) {
-      <nav class="pagination" aria-label="Saved pages" i18n-aria-label="@@savedPages">
+      <nav class="pagination" aria-label="Bookmark pages" i18n-aria-label="@@savedPages">
         @if (cursor()) {
           <button type="button" class="secondary-action" (click)="previous()">
             @if (previousPage()) {

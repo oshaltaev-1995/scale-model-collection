@@ -48,6 +48,21 @@ describe('Catalogue execution search matches', () => {
   });
   afterEach(() => TestBed.resetTestingModule());
 
+  it('labels only published line members, even when two cards share a factory', () => {
+    const fixture = TestBed.createComponent(CatalogueCard);
+    fixture.componentRef.setInput('query', {});
+    fixture.componentRef.setInput('item', {
+      ...record,
+      catalogue_section: { key: 'saratov-lineage', display_name: 'Historic group' },
+    });
+    fixture.detectChanges();
+    const label = () => fixture.nativeElement.querySelector('.card-maker').textContent.trim();
+    expect(label()).toBe('Saratov line');
+    fixture.componentRef.setInput('item', record);
+    fixture.detectChanges();
+    expect(label()).toBe('Maker');
+  });
+
   it('explains an execution match and links to that execution without changing the base card identity', () => {
     const fixture = TestBed.createComponent(CatalogueCard);
     fixture.componentRef.setInput('item', {

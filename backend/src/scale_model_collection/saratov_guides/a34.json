@@ -1,0 +1,198 @@
+{
+  "item_id": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+  "number": "A34",
+  "civilian_execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+  "description": {
+    "ru": "На ранних УАЗ-469 дверные ручки короткие. Такие ручки встречались и позже, поэтому при датировке важны также материал рамы и форма буксирного крюка.\n\nО выпуске миниатюры писали уже летом 1983 года. Хорошо известны серийные машины 1984–1985 годов.",
+    "en": "Early UAZ-469s have short door handles. The factory also used them later, so the frame material and the shape of the tow hook help date the model.\n\nThe press mentioned the miniature as early as summer 1983. Production examples from 1984–85 are well documented."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "period": "1984–1985",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Короткие ручки и металлическая рама",
+        "en": "Short handles and metal frame"
+      },
+      "text": {
+        "ru": "У ранних УАЗов с короткими ручками рама металлическая. Концы осей бывают плоскими, но для датировки надёжнее сверить маркировку рамы.",
+        "en": "Early UAZ models with short handles have a metal frame. The axle ends can be flat, but the frame markings give a better indication of age."
+      }
+    },
+    {
+      "key": "soviet",
+      "period": "≈1986–1991",
+      "label": {
+        "ru": "Поздние советские",
+        "en": "Later Soviet releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Ручки удлинились примерно тогда, когда появились пластмассовые рамы. Одни детали ещё лежали в запасе, другие уже поступали на сборку. Смешанные сочетания вполне возможны.",
+        "en": "Long handles appeared around the change to plastic frames. Stocks overlapped and mixed combinations are possible."
+      }
+    },
+    {
+      "key": "transition",
+      "period": "≈1991–1994",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Удлинённый крюк",
+        "en": "Longer hook"
+      },
+      "text": {
+        "ru": "Около 1991 года крюк стал длиннее. Металлические рамы на время вернулись. С 1992 года на части машин можно прочесть российскую маркировку.",
+        "en": "A longer hook appeared around 1991 and metal frames briefly returned. Russian markings occur from 1992."
+      }
+    },
+    {
+      "key": "reissue",
+      "period": "≈1994–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Пластмассовая рама и запаска",
+        "en": "Plastic frame and spare"
+      },
+      "text": {
+        "ru": "У позднего УАЗа сравните запаску, рисунок решётки и диски. Примерно с середины девяностых блестящих деталей становится меньше. На служебных машинах проверьте ещё и эмблемы.",
+        "en": "Compare the spare, grille and wheels. Bright trim declined around the mid-nineties. Check service insignia separately."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "generation": "soviet",
+      "colour_id": "bd92eabd-4295-5a0e-89a4-22cd69bd95e7",
+      "colour_key": "beige",
+      "evidence": "Справочник 1.19 и реестр наблюдений · a34 · soviet · beige"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "bb8a1129-3173-5dc1-8457-8240d87540ca",
+      "colour_id": "035037ba-6934-5f6b-8efd-b7be3811768d",
+      "colour_key": "red-white",
+      "evidence": "OMA VERSTAS · 22.12.2026 · v4 №47 (E) · UAZ3 · observed"
+    }
+  ],
+  "options": [
+    {
+      "id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "generations": [
+        "early",
+        "soviet",
+        "transition",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "khaki",
+          "name": {
+            "ru": "Хаки",
+            "en": "Khaki"
+          },
+          "hex": "#8C8B67",
+          "generations": [],
+          "evidence": "COL-OBS-065 · S02 · без даты"
+        }
+      ],
+      "evidence": "Справочник 1.19 · A34"
+    },
+    {
+      "id": "b948366a-6f61-591c-962e-17c03b6c9c79",
+      "generations": [
+        "early",
+        "soviet",
+        "transition",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "khaki",
+          "name": {
+            "ru": "Хаки",
+            "en": "Khaki"
+          },
+          "hex": "#6A5F29",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №45 (F) · UAZ1 · family · military, undated"
+        },
+        {
+          "key": "olive",
+          "name": {
+            "ru": "Оливковый",
+            "en": "Olive"
+          },
+          "hex": "#777B4C",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №45 (F) · UAZ1 · family · military, undated"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a34 · Военное",
+      "name": {
+        "ru": "Военное",
+        "en": "Military"
+      },
+      "note": {
+        "ru": "У военных УАЗов встречаются хаки и оливковый. Отдельно известны поздние машины в камуфляже. Точные годы выпуска каждой окраски пока неизвестны.",
+        "en": "Military UAZ models are known in khaki and olive, with camouflage on some later releases. The dates of the individual finishes remain uncertain."
+      },
+      "previous_id": "guide-army"
+    },
+    {
+      "id": "guide-patrol",
+      "generations": [
+        "reissue"
+      ],
+      "shades": [],
+      "evidence": "Справочник 1.19 · a34 · ГАИ",
+      "name": {
+        "ru": "ГАИ",
+        "en": "Traffic police"
+      }
+    },
+    {
+      "id": "bb8a1129-3173-5dc1-8457-8240d87540ca",
+      "generations": [
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "red-white",
+          "name": {
+            "ru": "Красно-белый",
+            "en": "Red and white"
+          },
+          "hex": "#C82A2D",
+          "generations": [
+            "reissue"
+          ],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №47 (E) · UAZ3 · observed"
+        }
+      ],
+      "evidence": "Справочник 1.19 · a34 · Пожарное",
+      "name": {
+        "ru": "Пожарное",
+        "en": "Fire service"
+      },
+      "note": {
+        "ru": "Расположение и детали рисунка на иллюстрации условны.",
+        "en": "The illustration approximates the design and placement of the markings."
+      },
+      "previous_id": "guide-fire"
+    }
+  ]
+}

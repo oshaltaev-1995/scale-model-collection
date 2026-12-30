@@ -3,6 +3,7 @@
 import warnings
 from dataclasses import dataclass
 from io import BytesIO
+from pathlib import Path
 
 from PIL import Image, ImageCms, ImageOps, UnidentifiedImageError
 from pillow_heif import register_heif_opener  # type: ignore[import-untyped]
@@ -31,6 +32,7 @@ DERIVATIVE_SPECS = {
 }
 DERIVATIVE_MEDIA_TYPE = "image/webp"
 DERIVATIVE_QUALITY = 82
+ILLUSTRATION_BOUNDS = {"thumbnail": (320, 320), "gallery": (900, 600), "detail": (1200, 800)}
 
 
 class ImageRejected(Exception):
@@ -75,7 +77,27 @@ def _normalise_colour(image: Image.Image) -> Image.Image:
     return image.convert(target_mode)
 
 
-def process_image(data: bytes, declared_media_type: str, settings: Settings) -> ProcessedImage:
+def _sign_illustration(image: Image.Image) -> None:
+    """Stamp the full frame only. The transparent wordmark is Russo One at 4x."""
+    with Image.open(Path(__file__).with_name("oma_verstas.png"), formats=["PNG"]) as art:
+        scale = min(image.width / 1200, image.height / 800)
+        size = (max(1, round(art.width * scale / 4)), max(1, round(art.height * scale / 4)))
+        mark = art.resize(size, Image.Resampling.LANCZOS)
+    mark.putalpha(mark.getchannel("A").point(lambda a: round(a * 0.17)))
+    position = (round(image.width * 0.96) - mark.width, round(image.height * 0.948) - mark.height)
+    if image.mode == "RGBA":
+        image.alpha_composite(mark, position)
+    else:
+        image.paste(mark, position, mark)
+
+
+def process_image(
+    data: bytes,
+    declared_media_type: str,
+    settings: Settings,
+    *,
+    catalogue_illustration: bool = False,
+) -> ProcessedImage:
     """Decode completely, enforce resource limits, orient, strip, and re-encode."""
 
     declared_format = ALLOWED_DECLARED_TYPES.get(declared_media_type.lower())
@@ -112,15 +134,18 @@ def process_image(data: bytes, declared_media_type: str, settings: Settings) -> 
         raise ImageRejected("MEDIA_CORRUPT") from None
 
     derivatives: list[GeneratedDerivative] = []
-    for kind, bounds in DERIVATIVE_SPECS.items():
+    specs = ILLUSTRATION_BOUNDS if catalogue_illustration else DERIVATIVE_SPECS
+    for kind, bounds in specs.items():
         rendered = image.copy()
         rendered.thumbnail(bounds, Image.Resampling.LANCZOS)
+        if catalogue_illustration and kind == "detail":
+            _sign_illustration(rendered)
         output = BytesIO()
         rendered.save(
             output,
             format="WEBP",
-            quality=DERIVATIVE_QUALITY,
-            method=6,
+            quality=90 if catalogue_illustration else DERIVATIVE_QUALITY,
+            method=4 if catalogue_illustration else 6,
             exact=True,
         )
         derivatives.append(

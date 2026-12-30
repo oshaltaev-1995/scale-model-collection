@@ -1,7 +1,13 @@
 <section class="community-detail">
   <app-saved-return-link />
   <app-social-return-link />
-  <a class="back-link" routerLink="/community" i18n="@@communityBack">← Community</a>
+  <a class="back-link" routerLink="/community">
+    @if (preview) {
+      <span>← <ng-container i18n="@@circleFeed">Feed</ng-container></span>
+    } @else {
+      <span i18n="@@communityBack">← Community</span>
+    }
+  </a>
   @if (loading()) {
     <p class="state-card ui-surface" role="status" i18n="@@communityPostLoading">Loading post…</p>
   } @else if (error()) {
@@ -11,6 +17,7 @@
       [post]="current"
       (reactionRequested)="toggleReaction()"
       (saveRequested)="toggleSave()"
+      [inlineReport]="true"
       (reportRequested)="openReport('post', current.id)"
     />
     @if (interactionError()) {
@@ -49,6 +56,8 @@
           <span class="sr-only" i18n="@@communityCommentLabel">Comment</span>
           <textarea
             [(ngModel)]="commentBody"
+            (ngModelChange)="commentError.set('')"
+            [disabled]="commentPending()"
             name="commentBody"
             rows="3"
             maxlength="2000"
@@ -56,6 +65,9 @@
             i18n-placeholder="@@communityCommentPlaceholder"
           ></textarea>
         </label>
+        @if (commentError()) {
+          <p role="alert" class="workspace-message error" appDraftAlert>{{ commentError() }}</p>
+        }
         <button
           type="submit"
           class="primary-action"
@@ -88,7 +100,18 @@
                 </header>
                 @if (comment.state === 'available') {
                   @if (editing()?.id === comment.id) {
-                    <textarea [(ngModel)]="editBody" maxlength="2000" rows="3"></textarea>
+                    <textarea
+                      [(ngModel)]="editBody"
+                      (ngModelChange)="editError.set('')"
+                      [disabled]="commentPending()"
+                      maxlength="2000"
+                      rows="3"
+                    ></textarea>
+                    @if (editError()) {
+                      <p role="alert" class="workspace-message error" appDraftAlert>
+                        {{ editError() }}
+                      </p>
+                    }
                     <div class="comment-actions">
                       <button type="button" (click)="submitEdit()" i18n="@@saveAction">Save</button>
                       <button type="button" (click)="editing.set(null)" i18n="@@cancelAction">
@@ -115,14 +138,8 @@
                     <button type="button" (click)="removeComment(comment)" i18n="@@deleteAction">
                       Delete
                     </button>
-                  } @else if (comment.state === 'available') {
-                    <button
-                      type="button"
-                      (click)="openReport('comment', comment.id)"
-                      i18n="@@communityReportAction"
-                    >
-                      Report
-                    </button>
+                  } @else if (comment.state === 'available' && comment.can_report !== false) {
+                    <app-report-action (requested)="openReport('comment', comment.id)" />
                   }
                 </div>
               </article>
@@ -139,7 +156,18 @@
                         </header>
                         @if (reply.state === 'available') {
                           @if (editing()?.id === reply.id) {
-                            <textarea [(ngModel)]="editBody" maxlength="2000" rows="3"></textarea>
+                            <textarea
+                              [(ngModel)]="editBody"
+                              (ngModelChange)="editError.set('')"
+                              [disabled]="commentPending()"
+                              maxlength="2000"
+                              rows="3"
+                            ></textarea>
+                            @if (editError()) {
+                              <p role="alert" class="workspace-message error" appDraftAlert>
+                                {{ editError() }}
+                              </p>
+                            }
                             <div class="comment-actions">
                               <button type="button" (click)="submitEdit()" i18n="@@saveAction">
                                 Save
@@ -173,14 +201,8 @@
                             >
                               Delete
                             </button>
-                          } @else if (reply.state === 'available') {
-                            <button
-                              type="button"
-                              (click)="openReport('comment', reply.id)"
-                              i18n="@@communityReportAction"
-                            >
-                              Report
-                            </button>
+                          } @else if (reply.state === 'available' && reply.can_report !== false) {
+                            <app-report-action (requested)="openReport('comment', reply.id)" />
                           }
                         </div>
                       </article>
@@ -219,9 +241,9 @@
         <label>
           <span i18n="@@communityReportReason">Reason</span>
           <select [(ngModel)]="reportReason">
-            <option value="spam" i18n="@@communityReportSpam">Spam</option>
+            <option value="spam" i18n="@@communityReportSpam">Spam or advertising</option>
             <option value="harassment_or_abuse" i18n="@@communityReportAbuse">
-              Harassment or abuse
+              Threats, harassment or abuse
             </option>
             <option value="hate_or_discrimination" i18n="@@communityReportHate">
               Hate or discrimination

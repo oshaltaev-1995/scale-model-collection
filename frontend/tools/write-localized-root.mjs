@@ -79,7 +79,7 @@ for (const locale of locales) {
   if (!nativeBuild) {
     const localizedIndex = withPublicMetadata(index, locale, 'site');
     await writeFile(indexPath, localizedIndex);
-    for (const page of ['apps', 'catalogue']) {
+    for (const page of ['catalogue']) {
       const directory = resolve(localizedOutput, locale, page);
       await mkdir(directory, { recursive: true });
       await writeFile(resolve(directory, 'index.html'), withPublicMetadata(index, locale, page));

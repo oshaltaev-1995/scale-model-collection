@@ -9,17 +9,26 @@ from dataclasses import dataclass
 from datetime import timedelta
 from enum import StrEnum
 from typing import Protocol
+from urllib.parse import urlsplit
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.models import (
     CommunityAbuseEvent,
     CommunityAbuseEventType,
     Post,
+    PostAudience,
     PostComment,
+    PublicProfile,
+    PublicProfileStatus,
+    User,
+    UserBlock,
+    UserStatus,
 )
+from scale_model_collection.moderation_text import explicit_attack, needs_attention
+from scale_model_collection.public_profile_consent import current_public_profile_consent_predicate
 from scale_model_collection.security import utcnow
 
 RECENT_CONTENT_LIMIT = 20
@@ -42,6 +51,7 @@ class CommunityContentKind(StrEnum):
 class CommunityModerationDecision(StrEnum):
     ALLOW = "allow"
     REVIEW = "review"
+    REJECT_DIRECT_ATTACK = "reject_direct_attack"
     REJECT_OBVIOUS_SPAM = "reject_obvious_spam"
 
 
@@ -68,6 +78,20 @@ class ModerationAssessmentProvider(Protocol):
     async def assess(self, request: ModerationProviderRequest) -> ModerationProviderResult: ...
 
 
+class LocalTextReviewer:
+    """Only receives a public text. No external API or transcript."""
+
+    async def assess(self, request: ModerationProviderRequest) -> ModerationProviderResult:
+        return ModerationProviderResult(
+            ProviderModerationDecision.REVIEW
+            if needs_attention(request.body)
+            else ProviderModerationDecision.ALLOW
+        )
+
+
+PUBLIC_TEXT_REVIEWER = LocalTextReviewer()
+
+
 @dataclass(frozen=True)
 class CommunityModerationAssessment:
     decision: CommunityModerationDecision
@@ -92,6 +116,107 @@ def _token_similarity(left: str, right: str) -> float:
     if not left_tokens or not right_tokens:
         return 0.0
     return len(left_tokens & right_tokens) / len(left_tokens | right_tokens)
+
+
+def _link_hosts(value: str) -> set[str]:
+    hosts = set()
+    for match in _WEB_LINK_RE.finditer(value):
+        link = match.group()
+        try:
+            host = urlsplit("//" + link if link.startswith("www.") else link).hostname
+        except ValueError:
+            continue
+        name = (host or "").removeprefix("www.").rstrip(".,;:!?")
+        if name:
+            hosts.add(name)
+    return hosts
+
+
+def _repeated_link_campaign(body: str, recent: list[str]) -> bool:
+    # Varying links on the same host are a weak signal. Require repeated
+    # substantial wording too, even on a Post with a linked catalogue item.
+    copy = _WEB_LINK_RE.sub(" ", body)
+    if len(recent) < 2 or len(set(_TOKEN_RE.findall(copy))) < 6:
+        return False
+    hosts = _link_hosts(body)
+    if not hosts:
+        return False
+    seen: set[str] = set()
+    for previous in recent:
+        shared = hosts & _link_hosts(previous)
+        if shared and _token_similarity(copy, _WEB_LINK_RE.sub(" ", previous)) >= 0.9:
+            if shared & seen:
+                return True
+            seen.update(shared)
+    return False
+
+
+async def _public_comment_campaign(
+    session: AsyncSession, *, user_id: UUID, post_id: UUID, normalized: str
+) -> bool:
+    """Compare only this author's recent public comments, one vote per other Post."""
+    wording = _WEB_LINK_RE.sub(" ", normalized)
+    words = set(_TOKEN_RE.findall(wording))
+    hosts = _link_hosts(normalized)
+    if len(words) < (3 if hosts else 6):
+        return False
+
+    cutoff = utcnow() - RECENT_CONTENT_WINDOW
+    blocked = (
+        select(UserBlock.id)
+        .where(
+            or_(
+                and_(
+                    UserBlock.blocker_user_id == user_id,
+                    UserBlock.blocked_user_id == Post.author_user_id,
+                ),
+                and_(
+                    UserBlock.blocked_user_id == user_id,
+                    UserBlock.blocker_user_id == Post.author_user_id,
+                ),
+            )
+        )
+        .exists()
+    )
+    recent = await session.execute(
+        select(PostComment.post_id, PostComment.body)
+        .join(Post, Post.id == PostComment.post_id)
+        .join(PublicProfile, PublicProfile.id == Post.author_public_profile_id)
+        .join(User, User.id == Post.author_user_id)
+        .where(
+            PostComment.author_user_id == user_id,
+            PostComment.post_id != post_id,
+            or_(PostComment.created_at > cutoff, PostComment.edited_at > cutoff),
+            PostComment.deleted_at.is_(None),
+            PostComment.moderation_removed_at.is_(None),
+            PostComment.body.is_not(None),
+            Post.audience == PostAudience.PUBLIC,
+            Post.deleted_at.is_(None),
+            Post.moderation_removed_at.is_(None),
+            PublicProfile.status == PublicProfileStatus.ACTIVE,
+            current_public_profile_consent_predicate(PublicProfile),
+            User.status == UserStatus.ACTIVE,
+            User.deleted_at.is_(None),
+            ~blocked,
+        )
+        .order_by(PostComment.updated_at.desc(), PostComment.id.desc())
+        .limit(RECENT_CONTENT_LIMIT)
+    )
+    matched: dict[str, set[UUID]] = {}
+    for previous_post, body in recent:
+        if not body:
+            continue
+        previous = normalize_content(body)
+        if _token_similarity(wording, _WEB_LINK_RE.sub(" ", previous)) < 0.9:
+            continue
+        previous_hosts = _link_hosts(previous)
+        keys = hosts & previous_hosts if hosts or previous_hosts else {""}
+        for key in keys:
+            posts = matched.setdefault(key, set())
+            posts.add(previous_post)
+            if len(posts) >= 2:
+                return True
+    return False
 
 
 def _low_information(value: str) -> bool:
@@ -178,6 +303,7 @@ async def assess_community_submission(
     content_kind: CommunityContentKind,
     body: str,
     target_post_id: UUID | None = None,
+    public_comment: bool = False,
     linked_object_count: int = 0,
     exclude_content_id: UUID | None = None,
     provider: ModerationAssessmentProvider | None = None,
@@ -203,6 +329,11 @@ async def assess_community_submission(
             fingerprint,
         )
 
+    if explicit_attack(body):
+        return CommunityModerationAssessment(
+            CommunityModerationDecision.REJECT_DIRECT_ATTACK, "direct_attack", fingerprint
+        )
+
     recent = await _recent_bodies(
         session,
         user_id=user_id,
@@ -224,6 +355,17 @@ async def assess_community_submission(
         review_rule = "link_flood"
     elif _low_information(normalized):
         review_rule = "low_information"
+    elif link_count and _repeated_link_campaign(normalized, recent_normalized):
+        review_rule = "repeated_link_campaign"
+    elif (
+        content_kind == CommunityContentKind.COMMENT
+        and public_comment
+        and target_post_id is not None
+        and await _public_comment_campaign(
+            session, user_id=user_id, post_id=target_post_id, normalized=normalized
+        )
+    ):
+        review_rule = "cross_post_repetition"
     elif linked_object_count == 0:
         similar_count = sum(
             _token_similarity(normalized, previous) >= 0.92 for previous in recent_normalized
@@ -240,7 +382,7 @@ async def assess_community_submission(
     ):
         review_rule = "delete_recreate_loop"
 
-    if provider is not None:
+    if provider is not None and review_rule is None:
         try:
             provider_result = await provider.assess(
                 ModerationProviderRequest(content_kind=content_kind, body=body)

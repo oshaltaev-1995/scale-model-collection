@@ -7,7 +7,11 @@ import {
   NotificationPreferencesService,
 } from '../core/notification-preferences.service';
 
+import { AccountNav } from '../ui/account-nav';
+import { InfoDisclosure } from '../ui/info-disclosure';
+
 @Component({
+  imports: [AccountNav, InfoDisclosure],
   selector: 'app-notification-preferences-page',
   styleUrl: './notification-preferences-page.scss',
   templateUrl: './notification-preferences-page.html',

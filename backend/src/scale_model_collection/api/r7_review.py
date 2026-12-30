@@ -475,7 +475,7 @@ async def _detail(
         technical_qa=technical_qa,
         factual_visual_qa=factual_qa,
         reference_count=reference_count,
-        recommendation_allowed=auth.user.is_catalogue_reviewer and actionable,
+        recommendation_allowed=auth.user.can_administer_site and actionable,
         owner_decision_allowed=(
             auth.user.is_owner_admin and auth.user.id == authorized_owner_user_id and actionable
         ),
@@ -508,7 +508,7 @@ async def create_r7_recommendation(
     auth: ReviewerUnsafeAuth,
     session: DBSession,
 ) -> R7RecommendationWriteResponse:
-    if not auth.user.is_catalogue_reviewer:
+    if not auth.user.can_administer_site:
         raise auth_error("R7_REVIEW_FORBIDDEN", status.HTTP_403_FORBIDDEN)
     try:
         async with session.begin():

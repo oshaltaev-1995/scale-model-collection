@@ -1,0 +1,207 @@
+// Dark palette for the embedded workspace. The same components also serve the
+// light website and desktop app, so keep these rules out of those bundles.
+html.oma-handheld[data-theme='dark'] {
+  --phone-edge: #8193a9;
+  --phone-hover: #34495f;
+  --phone-danger: #a8393c;
+  --surface-canvas: var(--phone-paper);
+  --surface-primary: var(--phone-panel);
+  --surface-subtle: var(--phone-paper);
+  --surface-raised: var(--phone-panel);
+  --text-primary: var(--phone-ink);
+  --text-secondary: var(--phone-muted);
+  --text-muted: var(--phone-muted);
+  --text-inverse: var(--phone-paper);
+  --border-subtle: var(--phone-line);
+  --border-strong: var(--phone-edge);
+  --control-background: var(--phone-panel);
+  --control-hover: var(--phone-hover);
+  --control-active: var(--phone-hover);
+  --brand-primary: var(--phone-ink);
+  --brand-primary-hover: var(--phone-muted);
+  --brand-link: var(--phone-red);
+  --brand-accent: var(--phone-red);
+  --brand-accent-strong: var(--phone-red);
+  --brand-accent-surface: #492d38;
+  --focus: var(--phone-red);
+  select {
+    --ov-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23c6d1de' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75'/%3E%3C/svg%3E");
+  }
+  --photo-viewer-controls-background: rgb(25 36 49 / 80%);
+
+  // Components that set their own light palette must also reset the aliases.
+  &,
+  app-catalogue-filter-toolbar,
+  app-searchable-picker,
+  app-wishlist-page,
+  app-catalogue-detail-page,
+  app-editor-unsaved-changes,
+  app-info-disclosure {
+    --smc-surface: var(--phone-panel);
+    --smc-surface-raised: var(--phone-panel);
+    --smc-paper-raised: var(--phone-panel);
+    --smc-surface-subtle: var(--phone-paper);
+    --smc-control-background: var(--phone-panel);
+    --smc-control-hover: var(--phone-hover);
+    --smc-control-primary-background: var(--phone-ink);
+    --smc-control-primary-text: var(--phone-paper);
+    --smc-text: var(--phone-ink);
+    --smc-text-secondary: var(--phone-muted);
+    --smc-graphite: var(--phone-ink);
+    --smc-muted: var(--phone-muted);
+    --smc-border: var(--phone-line);
+    --smc-border-strong: var(--phone-edge);
+    --smc-accent-strong: var(--phone-red);
+    --smc-danger: var(--phone-red);
+    --smc-focus: var(--phone-red);
+    --smc-warning: #ffda92;
+    --smc-warning-surface: #443426;
+  }
+
+  .phone-main,
+  .phone-menu,
+  dialog {
+    :focus-visible {
+      outline-color: var(--phone-red);
+    }
+  }
+  .phone-main :is(input, select, textarea) {
+    &::placeholder {
+      color: var(--phone-muted);
+      opacity: 1;
+    }
+    accent-color: var(--phone-red);
+  }
+  .phone-main .mila-editor-title {
+    color: var(--phone-ink);
+  }
+  .phone-main .mila-editor-back {
+    color: var(--phone-muted);
+  }
+  .phone-main .mila-editor-back:hover {
+    color: var(--phone-red);
+  }
+
+  app-info-disclosure,
+  app-info-disclosure.catalogue-info {
+    .info-trigger {
+      color: var(--phone-muted);
+    }
+    .info-trigger:is(.required-trigger, :hover, [aria-expanded='true']) {
+      color: var(--phone-red);
+    }
+    .info-popover {
+      background-color: var(--phone-panel);
+      color: var(--phone-ink);
+      border-color: var(--phone-edge);
+    }
+  }
+  app-searchable-picker {
+    .picker-popover {
+      border-color: var(--phone-edge);
+      color: var(--phone-ink);
+    }
+    .picker-heading label {
+      color: var(--phone-muted);
+    }
+    .picker-control .picker-clear {
+      color: var(--phone-muted);
+      background-color: transparent;
+    }
+  }
+  .editor-leave-dialog,
+  app-confirm-action dialog,
+  app-wishlist-dialog .dialog {
+    background-color: var(--phone-panel);
+    color: var(--phone-ink);
+    border-color: var(--phone-line);
+    :is(h2, h3, p) {
+      color: inherit;
+    }
+    [role='alert'] {
+      color: var(--phone-red);
+    }
+    button:not(.danger, .confirm, .primary, .danger-outline) {
+      background-color: transparent;
+      color: var(--phone-ink);
+      border-color: var(--phone-muted);
+      &:hover {
+        background-color: var(--phone-hover);
+      }
+    }
+    button.primary {
+      color: var(--phone-paper);
+      background-color: var(--phone-ink);
+      border-color: var(--phone-ink);
+    }
+    button.danger-outline {
+      color: var(--phone-red);
+      border-color: currentColor;
+      background: transparent;
+    }
+  }
+
+  // Local storage, ZIP transfers and catalogue updates.
+  main.phone-main :has(> .panels) {
+    color: var(--phone-ink);
+    .back,
+    .project-channel,
+    .phone-remove summary,
+    [role='alert'] {
+      color: var(--phone-red);
+    }
+    section {
+      border-color: var(--phone-line);
+    }
+    .catalogue-update {
+      background-color: var(--phone-panel);
+      .edition {
+        color: var(--phone-muted);
+      }
+      progress {
+        accent-color: var(--phone-red);
+      }
+    }
+    .phone-remove {
+      color: var(--phone-ink);
+    }
+    .panels,
+    .update-actions,
+    .phone-remove {
+      button {
+        border-color: var(--phone-ink);
+        background-color: var(--phone-ink);
+        color: var(--phone-paper);
+      }
+      input,
+      button.outline,
+      button.library {
+        border-color: var(--phone-edge);
+        background-color: var(--phone-panel);
+        color: var(--phone-ink);
+      }
+      button.library[aria-current],
+      button:enabled:hover {
+        background-color: var(--phone-hover);
+        border-color: var(--phone-muted);
+        color: var(--phone-ink);
+      }
+    }
+    .phone-remove button {
+      background: var(--phone-danger);
+      border-color: var(--phone-danger);
+      color: white;
+    }
+  }
+}
+
+html.oma-handheld[data-theme='dark'] .oma-account app-account-password-field {
+  input {
+    color: var(--phone-ink);
+    background: var(--phone-panel);
+    border-color: var(--phone-muted);
+  }
+  button {
+    color: var(--phone-ink);
+  }
+}

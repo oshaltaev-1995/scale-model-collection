@@ -229,7 +229,13 @@ async def _verify_files(
         checksum = hashlib.sha256(body).digest()
         if checksum != row.content_sha256:
             raise CatalogueMediaError("CATALOGUE_MEDIA_TECHNICAL_RECHECK_FILE_MISMATCH")
-        processed = await asyncio.to_thread(process_image, body, row.declared_media_type, settings)
+        processed = await asyncio.to_thread(
+            process_image,
+            body,
+            row.declared_media_type,
+            settings,
+            catalogue_illustration=row.content_kind == "prototype_illustration",
+        )
         if (processed.width, processed.height, processed.detected_media_type) != (
             row.width,
             row.height,

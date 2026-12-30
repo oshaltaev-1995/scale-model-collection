@@ -41,6 +41,24 @@ async def test_self_capability_is_private_live_and_independent_from_public_profi
     assert ordinary.status_code == 200
     assert ordinary.json() == {"can_moderate_community": False}
 
+    for site_admin, owner_admin in [(True, False), (False, True), (False, False)]:
+        async with database.sessions.begin() as session:
+            user = (
+                await session.execute(
+                    select(User).where(User.email == "moderator-capability@example.com")
+                )
+            ).scalar_one()
+            user.is_site_admin = site_admin
+            user.is_owner_admin = owner_admin
+        result = await client.get("/api/v1/moderation/capabilities")
+        assert result.json() == {"can_moderate_community": owner_admin or site_admin}
+        for target in ["reports", "community-reports", "direct-message-reports", "appeals"]:
+            queue = await client.get(f"/api/v1/moderation/{target}?status=priority")
+            assert queue.status_code == (200 if owner_admin or site_admin else 403), (
+                target,
+                queue.text,
+            )
+
     async with database.sessions() as session, session.begin():
         user = (
             await session.execute(
@@ -50,7 +68,7 @@ async def test_self_capability_is_private_live_and_independent_from_public_profi
         user.is_catalogue_reviewer = True
     reviewer_only = await client.get("/api/v1/moderation/capabilities")
     assert reviewer_only.json() == {"can_moderate_community": False}
-    assert (await client.get("/api/v1/auth/me")).json()["is_catalogue_reviewer"] is True
+    assert "is_catalogue_reviewer" not in (await client.get("/api/v1/auth/me")).json()
 
     async with database.sessions() as session, session.begin():
         user = (
@@ -58,7 +76,7 @@ async def test_self_capability_is_private_live_and_independent_from_public_profi
                 select(User).where(User.email == "moderator-capability@example.com")
             )
         ).scalar_one()
-        user.is_community_moderator = True
+        user.is_site_admin = True
     no_profile = await client.get("/api/v1/moderation/capabilities")
     assert no_profile.json() == {"can_moderate_community": True}
 
@@ -107,7 +125,7 @@ async def test_self_capability_is_private_live_and_independent_from_public_profi
                 select(User).where(User.email == "moderator-capability@example.com")
             )
         ).scalar_one()
-        user.is_community_moderator = False
+        user.is_site_admin = False
     revoked = await client.get("/api/v1/moderation/capabilities")
     assert revoked.json() == {"can_moderate_community": False}
     assert set(revoked.json()) == {"can_moderate_community"}
@@ -136,7 +154,7 @@ async def test_moderator_queue_capability_does_not_grant_foreign_content_power(
         moderator = (
             await session.execute(select(User).where(User.email == "moderator-owner@example.com"))
         ).scalar_one()
-        moderator.is_community_moderator = True
+        moderator.is_site_admin = True
         counts_before = (
             int(await session.scalar(select(func.count()).select_from(Notification)) or 0),
             int(await session.scalar(select(func.count()).select_from(SocialActivity)) or 0),
@@ -213,5 +231,11 @@ async def test_moderator_queue_capability_does_not_grant_foreign_content_power(
     assert public_profile.status_code == 200
     assert all(
         field not in public_profile.text
-        for field in ("is_community_moderator", "community_moderator", "moderation_role")
+        for field in (
+            "is_owner_admin",
+            "is_site_admin",
+            "is_community_moderator",
+            "community_moderator",
+            "moderation_role",
+        )
     )

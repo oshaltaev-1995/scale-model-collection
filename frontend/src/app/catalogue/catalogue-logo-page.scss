@@ -32,6 +32,9 @@
   color: #f5efe8;
 }
 .page-title-line {
+  --smc-muted: var(--ov-ivory-100);
+  --brand-link: var(--ov-white);
+  --smc-focus: var(--ov-white);
   display: flex;
   align-items: center;
   gap: 12px;

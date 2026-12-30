@@ -84,6 +84,17 @@ deployment evidence and is no longer deployment authority.
 Any rebuild, dependency/base change or registry digest change invalidates this evidence. The new
 exact artifact must be scanned again before acceptance.
 
+### December 30 web release exception
+
+The owner accepted the residual risk of [CVE-2026-137940](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)
+on Pillow 13.0.0 for the web release through 2027-01-02 UTC. The full audit
+still runs and reports the finding. Only that exact, single result may produce
+a warning during the exception. The image severity gates remain unchanged.
+No direct use of ImageMath was found in the backend. This does not rule out
+indirect exposure. Upgrade to the fixed version when available, rerun the audit,
+rebuild both images, and remove this exception. From 2027-01-03 UTC any finding
+blocks CI again, including this one.
+
 ## 2. Erasure-aware recovery gate
 
 The implementation and operating procedure are in

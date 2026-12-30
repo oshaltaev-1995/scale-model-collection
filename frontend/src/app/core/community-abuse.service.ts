@@ -1,4 +1,5 @@
-import { HttpClient } from '@angular/common/http';
+import { formatDate } from '@angular/common';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -19,4 +20,15 @@ export class CommunityAbuseService {
       `${this.apiBase}/community/posting-restriction`,
     );
   }
+}
+
+export function postingRestrictionDeadline(error: unknown, locale: string): string | null {
+  if (!(error instanceof HttpErrorResponse)) return null;
+  const detail = error.error?.detail;
+  if (detail?.code !== 'COMMUNITY_POSTING_RESTRICTED' || typeof detail.expires_at !== 'string')
+    return null;
+  const expiresAt = Date.parse(detail.expires_at);
+  if (!Number.isFinite(expiresAt)) return null;
+  const until = $localize`:@@communityRestrictionActiveUntil:Posting is restricted until`;
+  return `${until} ${formatDate(expiresAt, 'medium', locale)}.`;
 }

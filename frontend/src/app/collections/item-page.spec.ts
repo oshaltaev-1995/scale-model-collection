@@ -1706,9 +1706,48 @@ describe('ItemPage collector view and edit modes', () => {
     ).not.toBeNull();
   });
 
+  it('edits the linked copy name and description without changing the catalogue reference', async () => {
+    const linked = { ...baseItem, catalogue_item_id: catalogueReference.id };
+    const { fixture, api } = await render(linked);
+    chooseItemAction(fixture, 'Edit details');
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const info = root.querySelector<HTMLButtonElement>('.item-editor-title .info-trigger')!;
+    expect(info.getAttribute('aria-expanded')).toBe('false');
+    expect(root.querySelector('.edit-workspace')?.textContent).not.toContain('The catalogue name');
+    info.click();
+    fixture.detectChanges();
+    expect(root.querySelector('.item-editor-title [role=note]')?.textContent).toContain(
+      'The catalogue name and description will stay the same.',
+    );
+    root.querySelector<HTMLInputElement>('[name="name"]')!.click();
+    fixture.detectChanges();
+    expect(info.getAttribute('aria-expanded')).toBe('false');
+    expect(api.updateItem).not.toHaveBeenCalled();
+    expect(root.querySelector<HTMLDetailsElement>('.narrative-fields')?.open).toBe(true);
+    for (const [field, value] of [
+      ['name', 'My saloon'],
+      ['description', 'Left headlight replaced'],
+    ]) {
+      const input = root.querySelector<HTMLInputElement>('[name="' + field + '"]')!;
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+    }
+    fixture.detectChanges();
+    click(fixture, 'Save item information');
+    await fixture.whenStable();
+    expect(api.updateItem).toHaveBeenCalledWith(
+      linked.id,
+      expect.objectContaining({ name: 'My saloon', description: 'Left headlight replaced' }),
+    );
+    expect(api.setCatalogueLink).not.toHaveBeenCalled();
+    expect(editor(fixture).item()?.catalogue_item_id).toBe(linked.catalogue_item_id);
+  });
+
   it('opens explicit Edit mode, keeps advanced fields collapsed, and cancels without persistence', async () => {
     const { fixture, api } = await render();
     chooseItemAction(fixture, 'Edit details');
+    expect(fixture.nativeElement.querySelector('.item-editor-title .info-trigger')).toBeNull();
     const name = fixture.nativeElement.querySelector('input[name="name"]') as HTMLInputElement;
     name.value = 'Uncommitted name';
     name.dispatchEvent(new Event('input'));
@@ -3768,7 +3807,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
   });
 
   it('blocks upload at the authoritative active-photo quota and announces the limit', async () => {
-    const full = Array.from({ length: 10 }, (_, index) => ({
+    const full = Array.from({ length: 5 }, (_, index) => ({
       ...media[0],
       id: `media-${index}`,
       sort_order: index,
@@ -3782,7 +3821,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
       (fixture.nativeElement.querySelector('input[type="file"]') as HTMLInputElement).disabled,
     ).toBe(true);
     expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain(
-      'at most 10 active photos',
+      'at most 5 active photos',
     );
   });
 

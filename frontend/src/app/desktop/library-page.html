@@ -1,0 +1,266 @@
+<a class="back" routerLink="/collections" i18n="@@shelfTitle">My collection</a>
+<h1 i18n="@@localStorageAndBackups">Storage &amp; backups</h1>
+<div class="panels">
+  <section>
+    <h2 i18n="@@localCollectionSummary">Local collection</h2>
+    @for (row of workspace.libraries(); track row.id; let i = $index) {
+      <button
+        class="library"
+        [disabled]="busy()"
+        [attr.aria-current]="row.id === workspace.active() ? 'true' : null"
+        (click)="open(row.id)"
+      >
+        <span>{{ i + 1 }}. {{ row.name }}</span
+        ><span aria-hidden="true">→</span>
+      </button>
+    }
+    <form (ngSubmit)="create()">
+      <label for="library-name" i18n="@@newLocalCollectionPlaceholder">New local collection</label>
+      <input id="library-name" name="name" [(ngModel)]="name" maxlength="160" />
+      <button [disabled]="busy() || !name.trim()" i18n="@@createCollection">
+        Create collection
+      </button>
+    </form>
+  </section>
+  <section>
+    <h2 i18n="@@ledgerBackup">ZIP backup</h2>
+    @for (row of workspace.libraries(); track row.id) {
+      @if (row.id === workspace.active()) {
+        @if (mobile) {
+          <p class="phone-chosen">
+            <span i18n="@@phoneCurrent">Current collection</span> · <strong>{{ row.name }}</strong>
+          </p>
+        }
+        <button
+          [disabled]="busy()"
+          [attr.title]="row.name"
+          (click)="export()"
+          i18n="@@exportPortableBackup"
+        >
+          Export Portable ZIP
+        </button>
+        @if (shareReady()) {
+          <div
+            #zipResult
+            class="zip-result"
+            tabindex="-1"
+            role="group"
+            aria-labelledby="share-status"
+          >
+            <p id="share-status" role="status" i18n="@@phoneSaveReady">
+              Your backup is ready. Choose where to save it.
+            </p>
+            <button
+              type="button"
+              class="phone-share"
+              [disabled]="busy()"
+              (click)="share()"
+              i18n="@@phoneShare"
+            >
+              Save backup
+            </button>
+          </div>
+        }
+      }
+    }
+    <h3 i18n="@@restorePortableLocally">Restore Portable ZIP on this device</h3>
+    <p i18n="@@restorePortableLocallyHelp">
+      Choose the ZIP downloaded from the website or the backup.zip inside it. Each collection is
+      restored separately. Existing collections are preserved.
+    </p>
+    <button [disabled]="busy()" (click)="choose()" class="outline" i18n="@@choosePortableZip">
+      Choose Portable ZIP
+    </button>
+    @if (preview(); as value) {
+      <div
+        #zipResult
+        class="zip-result"
+        [attr.tabindex]="mobile ? -1 : null"
+        role="group"
+        aria-labelledby="restore-status"
+      >
+        <p role="status" id="restore-status">
+          <span class="zip-names">{{ value.names.join(', ') }}</span>
+          @if (!mobile) {
+            <br />
+          }
+          <span i18n="@@collectionsCountLabel">Collections</span>&nbsp;{{ value.collections }} ·
+          <span i18n="@@localItemsCountLabel">Models</span>&nbsp;{{ value.items }} ·
+          <span i18n="@@localPhotosCountLabel">Photos</span>&nbsp;{{ value.photos }}
+        </p>
+        <button [disabled]="busy()" (click)="restore()" i18n="@@confirmLocalRestore">
+          Create these local collections
+        </button>
+      </div>
+    }
+  </section>
+</div>
+@if (error() === 'backup') {
+  <p #failure [attr.tabindex]="mobile ? -1 : null" role="alert" i18n="@@shelfZipInvalid">
+    This file is not a valid OMA VERSTAS backup. Choose another ZIP.
+  </p>
+} @else if (error()) {
+  <p #failure [attr.tabindex]="mobile ? -1 : null" role="alert" i18n="@@shelfLoadError">
+    Could not load your collection.
+  </p>
+}
+<section class="catalogue-update" aria-labelledby="offline-title">
+  <div>
+    <div class="offline-heading">
+      <h2 id="offline-title" i18n="@@offlineTitle">Offline catalogue</h2>
+      <app-info-disclosure label="Offline catalogue" i18n-label="@@offlineTitle">
+        @if (mobile) {
+          <span i18n="@@phoneBundledCatalogue"
+            >The catalogue comes with the app and works offline. Update the app to get the next
+            edition.</span
+          >
+        } @else {
+          <span i18n="@@offlineHelp">
+            Download new models and illustrations from OMA VERSTAS. Your collections and photos stay
+            on this device.
+          </span>
+        }
+      </app-info-disclosure>
+    </div>
+    @if (updates.current(); as current) {
+      <p class="edition">
+        <span i18n="@@offlineEdition">Current edition</span> · {{ current.revision }} ·
+        <span i18n="@@offlineModels">Models</span> {{ current.items }}
+      </p>
+    }
+    <div aria-live="polite">
+      @switch (updates.phase()) {
+        @case ('checking') {
+          <p i18n="@@offlineChecking">Checking for updates…</p>
+        }
+        @case ('current') {
+          <p i18n="@@offlineLatest">Your catalogue is up to date.</p>
+        }
+        @case ('available') {
+          @if (updates.plan(); as plan) {
+            <strong
+              ><span i18n="@@offlineNew">New edition</span> · {{ plan.edition.revision }} ·
+              {{ plan.edition.items }} <span i18n="@@offlineEntries">catalogue entries</span> ·
+              {{ (plan.bytes / 1048576).toFixed(1) }} <span i18n="@@offlineMb">MB</span></strong
+            >
+          }
+        }
+        @case ('downloading') {
+          <p i18n="@@offlineCheckingFiles">Downloading and verifying files…</p>
+          <progress
+            [max]="updates.plan()?.files?.length ?? 1"
+            [value]="updates.progress()"
+            aria-labelledby="offline-title"
+          ></progress>
+        }
+        @case ('ready') {
+          <p i18n="@@offlineReady">The catalogue is ready. Reload the app to use it.</p>
+        }
+        @case ('offline') {
+          <p i18n="@@offlineUnavailable">
+            The update service is unavailable. You can keep using your current catalogue.
+          </p>
+        }
+        @case ('failed') {
+          <p role="alert" i18n="@@offlineFailed">
+            The update could not be verified or saved. The previous edition is still available.
+          </p>
+        }
+        @case ('fallback') {
+          <p role="alert" i18n="@@offlineFallback">
+            The saved update could not be read. An earlier edition has been opened.
+          </p>
+        }
+      }
+    </div>
+  </div>
+  <!-- The mobile release ships a complete edition. Keep reset for previously installed updates. -->
+  @if (!mobile || updates.custom()) {
+    <div class="update-actions">
+      @switch (updates.phase()) {
+        @case ('ready') {
+          <button type="button" [disabled]="busy()" (click)="reload()" i18n="@@offlineReload">
+            Reload app
+          </button>
+        }
+        @case ('available') {
+          <button type="button" (click)="updates.install()" i18n="@@offlineDownload">
+            Download update
+          </button>
+        }
+        @case ('checking') {
+          <button type="button" class="outline" (click)="updates.cancel()" i18n="@@offlineCancel">
+            Cancel
+          </button>
+        }
+        @case ('downloading') {
+          <button type="button" class="outline" (click)="updates.cancel()" i18n="@@offlineCancel">
+            Cancel
+          </button>
+        }
+        @default {
+          @if (!mobile) {
+            @if (updates.phase() === 'offline') {
+              <button type="button" (click)="updates.retry()" i18n="@@retryAction">Retry</button>
+            } @else {
+              <button type="button" (click)="updates.check()" i18n="@@offlineCheck">
+                Check for updates
+              </button>
+            }
+          }
+          @if (updates.custom()) {
+            <button type="button" class="outline" (click)="updates.reset()" i18n="@@offlineBundled">
+              Use built-in catalogue
+            </button>
+          }
+        }
+      }
+    </div>
+  }
+</section>
+
+@if (mobile) {
+  @for (row of workspace.libraries(); track row.id) {
+    @if (workspace.active() === row.id) {
+      <details class="phone-remove" #removal (toggle)="!removal.open && (confirmation = '')">
+        <summary i18n="@@phoneRemove">Delete collection</summary>
+        <p i18n="@@phoneDeleteHint">
+          Before deleting the collection, you can back it up to a ZIP file.
+        </p>
+        <p i18n="@@phoneRemoveHelp">
+          All models and photos in this collection will be deleted permanently from this device.
+          Enter the collection name to confirm.
+        </p>
+        <label for="phone-confirm">{{ row.name }}</label>
+        <input
+          id="phone-confirm"
+          [(ngModel)]="confirmation"
+          [disabled]="busy()"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          [disabled]="busy() || !row.name || confirmation !== row.name"
+          (click)="remove(row.id, row.name)"
+          i18n="@@phoneRemove"
+        >
+          Delete collection
+        </button>
+      </details>
+    }
+  }
+} @else {
+  <a
+    class="project-channel"
+    [href]="channelUrl"
+    target="_blank"
+    rel="noopener noreferrer"
+    (click)="openChannel($event)"
+  >
+    <span i18n="@@telegramChannel">Telegram channel</span>
+    <span>{{ channelHandle }} <span aria-hidden="true">↗</span></span>
+  </a>
+  @if (channelFailed()) {
+    <p role="alert" i18n="@@phoneLinkError">Could not open the link. Try again.</p>
+  }
+}

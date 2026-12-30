@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
@@ -117,6 +118,31 @@ describe('AccountPage', () => {
     window.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(expected);
   }
+  it('keeps the settings anchor visible after the profile and terms load without opening deletion', async () => {
+    fixture.destroy();
+    const profileRequest = new Subject<AccountProfile>();
+    const legalRequest = new Subject<typeof legalCurrent>();
+    api.profile.mockReturnValue(profileRequest);
+    auth.legalAcceptanceStatus.mockReturnValue(legalRequest);
+    TestBed.inject(ActivatedRoute).snapshot.fragment = 'account-settings-title';
+    const scroll = vi
+      .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
+      .mockReturnValue(undefined);
+    fixture = TestBed.createComponent(AccountPage);
+    fixture.detectChanges();
+    profileRequest.next(profile);
+    profileRequest.complete();
+    fixture.detectChanges();
+    expect(scroll).not.toHaveBeenCalled();
+    legalRequest.next(legalCurrent);
+    legalRequest.complete();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(scroll).toHaveBeenCalledExactlyOnceWith('account-settings-title');
+    expect(fixture.nativeElement.querySelector('.account-modal')).toBeNull();
+    expect(api.requestDeletion).not.toHaveBeenCalled();
+  });
+
   it('registers account drafts for explicit locale decisions and suppresses only one approved unload', async () => {
     const navigation = TestBed.inject(PendingLocaleNavigationService);
     input('account-name', 'Keep private locale draft');
@@ -452,6 +478,9 @@ describe('AccountPage', () => {
     expect(root.textContent).toContain('Other devices have been signed out');
   });
   it('requests deletion with a password, blocks duplicate submits and dismissal while pending, and displays the actual recovery deadline', async () => {
+    const scroll = vi
+      .spyOn(TestBed.inject(ViewportScroller), 'scrollToAnchor')
+      .mockReturnValue(undefined);
     const pending = new Subject<AccountDeletionReceipt>();
     api.requestDeletion.mockReturnValue(pending);
     deletionButton().click();
@@ -465,6 +494,7 @@ describe('AccountPage', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     fixture.detectChanges();
     expect(api.requestDeletion).toHaveBeenCalledTimes(1);
+    expect(scroll).not.toHaveBeenCalled();
     expect(root.querySelector('[role="dialog"]')).not.toBeNull();
     pending.next({
       code: 'ACCOUNT_DELETION_REQUESTED',
@@ -481,6 +511,8 @@ describe('AccountPage', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(root.querySelector('[role="dialog"]')).toBeNull();
+    expect(scroll).toHaveBeenCalledExactlyOnceWith('deletion-requested-title');
+    expect(root.querySelector('#deletion-requested-title')?.getAttribute('tabindex')).toBe('-1');
     expect(root.textContent).toContain('Account deletion requested');
     expect(root.textContent).toContain('2027');
     expect(root.querySelector('.personal-panel')).toBeNull();

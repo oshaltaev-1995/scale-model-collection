@@ -1,4 +1,13 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { MOBILE_WORKSPACE } from '../mobile/mobile-mode';
+import {
+  inject,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { InfoDisclosure } from '../ui/info-disclosure';
@@ -13,9 +22,14 @@ export type CatalogueFilterSort = 'catalogue' | 'title' | 'article';
   styleUrl: './catalogue-filter-toolbar.scss',
 })
 export class CatalogueFilterToolbar {
+  private readonly mobile = inject(MOBILE_WORKSPACE);
+  protected get compact() {
+    return this.mobile && this.idPrefix === 'shelf';
+  }
   @Input() idPrefix = 'catalogue';
   @Input() search = '';
   @Input() scopedSearch = false;
+  @Input() searchScopeLabel = '';
   @Input() brandId = '';
   @Input() sort: CatalogueFilterSort = 'catalogue';
   @Input() brandOptions: SearchablePickerOption[] = [];
@@ -26,6 +40,7 @@ export class CatalogueFilterToolbar {
   @Input() hasContextFilters = false;
   @Input() hasManufacturerFilter = false;
 
+  @Output() readonly scopedSearchChange = new EventEmitter<boolean>();
   @Output() readonly searchChange = new EventEmitter<string>();
   @Output() readonly sortChange = new EventEmitter<CatalogueFilterSort>();
   @Output() readonly expandedChange = new EventEmitter<boolean>();

@@ -42,13 +42,15 @@ async def test_closed_alpha_migration_defaults_existing_accounts_to_no_access() 
             row = (
                 await connection.execute(
                     text(
-                        "SELECT is_catalogue_reviewer, is_community_moderator, "
-                        "is_owner_admin, closed_alpha_participant FROM users WHERE id=:id"
+                        "SELECT is_catalogue_reviewer, is_site_admin, "
+                        "is_owner_admin, closed_alpha_participant, is_community_moderator "
+                        "FROM users WHERE id=:id"
                     ),
                     {"id": user_id},
                 )
             ).one()
-            assert row == (True, True, False, False)
+            # A former standalone moderator must never inherit admin privileges.
+            assert row == (True, False, False, False, False)
             assert (
                 await connection.scalar(
                     text(
@@ -57,6 +59,17 @@ async def test_closed_alpha_migration_defaults_existing_accounts_to_no_access() 
                     )
                 )
                 == 1
+            )
+        await database.dispose()
+
+        assert (await _alembic(database_url, "downgrade", "20261226_0094")).returncode == 0
+        database = Database(database_url)
+        async with database.engine.begin() as connection:
+            assert (
+                await connection.scalar(
+                    text("SELECT is_community_moderator FROM users WHERE id=:id"), {"id": user_id}
+                )
+                is False
             )
         await database.dispose()
 

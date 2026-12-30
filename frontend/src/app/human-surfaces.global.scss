@@ -183,14 +183,6 @@ app-privacy-page .important-note {
   border-left-color: var(--smc-brass);
 }
 
-app-profile-page .visibility-row {
-  background: var(--smc-surface-subtle);
-  border: 0;
-  border-radius: var(--ov-radius-lg);
-  margin: 0 0 var(--ov-space-5);
-  padding: var(--ov-space-4);
-}
-
 @media (max-width: 42rem) {
   app-feed-page .feed-page {
     padding-inline: 0;
@@ -211,5 +203,25 @@ app-profile-page .visibility-row {
   app-privacy-page .privacy-section,
   app-profile-page .profile-form {
     border-radius: var(--ov-radius-md);
+  }
+}
+
+:is(.preferences-page, .profile-workspace, .privacy-workspace) .settings-title {
+  display: flex;
+  align-items: center;
+  gap: var(--ov-space-2);
+  h1 {
+    margin: 0;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .mila-main :is(.privacy-workspace, .preferences-page) .settings-title {
+    width: fit-content;
+    gap: 4px;
+    h1 {
+      font-size: clamp(22px, 6.35vw, 32px);
+    }
   }
 }

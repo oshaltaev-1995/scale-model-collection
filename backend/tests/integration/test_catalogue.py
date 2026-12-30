@@ -1,7 +1,7 @@
 """PostgreSQL and API acceptance tests for Platform P3.1 Catalogue Foundation."""
 
 from collections.abc import AsyncIterator
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
@@ -25,6 +25,7 @@ from scale_model_collection.catalogue_presentation_groups import (
     PUBLIC_MANUFACTURER_GROUP_SARATOV,
     SARATOV_HISTORICAL_LINEAGE,
     SARATOV_HISTORICAL_LINEAGE_V1,
+    saratov_description,
 )
 from scale_model_collection.catalogue_search_aliases import (
     CatalogueSearchAliasManifest,
@@ -670,6 +671,10 @@ async def test_catalogue_progress_uses_published_revision_distinct_current_owner
 ) -> None:
     client, database, settings = catalogue_context
     ids = await _seed_catalogue(database)
+    counts_path = "/api/v1/catalogue/collection-counts"
+    assert (await client.get(counts_path)).status_code == 401
+    missing_query = {"series_id": str(ids["series"]), "ownership": "missing_from_collection"}
+    assert (await client.get("/api/v1/catalogue/items", params=missing_query)).status_code == 401
     foreign_headers = await _register_verify_login(
         client,
         database,
@@ -716,6 +721,20 @@ async def test_catalogue_progress_uses_published_revision_distinct_current_owner
                 CollectionItem(
                     owner_user_id=user.id,
                     collection_id=default_collection_id,
+                    catalogue_item_id=second.id,
+                    name="Removed copy",
+                    deleted_at=datetime.now(UTC),
+                    purge_after=datetime.now(UTC) + timedelta(days=30),
+                ),
+                CollectionItem(
+                    owner_user_id=user.id,
+                    collection_id=default_collection_id,
+                    catalogue_item_id=draft.id,
+                    name="Unpublished copy",
+                ),
+                CollectionItem(
+                    owner_user_id=user.id,
+                    collection_id=default_collection_id,
                     catalogue_item_id=ids["issue"],
                     name="Owned first copy",
                 ),
@@ -737,6 +756,16 @@ async def test_catalogue_progress_uses_published_revision_distinct_current_owner
         revision = await publish_scope_revision(session, "series", str(ids["series"]), user.id)
         assert revision is not None
         second_id = second.id
+
+    counts = await client.get(counts_path)
+    assert "no-store" in counts.headers["cache-control"]
+    assert counts.json() == {
+        "groups": {"deagostini": 1},
+        "manufacturers": {str(ids["deagostini"]): 1},
+        "series": {str(ids["series"]): 1},
+    }
+    missing_live = await client.get("/api/v1/catalogue/items", params=missing_query)
+    assert [row["id"] for row in missing_live.json()["items"]] == [str(second_id)]
 
     progress = await client.get(
         f"/api/v1/catalogue/series/{ids['series']}/progress",
@@ -787,7 +816,12 @@ async def test_catalogue_progress_uses_published_revision_distinct_current_owner
                 select(CollectionItem).where(CollectionItem.catalogue_item_id == ids["issue"])
             )
         )
-        copies[0].lifecycle_status = "sold"
+        next(row for row in copies if row.holding_role == "collection").lifecycle_status = "sold"
+    # The only retained copy is on the duplicates shelf. It still belongs to the owner
+    # for legacy inventory, but does not fill a position in the main web collection.
+    assert (await client.get(counts_path)).json()["series"] == {}
+    missing_live = await client.get("/api/v1/catalogue/items", params=missing_query)
+    assert missing_live.json()["total"] == 2
     assert (await client.get(f"/api/v1/catalogue/series/{ids['series']}/progress")).json()[
         "owned_positions"
     ] == 1
@@ -1045,6 +1079,10 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
         service = CatalogueMutationService(session)
         deagostini = await service.create_manufacturer("DeAgostini")
         nap = await service.create_manufacturer("Наш Автопром")
+        deagostini.description_en = "Magazine series"
+        deagostini.description_ru = "Журнальные серии"
+        nap.description_en = "Scale models"
+        nap.description_ru = "Масштабные модели"
         tantal = await service.create_manufacturer("ПО «Тантал»")
         argon = await service.create_manufacturer("Аргон")
         moskvich = await service.create_brand("Москвич")
@@ -1156,7 +1194,7 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
             {
                 "key": PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
                 "display_name": None,
-                "description": None,
+                "description": "Magazine series",
                 "navigation_kind": "item_cohort",
                 "manufacturer_count": 1,
                 "series_count": 0,
@@ -1169,7 +1207,7 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
             {
                 "key": PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
                 "display_name": None,
-                "description": None,
+                "description": "Scale models",
                 "navigation_kind": "item_cohort",
                 "manufacturer_count": 1,
                 "series_count": 0,
@@ -1182,7 +1220,7 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
             {
                 "key": PUBLIC_MANUFACTURER_GROUP_SARATOV,
                 "display_name": None,
-                "description": None,
+                "description": saratov_description("en"),
                 "navigation_kind": "item_cohort",
                 "manufacturer_count": 2,
                 "series_count": 1,
@@ -1194,6 +1232,15 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
             },
         ],
         "total": 3,
+    }
+    groups_ru = await client.get(
+        "/api/v1/catalogue/manufacturer-groups", headers={"X-OMA-Locale": "ru"}
+    )
+    assert groups_ru.status_code == 200
+    assert {row["key"]: row["description"] for row in groups_ru.json()["items"]} == {
+        PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI: "Журнальные серии",
+        PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM: "Масштабные модели",
+        PUBLIC_MANUFACTURER_GROUP_SARATOV: saratov_description("ru"),
     }
     for group, expected_names in (
         (PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI, ["Issue 2", "Issue 10"]),
@@ -1240,6 +1287,126 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
         params={"manufacturer_group": "argon"},
     )
     assert invalid.status_code == 422
+
+
+@pytest.mark.integration
+async def test_saratov_display_follows_published_membership_and_keeps_private_fields(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    async with database.sessions() as session, session.begin():
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("Radon")
+        scale = await service.create_scale(43)
+        model = await service.create_item(
+            manufacturer_id=maker.id, scale_id=scale.id, name="Moskvich-427"
+        )
+        other = await service.create_item(
+            manufacturer_id=maker.id, scale_id=scale.id, name="Outside"
+        )
+        group = CataloguePresentationGroup(
+            id=uuid4(),
+            key=SARATOV_HISTORICAL_LINEAGE_V1,
+            display_name_en="Saratov historical lineage",
+            display_name_ru="Саратовская историческая линия",
+            editorial_state="published",
+        )
+        session.add(group)
+        session.add(
+            CataloguePresentationGroupItem(
+                presentation_group_id=group.id, catalogue_item_id=model.id, ordinal=1
+            )
+        )
+    headers = await _register_verify_login(client, database, settings, email="line@example.com")
+    ru = {**headers, "X-OMA-Locale": "ru"}
+    results = (await client.get("/api/v1/catalogue/items")).json()["items"]
+    listed = {row["id"]: row for row in results}
+    assert listed[str(other.id)]["catalogue_section"] is None
+    assert listed[str(model.id)]["catalogue_section"]["key"] == "saratov-lineage"
+    assert listed[str(model.id)]["manufacturer"]["name"] == "Radon"
+    wish = (await client.put(f"/api/v1/wishlist/catalogue/{model.id}", headers=ru, json={})).json()
+    assert wish["catalogue_manufacturer"] == "Саратовская линия"
+    assert (await client.get("/api/v1/wishlist", headers={"X-OMA-Locale": "en"})).json()["items"][
+        0
+    ]["catalogue_manufacturer"] == "Saratov line"
+    assert (await client.get(f"/api/v1/wishlist/{wish['id']}", headers=ru)).json()[
+        "catalogue_manufacturer"
+    ] == "Саратовская линия"
+    cid = (await client.get("/api/v1/collections")).json()[0]["id"]
+    for name, linked, factory in [
+        ("Old", model.id, "Radon"),
+        ("New", model.id, "Saratov line"),
+        ("Custom", model.id, "Personal workshop"),
+        ("Manual", None, "Radon"),
+        ("Moskvich-427", None, "Агат"),
+        ("Outside", None, "Агат"),
+        ("Other", other.id, "Radon"),
+    ]:
+        created = await client.post(
+            f"/api/v1/collections/{cid}/items",
+            headers=ru,
+            json={
+                "name": name,
+                "catalogue_item_id": str(linked) if linked else None,
+                "model_manufacturer": factory,
+            },
+        )
+        assert created.status_code == 201, created.text
+        copy = (await client.get("/api/v1/items/" + created.json()["id"], headers=ru)).json()
+        assert copy["model_manufacturer"] == factory
+        assert (copy.get("catalogue_section_key") == "saratov-lineage") == (
+            name in {"Old", "New", "Moskvich-427"}
+        )
+    counts = (await client.get("/api/v1/catalogue/collection-counts")).json()
+    assert counts["groups"] == {"saratov-lineage": 1}
+    assert counts["manufacturers"] == {str(maker.id): 2}
+    shelf = (await client.get("/api/v1/search/shelf", headers=ru)).json()
+    by_name = {row["name"]: row for row in shelf["items"]}
+    saratov_names = ("Old", "New", "Moskvich-427")
+    for name in saratov_names:
+        assert by_name[name]["manufacturer"] == "Саратовская линия"
+        assert by_name[name]["manufacturer_id"] is None
+        assert by_name[name]["catalogue_section_key"] == "saratov-lineage"
+    assert by_name["Moskvich-427"]["catalogue_item_id"] is None
+    assert by_name["Outside"]["manufacturer"] == "Агат"
+    filtered = (
+        await client.get(
+            "/api/v1/search/shelf",
+            headers=ru,
+            params={"include_manufacturers": True, "manufacturer": "Саратовская линия", "q": "427"},
+        )
+    ).json()
+    # The manual copy matches its own name. Old and New match the linked catalogue title.
+    assert filtered["total"] == len(saratov_names)
+    assert {row["name"]: row for row in filtered["items"]} == {
+        name: by_name[name] for name in saratov_names
+    }
+    assert set(filtered["manufacturers"]) == {
+        "Саратовская линия",
+        "Radon",
+        "Personal workshop",
+        "Агат",
+    }
+    assert by_name["Manual"]["manufacturer"] == by_name["Other"]["manufacturer"] == "Radon"
+    assert by_name["Custom"]["manufacturer"] == "Personal workshop"
+
+    for kind, expected in [("readable_xlsx", "Саратовская линия"), ("portable_backup", "Radon")]:
+        async with database.sessions() as session, session.begin():
+            owner_id = await session.scalar(select(User.id).where(User.email == "line@example.com"))
+            assert owner_id is not None
+            job = ExportJob(owner_user_id=owner_id, scope="all", output_kind=kind, locale="ru")
+            session.add(job)
+            await session.flush()
+            export_id = job.id
+        tables, *_ = await _snapshot(database.sessions, export_id=export_id, owner_user_id=owner_id)
+        makers = {row["name"]: row["model_manufacturer"] for row in tables["CollectionItems"]}
+        assert makers["Old"] == expected
+        assert makers["Moskvich-427"] == (
+            "Саратовская линия" if kind == "readable_xlsx" else "Агат"
+        )
+        assert makers["Manual"] == makers["Other"] == "Radon"
+        assert makers["Custom"] == "Personal workshop"
+        assert tables["Wishlist"][0]["manufacturer"] == expected
 
 
 @pytest.mark.integration
@@ -1490,3 +1657,147 @@ async def test_owner_link_unlink_preserves_personal_item_and_delete_sets_null(
             select(User.id).where(User.email == "link-owner@example.com")
         )
         assert persisted.owner_user_id == owner_id
+
+
+@pytest.mark.integration
+async def test_personal_catalogue_copy_edit_keeps_link_and_purchase_private(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    issue = str((await _seed_catalogue(database))["issue"])
+    catalogue_url = f"/api/v1/catalogue/items/{issue}"
+    summary_url = "/api/v1/analytics/summary?period=year"
+    original = "Москвич-407"
+    custom = "Машинка от дедушки"
+    description = "Заменена левая фара"
+    payload = {"name": original, "catalogue_item_id": issue, "model_manufacturer": "DeAgostini"}
+
+    headers = await _register_verify_login(
+        client, database, settings, email="copy-owner@example.com"
+    )
+    collection = (await client.get("/api/v1/collections")).json()[0]["id"]
+    collection_url = f"/api/v1/collections/{collection}/items"
+    created = await client.post(collection_url, headers=headers, json=payload)
+    assert created.status_code == 201, created.text
+    item_id = created.json()["id"]
+    url = f"/api/v1/items/{item_id}"
+    purchase = await client.put(
+        f"{url}/acquisition",
+        headers=headers,
+        json={
+            "acquisition_type": "purchase",
+            "date": {"precision": "exact_day", "start": "2025-01-02"},
+            "price": "42.50",
+            "currency": "EUR",
+        },
+    )
+    assert purchase.status_code == 200, purchase.text
+    before = (await client.get(summary_url)).json()
+    revision = (await client.get(url)).json()["updated_at"]
+    changes = {"name": custom, "description": description, "expected_updated_at": revision}
+    saved = await client.patch(url, headers=headers, json=changes)
+    assert saved.status_code == 200, saved.text
+    assert (await client.patch(url, headers=headers, json=changes)).status_code == 409
+    record = (await client.get(url)).json()
+    assert record["name"] == custom and record["description"] == description
+    assert record["catalogue_item_id"] == issue
+    for term in (custom, original, "левая фара"):
+        matches = await client.get(collection_url, params={"q": term})
+        assert [row["id"] for row in matches.json()["items"]] == [item_id], matches.text
+        shelf = await client.get("/api/v1/search/shelf", params={"q": term})
+        assert [row["id"] for row in shelf.json()["items"]] == [item_id], shelf.text
+        assert shelf.json()["items"][0]["name"] == custom
+    public = await client.get(catalogue_url)
+    assert public.json()["name"] == original
+    assert custom not in public.text and description not in public.text
+    after = (await client.get(summary_url)).json()
+    assert after["recent_additions"][0]["name"] == custom
+    assert after["composition"] == before["composition"]
+    assert after["acquisitions"] == before["acquisitions"]
+    assert after["acquisitions"]["recorded_count"] == 1
+    assert after["acquisitions"]["purchase_spending_by_period"] == [
+        {"period": "2025", "currency": "EUR", "amount": "42.5000"}
+    ]
+
+    corrected = await client.put(
+        f"{url}/acquisition",
+        headers=headers,
+        json={
+            "acquisition_type": "purchase",
+            "date": {"precision": "exact_day", "start": "2024-12-20"},
+            "price": "39.95",
+            "currency": "EUR",
+        },
+    )
+    assert corrected.status_code == 200
+    updated = (await client.get(summary_url)).json()
+    assert updated["acquisitions"]["recorded_count"] == 1
+    assert updated["acquisitions"]["purchase_spending_by_period"] == [
+        {"period": "2024", "currency": "EUR", "amount": "39.9500"}
+    ]
+    assert updated["recent_additions"][0]["name"] == custom
+
+    await client.post("/api/v1/auth/logout", headers=headers, json={})
+    other = await _register_verify_login(
+        client, database, settings, email="copy-neighbour@example.com"
+    )
+    other_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    other_url = f"/api/v1/collections/{other_id}/items"
+    second = await client.post(other_url, headers=other, json=payload)
+    assert second.status_code == 201, second.text
+    assert (
+        await client.patch(url, headers=other, json={"name": "Чужая правка"})
+    ).status_code == 404
+    assert (await client.get(url)).status_code == 404
+    assert (await client.get(other_url, params={"q": custom})).json()["items"] == []
+    own = (await client.get(other_url, params={"q": original})).json()["items"]
+    assert [(row["id"], row["name"]) for row in own] == [(second.json()["id"], original)]
+    assert (await client.get(summary_url)).json()["acquisitions"]["recorded_count"] == 0
+
+
+@pytest.mark.integration
+async def test_marque_boundaries_apply_before_pagination_and_to_aliases(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, _settings = catalogue_context
+    async with database.sessions.begin() as session:
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("Factory")
+        uaz = await service.create_item(manufacturer_id=maker.id, name="Автомобиль УАЗ-469Б")
+        alias = await service.create_item(manufacturer_id=maker.id, name="Микроавтобус")
+        await service.add_alias(alias.id, "UAZ 452")
+        luaz = await service.create_item(manufacturer_id=maker.id, name="ЛуАЗ-969")
+        await service.add_alias(luaz.id, "LuAZ-969")
+        await service.create_item(manufacturer_id=maker.id, name="КуАЗ-985")
+        await service.create_item(manufacturer_id=maker.id, name="КамАЗ-5320")
+        await service.create_item(manufacturer_id=maker.id, name="МАЗ-500")
+        await service.create_item(manufacturer_id=maker.id, name="Рефрижератор")
+        await service.create_item(manufacturer_id=maker.id, name="Traffic")
+        ids = {str(uaz.id), str(alias.id)}
+    for term in ("УАЗ", "UAZ", "УAЗ", "UАZ"):
+        found = set()
+        for page in [1, 2]:
+            response = await client.get(
+                "/api/v1/catalogue/items", params={"q": term, "page": page, "page_size": 1}
+            )
+            assert response.status_code == 200
+            assert response.json()["total"] == 2
+            found.add(response.json()["items"][0]["id"])
+        assert found == ids
+    for term, expected in {
+        "УАЗ469": 1,
+        "UAZ—469": 1,
+        "уаз 452": 1,
+        "LuAZ": 1,
+        "МАЗ": 1,
+        "KamAZ5320": 1,
+        "ИЖ": 0,
+        "раф": 0,
+        "рефриж": 1,
+        "УАЗ%": 0,
+        "УАЗ.": 0,
+        "УАЗ_(.*)": 0,
+    }.items():
+        response = await client.get("/api/v1/catalogue/items", params={"q": term})
+        assert response.status_code == 200
+        assert response.json()["total"] == expected, term

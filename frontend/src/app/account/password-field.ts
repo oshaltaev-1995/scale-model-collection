@@ -13,7 +13,10 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
         [type]="visible() ? 'text' : 'password'"
         [formControl]="control"
         [autocomplete]="autocomplete"
-        maxlength="128"
+        [attr.name]="inputId"
+        [attr.maxlength]="maxLength"
+        [attr.aria-describedby]="describedBy"
+        [attr.aria-invalid]="invalid ? 'true' : null"
         [readOnly]="readonly"
       />
       <button
@@ -99,6 +102,9 @@ export class AccountPasswordField implements OnInit {
   @Input({ required: true }) label = '';
   @Input() autocomplete: 'current-password' | 'new-password' = 'current-password';
   @Input() readonly = false;
+  @Input() maxLength: number | null = null;
+  @Input() describedBy: string | null = null;
+  @Input() invalid = false;
   protected readonly visible = signal(false);
   protected readonly showLabel = $localize`:@@accountShowPassword:Show password`;
   protected readonly hideLabel = $localize`:@@accountHidePassword:Hide password`;

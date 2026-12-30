@@ -12,34 +12,16 @@ test('a public Item can be privately saved, revisited, and removed', async ({ pa
   await mockSavedFixture(page);
   await page.goto(`${englishOrigin}/u/saved-owner/items/${itemId}`);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Remove from Saved' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Bookmarked' })).toBeVisible();
 
   await page.goto(`${englishOrigin}/saved`);
   await expect(page.getByRole('heading', { name: 'Public saved model' })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Public saved model' })).toBeVisible();
-  await page.getByRole('button', { name: 'Remove from Saved', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Nothing saved here yet' })).toBeVisible();
-});
-
-test('Like and Save remain independent on Feed cards', async ({ page }) => {
-  await mockSavedFixture(page);
-  await page.goto(`${englishOrigin}/feed`);
-  const card = page
-    .getByRole('heading', { name: 'Public saved model' })
-    .locator('xpath=ancestor::article');
-  await card.getByRole('button', { name: /Like 0/u }).click();
-  await card.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(card.getByRole('button', { name: /Liked 1/u })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await expect(card.getByRole('button', { name: 'Saved', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await card.getByRole('button', { name: /Liked 1/u }).click();
-  await expect(card.getByRole('button', { name: 'Saved', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Remove from bookmarks', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'No bookmarks here yet' })).toBeVisible();
+  await page.goto(`${englishOrigin}/u/saved-owner/items/${itemId}`);
+  await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
 });
 
 test('privacy withdrawal produces a detail-free placeholder and republication restores it', async ({
@@ -63,31 +45,21 @@ test('privacy withdrawal produces a detail-free placeholder and republication re
 test('Saved is localized, responsive, and accessible', async ({ page }) => {
   await mockSavedFixture(page, true);
   await page.goto(`${russianOrigin}/saved`);
-  await expect(page.getByRole('heading', { name: 'Сохранённое' })).toBeVisible();
-  await expect(
-    page.getByRole('button', { name: 'Убрать из сохранённого', exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Закладки', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Экземпляры', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Убрать из закладок', exact: true })).toBeVisible();
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 768, height: 1024 },
     { width: 1440, height: 900 },
   ]) {
     await page.setViewportSize(viewport);
-    const width = await page.evaluate(() => ({
-      body: document.body.scrollWidth,
-      view: innerWidth,
-    }));
-    expect(width.body).toBeLessThanOrEqual(width.view);
+    await expectNoHorizontalOverflow(page);
+    await expectNoSeriousAxeViolations(page);
   }
-  const results = await new AxeBuilder({ page }).analyze();
-  expect(
-    results.violations.filter((violation) =>
-      ['serious', 'critical'].includes(violation.impact ?? ''),
-    ),
-  ).toEqual([]);
 });
 
-test('public and Feed Save controls remain responsive and accessible', async ({ page }) => {
+test('Public item Save controls remain responsive and accessible', async ({ page }) => {
   await mockSavedFixture(page);
   for (const viewport of [
     { width: 390, height: 844 },
@@ -98,22 +70,7 @@ test('public and Feed Save controls remain responsive and accessible', async ({ 
     await page.goto(`${englishOrigin}/u/saved-owner/items/${itemId}`);
     await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
     await expectNoHorizontalOverflow(page);
-    await page.goto(`${englishOrigin}/feed`);
-    const card = page
-      .getByRole('heading', { name: 'Public saved model' })
-      .locator('xpath=ancestor::article');
-    await expect(card.getByRole('button', { name: /Like 0/u })).toBeVisible();
-    await expect(card.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
-    await expectNoHorizontalOverflow(page);
-  }
-  for (const path of [`/u/saved-owner/items/${itemId}`, '/feed']) {
-    await page.goto(`${englishOrigin}${path}`);
-    const results = await new AxeBuilder({ page }).analyze();
-    expect(
-      results.violations.filter((violation) =>
-        ['serious', 'critical'].includes(violation.impact ?? ''),
-      ),
-    ).toEqual([]);
+    await expectNoSeriousAxeViolations(page);
   }
 });
 
@@ -126,7 +83,6 @@ async function mockSavedFixture(
 }> {
   let saved = initiallySaved;
   let available = true;
-  let liked = false;
   await page.route('**/api/v1/**', async (route) => {
     const url = new URL(route.request().url());
     const path = url.pathname.replace(/^\/(?:en|ru)/u, '');
@@ -161,15 +117,6 @@ async function mockSavedFixture(
     }
     if (path === '/api/v1/saved/unified' && method === 'GET') {
       return route.fulfill(json(savedPage(saved, available)));
-    }
-    if (path === '/api/v1/feed') {
-      return route.fulfill(json({ items: [feedItem(saved, liked)], next_cursor: null }));
-    }
-    if (path === '/api/v1/social/activities/activity-saved/like') {
-      liked = method === 'PUT';
-      return route.fulfill(
-        json({ activity_id: 'activity-saved', like_count: liked ? 1 : 0, viewer_liked: liked }),
-      );
     }
     return route.fulfill(error('UNMOCKED', 501));
   });
@@ -230,31 +177,6 @@ function savedPage(saved: boolean, available: boolean) {
   };
 }
 
-function feedItem(saved: boolean, liked: boolean) {
-  return {
-    activity_id: 'activity-saved',
-    activity_type: 'item_published',
-    created_at: timestamp,
-    like_count: liked ? 1 : 0,
-    viewer_liked: liked,
-    save_target: {
-      kind: 'item',
-      collection_slug: null,
-      public_item_id: itemId,
-      viewer_saved: saved,
-      saved_id: saved ? savedId : null,
-    },
-    actor: owner,
-    subject: {
-      kind: 'item',
-      title: 'Public saved model',
-      route: `/u/saved-owner/items/${itemId}`,
-      context: null,
-      catalogue: null,
-    },
-  };
-}
-
 const authUser = {
   id: '57000000-0000-4000-8000-000000000055',
   email: 'private-viewer@example.test',
@@ -281,4 +203,13 @@ async function expectNoHorizontalOverflow(page: Page): Promise<void> {
     view: innerWidth,
   }));
   expect(width.body).toBeLessThanOrEqual(width.view);
+}
+
+async function expectNoSeriousAxeViolations(page: Page): Promise<void> {
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(
+    results.violations.filter((violation) =>
+      ['serious', 'critical'].includes(violation.impact ?? ''),
+    ),
+  ).toEqual([]);
 }

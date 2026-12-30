@@ -1,3 +1,4 @@
+import { groupingLabel } from './grouping-label';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, input, LOCALE_ID, OnChanges, OnDestroy, signal } from '@angular/core';
 import { finalize, Observable, Subscription } from 'rxjs';
@@ -6,7 +7,6 @@ import {
   CatalogueAuthoringService,
   CataloguePresentationGroup,
 } from '../core/catalogue-authoring.service';
-import { SARATOV_HISTORICAL_LINEAGE_GROUP } from '../core/catalogue.service';
 
 @Component({
   selector: 'app-catalogue-item-group-memberships',
@@ -38,10 +38,10 @@ export class CatalogueItemGroupMemberships implements OnChanges, OnDestroy {
   }
 
   protected name(group: CataloguePresentationGroup): string {
-    if (group.key === SARATOV_HISTORICAL_LINEAGE_GROUP || group.key === 'saratov-lineage') {
-      return $localize`:@@cataloguePublicMakerSaratov:Saratov line`;
-    }
-    return this.locale.startsWith('ru') ? group.display_name_ru : group.display_name_en;
+    return groupingLabel(
+      group.key,
+      this.locale.startsWith('ru') ? group.display_name_ru : group.display_name_en,
+    );
   }
 
   protected reload(): void {

@@ -5,7 +5,7 @@ from uuid import UUID
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
-from tests.integration.test_collections_items import _register_verify_login
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_feed import _logout, _set_visibility
 from tests.integration.test_public_collection_views import (
     _create_item,
@@ -73,7 +73,7 @@ async def test_privacy_withdrawal_and_republication_propagate_across_social_laye
     await _set_visibility(client, owner_headers, visibility_path, "public")
     await _logout(client, owner_headers)
 
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -103,7 +103,7 @@ async def test_privacy_withdrawal_and_republication_propagate_across_social_laye
     saved_id = saved.json()["saved_id"]
 
     await _logout(client, viewer_headers)
-    owner_headers = await _register_verify_login(
+    owner_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -111,7 +111,7 @@ async def test_privacy_withdrawal_and_republication_propagate_across_social_laye
     )
     await _set_visibility(client, owner_headers, visibility_path, "private")
     await _logout(client, owner_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -150,7 +150,7 @@ async def test_privacy_withdrawal_and_republication_propagate_across_social_laye
     ).status_code == 404
 
     await _logout(client, viewer_headers)
-    owner_headers = await _register_verify_login(
+    owner_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -158,7 +158,7 @@ async def test_privacy_withdrawal_and_republication_propagate_across_social_laye
     )
     await _set_visibility(client, owner_headers, visibility_path, "public")
     await _logout(client, owner_headers)
-    await _register_verify_login(
+    await sign_in_member(
         client,
         database,
         settings,
@@ -229,7 +229,7 @@ async def test_feed_cursor_page_rechecks_follow_and_subject_privacy(
     )
     await _logout(client, owner_headers)
 
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -262,7 +262,7 @@ async def test_feed_cursor_page_rechecks_follow_and_subject_privacy(
     assert current_first["next_cursor"] is not None
 
     await _logout(client, viewer_headers)
-    owner_headers = await _register_verify_login(
+    owner_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -270,7 +270,7 @@ async def test_feed_cursor_page_rechecks_follow_and_subject_privacy(
     )
     await _set_visibility(client, owner_headers, older_path, "private")
     await _logout(client, owner_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -284,7 +284,7 @@ async def test_feed_cursor_page_rechecks_follow_and_subject_privacy(
     assert second.json()["items"] == []
 
     await _logout(client, viewer_headers)
-    owner_headers = await _register_verify_login(
+    owner_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -292,7 +292,7 @@ async def test_feed_cursor_page_rechecks_follow_and_subject_privacy(
     )
     await _set_visibility(client, owner_headers, older_path, "public")
     await _logout(client, owner_headers)
-    await _register_verify_login(
+    await sign_in_member(
         client,
         database,
         settings,

@@ -33,8 +33,8 @@
               i18n-label="@@catalogueIllustrationDisclosureLabel"
             >
               <p i18n="@@catalogueIllustrationDisclosure">
-                The Catalogue uses generated illustrations of vehicle prototypes. They may differ
-                from a specific scale model.
+                Catalogue illustrations are generated from photos of scale models. Some details may
+                differ from your model.
               </p>
             </app-info-disclosure>
           }
@@ -65,7 +65,11 @@
             <article class="item-card ui-surface">
               <div class="image-frame">
                 @if (image(item); as imageUrl) {
-                  <img [src]="imageUrl" [alt]="imageAlt(item)" />
+                  <img
+                    [appCataloguePreview]="item.catalogue?.primary_image"
+                    [src]="imageUrl"
+                    [alt]="imageAlt(item)"
+                  />
                 } @else {
                   <span
                     class="placeholder"
@@ -129,7 +133,11 @@
       <article class="shared-item ui-surface">
         <div class="image-frame item-image">
           @if (image(item); as imageUrl) {
-            <img [src]="imageUrl" [alt]="imageAlt(item)" />
+            <img
+              [appCataloguePreview]="item.catalogue?.primary_image"
+              [src]="imageUrl"
+              [alt]="imageAlt(item)"
+            />
           } @else {
             <span
               class="placeholder"
@@ -150,8 +158,8 @@
                 i18n-label="@@catalogueIllustrationDisclosureLabel"
               >
                 <p i18n="@@catalogueIllustrationDisclosure">
-                  The Catalogue uses generated illustrations of vehicle prototypes. They may differ
-                  from a specific scale model.
+                  Catalogue illustrations are generated from photos of scale models. Some details
+                  may differ from your model.
                 </p>
               </app-info-disclosure>
             }

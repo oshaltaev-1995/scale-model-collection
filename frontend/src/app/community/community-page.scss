@@ -54,7 +54,7 @@
 
 .composer-heading {
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
@@ -106,18 +106,6 @@ button:focus-visible,
 summary:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--smc-accent) 42%, transparent);
   outline-offset: 2px;
-}
-
-.attachment-panel {
-  border-block: 1px solid var(--smc-border);
-  padding-block: 0.8rem;
-}
-
-.attachment-panel summary {
-  min-height: 2.75rem;
-  color: var(--smc-accent-strong);
-  font-weight: 760;
-  cursor: pointer;
 }
 
 .attachment-grid {
@@ -202,32 +190,8 @@ summary:focus-visible {
 .composer-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  margin-top: 1rem;
-}
-
-.file-action {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid var(--smc-border);
-  border-radius: 0.55rem;
-  color: var(--smc-text) !important;
-  cursor: pointer;
-}
-
-.file-action input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-}
-
-.file-count {
-  color: var(--smc-muted);
+  gap: 2px;
+  margin-top: 12px;
 }
 
 .composer-actions .primary-action {
@@ -354,8 +318,6 @@ summary:focus-visible {
 }
 
 @media (max-width: 42rem) {
-  .composer-heading,
-  .composer-actions,
   .feed-heading {
     align-items: stretch;
     flex-direction: column;
@@ -375,8 +337,157 @@ summary:focus-visible {
   .attachment-grid {
     grid-template-columns: 1fr;
   }
+}
 
+:host .community-page {
+  .feed-actions button.compose-toggle.folding {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    width: 44px;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    border: none;
+    color: var(--smc-ink);
+    &:hover {
+      color: var(--smc-accent);
+    }
+  }
+  .post-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .post-title h2 {
+    margin: 0;
+    font: 400 clamp(18px, 3vw, 24px)/1.2 var(--ov-font-editorial);
+  }
+  .composer-heading {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .composer-heading select {
+    min-width: 0;
+    max-width: 100%;
+    background: transparent var(--ov-select-arrow) right center no-repeat;
+    color: var(--smc-ink);
+    padding: 4px 20px 4px 4px;
+    font: 500 16px/1.3 var(--ov-font-ui);
+    border: 0;
+  }
+  .body-field {
+    margin: 6px 0;
+  }
+  .body-field textarea {
+    resize: vertical;
+    min-height: 7rem;
+    font: 400 17px/1.5 var(--ov-font-ui);
+    background: none;
+    box-shadow: none;
+    color: var(--smc-ink);
+    padding: 10px 0;
+    border: none;
+    border-radius: 0;
+    border-bottom: 1px solid var(--smc-border);
+    &:focus {
+      outline: none;
+      border-color: var(--smc-ink);
+    }
+  }
+  .post-limit {
+    justify-self: end;
+  }
+  .post-emoji {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+    max-height: 138px;
+    overflow: auto;
+  }
+  .post-emoji button,
+  button.post-tool {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 22px;
+    border: none;
+    box-shadow: none;
+    color: var(--smc-muted);
+    background: none;
+    cursor: pointer;
+    padding: 0;
+    &:is(:hover:enabled, [aria-expanded='true']) {
+      color: var(--smc-accent);
+      background: var(--smc-surface-subtle);
+    }
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+  }
+  .post-tool svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .composer-actions + .workspace-message {
+    margin-top: var(--ov-space-3);
+  }
+  .composer-actions input[hidden] {
+    display: none;
+  }
   .composer-actions .primary-action {
-    margin-left: 0;
+    min-height: 44px;
+    margin-left: auto;
+    padding-inline: 16px;
+    box-shadow: none;
+  }
+  .post-links .attachment-grid {
+    padding: 8px 0;
+  }
+  .post-links select {
+    background: transparent var(--ov-select-arrow) right 10px center no-repeat;
+    padding-right: 30px;
+  }
+  .post-links :is(input, select) {
+    font-size: 16px;
+    min-width: 0;
+  }
+}
+@media (max-width: 380px) {
+  :host .community-page .composer-actions {
+    gap: 0;
+    .primary-action {
+      font-size: 14px;
+      padding: 8px 10px;
+    }
+    button.post-tool {
+      width: 40px;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  :host .community-page .composer-heading select {
+    font-size: 16px;
+    width: 116px;
+    padding: 0 16px 0 0;
+  }
+  :host .community-page .post-title {
+    gap: 0;
+  }
+  :host .community-page .post-title h2 {
+    font-size: 17px;
+  }
+}
+@media (pointer: coarse) {
+  :host .community-page .body-field textarea {
+    resize: none;
   }
 }

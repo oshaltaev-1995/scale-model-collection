@@ -23,6 +23,8 @@ describe('localizedCountNoun', () => {
     expect(localizedCountNoun(1, 'assertion')).toBe('assertion');
     expect(localizedCountNoun(2, 'assertion')).toBe('assertions');
     expect(localizedCountNoun(3, 'variant')).toBe('variants');
+    expect(localizedCountNoun(1, 'saved_entry')).toBe('bookmark');
+    expect(localizedCountNoun(2, 'saved_entry')).toBe('bookmarks');
   });
 
   it.each([
@@ -74,14 +76,14 @@ describe('localizedCountNoun', () => {
     [
       'saved_entry',
       [
-        'сохранённых',
-        'сохранённое',
-        'сохранённых',
-        'сохранённых',
-        'сохранённых',
-        'сохранённое',
-        'сохранённых',
-        'сохранённых',
+        'закладок',
+        'закладка',
+        'закладки',
+        'закладок',
+        'закладок',
+        'закладка',
+        'закладки',
+        'закладок',
       ],
     ],
   ] as const)('uses complete Russian forms for %s counters', (noun, expected) => {

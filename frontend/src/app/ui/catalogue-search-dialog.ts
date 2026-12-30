@@ -4,6 +4,7 @@ import {
   HostListener,
   inject,
   input,
+  linkedSignal,
   OnDestroy,
   OnInit,
   Output,
@@ -12,7 +13,13 @@ import {
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
+import {
+  normalizeCollectorQuery,
+  validCollectorQuery,
+} from '../collectors/collector-directory-page.query';
 import { DialogFocusDirective } from './dialog-focus.directive';
+
+type SearchScope = 'models' | 'collectors';
 
 @Component({
   selector: 'app-catalogue-search-dialog',
@@ -26,9 +33,17 @@ export class CatalogueSearchDialog implements OnInit, OnDestroy {
   private closed = false;
 
   readonly panelTop = input(105, { transform: (top: number) => Math.max(0, top) });
+  readonly collectorsEnabled = input(false);
+  readonly initialScope = input<SearchScope>('models');
   @Output() readonly dismissed = new EventEmitter<void>();
 
-  protected query = this.initialQuery();
+  protected readonly scope = linkedSignal<SearchScope>(() =>
+    this.collectorsEnabled() ? this.initialScope() : 'models',
+  );
+  protected readonly modelPlaceholder = $localize`:@@catalogueSearchPlaceholder:Model or number`;
+  protected readonly collectorPlaceholder = $localize`:@@collectorDirectorySearchPlaceholder:Name or @handle`;
+  protected readonly queries = this.initialQueries();
+  protected readonly invalid = signal(false);
   protected readonly submitting = signal(false);
 
   ngOnInit(): void {
@@ -46,17 +61,40 @@ export class CatalogueSearchDialog implements OnInit, OnDestroy {
     this.dismissed.emit();
   }
 
-  protected clearQuery(field: HTMLInputElement): void {
-    this.query = '';
+  protected selectScope(scope: SearchScope, field: HTMLInputElement): void {
+    if (this.submitting() || !this.collectorsEnabled()) return;
+    this.scope.set(scope);
+    this.invalid.set(false);
     field.focus();
   }
 
-  protected async search(): Promise<void> {
+  protected updateQuery(value: string): void {
+    this.queries[this.scope()] = value;
+    this.invalid.set(false);
+  }
+
+  protected clearQuery(field: HTMLInputElement): void {
+    this.updateQuery('');
+    field.focus();
+  }
+
+  protected async search(field: HTMLInputElement): Promise<void> {
     if (this.submitting() || this.closed) return;
+    const collectors = this.collectorsEnabled() && this.scope() === 'collectors';
+    const query = collectors
+      ? normalizeCollectorQuery(this.queries.collectors)
+      : this.queries.models.trim();
+    if (collectors && !validCollectorQuery(query)) {
+      this.invalid.set(true);
+      field.focus();
+      return;
+    }
     this.submitting.set(true);
     // A resolved false also covers an unchanged search URL skipped by the router.
     const completed = await this.router
-      .navigate(['/catalogue/search'], { queryParams: { q: this.query.trim() || null } })
+      .navigate([collectors ? '/collectors' : '/catalogue/search'], {
+        queryParams: { q: query || null },
+      })
       .then(
         () => true,
         () => false,
@@ -71,8 +109,16 @@ export class CatalogueSearchDialog implements OnInit, OnDestroy {
     this.dismiss();
   }
 
-  private initialQuery(): string {
-    const value = this.router.parseUrl(this.router.url).queryParams['q'];
-    return typeof value === 'string' ? value : '';
+  private initialQueries(): Record<SearchScope, string> {
+    const url = this.router.parseUrl(this.router.url);
+    const segments = url.root.children['primary']?.segments ?? [];
+    const first = segments[0]?.path;
+    const page = first === 'ru' || first === 'en' ? segments[1]?.path : first;
+    const value = url.queryParams['q'];
+    const query = typeof value === 'string' ? value : '';
+    return {
+      models: page === 'catalogue' ? query : '',
+      collectors: page === 'collectors' ? query : '',
+    };
   }
 }

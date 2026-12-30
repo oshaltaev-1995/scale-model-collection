@@ -16,11 +16,11 @@ from sqlalchemy import and_, func, or_, select
 
 from scale_model_collection.api.community_posts import _storage
 from scale_model_collection.api.moderation_auth import (
-    CommunityModeratorAuth,
-    CommunityModeratorUnsafeAuth,
+    ModerationAuth,
+    ModerationUnsafeAuth,
 )
 from scale_model_collection.auth import DBSession, audit, auth_error
-from scale_model_collection.community_reports import remove_report_target
+from scale_model_collection.community_reports import CommunityReportError, remove_report_target
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     CommunityContentReport,
@@ -30,6 +30,10 @@ from scale_model_collection.models import (
     PostComment,
     PublicProfile,
 )
+from scale_model_collection.moderation_eligibility import independent_report
+from scale_model_collection.moderation_email import enqueue_removal_warning
+from scale_model_collection.moderation_queue import PRIORITY_REASONS, ModerationQueueStatus
+from scale_model_collection.report_subjects import hide_subject
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import ObjectStorage
 
@@ -76,7 +80,9 @@ class CommunityReportResponse(BaseModel):
     id: UUID
     source: Literal["user_report", "automated"]
     automated_rule: str | None
-    target_kind: Literal["post", "comment"]
+    target_kind: Literal[
+        "post", "comment", "profile", "offer", "post_photo", "showcase_photo", "offer_photo"
+    ]
     reason: str
     details: str | None
     reported_at: datetime
@@ -147,16 +153,22 @@ async def _response(
     report = loaded.report
     target = loaded.current_target
     profile = loaded.current_profile
-    evidence_rows = loaded.evidence_media
+    remaining = (report.evidence_purge_after - utcnow()).total_seconds()
+    expired = report.evidence_purged_at is not None or remaining < 1
+    evidence_rows = [] if expired else loaded.evidence_media
     grants = [
         await storage.create_read_grant(
             key=row.storage_key,
-            expires_seconds=_settings(request).s3_read_grant_seconds,
+            expires_seconds=min(_settings(request).s3_read_grant_seconds, int(remaining)),
         )
         for row in evidence_rows
     ]
-    if target is None:
-        state: Literal["available", "deleted", "moderation_removed", "unavailable"] = "unavailable"
+    state: Literal["available", "deleted", "moderation_removed", "unavailable"]
+    if report.subject_id is not None and report.outcome == "content_removed":
+        state = "moderation_removed"
+        body = None
+    elif target is None:
+        state = "unavailable"
         body = None
     elif target.moderation_removed_at is not None:
         state = "moderation_removed"
@@ -173,10 +185,10 @@ async def _response(
         automated_rule=report.automated_rule,
         target_kind=report.target_kind,
         reason=report.reason,
-        details=report.details,
+        details=None if expired else report.details,
         reported_at=report.created_at,
         reporter_present=report.reporter_user_id is not None,
-        evidence_body=report.evidence_body,
+        evidence_body=None if expired else report.evidence_body,
         evidence_media=[
             EvidenceMediaResponse(
                 url=grant.url,
@@ -205,16 +217,19 @@ async def _response(
 async def _load_reports(
     session: DBSession,
     *,
-    queue_status: Literal["open", "resolved", "all"],
+    queue_status: ModerationQueueStatus,
     cursor: str | None,
     limit: int,
+    moderator_user_id: UUID,
     report_id: UUID | None = None,
 ) -> tuple[list[LoadedReport], int, bool]:
-    predicates = []
+    predicates = [independent_report(CommunityContentReport, moderator_user_id)]
     if report_id is not None:
         predicates.append(CommunityContentReport.id == report_id)
-    if queue_status == "open":
+    if queue_status in {"open", "priority"}:
         predicates.append(CommunityContentReport.resolved_at.is_(None))
+        if queue_status == "priority":
+            predicates.append(CommunityContentReport.reason.in_(PRIORITY_REASONS))
     elif queue_status == "resolved":
         predicates.append(CommunityContentReport.resolved_at.is_not(None))
     total = int(
@@ -320,15 +335,16 @@ async def _load_reports(
 @router.get("", response_model=CommunityReportPage)
 async def list_community_reports(
     request: Request,
-    _auth: CommunityModeratorAuth,
+    _auth: ModerationAuth,
     session: DBSession,
     storage: Storage,
-    queue_status: Annotated[Literal["open", "resolved", "all"], Query(alias="status")] = "open",
+    queue_status: Annotated[ModerationQueueStatus, Query(alias="status")] = "open",
     cursor: Annotated[str | None, Query(max_length=512)] = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 25,
 ) -> CommunityReportPage:
     reports, total, has_more = await _load_reports(
         session,
+        moderator_user_id=_auth.user.id,
         queue_status=queue_status,
         cursor=cursor,
         limit=limit,
@@ -346,12 +362,13 @@ async def list_community_reports(
 async def get_community_report(
     request: Request,
     report_id: Annotated[str, Path(min_length=1, max_length=64)],
-    _auth: CommunityModeratorAuth,
+    _auth: ModerationAuth,
     session: DBSession,
     storage: Storage,
 ) -> CommunityReportResponse:
     reports, _total, _has_more = await _load_reports(
         session,
+        moderator_user_id=_auth.user.id,
         queue_status="all",
         cursor=None,
         limit=1,
@@ -367,7 +384,7 @@ async def resolve_community_report(
     payload: ResolveRequest,
     request: Request,
     report_id: Annotated[str, Path(min_length=1, max_length=64)],
-    auth: CommunityModeratorUnsafeAuth,
+    auth: ModerationUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> CommunityReportResponse:
@@ -375,7 +392,10 @@ async def resolve_community_report(
     async with session.begin():
         report = await session.scalar(
             select(CommunityContentReport)
-            .where(CommunityContentReport.id == parsed_id)
+            .where(
+                CommunityContentReport.id == parsed_id,
+                independent_report(CommunityContentReport, auth.user.id),
+            )
             .with_for_update()
         )
         if report is None:
@@ -384,6 +404,11 @@ async def resolve_community_report(
             if report.outcome != payload.outcome:
                 raise auth_error("MODERATION_CONFLICT", status.HTTP_409_CONFLICT)
         elif payload.outcome == CommunityReportOutcome.CONTENT_REMOVED.value:
+            if report.subject_id is not None:
+                try:
+                    await hide_subject(session, report, _settings(request))
+                except CommunityReportError as exc:
+                    raise auth_error("MODERATION_TARGET_NOT_ACTIONABLE", 409) from exc
             await remove_report_target(
                 session,
                 report=report,
@@ -391,6 +416,7 @@ async def resolve_community_report(
                 note=payload.note,
                 settings=_settings(request),
             )
+            await enqueue_removal_warning(session, _settings(request), report)
         else:
             report.outcome = CommunityReportOutcome.NO_ACTION.value
             report.moderator_user_id = auth.user.id
@@ -408,6 +434,7 @@ async def resolve_community_report(
         )
     reports, _total, _has_more = await _load_reports(
         session,
+        moderator_user_id=auth.user.id,
         queue_status="all",
         cursor=None,
         limit=1,

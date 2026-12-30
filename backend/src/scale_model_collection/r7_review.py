@@ -185,7 +185,7 @@ async def assert_fresh_r7_user_authority(
         and user.status == UserStatus.ACTIVE
         and user.deleted_at is None
         and (
-            (authority == "reviewer" and user.is_catalogue_reviewer)
+            (authority == "reviewer" and user.can_administer_site)
             or (authority == "owner" and user.is_owner_admin)
         )
     )

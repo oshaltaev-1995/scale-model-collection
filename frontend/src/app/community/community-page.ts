@@ -1,9 +1,30 @@
-import { Location } from '@angular/common';
+import { DraftAlert } from '../ui/draft-alert';
+import { quickEmoji } from '../ui/quick-emoji';
+import { InfoDisclosure } from '../ui/info-disclosure';
+import { PostDraft } from '../core/post-draft';
+import { ReleaseFeatures } from '../core/release-features';
+import type { ItemMedia } from '../core/collection.service';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Location, NgTemplateOutlet } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { firstValueFrom, finalize, forkJoin, Subscription } from 'rxjs';
+import {
+  distinctUntilChanged,
+  catchError,
+  firstValueFrom,
+  finalize,
+  forkJoin,
+  from,
+  map,
+  mergeMap,
+  of,
+  Subscription,
+  switchMap,
+  toArray,
+  tap,
+} from 'rxjs';
 
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
@@ -11,6 +32,7 @@ import { CollectionService, CollectionSummary } from '../core/collection.service
 import {
   CommunityPost,
   CommunityFeedSource,
+  CommunityFeedPage,
   CommunityPostLinkInput,
   CommunityService,
   PostAudience,
@@ -23,12 +45,25 @@ import {
 } from '../core/social-journey-context.service';
 import { CommunityPostCard } from './community-post-card';
 
-type RecommendationUndo =
+interface RemovedPost {
+  id: string;
+  index: number;
+}
+
+type RecommendationUndo = { removed: RemovedPost[] } & (
   | { kind: 'post'; postId: string; message: string }
-  | { kind: 'author'; handle: string; message: string };
+  | { kind: 'author'; handle: string; message: string }
+);
 
 @Component({
-  imports: [CommunityPostCard, FormsModule, RouterLink],
+  imports: [
+    DraftAlert,
+    InfoDisclosure,
+    CommunityPostCard,
+    FormsModule,
+    NgTemplateOutlet,
+    RouterLink,
+  ],
   selector: 'app-community-page',
   styleUrl: './community-page.scss',
   templateUrl: './community-page.html',
@@ -45,6 +80,61 @@ export class CommunityPage implements OnInit {
   private readonly returnContexts = inject(SocialJourneyContextService);
   private readonly destroyRef = inject(DestroyRef);
 
+  protected readonly preview = inject(ReleaseFeatures).socialEnabled;
+  protected readonly expanded = signal(false);
+  protected readonly photos = signal<ItemMedia[]>([]);
+  protected readonly selected = signal<ItemMedia[]>([]);
+  protected readonly previews = signal<string[]>([]);
+  private readonly draft = inject(PostDraft);
+  protected photoSource(media: ItemMedia) {
+    return (
+      media.derivatives.find((d) => d.kind === 'gallery') ??
+      media.derivatives.find((d) => d.kind === 'detail')
+    )?.url;
+  }
+  protected pick(media: ItemMedia) {
+    if (this.publishing()) return;
+    if (this.selected().includes(media))
+      this.selected.update((rows) => rows.filter((r) => r !== media));
+    else if (this.selected().length + this.selectedFiles.length < 4)
+      this.selected.update((rows) => [...rows, media]);
+  }
+  private clearFiles() {
+    this.previews().forEach((src) => URL.revokeObjectURL(src));
+    this.previews.set([]);
+    this.selectedFiles = [];
+  }
+  protected discardFile(index: number) {
+    URL.revokeObjectURL(this.previews()[index]);
+    this.previews.update((rows) => rows.filter((_, i) => i !== index));
+    this.selectedFiles.splice(index, 1);
+  }
+  private async prepareShare(id: string) {
+    try {
+      const item = await firstValueFrom(this.collections.getItem(id));
+      const [reference, media] = await Promise.all([
+        item.catalogue_item_id && !item.catalogue_link_state
+          ? firstValueFrom(this.catalogue.getItem(item.catalogue_item_id))
+          : null,
+        firstValueFrom(this.collections.listMedia(id)),
+      ]);
+      if (this.destroyRef.destroyed || this.auth.user()?.id !== this.accountId) return;
+      if (reference) this.linkCatalogue(reference);
+      this.photos.set(
+        media.filter(
+          (m) =>
+            m.collection_item_id === id && m.processing_status === 'ready' && !!this.photoSource(m),
+        ),
+      );
+    } catch {
+      this.composeError.set(
+        $localize`:@@circleAttachmentsError:Could not load the model or photos. Reopen the model to try again.`,
+      );
+    } finally {
+      this.preparing.set(false);
+    }
+  }
+  protected readonly preparing = signal(false);
   protected readonly posts = signal<CommunityPost[]>([]);
   protected readonly impressionTokens = signal<Record<string, string>>({});
   protected readonly interactionPending = signal<string | null>(null);
@@ -56,6 +146,7 @@ export class CommunityPage implements OnInit {
   protected readonly publishing = signal(false);
   protected readonly error = signal('');
   protected readonly composeError = signal('');
+  protected readonly postingRestricted = signal(false);
   protected readonly notice = signal('');
   protected readonly recommendationUndo = signal<RecommendationUndo | null>(null);
   protected readonly recommendationPending = signal(false);
@@ -63,6 +154,23 @@ export class CommunityPage implements OnInit {
   protected readonly publicCollections = signal<CollectionSummary[]>([]);
   protected readonly linkedObjects = signal<CommunityPostLinkInput[]>([]);
   protected readonly linkedLabels = signal<Record<string, string>>({});
+  protected readonly emoji = quickEmoji;
+  protected readonly editorPanel = signal<'link' | 'emoji' | null>(null);
+  protected togglePanel(name: 'link' | 'emoji'): void {
+    this.editorPanel.update((value) => (value === name ? null : name));
+  }
+  protected insertSymbol(field: HTMLTextAreaElement, symbol: string): void {
+    if (
+      this.publishing() ||
+      field.value.length + symbol.length - field.selectionEnd + field.selectionStart >
+        field.maxLength
+    )
+      return;
+    field.setRangeText(symbol, field.selectionStart, field.selectionEnd, 'end');
+    this.body = field.value;
+    this.editorPanel.set(null);
+    field.focus();
+  }
   protected body = '';
   protected audience: PostAudience = 'public';
   protected catalogueQuery = '';
@@ -84,6 +192,7 @@ export class CommunityPage implements OnInit {
 
   ngOnInit(): void {
     this.accountId = this.auth.user()?.id ?? '';
+    this.destroyRef.onDestroy(() => this.clearFiles());
     this.destroyRef.onDestroy(() => {
       this.routeVisit += 1;
       this.feedGeneration += 1;
@@ -91,8 +200,26 @@ export class CommunityPage implements OnInit {
       if (this.impressionFlushTimer) clearTimeout(this.impressionFlushTimer);
       if (this.recommendationUndoTimer) clearTimeout(this.recommendationUndoTimer);
     });
-    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((query) => {
-      const requestedFeed = query.get('feed');
+    const feedParams = this.route.queryParamMap.pipe(
+      tap((query) => {
+        if (query.get('compose') !== '1') return;
+        this.expanded.set(true);
+        const id = this.draft.take(this.accountId);
+        if (id) {
+          this.preparing.set(true);
+          void this.prepareShare(id);
+        }
+      }),
+      // Opening or collapsing a draft must not discard loaded pages or impressions.
+      distinctUntilChanged(
+        (previous, next) =>
+          previous.get('feed') === next.get('feed') &&
+          previous.get('socialReturn') === next.get('socialReturn'),
+      ),
+    );
+    feedParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((query) => {
+      const requestedFeed =
+        this.preview && query.get('feed') === 'latest' ? 'for_you' : query.get('feed');
       const feed = this.isFeed(requestedFeed) ? requestedFeed : 'for_you';
       if (requestedFeed !== null && !this.isFeed(requestedFeed)) {
         void this.router.navigate([], {
@@ -122,10 +249,18 @@ export class CommunityPage implements OnInit {
       this.routeLoadPending = true;
       if (this.prerequisitesReady) this.loadRouteFeed();
     });
-    forkJoin({ profile: this.profiles.getOwn(), collections: this.collections.listCollections() })
+    // Reading the feed never requires publishing a profile.
+    const profile = this.profiles.getOwn().pipe(
+      catchError((reason) => {
+        if (this.profiles.isNotFound(reason)) return of(null);
+        throw reason;
+      }),
+    );
+    forkJoin({ profile, collections: this.collections.listCollections() })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ({ collections }) => {
+        next: ({ collections, profile }) => {
+          this.profileMissing.set(!profile || profile.status === 'inactive');
           this.publicCollections.set(
             collections.filter((row) => row.visibility === 'public' && !row.archived_at),
           );
@@ -134,10 +269,24 @@ export class CommunityPage implements OnInit {
         },
         error: (reason) => {
           this.loading.set(false);
-          if (this.profiles.isNotFound(reason)) this.profileMissing.set(true);
-          else this.error.set(this.community.errorMessage(reason));
+          this.error.set(this.community.errorMessage(reason));
         },
       });
+  }
+
+  protected toggleComposer(): void {
+    this.editorPanel.set(null);
+    this.expanded.update((open) => !open);
+    // A profile or collection link can open the form even on the current feed.
+    // Remove its one-shot flag when the user collapses the draft.
+    if (!this.expanded() && this.route.snapshot.queryParamMap.get('compose') === '1') {
+      void this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { compose: null },
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      });
+    }
   }
 
   protected searchCatalogue(): void {
@@ -178,18 +327,40 @@ export class CommunityPage implements OnInit {
   }
 
   protected selectFiles(event: Event): void {
-    const files = Array.from((event.target as HTMLInputElement).files ?? []).slice(0, 4);
-    this.selectedFiles = files;
+    const input = event.target as HTMLInputElement;
+    const files = Array.from(input.files ?? []).slice(
+      0,
+      4 - this.selected().length - this.selectedFiles.length,
+    );
+    input.value = '';
+    this.selectedFiles.push(...files);
+    this.previews.update((rows) => [...rows, ...files.map((file) => URL.createObjectURL(file))]);
     this.composeError.set('');
   }
 
   protected async publish(): Promise<void> {
     const body = this.body.trim();
-    if (!body || this.publishing()) return;
+    if (!body || this.publishing() || this.preparing() || this.accountId !== this.auth.user()?.id)
+      return;
+    this.editorPanel.set(null);
     this.publishing.set(true);
+    this.postingRestricted.set(false);
     this.composeError.set('');
     this.notice.set('');
     try {
+      const files = [...this.selectedFiles];
+      for (const row of this.selected()) {
+        const url = this.photoSource(row);
+        if (!url) throw new Error('MEDIA_UNAVAILABLE');
+        const result = await fetch(url, { credentials: 'omit' });
+        if (!result.ok) throw new Error('MEDIA_UNAVAILABLE');
+        const image = await result.blob();
+        if (image.type !== 'image/webp') throw new Error('INVALID_DERIVATIVE');
+        files.push(
+          new File([image], 'model-' + (files.length + 1) + '.webp', { type: image.type }),
+        );
+      }
+      if (this.destroyRef.destroyed || this.auth.user()?.id !== this.accountId) return;
       const post = await firstValueFrom(
         this.community.create({
           body,
@@ -198,7 +369,7 @@ export class CommunityPage implements OnInit {
         }),
       );
       let uploadFailed = false;
-      for (const file of this.selectedFiles) {
+      for (const file of files) {
         try {
           const mediaType = this.uploadMediaType(file);
           const intent = await firstValueFrom(
@@ -220,7 +391,9 @@ export class CommunityPage implements OnInit {
       }
       this.body = '';
       this.audience = 'public';
-      this.selectedFiles = [];
+      this.clearFiles();
+      this.selected.set([]);
+      this.photos.set([]);
       this.linkedObjects.set([]);
       this.linkedLabels.set({});
       this.notice.set(
@@ -228,8 +401,16 @@ export class CommunityPage implements OnInit {
           ? $localize`:@@communityPublishedMediaWarning:Post published. One or more images could not be attached.`
           : $localize`:@@communityPublished:Your post was shared.`,
       );
-      this.loadPosts(null, false);
+      if (this.preview && !uploadFailed) {
+        await this.router.navigate(['/community/posts', post.id]);
+      } else {
+        this.loadPosts(null, false);
+      }
     } catch (reason) {
+      this.postingRestricted.set(
+        reason instanceof HttpErrorResponse &&
+          reason.error?.detail?.code === 'COMMUNITY_POSTING_RESTRICTED',
+      );
       this.composeError.set(this.community.errorMessage(reason));
     } finally {
       this.publishing.set(false);
@@ -365,6 +546,7 @@ export class CommunityPage implements OnInit {
     kind: RecommendationPostPreferenceKind,
   ): void {
     if (this.recommendationPending() || this.activeFeed() !== 'for_you') return;
+    const visit = this.routeVisit;
     this.recommendationPending.set(true);
     this.community
       .setPostRecommendationPreference(post.id, kind)
@@ -374,8 +556,9 @@ export class CommunityPage implements OnInit {
       )
       .subscribe({
         next: () => {
-          this.removeRecommendedPosts((row) => row.id === post.id);
+          if (!this.currentRecommendation(visit)) return;
           this.setRecommendationUndo({
+            removed: this.removeRecommendedPosts((row) => row.id === post.id),
             kind: 'post',
             postId: post.id,
             message:
@@ -384,13 +567,17 @@ export class CommunityPage implements OnInit {
                 : $localize`:@@communityInterestAdjusted:Your recommendations have been adjusted.`,
           });
         },
-        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+        error: (reason) => {
+          if (this.currentRecommendation(visit))
+            this.error.set(this.community.errorMessage(reason));
+        },
       });
   }
 
   protected suppressRecommendationAuthor(post: CommunityPost): void {
     const handle = post.author.handle;
     if (!handle || this.recommendationPending() || this.activeFeed() !== 'for_you') return;
+    const visit = this.routeVisit;
     this.recommendationPending.set(true);
     this.community
       .suppressRecommendationAuthor(handle)
@@ -400,20 +587,25 @@ export class CommunityPage implements OnInit {
       )
       .subscribe({
         next: () => {
-          this.removeRecommendedPosts((row) => row.author.handle === handle);
+          if (!this.currentRecommendation(visit)) return;
           this.setRecommendationUndo({
+            removed: this.removeRecommendedPosts((row) => row.author.handle === handle),
             kind: 'author',
             handle,
             message: $localize`:@@communityAuthorSuppressed:This collector will no longer be recommended in For You.`,
           });
         },
-        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+        error: (reason) => {
+          if (this.currentRecommendation(visit))
+            this.error.set(this.community.errorMessage(reason));
+        },
       });
   }
 
   protected undoRecommendation(): void {
     const undo = this.recommendationUndo();
-    if (!undo || this.recommendationPending()) return;
+    if (!undo || this.recommendationPending() || this.activeFeed() !== 'for_you') return;
+    const visit = this.routeVisit;
     this.recommendationPending.set(true);
     const request =
       undo.kind === 'post'
@@ -426,12 +618,17 @@ export class CommunityPage implements OnInit {
       )
       .subscribe({
         next: () => {
+          if (!this.currentRecommendation(visit)) return;
           if (this.recommendationUndoTimer) clearTimeout(this.recommendationUndoTimer);
           this.recommendationUndo.set(null);
           this.loading.set(true);
-          this.loadPosts(null, false);
+          this.loadedPageCursors = [];
+          this.loadPosts(null, false, [], undo.removed);
         },
-        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+        error: (reason) => {
+          if (this.currentRecommendation(visit))
+            this.error.set(this.community.errorMessage(reason));
+        },
       });
   }
 
@@ -455,6 +652,7 @@ export class CommunityPage implements OnInit {
     cursor: string | null,
     append: boolean,
     restoreCursors: readonly string[] = [],
+    removed: RemovedPost[] = [],
   ): void {
     const source = this.activeFeed();
     const generation = append ? this.feedGeneration : ++this.feedGeneration;
@@ -464,6 +662,9 @@ export class CommunityPage implements OnInit {
     this.feedRequest = this.community
       .listFeed(source, cursor)
       .pipe(
+        switchMap((page) =>
+          removed.length ? this.restoreRecommendations(page, removed) : of(page),
+        ),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
           if (generation === this.feedGeneration && source === this.activeFeed()) {
@@ -478,10 +679,15 @@ export class CommunityPage implements OnInit {
             generation !== this.feedGeneration ||
             source !== this.activeFeed() ||
             visit !== this.routeVisit ||
-            accountId !== this.accountId
+            accountId !== this.accountId ||
+            (removed.length > 0 && !this.currentRecommendation(visit))
           )
             return;
-          this.posts.update((rows) => (append ? [...rows, ...page.items] : page.items));
+          this.posts.update((rows) => {
+            if (!append) return page.items;
+            const loaded = new Set(rows.map((row) => row.id));
+            return [...rows, ...page.items.filter((row) => !loaded.has(row.id))];
+          });
           this.impressionTokens.update((tokens) =>
             append ? { ...tokens, ...page.impression_tokens } : page.impression_tokens,
           );
@@ -513,6 +719,8 @@ export class CommunityPage implements OnInit {
   }
 
   private resetFeedView(): void {
+    this.recommendationUndo.set(null);
+    if (this.recommendationUndoTimer) clearTimeout(this.recommendationUndoTimer);
     this.posts.set([]);
     this.impressionTokens.set({});
     this.impressionQueue.clear();
@@ -558,12 +766,19 @@ export class CommunityPage implements OnInit {
     );
   }
 
-  private removeRecommendedPosts(predicate: (post: CommunityPost) => boolean): void {
-    const removedIds = new Set(
-      this.posts()
-        .filter(predicate)
-        .map((post) => post.id),
+  private currentRecommendation(visit: number): boolean {
+    return (
+      visit === this.routeVisit &&
+      this.activeFeed() === 'for_you' &&
+      this.auth.user()?.id === this.accountId
     );
+  }
+
+  private removeRecommendedPosts(predicate: (post: CommunityPost) => boolean): RemovedPost[] {
+    const removed = this.posts().flatMap((row, index) =>
+      predicate(row) ? [{ id: row.id, index }] : [],
+    );
+    const removedIds = new Set(removed.map((row) => row.id));
     const currentTokens = this.impressionTokens();
     for (const postId of removedIds) {
       const token = currentTokens[postId];
@@ -572,6 +787,35 @@ export class CommunityPage implements OnInit {
     this.posts.update((rows) => rows.filter((post) => !removedIds.has(post.id)));
     this.impressionTokens.update((tokens) =>
       Object.fromEntries(Object.entries(tokens).filter(([postId]) => !removedIds.has(postId))),
+    );
+    return removed;
+  }
+
+  // A recorded impression can exclude a post from the refreshed ranking for seven days.
+  // Undo restores this view only, using fresh, still-public projections and no cached content.
+  private restoreRecommendations(page: CommunityFeedPage, removed: RemovedPost[]) {
+    const missing = removed.filter(({ id }) => !page.items.some((post) => post.id === id));
+    if (!missing.length) return of(page);
+    return from(missing).pipe(
+      mergeMap(
+        ({ id, index }) =>
+          this.community.get(id).pipe(
+            map((post) => ({ index, post })),
+            catchError(() => of(null)),
+          ),
+        4,
+      ),
+      toArray(),
+      map((results) => {
+        const items = [...page.items];
+        const available = results.filter((result) => result !== null);
+        for (const { index, post } of available.sort((a, b) => a.index - b.index)) {
+          if (post.audience === 'public' && post.author.state === 'active' && !post.is_owner) {
+            items.splice(index, 0, post);
+          }
+        }
+        return { ...page, items };
+      }),
     );
   }
 

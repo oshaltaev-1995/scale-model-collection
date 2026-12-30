@@ -1,7 +1,8 @@
-"""P4.3 privacy-safe anonymous Collection and Item projection acceptance tests."""
+"""P4.3 privacy-safe member Collection and Item projection acceptance tests."""
 
 from collections.abc import AsyncIterator
 from datetime import timedelta
+from typing import cast
 from uuid import UUID
 
 import pytest
@@ -9,6 +10,7 @@ from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import select, text
 from tests.destructive_safety import isolated_database_url
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_private_media import MemoryStorage
 
@@ -30,6 +32,7 @@ from scale_model_collection.models import (
     UserStatus,
 )
 from scale_model_collection.security import utcnow
+from scale_model_collection.storage import ObjectStorage
 
 ORIGIN = "http://testserver"
 
@@ -59,6 +62,17 @@ async def public_views_context() -> AsyncIterator[
     async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
         yield client, database, settings, storage
     await database.dispose()
+
+
+@pytest.fixture
+async def member_viewer(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> AsyncIterator[AsyncClient]:
+    _, database, settings, storage = public_views_context
+    app = create_app(settings, database, cast(ObjectStorage, storage))
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as reader:
+        await sign_in_member(reader, database, settings, email="member_viewer@example.com")
+        yield reader
 
 
 async def _profile_and_default_collection(
@@ -250,6 +264,7 @@ async def test_public_collection_and_item_allowlists_enforce_independent_visibil
 
 @pytest.mark.integration
 async def test_public_routes_fail_closed_for_identity_lifecycle_and_cross_owner_guesses(
+    member_viewer: AsyncClient,
     public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     client, database, settings, _storage = public_views_context
@@ -261,13 +276,13 @@ async def test_public_routes_fail_closed_for_identity_lifecycle_and_cross_owner_
     await _set_visibility(client, headers, f"/api/v1/privacy/items/{item['id']}")
     collection_url = f"/api/v1/public-profiles/lifecycle-owner/collections/{collection['slug']}"
     item_url = f"/api/v1/public-profiles/lifecycle-owner/items/{item['id']}"
-    assert (await client.get(collection_url)).status_code == 200
-    assert (await client.get(item_url)).status_code == 200
+    assert (await member_viewer.get(collection_url)).status_code == 200
+    assert (await member_viewer.get(item_url)).status_code == 200
     assert (
-        await client.get("/api/v1/public-profiles/lifecycle-owner/items/not-a-uuid")
+        await member_viewer.get("/api/v1/public-profiles/lifecycle-owner/items/not-a-uuid")
     ).status_code == 404
     assert (
-        await client.get(f"/api/v1/public-profiles/wrong-owner/items/{item['id']}")
+        await member_viewer.get(f"/api/v1/public-profiles/wrong-owner/items/{item['id']}")
     ).status_code == 404
 
     profile = await client.get("/api/v1/public-profile")
@@ -277,8 +292,8 @@ async def test_public_routes_fail_closed_for_identity_lifecycle_and_cross_owner_
         json={"expected_updated_at": profile.json()["updated_at"], "active": False},
     )
     assert deactivated.status_code == 200
-    assert (await client.get(collection_url)).status_code == 404
-    assert (await client.get(item_url)).status_code == 404
+    assert (await member_viewer.get(collection_url)).status_code == 404
+    assert (await member_viewer.get(item_url)).status_code == 404
     reactivated = await client.patch(
         "/api/v1/public-profile",
         headers=headers,
@@ -292,31 +307,31 @@ async def test_public_routes_fail_closed_for_identity_lifecycle_and_cross_owner_
         )
         assert owner is not None
         owner.status = UserStatus.DISABLED
-    assert (await client.get(collection_url)).status_code == 404
-    assert (await client.get(item_url)).status_code == 404
+    assert (await member_viewer.get(collection_url)).status_code == 404
+    assert (await member_viewer.get(item_url)).status_code == 404
     async with database.sessions.begin() as session:
         owner = await session.scalar(
             select(User).where(User.email == "lifecycle-owner@example.com")
         )
         assert owner is not None
         owner.status = UserStatus.ACTIVE
-    assert (await client.get(collection_url)).status_code == 200
-    assert (await client.get(item_url)).status_code == 200
+    assert (await member_viewer.get(collection_url)).status_code == 200
+    assert (await member_viewer.get(item_url)).status_code == 200
 
     await _set_visibility(
         client, headers, f"/api/v1/privacy/collections/{collection['id']}", "private"
     )
-    assert (await client.get(collection_url)).status_code == 404
-    assert (await client.get(item_url)).status_code == 200
+    assert (await member_viewer.get(collection_url)).status_code == 404
+    assert (await member_viewer.get(item_url)).status_code == 200
     await _set_visibility(client, headers, f"/api/v1/privacy/items/{item['id']}", "private")
-    assert (await client.get(item_url)).status_code == 404
+    assert (await member_viewer.get(item_url)).status_code == 404
     await _set_visibility(client, headers, f"/api/v1/privacy/items/{item['id']}", "public")
     async with database.sessions.begin() as session:
         stored = await session.get(CollectionItem, UUID(str(item["id"])))
         assert stored is not None
         stored.lifecycle_status = "sold"
         stored.archived_at = utcnow()
-    assert (await client.get(item_url)).status_code == 404
+    assert (await member_viewer.get(item_url)).status_code == 404
     await _set_visibility(
         client, headers, f"/api/v1/privacy/collections/{collection['id']}", "public"
     )
@@ -324,17 +339,18 @@ async def test_public_routes_fail_closed_for_identity_lifecycle_and_cross_owner_
         stored_collection = await session.get(Collection, UUID(str(collection["id"])))
         assert stored_collection is not None
         stored_collection.archived_at = utcnow()
-    assert (await client.get(collection_url)).status_code == 404
+    assert (await member_viewer.get(collection_url)).status_code == 404
     async with database.sessions.begin() as session:
         stored = await session.get(CollectionItem, UUID(str(item["id"])))
         assert stored is not None
         stored.deleted_at = utcnow()
         stored.purge_after = utcnow() + timedelta(days=30)
-    assert (await client.get(item_url)).status_code == 404
+    assert (await member_viewer.get(item_url)).status_code == 404
 
 
 @pytest.mark.integration
 async def test_public_item_uses_only_approved_catalogue_media_and_never_private_media(
+    member_viewer: AsyncClient,
     public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     client, database, settings, storage = public_views_context
@@ -405,12 +421,12 @@ async def test_public_item_uses_only_approved_catalogue_media_and_never_private_
         )
     storage.objects["catalogue-media/approved-thumbnail.webp"] = b"safe"
 
-    response = await client.get(f"/api/v1/public-profiles/media-owner/items/{item['id']}")
+    response = await member_viewer.get(f"/api/v1/public-profiles/media-owner/items/{item['id']}")
     assert response.status_code == 200, response.text
     assert response.json()["catalogue"]["primary_image"] is None
     assert "private-owner-photo" not in response.text
     assert "private/do-not-publish" not in response.text
-    profile_content = await client.get("/api/v1/public-profiles/media-owner/content")
+    profile_content = await member_viewer.get("/api/v1/public-profiles/media-owner/content")
     assert profile_content.status_code == 200, profile_content.text
     assert profile_content.json()["items"][0]["catalogue"]["primary_image"] is None
     assert profile_content.json()["collections"] == []
@@ -429,9 +445,11 @@ async def test_public_item_uses_only_approved_catalogue_media_and_never_private_
         assert profile is not None
         profile.status = PublicProfileStatus.INACTIVE
     assert (
-        await client.get(f"/api/v1/public-profiles/media-owner/items/{item['id']}")
+        await member_viewer.get(f"/api/v1/public-profiles/media-owner/items/{item['id']}")
     ).status_code == 404
-    assert (await client.get("/api/v1/public-profiles/media-owner/content")).status_code == 404
+    assert (
+        await member_viewer.get("/api/v1/public-profiles/media-owner/content")
+    ).status_code == 404
 
 
 @pytest.mark.integration
@@ -631,6 +649,7 @@ async def test_public_profile_content_lists_only_explicit_public_resources_and_e
 
 @pytest.mark.integration
 async def test_public_profile_content_is_bounded_ordered_and_fails_closed(
+    member_viewer: AsyncClient,
     public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     client, database, settings, _storage = public_views_context
@@ -667,7 +686,9 @@ async def test_public_profile_content_is_bounded_ordered_and_fails_closed(
         json={"expected_updated_at": profile.json()["updated_at"], "active": False},
     )
     assert hidden.status_code == 200
-    assert (await client.get("/api/v1/public-profiles/profile-pages/content")).status_code == 404
+    assert (
+        await member_viewer.get("/api/v1/public-profiles/profile-pages/content")
+    ).status_code == 404
     visible = await client.patch(
         "/api/v1/public-profile",
         headers=headers,
@@ -679,7 +700,9 @@ async def test_public_profile_content_is_bounded_ordered_and_fails_closed(
         owner = await session.scalar(select(User).where(User.email == "profile-pages@example.com"))
         assert owner is not None
         owner.status = UserStatus.DISABLED
-    assert (await client.get("/api/v1/public-profiles/profile-pages/content")).status_code == 404
+    assert (
+        await member_viewer.get("/api/v1/public-profiles/profile-pages/content")
+    ).status_code == 404
 
     async with database.sessions.begin() as session:
         owner = await session.scalar(select(User).where(User.email == "profile-pages@example.com"))
@@ -694,7 +717,7 @@ async def test_public_profile_content_is_bounded_ordered_and_fails_closed(
         archived_collection = await session.get(Collection, UUID(str(collection["id"])))
         assert archived_collection is not None
         archived_collection.archived_at = utcnow()
-    lifecycle_filtered = await client.get("/api/v1/public-profiles/profile-pages/content")
+    lifecycle_filtered = await member_viewer.get("/api/v1/public-profiles/profile-pages/content")
     assert lifecycle_filtered.status_code == 200
     assert lifecycle_filtered.json()["collections_total"] == 0
     assert lifecycle_filtered.json()["items_total"] == 2

@@ -6,6 +6,7 @@ from uuid import UUID
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
+from tests.integration.community_members import publish_profile, sign_in_member
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_private_media import MemoryStorage
 from tests.integration.test_public_collection_views import (
@@ -211,7 +212,7 @@ async def test_private_collection_share_is_live_safe_hashed_and_revocable(
 
 
 @pytest.mark.integration
-async def test_private_item_share_needs_no_profile_hides_parent_and_regenerates(
+async def test_private_item_share_requires_profile_hides_parent_and_regenerates(
     public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     client, database, settings, _storage = public_views_context
@@ -220,16 +221,19 @@ async def test_private_item_share_needs_no_profile_hides_parent_and_regenerates(
     )
     collection = (await client.get("/api/v1/collections")).json()[0]
     item = await _create_item(client, headers, str(collection["id"]), name="Secret shelf item")
+    denied = await client.post(f"/api/v1/share-links/items/{item['id']}", headers=headers)
+    assert denied.status_code == 403
+    await publish_profile(client, headers)
     created = (await client.post(f"/api/v1/share-links/items/{item['id']}", headers=headers)).json()
     first_raw = _raw_token(created)
     shared = await client.get(f"/api/v1/shared/{first_raw}")
     assert shared.status_code == 200
-    assert shared.json()["owner"] is None
+    assert shared.json()["owner"]["display_name"] == "Member"
     assert shared.json()["item"]["collection"] is None
     assert "My Collection" not in shared.text
     assert "public_id" not in shared.json()["item"]
     async with database.sessions() as session:
-        assert await session.scalar(select(PublicProfile)) is None
+        assert await session.scalar(select(PublicProfile)) is not None
 
     regenerated = await client.post(
         f"/api/v1/share-links/items/{item['id']}/regenerate",
@@ -258,12 +262,11 @@ async def test_private_item_share_needs_no_profile_hides_parent_and_regenerates(
 
 @pytest.mark.integration
 async def test_share_access_fails_closed_for_account_and_resource_lifecycle(
+    member_viewer: AsyncClient,
     public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     client, database, settings, _storage = public_views_context
-    headers = await _register_verify_login(
-        client, database, settings, email="lifecycle-share@example.com"
-    )
+    headers = await sign_in_member(client, database, settings, email="lifecycle-share@example.com")
     collection = (await client.get("/api/v1/collections")).json()[0]
     item = await _create_item(client, headers, str(collection["id"]), name="Lifecycle share")
     collection_token = _raw_token(
@@ -276,8 +279,8 @@ async def test_share_access_fails_closed_for_account_and_resource_lifecycle(
     item_token = _raw_token(
         (await client.post(f"/api/v1/share-links/items/{item['id']}", headers=headers)).json()
     )
-    assert (await client.get(f"/api/v1/shared/{collection_token}")).status_code == 200
-    assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 200
+    assert (await member_viewer.get(f"/api/v1/shared/{collection_token}")).status_code == 200
+    assert (await member_viewer.get(f"/api/v1/shared/{item_token}")).status_code == 200
     assert (await client.get("/api/v1/shared/not-a-token")).status_code == 404
 
     async with database.sessions.begin() as session:
@@ -286,16 +289,16 @@ async def test_share_access_fails_closed_for_account_and_resource_lifecycle(
         )
         assert owner is not None
         owner.status = UserStatus.DISABLED
-    assert (await client.get(f"/api/v1/shared/{collection_token}")).status_code == 404
-    assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 404
+    assert (await member_viewer.get(f"/api/v1/shared/{collection_token}")).status_code == 404
+    assert (await member_viewer.get(f"/api/v1/shared/{item_token}")).status_code == 404
     async with database.sessions.begin() as session:
         owner = await session.scalar(
             select(User).where(User.email == "lifecycle-share@example.com")
         )
         assert owner is not None
         owner.status = UserStatus.ACTIVE
-    assert (await client.get(f"/api/v1/shared/{collection_token}")).status_code == 200
-    assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 200
+    assert (await member_viewer.get(f"/api/v1/shared/{collection_token}")).status_code == 200
+    assert (await member_viewer.get(f"/api/v1/shared/{item_token}")).status_code == 200
 
     item_snapshot = (await client.get(f"/api/v1/items/{item['id']}")).json()
     removed = await client.post(
@@ -304,14 +307,14 @@ async def test_share_access_fails_closed_for_account_and_resource_lifecycle(
         json=removal_payload(item_snapshot, purpose="mistaken_entry"),
     )
     assert removed.status_code == 200
-    assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 404
+    assert (await member_viewer.get(f"/api/v1/shared/{item_token}")).status_code == 404
     restored = await client.post(
         f"/api/v1/items/{item['id']}/restore",
         headers=headers,
         json=restore_payload(removed.json()),
     )
     assert restored.status_code == 200
-    assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 200
+    assert (await member_viewer.get(f"/api/v1/shared/{item_token}")).status_code == 200
 
     revoked_item = await _create_item(
         client,
@@ -347,7 +350,7 @@ async def test_share_access_fails_closed_for_account_and_resource_lifecycle(
             json=restore_payload(revoked_removed.json()),
         )
     ).status_code == 200
-    assert (await client.get(f"/api/v1/shared/{revoked_token}")).status_code == 404
+    assert (await member_viewer.get(f"/api/v1/shared/{revoked_token}")).status_code == 404
 
     async with database.sessions.begin() as session:
         stored_collection = await session.get(Collection, UUID(str(collection["id"])))
@@ -356,11 +359,11 @@ async def test_share_access_fails_closed_for_account_and_resource_lifecycle(
         stored_collection.archived_at = utcnow()
         stored_item.lifecycle_status = "sold"
         stored_item.archived_at = utcnow()
-    assert (await client.get(f"/api/v1/shared/{collection_token}")).status_code == 404
-    assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 404
+    assert (await member_viewer.get(f"/api/v1/shared/{collection_token}")).status_code == 404
+    assert (await member_viewer.get(f"/api/v1/shared/{item_token}")).status_code == 404
     async with database.sessions.begin() as session:
         stored_item = await session.get(CollectionItem, UUID(str(item["id"])))
         assert stored_item is not None
         stored_item.deleted_at = utcnow()
         stored_item.purge_after = utcnow() + timedelta(days=30)
-    assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 404
+    assert (await member_viewer.get(f"/api/v1/shared/{item_token}")).status_code == 404

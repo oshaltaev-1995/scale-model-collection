@@ -148,6 +148,13 @@ describe('CatalogueItemWorkspacePage', () => {
     for (const language of ['ru', 'en']) {
       const field = root.querySelector<HTMLInputElement>(`#workspace-name-${language}`)!;
       expect(field.closest('section')?.classList.contains('record-editor')).toBe(true);
+      const translation = root.querySelector<HTMLDetailsElement>('details.translations')!;
+      expect(translation.open).toBe(false);
+      expect(translation.querySelector('[required], [aria-required="true"]')).toBeNull();
+      expect(translation.contains(field)).toBe(language !== locale);
+      expect(translation.contains(root.querySelector('#workspace-description-' + language))).toBe(
+        language !== locale,
+      );
       expect(field.value).toBe(language === 'ru' ? saved.display_name_ru : saved.display_name_en);
     }
   });
@@ -158,7 +165,7 @@ describe('CatalogueItemWorkspacePage', () => {
     const form = root.querySelector<HTMLFormElement>('#catalogue-workspace-record-form')!;
     const original = form.querySelector('#workspace-name')!;
     const photo = form.querySelector('.record-photo')!;
-    const localized = form.querySelector('#workspace-name-ru')!;
+    const localized = form.querySelector('#workspace-name-en')!;
     const primaryFields = form.querySelector('.record-primary-fields')!;
     expect(primaryFields).not.toBeNull();
     expect(localized.closest('.record-primary-fields')).toBe(primaryFields);
@@ -179,6 +186,33 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(authoring.create).not.toHaveBeenCalled();
   });
 
+  it('keeps guidance on fields and groupings, with no help icon next to Save', async () => {
+    await render({ itemId: 'new', query: { group: 'saratov-historical-lineage-v1' } });
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const form = root.querySelector<HTMLFormElement>('#catalogue-workspace-record-form')!;
+    expect(form.querySelectorAll('.required-trigger .required-mark')).toHaveLength(2);
+    expect(form.querySelector<HTMLInputElement>('#workspace-name')!.required).toBe(true);
+    expect(form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled).toBe(true);
+    expect(form.querySelector<HTMLElement>('#workspace-save-reason')!.hidden).toBe(true);
+    for (const [area, text] of [
+      ['.canonical-name-label', 'cannot be changed'],
+      ['.record-photo', 'review the photo'],
+      ['.localized-details summary', 'Saratov line'],
+    ]) {
+      const help = form.querySelector<HTMLButtonElement>(area + ' .info-trigger')!;
+      expect(help.getAttribute('aria-expanded')).toBe('false');
+      help.click();
+      fixture.detectChanges();
+      expect(form.querySelectorAll('[role=note]')).toHaveLength(1);
+      expect(form.querySelector('[role=note]')!.textContent).toContain(text);
+    }
+    expect(form.querySelector('[role=note]')!.textContent).toContain('is optional');
+    expect(form.querySelector('.catalogue-editor-actions app-info-disclosure')).toBeNull();
+    expect(form.querySelector('details[open]')).toBeNull();
+    expect(authoring.create).not.toHaveBeenCalled();
+  });
+
   it('opens immutable-name help only from the adjacent information control', async () => {
     await render();
     const root = fixture.nativeElement as HTMLElement;
@@ -186,7 +220,9 @@ describe('CatalogueItemWorkspacePage', () => {
     const help = root.querySelector<HTMLButtonElement>(
       '.canonical-name-label app-info-disclosure button',
     )!;
-    expect(help.getAttribute('aria-label')).toBe('Original name');
+    expect(help.getAttribute('aria-label')).toBe('Original name. Required field. More information');
+    expect(help.querySelector('.required-mark')?.textContent).toBe('*');
+    expect(help.querySelector('.info-icon')).toBeNull();
     expect(help.getAttribute('aria-expanded')).toBe('false');
     expect(root.textContent).not.toContain('The original name is fixed.');
     expect(root.querySelector('.canonical-note')).toBeNull();
@@ -205,6 +241,37 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(authoring.update).not.toHaveBeenCalled();
   });
 
+  it('keeps a failed edit out of create mode and retries the same model', async () => {
+    const unavailable = mediaApi();
+    unavailable.getIllustrationReviewItem.mockReturnValueOnce(
+      throwError(() => new HttpErrorResponse({ status: 503 })),
+    );
+    await render({ mediaOverride: unavailable, query: { image: 'upload' } });
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('h1')?.textContent?.trim()).toBe('Edit model');
+    expect(root.querySelector('#workspace-name, #workspace-file')).toBeNull();
+    const component = fixture.componentInstance as unknown as {
+      name: string;
+      manufacturerId: string;
+      saveRecord(): void;
+    };
+    component.name = 'Accidental duplicate';
+    component.manufacturerId = 'maker-a';
+    component.saveRecord();
+    expect(authoring.create).not.toHaveBeenCalled();
+    expect(authoring.update).not.toHaveBeenCalled();
+    component.name = '';
+    component.manufacturerId = '';
+    root.querySelector<HTMLButtonElement>('[role=alert] button')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(unavailable.getIllustrationReviewItem).toHaveBeenLastCalledWith('item-a');
+    expect(root.querySelector('[role=alert]')).toBeNull();
+    expect(root.querySelector<HTMLInputElement>('#workspace-name')?.value).toBe(record().name);
+    expect(root.querySelector<HTMLInputElement>('#workspace-name')?.readOnly).toBe(true);
+    expect(root.querySelector('#workspace-file')).not.toBeNull();
+  });
+
   it('saves a real draft before opening photo upload for a new model', async () => {
     await render({ itemId: 'new' });
     const saved = { ...record(), id: 'item-created', editorial_state: 'draft' as const };
@@ -213,20 +280,29 @@ describe('CatalogueItemWorkspacePage', () => {
     authoring.get.mockReturnValue(of(saved));
     const root = fixture.nativeElement as HTMLElement;
     const add = root.querySelector<HTMLButtonElement>('.photo-add-action')!;
-    expect(add.disabled).toBe(true);
-    expect(root.querySelector('input[type=file]')).toBeNull();
+    expect(add.disabled).toBe(false);
+    expect(add.classList.contains('upload-tile')).toBe(true);
+    expect(root.querySelector('.archive-record')).toBeNull();
+    const file = root.querySelector<HTMLInputElement>('input[type=file]')!;
+    const pick = vi.spyOn(file, 'click');
+    add.click();
+    expect(pick).toHaveBeenCalled();
+    expect(authoring.create).not.toHaveBeenCalled();
+    Object.defineProperty(file, 'files', {
+      value: [new File(['test'], 'model.png', { type: 'image/png' })],
+    });
+    file.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(root.querySelector('.local-preview-stage')).not.toBeNull();
     const component = fixture.componentInstance as unknown as {
       name: string;
       manufacturerId: string;
+      saveRecord(): void;
     };
     component.name = 'New photo model';
     component.manufacturerId = 'maker-a';
-    fixture.detectChanges();
-    expect(add.disabled).toBe(false);
-    add.click();
-    fixture.detectChanges();
+    component.saveRecord();
     expect(authoring.create).toHaveBeenCalledTimes(1);
-    expect(root.querySelector('input[type=file]')).toBeNull();
     expect(media.createUploadIntent).not.toHaveBeenCalled();
     expect(media.createQuickPublishIntent).not.toHaveBeenCalled();
     response.next(saved);
@@ -241,14 +317,14 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(media.createQuickPublishIntent).not.toHaveBeenCalled();
   });
 
-  it('pairs localized descriptions before additional facts and keeps grouping controls separate', async () => {
+  it('keeps translations, additional facts and grouping controls separate', async () => {
     await render();
     const root = fixture.nativeElement as HTMLElement;
-    const grid = root.querySelector('.localized-grid')!;
+    expect(root.querySelector('.record-primary-fields #workspace-description-en')).not.toBeNull();
+    expect(root.querySelector('.translations #workspace-description-ru')).not.toBeNull();
+    const grid = root.querySelector('.localized-details:not(.translations) .localized-grid')!;
     const labels = [...grid.querySelectorAll('label')].map((label) => label.getAttribute('for'));
     expect(labels).toEqual([
-      'workspace-description-ru',
-      'workspace-description-en',
       'workspace-prototype-years',
       'workspace-release-date',
       'workspace-order',
@@ -268,20 +344,22 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(fixture.nativeElement.querySelector('h1').textContent.trim()).toBe('РАФ-2203');
   });
 
-  it('offers one deferred action and one explicit Owner Quick Publish action', async () => {
+  it('keeps the single photo and its two save options in the record preview', async () => {
     await render();
-    const component = fixture.componentInstance as unknown as {
-      showUpload: { set(value: boolean): void };
-    };
-    component.showUpload.set(true);
-    fixture.detectChanges();
-
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.textContent).toContain('Save as candidate');
-    expect(root.textContent).toContain('Save and publish');
-    expect(root.textContent).toContain('makes this image public after the required checks');
-    expect(root.textContent).not.toContain('exact selection');
-    expect(root.textContent).not.toContain('display derivatives');
+    const input = root.querySelector<HTMLInputElement>('.record-photo input[type=file]')!;
+    expect(input.multiple).toBe(false);
+    expect(root.querySelector('#workspace-upload-panel, .upload-panel, .photo-save')).toBeNull();
+    Object.defineProperty(input, 'files', {
+      value: [new File(['test'], 'model.png', { type: 'image/png' })],
+    });
+    input.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(root.querySelectorAll('.record-photo .image-stage')).toHaveLength(1);
+    expect(root.querySelector('.photo-save')?.textContent).toContain('Save without publishing');
+    expect(root.querySelector('.photo-save')?.textContent).toContain('Save and publish photo');
+    expect(root.querySelector('.photo-save')?.textContent).toContain('your own photo');
+    expect(media.createUploadIntent).not.toHaveBeenCalled();
   });
 
   it('prefills a compatible manufacturer, series and grouping and sends the exact group with the draft', async () => {
@@ -397,6 +475,32 @@ describe('CatalogueItemWorkspacePage', () => {
     },
   );
 
+  it('offers one archive action alongside Save and allows cancellation with Escape', async () => {
+    await render();
+    const root = fixture.nativeElement as HTMLElement;
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-record-action="archive"]');
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0].closest('.catalogue-editor-actions')).not.toBeNull();
+    buttons[0].focus();
+    buttons[0].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const confirm = root.querySelector<HTMLElement>('app-confirm-action dialog')!;
+    expect(confirm.querySelector('h2')?.textContent?.trim()).toBe('Archive this model?');
+    expect(document.activeElement).toBe(confirm.querySelector('.cancel'));
+    expect(root.querySelector('.lifecycle-actions')).not.toBeNull();
+    confirm.dispatchEvent(new Event('cancel', { cancelable: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(authoring.action).not.toHaveBeenCalled();
+    expect(root.querySelector('app-confirm-action')).toBeNull();
+    expect(root.querySelector('.record-lifecycle')).toBeNull();
+    expect(
+      root.querySelector('.catalogue-editor-actions [data-record-action="delete"]'),
+    ).not.toBeNull();
+    expect(document.activeElement).toBe(root.querySelector('.archive-record'));
+  });
+
   it('requires a separate deletion confirmation and makes the remaining workspace read-only', async () => {
     await render();
     authoring.action.mockReturnValueOnce(
@@ -412,8 +516,9 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.detectChanges();
     expect(authoring.action).not.toHaveBeenCalled();
     expect(root.textContent).toContain('their photos and purchase details will be kept');
-    const confirmation = root.querySelector('[aria-labelledby="catalogue-record-confirm-title"]')!;
-    confirmation.querySelector<HTMLButtonElement>('button')!.click();
+    const confirmation = root.querySelector('app-confirm-action dialog')!;
+    expect(confirmation.querySelector('button')!.classList.contains('cancel')).toBe(true);
+    confirmation.querySelector<HTMLButtonElement>('.confirm')!.click();
     fixture.detectChanges();
 
     expect(authoring.action).toHaveBeenCalledWith(
@@ -462,8 +567,11 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(router.navigateByUrl).toHaveBeenCalledWith('/catalogue/items/item-a');
     routeQuery.next(convertToParamMap({ return: '/catalogue/items/item-a' }));
     fixture.detectChanges();
-    expect(root.querySelector('#workspace-file')).toBeNull();
-    expect(root.textContent).toContain('Publish this model image');
+    expect(root.querySelector('.record-photo #workspace-file[hidden]')).not.toBeNull();
+    expect(root.querySelector('.record-photo .task-panel')?.textContent).toContain(
+      'Publish this model image',
+    );
+    expect(root.querySelector('.workspace-flow')).toBeNull();
   });
 
   it('opens the current selected candidate ahead of a past completed Quick Publish', async () => {
@@ -483,8 +591,11 @@ describe('CatalogueItemWorkspacePage', () => {
     await render({ mediaOverride: workspaceMedia });
     const root = fixture.nativeElement as HTMLElement;
     expect(workspaceMedia.getForReview).toHaveBeenCalledExactlyOnceWith('media-a');
-    expect(root.textContent).toContain('Publish this model image');
-    expect(root.querySelector('#workspace-file')).toBeNull();
+    expect(root.querySelector('.record-photo .task-panel')?.textContent).toContain(
+      'Publish this model image',
+    );
+    expect(root.querySelector('.workspace-flow')).toBeNull();
+    expect(root.querySelector('.record-photo #workspace-file[hidden]')).not.toBeNull();
   });
 
   it('does not open an upload form for a Reviewer deep link', async () => {
@@ -752,53 +863,30 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelector<HTMLInputElement>('#workspace-name')?.value).toBe('');
   });
 
-  it('offers compact illustration defaults while keeping source details optional and editable', async () => {
+  it('retains the selected photo if the replacement chooser is cancelled or the file is invalid', async () => {
     await render();
-    const component = fixture.componentInstance as unknown as {
-      showUpload: { set(value: boolean): void };
-      rightsConfirmed: boolean;
-    };
-    component.showUpload.set(true);
-    fixture.detectChanges();
-    await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector<HTMLSelectElement>('#workspace-content-kind')?.value).toBe(
-      'prototype_illustration',
-    );
-    expect(root.querySelector<HTMLSelectElement>('#workspace-rights-basis')?.value).toBe(
-      'generated',
-    );
-    expect(root.querySelector<HTMLDetailsElement>('.image-source-details')?.open).toBe(false);
-    expect(root.querySelector('[name="workspaceRightsConfirmed"]')).toBeNull();
-    expect(component.rightsConfirmed).toBe(false);
-    expect(root.querySelector('.admin-upload-attestation')?.textContent).toContain(
-      'By saving this file',
-    );
-    expect(root.querySelector<HTMLTextAreaElement>('#workspace-evidence-note')?.value).toBe(
-      'File supplied directly by the catalogue administrator through the model editor.',
-    );
-  });
-
-  it('shows only source fields relevant to the explicit image and rights choices', async () => {
-    await render();
-    const component = fixture.componentInstance as unknown as {
-      showUpload: { set(value: boolean): void };
-      contentKind: '' | 'photograph' | 'prototype_illustration';
-      rightsBasis: '' | 'own_work' | 'generated';
+    const input = root.querySelector<HTMLInputElement>('#workspace-file')!;
+    const choose = (files: File[]) => {
+      Object.defineProperty(input, 'files', { configurable: true, value: files });
+      input.dispatchEvent(new Event('change'));
+      fixture.detectChanges();
     };
-    component.contentKind = 'prototype_illustration';
-    component.rightsBasis = 'generated';
-    component.showUpload.set(true);
-    fixture.detectChanges();
-
-    const root = fixture.nativeElement as HTMLElement;
-    const sourceOptions = [
-      ...root.querySelectorAll<HTMLOptionElement>('#workspace-rights-basis option'),
-    ];
-    expect(sourceOptions.map((option) => option.value)).toEqual(['', 'generated']);
-    expect(root.querySelector('#workspace-evidence-note')).not.toBeNull();
-    expect(root.textContent).toContain('Source of image');
-    expect(root.querySelector('#workspace-licence-name')).toBeNull();
+    choose([new File(['image'], 'first.jpeg', { type: 'image/jpeg' })]);
+    expect(
+      root.querySelector(
+        '.image-source-details, #workspace-content-kind, #workspace-rights-basis, #workspace-evidence-note',
+      ),
+    ).toBeNull();
+    const first = root.querySelector('.local-preview-stage img')!;
+    expect(first).not.toBeNull();
+    choose([]);
+    expect(root.querySelector('.local-preview-stage img')).toBe(first);
+    choose([new File(['text'], 'invalid.txt', { type: 'text/plain' })]);
+    expect(root.textContent).toContain('Choose a JPEG, PNG or WebP image.');
+    expect(root.querySelector('.local-preview-stage img')).toBe(first);
+    expect(root.querySelector('.discard-local-photo')).not.toBeNull();
+    expect(media.createUploadIntent).not.toHaveBeenCalled();
   });
 
   it('sends one exact Quick Publish authorization and never chains privileged browser calls', async () => {
@@ -824,18 +912,12 @@ describe('CatalogueItemWorkspacePage', () => {
     );
     const component = fixture.componentInstance as unknown as {
       selectedFile: File;
-      contentKind: 'photograph';
-      rightsBasis: 'own_work';
-      rightsConfirmed: boolean;
       hasPendingChanges(): boolean;
       uploadCandidate(mode: 'quick_publish'): Promise<void>;
     };
     component.selectedFile = new File(['synthetic'], 'owner-checked.png', {
       type: 'image/png',
     });
-    component.contentKind = 'photograph';
-    component.rightsBasis = 'own_work';
-    component.rightsConfirmed = true;
 
     await component.uploadCandidate('quick_publish');
     fixture.detectChanges();
@@ -847,6 +929,8 @@ describe('CatalogueItemWorkspacePage', () => {
       'image/png',
       expect.objectContaining({ rights_basis: 'own_work', rights_confirmed: true }),
       expect.objectContaining({
+        contentKind: 'photograph',
+        prototypeGranularity: null,
         expectedItemLockVersion: 4,
         authorizeRecordPublication: false,
       }),
@@ -866,29 +950,23 @@ describe('CatalogueItemWorkspacePage', () => {
     const component = fixture.componentInstance as unknown as {
       record: { set(value: typeof draftRecord): void };
       review: { set(value: typeof draftReview): void };
-      showUpload: { set(value: boolean): void };
       selectedFile: File;
-      contentKind: 'photograph';
-      rightsBasis: 'own_work';
-      rightsConfirmed: boolean;
       quickPublishDraftConfirmed: { set(value: boolean): void };
     };
     component.record.set(draftRecord);
     component.review.set(draftReview);
-    component.showUpload.set(true);
     component.selectedFile = new File(['synthetic'], 'draft.png', { type: 'image/png' });
-    component.contentKind = 'photograph';
-    component.rightsBasis = 'own_work';
-    component.rightsConfirmed = true;
     fixture.detectChanges();
 
     const buttons = [
       ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('button'),
     ];
     const candidateButton = buttons.find((button) =>
-      button.textContent?.includes('Save as candidate'),
+      button.textContent?.includes('Save without publishing'),
     );
-    const quickButton = buttons.find((button) => button.textContent?.includes('Save and publish'));
+    const quickButton = buttons.find((button) =>
+      button.textContent?.includes('Publish the model and photo'),
+    );
     expect(candidateButton?.disabled).toBe(false);
     expect(quickButton?.disabled).toBe(true);
     expect((fixture.nativeElement as HTMLElement).textContent).toContain(
@@ -998,9 +1076,41 @@ describe('CatalogueItemWorkspacePage', () => {
     expect(root.querySelector('.technical-panel')).toBeNull();
     expect(root.querySelector('app-catalogue-timeline-panel')).toBeNull();
     expect(root.querySelector('.image-options')).toBeNull();
-    expect(root.textContent).toContain('Publish this model image');
+    expect(root.querySelector('.record-photo .task-panel')?.textContent).toContain(
+      'Publish this model image',
+    );
+    expect(root.querySelector('.workspace-flow')).toBeNull();
     expect(media.getForReview).toHaveBeenCalledWith('media-a');
     expect(media.createUploadIntent).not.toHaveBeenCalled();
+  });
+
+  it('keeps candidate selection beside the photo options without publishing or submitting metadata', async () => {
+    const api = mediaApi();
+    const detail = review();
+    detail.selection = null;
+    detail.media_history.push({ ...detail.media_history[0], id: 'media-b' });
+    api.getIllustrationReviewItem.mockReturnValue(of(detail));
+    await render({ mediaOverride: api });
+    const component = fixture.componentInstance as unknown as {
+      publicItem: { set(value: ReturnType<typeof publicItemWithImage>): void };
+    };
+    component.publicItem.set(publicItemWithImage());
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const options = root.querySelector<HTMLDetailsElement>('.record-photo .image-options')!;
+    expect(options.open).toBe(false);
+    expect(root.querySelectorAll('.task-panel')).toHaveLength(1);
+    expect(root.querySelector('.candidate-stage')).toBeNull();
+    expect(root.textContent).not.toContain('Current step');
+    options.querySelector('summary')!.click();
+    const choose = options.querySelector<HTMLButtonElement>('.task-panel button.primary')!;
+    expect(choose.type).toBe('button');
+    expect(choose.textContent?.trim()).toBe('Use this photo');
+    choose.click();
+    fixture.detectChanges();
+    expect(api.selectCandidate).toHaveBeenCalledWith('media-a');
+    expect(api.publishItem).not.toHaveBeenCalled();
+    expect(authoring.update).not.toHaveBeenCalled();
   });
 
   it('promotes the prepared candidate instead of rendering an empty public placeholder', async () => {
@@ -1189,12 +1299,6 @@ describe('CatalogueItemWorkspacePage', () => {
   it('rejects unsupported files and explains the explicit save attestation without an extra gate', async () => {
     await render();
     const root = fixture.nativeElement as HTMLElement;
-    const component = fixture.componentInstance as unknown as {
-      showUpload: { set(value: boolean): void };
-      contentKind: 'photograph';
-      rightsBasis: 'own_work';
-    };
-    component.showUpload.set(true);
     fixture.detectChanges();
     const input = root.querySelector<HTMLInputElement>('#workspace-file');
     expect(input).not.toBeNull();
@@ -1204,8 +1308,6 @@ describe('CatalogueItemWorkspacePage', () => {
       value: [new File(['not an image'], 'candidate.txt', { type: 'text/plain' })],
     });
     input?.dispatchEvent(new Event('change'));
-    component.contentKind = 'photograph';
-    component.rightsBasis = 'own_work';
     fixture.detectChanges();
     expect(root.textContent).toContain('Choose a JPEG, PNG or WebP image.');
 
@@ -1217,13 +1319,13 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.detectChanges();
     expect(root.querySelector('.visual-panel .local-preview-stage img')).not.toBeNull();
     expect(root.querySelector('.visual-panel .empty-image-state')).toBeNull();
-    expect(root.textContent).toContain('Not published yet');
+    expect(root.querySelectorAll('.record-photo .image-stage')).toHaveLength(1);
     expect(root.textContent).toContain(
-      'By saving this file, you confirm that it may be published in the Catalogue.',
+      'By saving, you confirm that this is your own photo and it may be published in the catalogue.',
     );
     expect(
       [...root.querySelectorAll<HTMLButtonElement>('button')].find((button) =>
-        button.textContent?.includes('Save as candidate'),
+        button.textContent?.includes('Save without publishing'),
       )?.disabled,
     ).toBe(false);
   });
@@ -1268,13 +1370,13 @@ describe('CatalogueItemWorkspacePage', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('.task-panel')).toBeNull();
     expect(root.querySelector('.visual-panel .replace-image-action')?.textContent).toContain(
-      'Replace image',
+      'Replace',
     );
     expect(root.querySelector('.workspace-header .eyebrow')).toBeNull();
     expect(root.querySelector('.record-state')).toBeNull();
     expect(root.querySelector('.back-link')).toBeNull();
     expect(root.textContent).not.toContain('Next step');
-    expect(root.textContent?.match(/Replace image/g)).toHaveLength(1);
+    expect(root.querySelectorAll('.replace-image-action')).toHaveLength(1);
     expect(root.querySelectorAll('.catalogue-editor-actions a')).toHaveLength(1);
     expect(root.querySelector('a.public-link.primary-action')).toBeNull();
     expect(root.textContent).not.toContain('Public image verified');
@@ -1307,7 +1409,7 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.detectChanges();
     expect(
       fixture.nativeElement.querySelector('.visual-panel .replace-image-action')?.textContent,
-    ).toContain('Replace image');
+    ).toContain('Replace');
     expect(fixture.nativeElement.querySelector('.task-panel')).toBeNull();
     expect(fixture.nativeElement.querySelector('.visual-panel')?.textContent).not.toContain(
       'Add an image',
@@ -1429,9 +1531,9 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('.photo-empty app-catalogue-media-placeholder')).not.toBeNull();
+    expect(root.querySelector('.photo-preview app-catalogue-media-placeholder')).toBeNull();
     expect(root.querySelector('.photo-add-action')?.textContent).toContain('Add photo');
-    expect(root.textContent).toContain('No Catalogue image yet');
+    expect(root.querySelector('button.upload-tile svg[aria-hidden]')).not.toBeNull();
     expect(root.querySelector('.task-panel')).toBeNull();
   });
 
@@ -1489,25 +1591,17 @@ describe('CatalogueItemWorkspacePage', () => {
       vi.stubGlobal('fetch', transfer);
       const component = fixture.componentInstance as unknown as {
         selectedFile: File;
-        contentKind: 'photograph';
-        rightsBasis: 'own_work';
-        rightsConfirmed: boolean;
-        showUpload: { set(value: boolean): void };
         uploadCandidate(mode: 'candidate' | 'quick_publish'): Promise<void>;
       };
       component.selectedFile = new File(['synthetic'], 'candidate.png', { type: 'image/png' });
-      component.contentKind = 'photograph';
-      component.rightsBasis = 'own_work';
-      component.rightsConfirmed = true;
-      component.showUpload.set(true);
       await component.uploadCandidate(mode);
       fixture.detectChanges();
       const root = fixture.nativeElement as HTMLElement;
-      expect(root.querySelector('.upload-panel [role="alert"]')?.textContent).toContain(
+      expect(root.querySelector('.record-photo [role="alert"]')?.textContent).toContain(
         'The file was uploaded. Saving could not be completed.',
       );
       const actions = [
-        ...root.querySelectorAll<HTMLButtonElement>('.upload-panel .upload-actions button'),
+        ...root.querySelectorAll<HTMLButtonElement>('.photo-save .upload-actions button'),
       ];
       expect(actions.map((button) => button.textContent?.trim())).toEqual([retryLabel]);
       expect(actions[0].disabled).toBe(false);
@@ -1538,17 +1632,9 @@ describe('CatalogueItemWorkspacePage', () => {
     media.errorMessage.mockReturnValueOnce('Object storage is temporarily unavailable.');
     const component = fixture.componentInstance as unknown as {
       selectedFile: File;
-      contentKind: 'photograph';
-      rightsBasis: 'own_work';
-      rightsConfirmed: boolean;
-      showUpload: { set(value: boolean): void };
       uploadCandidate(): Promise<void>;
     };
     component.selectedFile = new File(['synthetic'], 'candidate.png', { type: 'image/png' });
-    component.contentKind = 'photograph';
-    component.rightsBasis = 'own_work';
-    component.rightsConfirmed = true;
-    component.showUpload.set(true);
     await component.uploadCandidate();
     fixture.detectChanges();
 
@@ -1644,12 +1730,25 @@ describe('CatalogueItemWorkspacePage', () => {
     authoring.update.mockReturnValueOnce(throwError(() => new Error('conflict')));
     authoring.isConflict.mockReturnValueOnce(true);
     component.saveRecord();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const actions = root.querySelector('.catalogue-editor-actions')!;
+    const issue = actions.previousElementSibling!;
+    expect(issue.getAttribute('role')).toBe('alert');
+    expect(issue.textContent).toContain('Catalogue authoring failed');
+    expect(document.activeElement).toBe(issue);
+    expect(root.querySelectorAll('.feedback')).toHaveLength(1);
     expect(component.hasPendingChanges()).toBe(true);
     expect(component.colourName).toBe('Uncommitted colour');
     component.selectedFile = new File(['image'], 'pending.png', { type: 'image/png' });
     component.saveRecord();
     expect(component.hasPendingChanges()).toBe(true);
     component.selectedFile = null;
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(actions.previousElementSibling?.textContent).toContain('Catalogue record saved');
+    expect(root.querySelectorAll('.feedback')).toHaveLength(1);
     expect(component.hasPendingChanges()).toBe(false);
   });
 
@@ -1671,7 +1770,7 @@ describe('CatalogueItemWorkspacePage', () => {
   });
 
   it.each([true, false])(
-    'returns image-panel focus to its opener while retaining an unuploaded file (existing image %s)',
+    'retains a pending file inline until discarded (existing image %s)',
     async (hasImage) => {
       await render();
       if (!hasImage) {
@@ -1703,20 +1802,28 @@ describe('CatalogueItemWorkspacePage', () => {
         selectFile(event: Event): void;
         selectedFile: File | null;
         hasPendingChanges(): boolean;
-        closeUpload(): void;
       };
       const file = new File(['image'], 'pending.png', { type: 'image/png' });
-      component.selectFile({ target: { files: [file] } } as unknown as Event);
-      component.closeUpload();
+      const input = root.querySelector<HTMLInputElement>('#workspace-file')!;
+      Object.defineProperty(input, 'files', { value: [file] });
+      input.dispatchEvent(new Event('change'));
       fixture.detectChanges();
-      await Promise.resolve();
-      expect(document.activeElement).toBe(
-        hasImage ? opener : root.querySelector('.photo-edit-action'),
-      );
-      expect(root.querySelector('input[type=file]')).toBeNull();
-      expect(root.textContent).toContain('Image changes are not saved.');
+      await fixture.whenStable();
+      expect(root.querySelector('.photo-save')).not.toBeNull();
+      expect(root.querySelectorAll('.record-photo input[type=file]')).toHaveLength(1);
       expect(component.selectedFile).toBe(file);
       expect(component.hasPendingChanges()).toBe(true);
+
+      root.querySelector<HTMLButtonElement>('.discard-local-photo')!.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(component.selectedFile).toBeNull();
+      expect(component.hasPendingChanges()).toBe(false);
+      expect(root.querySelector('.local-preview-stage')).toBeNull();
+      expect(document.activeElement).toBe(
+        root.querySelector(hasImage ? '.photo-edit-action' : '.photo-add-action'),
+      );
+      expect(media.createUploadIntent).not.toHaveBeenCalled();
     },
   );
 
@@ -1748,36 +1855,27 @@ describe('CatalogueItemWorkspacePage', () => {
     fixture.destroy();
     expect(await decision).toBe(false);
   });
-  it('returns keyboard focus only after the closed panel render re-enables its photo trigger', async () => {
+  it('opens the single file chooser directly from Replace', async () => {
     await render();
-    await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
+    const input = root.querySelector<HTMLInputElement>('#workspace-file')!;
+    const choose = vi.spyOn(input, 'click');
     const opener = root.querySelector<HTMLButtonElement>('.photo-edit-action')!;
     opener.focus();
     opener.click();
     await fixture.whenStable();
-    expect(opener.disabled).toBe(true);
-    const close = root.querySelector<HTMLButtonElement>(
-      '#workspace-upload-panel .section-heading button',
-    )!;
-    close.focus();
-    close.click();
-    // Do not force change detection: the event handler runs while the opener is still disabled.
-    expect(opener.disabled).toBe(true);
-    await Promise.resolve();
-    await fixture.whenStable();
+    expect(choose).toHaveBeenCalledOnce();
     expect(opener.disabled).toBe(false);
     expect(root.querySelector('#workspace-upload-panel')).toBeNull();
     expect(document.activeElement).toBe(opener);
   });
 
-  it('returns to Add photo when closing an empty image form without selecting a file', async () => {
+  it('keeps focus on Add photo after cancelling file selection', async () => {
     await render();
     const state = fixture.componentInstance as unknown as {
       review: { set(value: CatalogueIllustrationReviewDetail): void };
       candidate: { set(value: null): void };
       activeCandidateId: { set(value: string): void };
-      closeUpload(): void;
     };
     state.review.set({
       ...review(),
@@ -1795,7 +1893,6 @@ describe('CatalogueItemWorkspacePage', () => {
     add.focus();
     add.click();
     fixture.detectChanges();
-    state.closeUpload();
     fixture.detectChanges();
     await Promise.resolve();
     expect(document.activeElement).toBe(add);

@@ -1,0 +1,118 @@
+{
+  "item_id": "0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2",
+  "number": "",
+  "civilian_execution_id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+  "description": {
+    "ru": "У седана семейства «Самара» появился отдельный багажник. Если поставить его рядом с пятидверной 2109, видно, как изменилась и нижняя часть машины за задней осью. С этой пары деталей удобно начинать сравнение.",
+    "en": "The Samara saloon gained a separate boot. Set it next to the five-door 2109 to see how the underside changed behind the rear axle too."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "period": "≈1995–1997",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Отдельная крышка багажника",
+        "en": "Separate boot lid"
+      },
+      "text": {
+        "ru": "Осмотрите стык багажника с задними крыльями и переверните модель. Самое раннее написание индекса на основании пока уточняется. Известны седаны с металлическим и пластиковым кузовом. Металлическую модель можно встретить в общей синей коробке с изображениями ВАЗ-2105 и ВАЗ-2107.",
+        "en": "Compare the boot joints with the rear wings and check underneath. The earliest form of the model designation remains uncertain. Both metal and plastic bodies are known. A metal-bodied saloon can turn up in a shared blue carton picturing the VAZ-2105 and 2107."
+      }
+    },
+    {
+      "key": "middle",
+      "period": "≈1998–2001",
+      "label": {
+        "ru": "Новые рисунки",
+        "en": "New graphics"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "В конце девяностых разнообразнее стали колёса и оформление дверей. Сравнивая две машины с надписями, проверьте также мелкий шрифт и расположение эмблем. К 1999 году коллекционеры относят синий седан с пластиковым кузовом. У него открывается капот, а на подиуме стоит овальная табличка «ВАЗ-21099».",
+        "en": "Wheel and door designs multiplied. Compare the small lettering and emblem positions on decorated cars. Collectors date a blue plastic-bodied saloon to 1999. It has an opening bonnet and an oval ВАЗ-21099 plaque on its plinth."
+      }
+    },
+    {
+      "key": "reissue",
+      "production_ref": "reissue",
+      "period": "≈2002–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Поздняя отделка",
+        "en": "Later trim"
+      },
+      "text": {
+        "ru": "В поздних партиях мелкие детали упрощались. При осмотре полезно заглянуть за кромку кузова и определить материал самой оболочки отдельно от днища.",
+        "en": "Small details grew simpler. Inspect the inner body edge to identify the shell material separately from the base."
+      }
+    }
+  ],
+  "bindings": [],
+  "options": [
+    {
+      "id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+      "generations": [
+        "initial",
+        "middle",
+        "reissue"
+      ],
+      "shades": [
+        {
+          "key": "red",
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "hex": "#AB3B38",
+          "generations": [],
+          "evidence": "OMA VERSTAS · 22.12.2026 · v4 №54 (E) · L2 · observed"
+        }
+      ],
+      "evidence": "Обычное исполнение базовой модели · ВАЗ-21099",
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "previous_id": "guide-civilian"
+    },
+    {
+      "id": "guide-plastic",
+      "generations": [
+        "middle"
+      ],
+      "shades": [
+        {
+          "key": "blue-plastic",
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "hex": "#285184",
+          "generations": [
+            "middle"
+          ],
+          "evidence": "Фотографии экземпляра · 25.12.2026 · 03/1–3"
+        }
+      ],
+      "name": {
+        "ru": "Пластиковый кузов",
+        "en": "Plastic body"
+      },
+      "note": {
+        "ru": "У синего седана чёрные оконные рамки и ручки дверей. На коробке от семейства 2110 ладья расположена под окном.",
+        "en": "The blue saloon has black window surrounds and door handles. The Lada emblem sits below the window of the 2110 family carton."
+      },
+      "evidence": "Фотографии экземпляра · 25.12.2026 · 03/1–3"
+    }
+  ]
+}

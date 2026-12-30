@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, map, Observable, of, shareReplay, switchMap, tap } from 'rxjs';
 
@@ -14,14 +14,21 @@ export interface AuthUser {
   status: string;
   default_collection_id: string;
   default_collection_name: string;
-  is_catalogue_reviewer: boolean;
-  is_community_moderator?: boolean;
+  /** Older cached sessions can contain this inert field. */
+  is_catalogue_reviewer?: boolean;
   is_owner_admin?: boolean;
+  is_site_admin?: boolean;
   closed_alpha_participant?: boolean;
 }
 
 interface StatusResponse {
   code: string;
+}
+
+/** Transient router info. Reloads and ordinary links to /login never request sign-out. */
+export class SignOutNavigation {
+  failed = false;
+  constructor(readonly userId: string) {}
 }
 
 interface EmailVerificationResponse extends StatusResponse {
@@ -45,6 +52,27 @@ export class AuthService {
   readonly initializationFailed = signal(false);
   private initialization: Observable<AuthUser | null> | null = null;
   private sessionExpiryPending = false;
+  private readonly signOutChannel = this.listenForSignOut();
+
+  private listenForSignOut(): BroadcastChannel | null {
+    if (typeof window === 'undefined' || !window.BroadcastChannel) return null;
+    try {
+      const channel = new window.BroadcastChannel('oma-verstas.sign-out');
+      channel.onmessage = ({ data }) => {
+        if (data === 'signed-out' && this.user()) this.expireSession();
+      };
+      inject(DestroyRef).onDestroy(() => channel.close());
+      return channel;
+    } catch {
+      // Some embedded browsers disable cross-tab communication.
+      return null;
+    }
+  }
+
+  private signedOut(): void {
+    this.user.set(null);
+    this.signOutChannel?.postMessage('signed-out');
+  }
 
   initialize(): void {
     this.ensureInitialized().subscribe();
@@ -160,10 +188,15 @@ export class AuthService {
     });
   }
 
+  endSession(): Observable<StatusResponse> {
+    return this.http
+      .post<StatusResponse>(`${this.apiBase}/auth/logout`, {})
+      .pipe(tap(() => this.signedOut()));
+  }
+
   logout(): Observable<StatusResponse> {
-    return this.http.post<StatusResponse>(`${this.apiBase}/auth/logout`, {}).pipe(
+    return this.endSession().pipe(
       tap(() => {
-        this.user.set(null);
         void this.router.navigate(['/login']);
       }),
     );
@@ -172,7 +205,7 @@ export class AuthService {
   logoutAll(): Observable<StatusResponse> {
     return this.http.post<StatusResponse>(`${this.apiBase}/auth/logout-all`, {}).pipe(
       tap(() => {
-        this.user.set(null);
+        this.signedOut();
         void this.router.navigate(['/login']);
       }),
     );

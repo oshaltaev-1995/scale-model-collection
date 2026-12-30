@@ -2,6 +2,7 @@
 
 from collections.abc import AsyncIterator
 from datetime import timedelta
+from typing import cast
 from uuid import UUID, uuid4
 
 import pytest
@@ -9,6 +10,7 @@ from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import event, func, select, text
 from tests.destructive_safety import isolated_database_url
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_private_media import MemoryStorage
 from tests.removal_commands import removal_payload, restore_payload
@@ -36,6 +38,7 @@ from scale_model_collection.models import (
     UserStatus,
 )
 from scale_model_collection.security import utcnow
+from scale_model_collection.storage import ObjectStorage
 
 ORIGIN = "http://testserver"
 
@@ -67,6 +70,17 @@ async def public_exchange_context() -> AsyncIterator[
     await database.dispose()
 
 
+@pytest.fixture
+async def exchange_reader(
+    public_exchange_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> AsyncIterator[AsyncClient]:
+    _, database, settings, storage = public_exchange_context
+    app = create_app(settings, database, cast(ObjectStorage, storage))
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as reader:
+        await sign_in_member(reader, database, settings, email="exchange_reader@example.com")
+        yield reader
+
+
 async def _owner(
     client: AsyncClient,
     database: Database,
@@ -85,11 +99,11 @@ async def _owner(
             "bio": "PRIVATE BIO SENTINEL",
             "location": "PRIVATE LOCATION SENTINEL",
             "interests": ["PRIVATE INTEREST SENTINEL"],
-            "links": [{"label": "Private link", "url": "https://private.invalid"}],
+            "links": [],
             "publication_consent": {
                 "version": "2026-10-17",
                 "confirmed": True,
-                "fields": ["handle", "display_name", "bio", "location", "interests", "links"],
+                "fields": ["handle", "display_name", "bio", "location", "interests"],
             },
         },
     )
@@ -303,7 +317,8 @@ async def test_contextual_endpoints_are_allowlisted_paginated_and_use_only_catal
         event.remove(database.engine.sync_engine, "before_cursor_execute", count_statement)
     assert bounded.status_code == 200
     assert len(bounded.json()["items"]) == 2
-    assert statements <= 5
+    # Includes viewer authentication and a live, field-aware consent check.
+    assert statements <= 7
 
     public_item = await client.get(
         f"/api/v1/public-profiles/x2-owner/items/{newer_item_id}/exchange-offer"
@@ -420,14 +435,8 @@ async def test_proposal_state_is_viewer_specific_symmetric_and_does_not_hide_off
             headers=no_profile_headers,
         )
         for response in (profile_page, public_item, catalogue_page):
-            assert response.status_code == 200, response.text
-        projected = [
-            profile_page.json()["items"][0],
-            public_item.json(),
-            catalogue_page.json()["items"][0],
-        ]
-        assert {row["offer_id"] for row in projected} == {public_item.json()["offer_id"]}
-        assert {row["proposal_state"] for row in projected} == {"messaging_unavailable"}
+            assert response.status_code == 403, response.text
+            assert response.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
 
         rejected_send = await no_profile.post(
             "/api/v1/direct-conversations",
@@ -438,23 +447,23 @@ async def test_proposal_state_is_viewer_specific_symmetric_and_does_not_hide_off
                 "client_message_id": str(uuid4()),
                 "context": {
                     "kind": "exchange_offer",
-                    "offer_id": public_item.json()["offer_id"],
+                    "offer_id": available.json()["offer_id"],
                 },
             },
         )
-        assert rejected_send.status_code == 409
-        assert rejected_send.json()["detail"]["code"] == "MESSAGING_UNAVAILABLE"
+        assert rejected_send.status_code == 403
+        assert rejected_send.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
 
     async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as guest:
         anonymous = await guest.get(
             f"/api/v1/public-profiles/proposal-owner/items/{item_id}/exchange-offer"
         )
-    assert anonymous.status_code == 200
-    assert anonymous.json()["proposal_state"] == "sign_in"
+    assert anonymous.status_code == 401
 
 
 @pytest.mark.integration
 async def test_eligibility_counts_and_public_failures_are_current_and_non_disclosing(
+    exchange_reader: AsyncClient,
     public_exchange_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     client, database, settings, _storage = public_exchange_context
@@ -643,19 +652,19 @@ async def test_eligibility_counts_and_public_failures_are_current_and_non_disclo
         assert eligible is not None and profile is not None
         eligible.visibility = ResourceVisibility.PUBLIC
         profile.status = PublicProfileStatus.INACTIVE
-    inactive = await client.get("/api/v1/public-profiles/gates-owner/exchange-offers")
+    inactive = await exchange_reader.get("/api/v1/public-profiles/gates-owner/exchange-offers")
     assert inactive.status_code == 404
     assert inactive.json() == {"detail": {"code": "PUBLIC_RESOURCE_NOT_FOUND"}}
-    only_other = await client.get(
-        f"/api/v1/catalogue/items/{catalogue_id}/exchange-offers", headers=headers
+    only_other = await exchange_reader.get(
+        f"/api/v1/catalogue/items/{catalogue_id}/exchange-offers"
     )
     assert only_other.json()["total"] == 1
     async with database.sessions.begin() as session:
         other = await session.get(User, other_id, with_for_update=True)
         assert other is not None
         other.deleted_at = utcnow()
-    deleted_owner_hidden = await client.get(
-        f"/api/v1/catalogue/items/{catalogue_id}/exchange-offers", headers=headers
+    deleted_owner_hidden = await exchange_reader.get(
+        f"/api/v1/catalogue/items/{catalogue_id}/exchange-offers"
     )
     assert deleted_owner_hidden.json()["total"] == 0
     async with database.sessions.begin() as session:
@@ -663,8 +672,8 @@ async def test_eligibility_counts_and_public_failures_are_current_and_non_disclo
         assert other is not None
         other.deleted_at = None
         other.status = UserStatus.DISABLED
-    none_eligible = await client.get(
-        f"/api/v1/catalogue/items/{catalogue_id}/exchange-offers", headers=headers
+    none_eligible = await exchange_reader.get(
+        f"/api/v1/catalogue/items/{catalogue_id}/exchange-offers"
     )
     assert none_eligible.json()["total"] == 0
     async with database.sessions.begin() as session:
@@ -677,7 +686,7 @@ async def test_eligibility_counts_and_public_failures_are_current_and_non_disclo
         other.status = UserStatus.ACTIVE
         profile.status = PublicProfileStatus.ACTIVE
         owner.status = UserStatus.DISABLED
-    disabled = await client.get("/api/v1/public-profiles/gates-owner/exchange-offers")
+    disabled = await exchange_reader.get("/api/v1/public-profiles/gates-owner/exchange-offers")
     assert disabled.status_code == 404
 
 
@@ -821,7 +830,7 @@ async def test_representative_query_plans_use_existing_x1_and_collection_indexes
                 "INSERT INTO users "
                 "(id, default_collection_id, email, password_hash, email_verified_at, "
                 "preferred_locale, preferred_currency, status, wishlist_visibility, "
-                "is_catalogue_reviewer, is_community_moderator, created_at, updated_at) "
+                "is_catalogue_reviewer, is_site_admin, created_at, updated_at) "
                 "VALUES (:id, :collection_id, :email, 'test-only', :now, 'en', 'EUR', "
                 "'active', 'private', false, false, :now, :now)"
             ),

@@ -108,7 +108,10 @@ async def test_post_lifecycle_audience_and_typed_link_privacy(
         AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
     ],
 ) -> None:
-    owner, follower, anonymous, database, settings, _storage = community_context
+    owner, follower, reader, database, settings, _storage = community_context
+    await _create_profile(
+        reader, database, settings, email="observer@example.com", handle="observer"
+    )
     owner_headers = await _create_profile(
         owner,
         database,
@@ -131,6 +134,7 @@ async def test_post_lifecycle_audience_and_typed_link_privacy(
             manufacturer_id=maker.id,
             name="Neutral linked model",
         )
+        catalogue.display_name_ru = "Модель из каталога"
         submitter_id = await session.scalar(
             select(User.id).where(User.email == "community-owner@example.com")
         )
@@ -222,9 +226,15 @@ async def test_post_lifecycle_audience_and_typed_link_privacy(
     }
     assert "owner_user_id" not in created.text
 
-    public_detail = await anonymous.get(f"/api/v1/community/posts/{post['id']}")
+    public_detail = await reader.get(f"/api/v1/community/posts/{post['id']}")
     assert public_detail.status_code == 200
     assert public_detail.json()["author"]["handle"] == "community-owner"
+    for locale, title in [("ru", "Модель из каталога"), ("en", "Neutral linked model")]:
+        localized = await reader.get(
+            f"/api/v1/community/posts/{post['id']}", headers={"X-OMA-Locale": locale}
+        )
+        assert localized.json()["linked_objects"][0]["title"] == title
+        assert localized.json()["body"] == post["body"]
 
     async with database.sessions() as session, session.begin():
         with pytest.raises(IntegrityError) as constraint_error:
@@ -255,7 +265,7 @@ async def test_post_lifecycle_audience_and_typed_link_privacy(
         },
     )
     assert updated.status_code == 200, updated.text
-    assert (await anonymous.get(f"/api/v1/community/posts/{post['id']}")).status_code == 404
+    assert (await reader.get(f"/api/v1/community/posts/{post['id']}")).status_code == 404
     assert (await follower.get(f"/api/v1/community/posts/{post['id']}")).status_code == 404
 
     rejected_null_update = await owner.patch(
@@ -305,7 +315,10 @@ async def test_link_projection_fails_closed_after_collection_becomes_private_and
         AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
     ],
 ) -> None:
-    owner, _follower, anonymous, database, settings, storage = community_context
+    owner, _follower, reader, database, settings, storage = community_context
+    await _create_profile(
+        reader, database, settings, email="observer@example.com", handle="observer"
+    )
     headers = await _create_profile(
         owner,
         database,
@@ -389,11 +402,11 @@ async def test_link_projection_fails_closed_after_collection_becomes_private_and
         )
     assert await projected_link_state() == "available"
 
-    first = await anonymous.get("/api/v1/public-profiles/community-pages/posts?limit=2")
+    first = await reader.get("/api/v1/public-profiles/community-pages/posts?limit=2")
     assert first.status_code == 200
     assert len(first.json()["items"]) == 2
     assert first.json()["next_cursor"]
-    second = await anonymous.get(
+    second = await reader.get(
         "/api/v1/public-profiles/community-pages/posts",
         params={"limit": 2, "cursor": first.json()["next_cursor"]},
     )
@@ -405,7 +418,7 @@ async def test_link_projection_fails_closed_after_collection_becomes_private_and
         stored = await session.get(Collection, UUID(collection["id"]), with_for_update=True)
         assert stored is not None
         stored.visibility = ResourceVisibility.PRIVATE
-    detail = await anonymous.get(f"/api/v1/community/posts/{ids[-1]}")
+    detail = await reader.get(f"/api/v1/community/posts/{ids[-1]}")
     assert detail.status_code == 200
     assert detail.json()["linked_objects"] == [
         {
@@ -426,7 +439,10 @@ async def test_post_media_reuses_validated_private_storage_and_deletes_objects(
         AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
     ],
 ) -> None:
-    owner, _follower, anonymous, database, settings, storage = community_context
+    owner, _follower, reader, database, settings, storage = community_context
+    await _create_profile(
+        reader, database, settings, email="observer@example.com", handle="observer"
+    )
     headers = await _create_profile(
         owner,
         database,
@@ -471,7 +487,7 @@ async def test_post_media_reuses_validated_private_storage_and_deletes_objects(
         )
         == "post-media-ready"
     )
-    detail = await anonymous.get(f"/api/v1/community/posts/{post_id}")
+    detail = await reader.get(f"/api/v1/community/posts/{post_id}")
     assert detail.status_code == 200
     projected = detail.json()["media"]
     assert len(projected) == 1 and projected[0]["state"] == "ready"
@@ -503,7 +519,10 @@ async def test_erased_author_projection_and_follower_post_fail_closed(
         AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
     ],
 ) -> None:
-    owner, _follower, anonymous, database, settings, _storage = community_context
+    owner, _follower, reader, database, settings, _storage = community_context
+    await _create_profile(
+        reader, database, settings, email="observer@example.com", handle="observer"
+    )
     headers = await _create_profile(
         owner,
         database,
@@ -535,7 +554,7 @@ async def test_erased_author_projection_and_follower_post_fail_closed(
             row.author_public_profile_id = None
             row.author_erased_at = erased_at
 
-    public_read = await anonymous.get(f"/api/v1/community/posts/{public.json()['id']}")
+    public_read = await reader.get(f"/api/v1/community/posts/{public.json()['id']}")
     assert public_read.status_code == 200
     assert public_read.json()["author"] == {
         "state": "erased",
@@ -544,7 +563,7 @@ async def test_erased_author_projection_and_follower_post_fail_closed(
     }
     assert "community-erased" not in public_read.text
     assert (
-        await anonymous.get(f"/api/v1/community/posts/{followers.json()['id']}")
+        await reader.get(f"/api/v1/community/posts/{followers.json()['id']}")
     ).status_code == 404
 
 

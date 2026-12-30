@@ -1,8 +1,10 @@
+import { communityActionMessages } from './community-wording';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, LOCALE_ID } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import { postingRestrictionDeadline } from './community-abuse.service';
 import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 
 export type PostAudience = 'public' | 'followers';
@@ -49,6 +51,7 @@ export interface CommunityPost {
   linked_objects: CommunityLinkedObject[];
   media: CommunityPostMedia[];
   is_owner: boolean;
+  can_report?: boolean;
   reaction_count: number;
   comment_count: number;
   viewer_reacted: boolean;
@@ -96,6 +99,7 @@ export interface CommunityComment {
   updated_at: string;
   edited_at: string | null;
   is_owner: boolean;
+  can_report?: boolean;
 }
 
 export interface CommunityCommentPage {
@@ -124,6 +128,7 @@ export type CommunityReportReason =
 
 @Injectable({ providedIn: 'root' })
 export class CommunityService {
+  private readonly locale = inject(LOCALE_ID);
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
 
@@ -339,7 +344,9 @@ export class CommunityService {
         ? error.error.detail.code
         : 'COMMUNITY_UNAVAILABLE';
     const messages: Record<string, string> = {
+      ...communityActionMessages,
       PUBLIC_PROFILE_REQUIRED: $localize`:@@communityProfileRequired:Create and activate your public profile before sharing with the community.`,
+      COMMUNITY_WORDING_REJECTED: $localize`:@@communityWordingRejected:This wording could be read as a threat or harassment. Please rephrase it before publishing.`,
       COMMUNITY_POSTING_RESTRICTED: $localize`:@@communityPostPostingRestricted:Community posting is temporarily unavailable for this account.`,
       COMMUNITY_RATE_LIMITED: $localize`:@@communityPostRateLimited:You are sharing too quickly. Wait a moment and try again.`,
       COMMUNITY_LINK_UNAVAILABLE: $localize`:@@communityLinkUnavailable:The linked collectible is no longer available to publish.`,
@@ -356,6 +363,7 @@ export class CommunityService {
       REQUEST_INVALID: $localize`:@@communityInvalid:Check the post and try again.`,
       COMMUNITY_UNAVAILABLE: $localize`:@@communityUnavailable:Community could not be loaded. Try again.`,
     };
-    return messages[code] ?? messages['COMMUNITY_UNAVAILABLE'];
+    const deadline = postingRestrictionDeadline(error, this.locale);
+    return deadline ?? messages[code] ?? messages['COMMUNITY_UNAVAILABLE'];
   }
 }

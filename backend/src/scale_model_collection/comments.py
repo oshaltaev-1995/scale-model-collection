@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, cast
 from uuid import UUID
 
@@ -28,6 +28,7 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.moderation_text import explicit_attack
 from scale_model_collection.notifications import (
     emit_comment_reply_created,
     emit_item_comment_created,
@@ -70,6 +71,7 @@ class CommentEntry:
     comment: PublicItemComment
     author: PublicProfile
     mentions: tuple[PublicProfile, ...] = ()
+    can_report: bool = True
 
 
 @dataclass(frozen=True)
@@ -91,6 +93,10 @@ class CommentPage:
 class ReplyPage:
     entries: list[CommentEntry]
     total: int
+
+
+class CommentWordingRejected(CommentValidationError):
+    pass
 
 
 def clean_comment_body(value: str) -> str:
@@ -120,10 +126,7 @@ async def _with_active_mentions(
         session,
         [entry.comment.id for entry in entries],
     )
-    return [
-        CommentEntry(entry.comment, entry.author, mentions.get(entry.comment.id, ()))
-        for entry in entries
-    ]
+    return [replace(entry, mentions=mentions.get(entry.comment.id, ())) for entry in entries]
 
 
 async def _public_item(session: AsyncSession, *, handle: str, item_id: UUID) -> UUID:
@@ -235,6 +238,7 @@ async def _reply_summaries(
     ranked = (
         select(
             reply.id.label("comment_id"),
+            user.is_owner_admin.label("protected_author"),
             func.row_number()
             .over(
                 partition_by=reply.parent_comment_id,
@@ -249,7 +253,7 @@ async def _reply_summaries(
     )
     preview_rows = (
         await session.execute(
-            select(PublicItemComment, PublicProfile)
+            select(PublicItemComment, PublicProfile, ranked.c.protected_author)
             .join(ranked, ranked.c.comment_id == PublicItemComment.id)
             .join(PublicProfile, PublicProfile.id == PublicItemComment.author_public_profile_id)
             .where(ranked.c.reply_number <= COMMENT_REPLY_PREVIEW_SIZE)
@@ -261,10 +265,12 @@ async def _reply_summaries(
         )
     ).all()
     previews: dict[UUID, list[CommentEntry]] = {}
-    for comment, author in preview_rows:
+    for comment, author, protected in preview_rows:
         if comment.parent_comment_id is None:
             raise RuntimeError("reply preview lost its root reference")
-        previews.setdefault(comment.parent_comment_id, []).append(CommentEntry(comment, author))
+        previews.setdefault(comment.parent_comment_id, []).append(
+            CommentEntry(comment, author, can_report=not protected)
+        )
     preview_entries = [entry for entries in previews.values() for entry in entries]
     enriched = {
         entry.comment.id: entry for entry in await _with_active_mentions(session, preview_entries)
@@ -342,7 +348,12 @@ async def list_comments(
             RootThreadEntry(
                 root_id=comment.id,
                 root=(
-                    CommentEntry(comment, author, root_mentions.get(comment.id, ()))
+                    CommentEntry(
+                        comment,
+                        author,
+                        root_mentions.get(comment.id, ()),
+                        can_report=not author_user.is_owner_admin,
+                    )
                     if normal
                     else None
                 ),
@@ -408,7 +419,7 @@ async def list_replies(
     )
     rows = (
         await session.execute(
-            select(PublicItemComment, profile)
+            select(PublicItemComment, profile, user.is_owner_admin)
             .join(profile, profile.id == PublicItemComment.author_public_profile_id)
             .join(user, user.id == profile.owner_user_id)
             .where(*predicates)
@@ -417,7 +428,7 @@ async def list_replies(
             .limit(page_size)
         )
     ).all()
-    entries = [CommentEntry(row[0], row[1]) for row in rows]
+    entries = [CommentEntry(row[0], row[1], can_report=not row[2]) for row in rows]
     return ReplyPage(await _with_active_mentions(session, entries), total)
 
 
@@ -432,6 +443,8 @@ async def create_comment(
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
     _validate_mention_bound(cleaned)
+    if explicit_attack(cleaned):
+        raise CommentWordingRejected
     target_id = await _public_item(session, handle=handle, item_id=item_id)
     author = await _active_author(session, author_user_id)
     await enforce_discussion_mutation(
@@ -471,6 +484,8 @@ async def create_reply(
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
     _validate_mention_bound(cleaned)
+    if explicit_attack(cleaned):
+        raise CommentWordingRejected
     root = await session.scalar(
         select(PublicItemComment).where(PublicItemComment.id == root_id).with_for_update()
     )
@@ -539,6 +554,8 @@ async def edit_own_comment(
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
     _validate_mention_bound(cleaned)
+    if explicit_attack(cleaned):
+        raise CommentWordingRejected
     row = (
         await session.execute(
             select(PublicItemComment, PublicProfile)

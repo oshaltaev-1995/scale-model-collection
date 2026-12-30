@@ -33,14 +33,18 @@ from scale_model_collection.models import (
     UserStatus,
 )
 from scale_model_collection.moderation import can_moderate_community
-from scale_model_collection.moderation_queue import clean_moderator_note
+from scale_model_collection.moderation_eligibility import independent_message, protected_owner
+from scale_model_collection.moderation_queue import (
+    PRIORITY_REASONS,
+    ModerationQueueStatus,
+    clean_moderator_note,
+)
 from scale_model_collection.security import utcnow
 
 REPORT_DETAILS_MAX_LENGTH = 1000
 RETENTION_HOLD_REASON_MAX_LENGTH = 1000
 EVIDENCE_RETENTION_PERIOD = timedelta(days=90)
 MAX_PURGE_BATCH_SIZE = 500
-DirectMessageModerationQueueStatus = Literal["open", "resolved", "all"]
 
 
 class DirectMessageReportNotFoundError(ValueError):
@@ -232,7 +236,9 @@ async def report_direct_message(
         reporter_slot = participant_slot(conversation, reporter_user_id)
     except ValueError as error:
         raise DirectMessageReportForbiddenError from error
-    if reporter_slot == message.sender_slot:
+    if reporter_slot == message.sender_slot or await protected_owner(
+        session, _sender_user_id(conversation, message.sender_slot)
+    ):
         raise DirectMessageReportForbiddenError
     if await _live_user(session, reporter_user_id, lock=True) is None:
         raise DirectMessageReportForbiddenError
@@ -348,7 +354,7 @@ async def get_direct_message_moderation_report(
                 DirectMessageReportResolution,
                 DirectMessageReportResolution.direct_message_report_id == DirectMessageReport.id,
             )
-            .where(DirectMessageReport.id == report_id)
+            .where(DirectMessageReport.id == report_id, independent_message(moderator_user_id))
         )
     ).one_or_none()
     if row is None:
@@ -360,44 +366,39 @@ async def list_direct_message_moderation_reports(
     session: AsyncSession,
     *,
     moderator_user_id: UUID,
-    queue_status: DirectMessageModerationQueueStatus,
+    queue_status: ModerationQueueStatus,
     page: int,
     page_size: int,
 ) -> DirectMessageModerationPage:
     """Provide the DM target family for a future shared moderation workspace."""
 
     await _require_moderator(session, moderator_user_id)
-    if queue_status not in {"open", "resolved", "all"} or page < 1 or not 1 <= page_size <= 100:
+    if (
+        queue_status not in {"open", "priority", "resolved", "all"}
+        or page < 1
+        or not 1 <= page_size <= 100
+    ):
         raise DirectMessageReportValidationError
     statement = select(DirectMessageReport, DirectMessageReportResolution).outerjoin(
         DirectMessageReportResolution,
         DirectMessageReportResolution.direct_message_report_id == DirectMessageReport.id,
     )
-    if queue_status == "open":
-        statement = statement.where(DirectMessageReportResolution.id.is_(None)).order_by(
-            DirectMessageReport.created_at,
-            DirectMessageReport.id,
-        )
+    statement = statement.where(independent_message(moderator_user_id))
+    if queue_status in {"open", "priority"}:
+        statement = statement.where(DirectMessageReportResolution.id.is_(None))
+        if queue_status == "priority":
+            statement = statement.where(DirectMessageReport.reason.in_(PRIORITY_REASONS))
     elif queue_status == "resolved":
-        statement = statement.where(DirectMessageReportResolution.id.is_not(None)).order_by(
+        statement = statement.where(DirectMessageReportResolution.id.is_not(None))
+    count_statement = statement.with_only_columns(func.count(), maintain_column_froms=True)
+    if queue_status == "resolved":
+        statement = statement.order_by(
             DirectMessageReportResolution.created_at.desc(),
             DirectMessageReportResolution.id.desc(),
         )
     else:
         statement = statement.order_by(DirectMessageReport.created_at, DirectMessageReport.id)
     rows = (await session.execute(statement.offset((page - 1) * page_size).limit(page_size))).all()
-    count_statement = (
-        select(func.count())
-        .select_from(DirectMessageReport)
-        .outerjoin(
-            DirectMessageReportResolution,
-            DirectMessageReportResolution.direct_message_report_id == DirectMessageReport.id,
-        )
-    )
-    if queue_status == "open":
-        count_statement = count_statement.where(DirectMessageReportResolution.id.is_(None))
-    elif queue_status == "resolved":
-        count_statement = count_statement.where(DirectMessageReportResolution.id.is_not(None))
     total = int((await session.scalar(count_statement)) or 0)
     return DirectMessageModerationPage(
         reports=[_project(report, resolution) for report, resolution in rows],
@@ -425,7 +426,7 @@ async def resolve_direct_message_report(
         DirectMessageReport | None,
         await session.scalar(
             select(DirectMessageReport)
-            .where(DirectMessageReport.id == report_id)
+            .where(DirectMessageReport.id == report_id, independent_message(moderator_user_id))
             .with_for_update()
             .execution_options(populate_existing=True)
         ),
@@ -470,6 +471,7 @@ async def resolve_direct_message_report(
     session.add(resolution)
     report.evidence_purge_after = resolved_at + EVIDENCE_RETENTION_PERIOD
     if message is not None and message.moderation_removed_at is None:
+        message.remove_attachment()
         message.body = None
         message.moderation_removed_at = resolved_at
         message.context_kind = None

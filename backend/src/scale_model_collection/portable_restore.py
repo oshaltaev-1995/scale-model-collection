@@ -6,6 +6,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import shutil
 import zipfile
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -15,7 +16,7 @@ from tempfile import TemporaryDirectory
 from typing import Any
 from uuid import UUID, uuid4, uuid5
 
-from sqlalchemy import Date, DateTime, LargeBinary, Numeric, select
+from sqlalchemy import Date, DateTime, LargeBinary, Numeric, func, select
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -357,7 +358,18 @@ def _validate_relationships(
 
 def preview_payload(archive: InspectedArchive) -> dict[str, object]:
     tables = archive.tables
+    sections = {"collection": 0, "duplicates": 0, "archive": 0, "trash": 0}
+    for item in tables["CollectionItems"]:
+        if item.get("deleted_at"):
+            sections["trash"] += 1
+        elif item.get("archived_at") or item.get("lifecycle_status") != "owned":
+            sections["archive"] += 1
+        elif item.get("holding_role") == "duplicate":
+            sections["duplicates"] += 1
+        else:
+            sections["collection"] += 1
     return {
+        "sections": sections,
         "format": PORTABLE_FORMAT,
         "version": PORTABLE_VERSION,
         "scope": archive.manifest.get("scope"),
@@ -379,6 +391,46 @@ def preview_payload(archive: InspectedArchive) -> dict[str, object]:
     }
 
 
+def _portable_file(path: Path, settings: Settings) -> Path:
+    """Accept the web download or the standalone Portable ZIP, never recursive archives."""
+    if path.stat().st_size > settings.restore_max_input_bytes:
+        raise RestoreRejected("RESTORE_FILE_TOO_LARGE")
+    try:
+        with zipfile.ZipFile(path) as outer:
+            names = outer.namelist()
+            if "backup.zip" not in names:
+                return path
+            allowed = {
+                "report.pdf",
+                "collection.pdf",
+                "duplicates.pdf",
+                "archive.pdf",
+                "backup.zip",
+            }
+            if (
+                len(names) != len(set(names))
+                or "report.pdf" not in names
+                or not set(names) <= allowed
+                or any(
+                    info.compress_type != zipfile.ZIP_STORED
+                    or info.flag_bits & 1
+                    or info.file_size != info.compress_size
+                    or info.file_size > settings.restore_max_input_bytes
+                    or info.orig_filename != info.filename
+                    for info in outer.infolist()
+                )
+            ):
+                raise RestoreRejected("RESTORE_ARCHIVE_INVALID")
+            # The web writer stores this member verbatim. Ignore PDF contents and
+            # validate the extracted file using the exact same portable reader.
+            target = path.with_name("portable.zip")
+            with outer.open("backup.zip") as source, target.open("xb") as dest:
+                shutil.copyfileobj(source, dest, length=1024 * 1024)
+            return target
+    except (zipfile.BadZipFile, NotImplementedError, EOFError) as exc:
+        raise RestoreRejected("RESTORE_ARCHIVE_INVALID") from exc
+
+
 async def _download_and_inspect(
     storage: ObjectStorage,
     settings: Settings,
@@ -389,11 +441,40 @@ async def _download_and_inspect(
     path = Path(directory.name) / "restore.zip"
     try:
         await storage.download_to_path(key=key, path=path)
+        path = await asyncio.to_thread(_portable_file, path, settings)
         inspected = await asyncio.to_thread(inspect_archive, path, settings)
     except Exception:
         directory.cleanup()
         raise
     return directory, path, inspected
+
+
+async def prior_restore_present(session: AsyncSession, owner: UUID, digest: bytes) -> bool:
+    """A second upload is redundant while its restored records still exist, even in trash."""
+    previous = await session.scalars(
+        select(PortableRestoreJob).where(
+            PortableRestoreJob.owner_user_id == owner,
+            PortableRestoreJob.source_sha256 == digest,
+            PortableRestoreJob.status.in_([RestoreStatus.APPLYING, RestoreStatus.COMPLETED]),
+        )
+    )
+    for job in previous:
+        if job.status == RestoreStatus.APPLYING or not job.result_json.get("items_created"):
+            return True
+        # A real loss after the copies were permanently purged must still be recoverable.
+        collections = job.result_json.get("collection_ids")
+        if not isinstance(collections, list):
+            return True
+        if await session.scalar(
+            select(CollectionItem.id)
+            .where(
+                CollectionItem.owner_user_id == owner,
+                CollectionItem.collection_id.in_([UUID(str(key)) for key in collections]),
+            )
+            .limit(1)
+        ):
+            return True
+    return False
 
 
 async def inspect_restore(
@@ -453,7 +534,29 @@ async def inspect_restore(
                 return "restore-missing"
             row.source_sha256 = archive.sha256
             row.source_byte_size = archive.byte_size
-            row.preview_json = preview_payload(archive)
+            # Compare only physical-copy IDs in this account. Two matching catalogue
+            # entries may be entirely different copies and must not be deduplicated.
+            ids = [_require_uuid(item["id"]) for item in archive.tables["CollectionItems"]]
+            existing = 0
+            for offset in range(0, len(ids), 5000):
+                existing += (
+                    await session.scalar(
+                        select(func.count())
+                        .select_from(CollectionItem)
+                        .where(
+                            CollectionItem.owner_user_id == owner_user_id,
+                            CollectionItem.id.in_(ids[offset : offset + 5000]),
+                        )
+                    )
+                    or 0
+                )
+            row.preview_json = {
+                **preview_payload(archive),
+                "existing_items": existing,
+                "already_restored": await prior_restore_present(
+                    session, owner_user_id, archive.sha256
+                ),
+            }
             row.error_code = None
             row.status = RestoreStatus.READY_TO_APPLY
     finally:

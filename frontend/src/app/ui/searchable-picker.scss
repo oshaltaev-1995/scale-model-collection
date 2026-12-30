@@ -7,24 +7,23 @@
   gap: var(--ov-space-2);
   position: relative;
 }
-label {
-  align-items: center;
-  color: var(--smc-text-secondary);
-  display: flex;
+.picker-heading {
   font-size: var(--ov-text-sm);
+  line-height: 1.5;
+}
+label {
+  color: var(--picker-label-color, var(--smc-text-secondary));
   font-weight: var(--ov-weight-semibold);
-  min-block-size: 0;
 }
-.required-label {
-  color: var(--smc-danger);
-  font-size: var(--ov-text-xs);
-  margin-inline-start: auto;
+// Reserve the button's width on each line so it stays beside the last word.
+.picker-heading:has(app-info-disclosure) {
+  --help-width: 1.75rem;
+  padding-inline-end: var(--help-width);
 }
-
-@media (max-width: 44rem) {
-  label {
-    min-block-size: 0;
-  }
+.picker-heading app-info-disclosure {
+  margin-inline-end: calc(-1 * var(--help-width));
+  margin-block: -0.25rem;
+  vertical-align: middle;
 }
 .picker-control {
   position: relative;

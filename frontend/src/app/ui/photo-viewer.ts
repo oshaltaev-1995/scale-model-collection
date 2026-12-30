@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   Component,
   ElementRef,
   EventEmitter,
@@ -26,11 +27,12 @@ export interface PhotoViewerImage {
   templateUrl: './photo-viewer.html',
   styleUrl: './photo-viewer.scss',
 })
-export class PhotoViewer implements OnInit, OnChanges, OnDestroy {
+export class PhotoViewer implements OnInit, OnChanges, AfterViewInit, OnDestroy {
   @Input({ required: true }) images: PhotoViewerImage[] = [];
   @Input() initialId = '';
   @Output() readonly closed = new EventEmitter<void>();
   @Output() readonly imageRefreshRequested = new EventEmitter<string>();
+  @ViewChild('stage') private stage!: ElementRef<HTMLDialogElement>;
   @ViewChild('closeButton') private closeButton?: ElementRef<HTMLButtonElement>;
   @ViewChild('photoImage') private photoImage?: ElementRef<HTMLImageElement>;
 
@@ -66,7 +68,13 @@ export class PhotoViewer implements OnInit, OnChanges, OnDestroy {
     });
   }
 
+  ngAfterViewInit(): void {
+    // A native modal is above all sticky headers and the editor's scrolling column.
+    this.stage.nativeElement.showModal?.();
+  }
+
   ngOnDestroy(): void {
+    this.stage.nativeElement.close?.();
     clearTimeout(this.focusTimer);
     document.body.style.overflow = this.previousOverflow;
     if (this.previousFocus?.isConnected) this.previousFocus.focus({ preventScroll: true });

@@ -14,8 +14,13 @@
     <aside class="inbox-pane" aria-labelledby="inbox-heading">
       <div class="pane-heading">
         <h2 id="inbox-heading" i18n="@@messagesInboxHeading">Inbox</h2>
-        <button type="button" class="text-action" (click)="loadInbox()" i18n="@@refreshAction">
-          Refresh
+        <button
+          type="button"
+          class="chat-icon quiet-action"
+          (click)="refresh()"
+          [disabled]="refreshing() || sending()"
+        >
+          <app-refresh-icon />
         </button>
       </div>
 
@@ -53,22 +58,30 @@
                     participantLabel(row.other_participant)
                   }}</span>
                   <span class="conversation-preview">
-                    @if (row.latest_message.sender === 'self') {
+                    @if (row.contact_request === 'incoming' && row.send_available) {
+                      <strong i18n="@@messagesRequest">Message request</strong> ·
+                    } @else if (row.latest_message.sender === 'self') {
                       <span i18n="@@messagesYouPrefix">You:</span>
                     }
                     {{ latestPreview(row.latest_message) }}
                   </span>
                 </span>
-                <time [attr.datetime]="row.last_message_at">{{
-                  row.last_message_at | date: 'short'
-                }}</time>
-                @if (row.unread) {
-                  <span
-                    class="unread-dot"
-                    aria-label="Unread conversation"
-                    i18n-aria-label="@@messagesUnreadConversation"
-                  ></span>
-                }
+                <span class="conversation-meta">
+                  <time
+                    [attr.datetime]="row.last_message_at"
+                    [title]="(row.last_message_at | date: 'medium') || ''"
+                    >{{
+                      row.last_message_at | date: (isToday(row.last_message_at) ? 'HH:mm' : 'dd.MM')
+                    }}</time
+                  >
+                  @if (row.unread) {
+                    <span
+                      class="unread-dot"
+                      aria-label="Unread conversation"
+                      i18n-aria-label="@@messagesUnreadConversation"
+                    ></span>
+                  }
+                </span>
               </button>
             </li>
           }
@@ -103,23 +116,57 @@
       } @else if (conversationError()) {
         <div class="pane-state error" role="alert">
           <p id="conversation-heading">{{ conversationError() }}</p>
-          <button type="button" (click)="backToInbox()" i18n="@@messagesBackToInbox">
-            Back to inbox
-          </button>
+          <div class="conversation-recovery">
+            @if (failedOpen()) {
+              <button
+                type="button"
+                class="retry-conversation"
+                (click)="refresh()"
+                i18n="@@retryAction"
+              >
+                Retry
+              </button>
+            }
+            <button
+              type="button"
+              class="text-action"
+              (click)="backToInbox()"
+              i18n="@@messagesBackToInbox"
+            >
+              Back to inbox
+            </button>
+          </div>
         </div>
       } @else if (conversation(); as current) {
         <header class="conversation-header">
-          <button
-            type="button"
-            class="mobile-back"
-            (click)="backToInbox()"
-            i18n="@@messagesBackToInbox"
-          >
-            Back to inbox
-          </button>
           <div class="conversation-identity">
-            <div>
-              <h2 id="conversation-heading">{{ participantLabel(current.other_participant) }}</h2>
+            <div class="mobile-back">
+              <button
+                type="button"
+                class="chat-icon quiet-action"
+                (click)="backToInbox()"
+                aria-label="Back to inbox"
+                i18n-aria-label="@@messagesBackToInbox"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="23"
+                  height="23"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 12H4m7-7-7 7 7 7" />
+                </svg>
+              </button>
+            </div>
+            <div class="identity">
+              <h2 id="conversation-heading" [title]="participantLabel(current.other_participant)">
+                {{ participantLabel(current.other_participant) }}
+              </h2>
               @if (
                 current.other_participant.state === 'available' && current.other_participant.handle
               ) {
@@ -132,25 +179,72 @@
             </div>
             <button
               type="button"
-              [class.danger]="!current.viewer_blocked_other"
-              (click)="toggleBlock()"
+              class="chat-icon quiet-action mobile-back"
+              (click)="refresh()"
+              [disabled]="refreshing() || sending()"
             >
-              @if (current.viewer_blocked_other) {
-                <span i18n="@@messagesUnblockAction">Unblock</span>
-              } @else {
-                <span i18n="@@messagesBlockAction">Block</span>
-              }
+              <app-refresh-icon />
             </button>
+            <div class="chat-actions" #chatActions>
+              <button
+                class="chat-icon quiet-action"
+                type="button"
+                #actionsTrigger
+                aria-label="Conversation actions"
+                i18n-aria-label="@@chatActions"
+                [attr.aria-expanded]="actionsOpen()"
+                (click)="actionsOpen.set(!actionsOpen())"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <circle cx="4.5" cy="12" r="1.85" />
+                  <circle cx="12" cy="12" r="1.85" />
+                  <circle cx="19.5" cy="12" r="1.85" />
+                </svg>
+              </button>
+              @if (actionsOpen()) {
+                <div class="chat-popover">
+                  <button
+                    type="button"
+                    class="quiet-action"
+                    [class.danger]="!current.viewer_blocked_other"
+                    [disabled]="blocking() || sending()"
+                    (click)="closeActions(); toggleBlock()"
+                  >
+                    @if (current.viewer_blocked_other) {
+                      <span i18n="@@messagesUnblockAction">Unblock</span>
+                    } @else {
+                      <span i18n="@@messagesBlockAction">Block</span>
+                    }
+                  </button>
+                </div>
+              }
+            </div>
           </div>
           @if (actionError()) {
             <p class="inline-message error" role="alert">{{ actionError() }}</p>
+          }
+          @if (historyError()) {
+            <p class="inline-message error" role="alert">{{ historyError() }}</p>
           }
           @if (actionNotice()) {
             <p class="inline-message success" role="status" aria-live="polite">
               {{ actionNotice() }}
             </p>
           }
-          @if (!current.send_available) {
+          @if (blockNotice()) {
+            <p class="inline-message success" role="status" aria-live="polite">
+              {{ blockNotice() }}
+            </p>
+          } @else if (
+            !current.send_available &&
+            (current.contact_request !== 'outgoing' || current.viewer_blocked_other)
+          ) {
             <p class="send-unavailable" role="status">
               @if (current.viewer_blocked_other) {
                 <span i18n="@@messagesBlockedByYou"
@@ -189,8 +283,21 @@
           <ol>
             @for (message of messages(); track message.id) {
               <li [class.own-message]="message.sender === 'self'">
-                <article class="message-bubble" [class.removed]="message.state === 'removed'">
-                  <p class="message-author">
+                @if (
+                  $first ||
+                  (messages()[$index - 1].created_at | date: 'yyyy-MM-dd') !==
+                    (message.created_at | date: 'yyyy-MM-dd')
+                ) {
+                  <time class="day" [attr.datetime]="message.created_at">{{
+                    message.created_at | date: 'mediumDate'
+                  }}</time>
+                }
+                <article
+                  class="message-bubble"
+                  [class.chosen]="chosen().has(message.id) && message.state === 'available'"
+                  [class.removed]="message.state === 'removed'"
+                >
+                  <p class="message-author sr-only">
                     @if (message.sender === 'self') {
                       <span i18n="@@messagesYou">You</span>
                     } @else {
@@ -221,7 +328,11 @@
                               tabindex="-1"
                               aria-hidden="true"
                             >
-                              <img [src]="image.url" [alt]="image.alt_text" />
+                              <img
+                                [appCataloguePreview]="image"
+                                [src]="image.url"
+                                [alt]="image.alt_text"
+                              />
                             </a>
                           } @else {
                             <span class="message-context-placeholder" aria-hidden="true">↔</span>
@@ -265,25 +376,42 @@
                         </p>
                       }
                     }
-                    <p class="message-body">{{ message.body }}</p>
+                    @if (message.attachment; as file) {
+                      <app-message-file [file]="file" [url]="fileUrl(current, message)" />
+                    }
+                    @if (!message.attachment || message.attachment.name !== message.body) {
+                      <p class="message-body">{{ message.body }}</p>
+                    }
                   }
                   <footer>
+                    @if (message.sender === 'self' && message.state === 'available') {
+                      <app-message-receipt
+                        [sequence]="message.sequence"
+                        [receipts]="current.receipts"
+                      />
+                    }
                     <time [attr.datetime]="message.created_at">{{
-                      message.created_at | date: 'short'
+                      message.created_at | date: 'HH:mm'
                     }}</time>
-                    @if (message.sender === 'other' && message.state === 'available') {
+                    @if (message.state === 'available') {
                       @if (reportedMessageIds().has(message.id)) {
                         <span i18n="@@messagesReportedStatus">Reported</span>
-                      } @else {
-                        <button
-                          type="button"
-                          class="report-action"
-                          (click)="openReport(message)"
-                          i18n="@@messagesReportAction"
-                        >
-                          Report
-                        </button>
                       }
+                      <app-message-tools
+                        [id]="message.id"
+                        [selecting]="selection().length > 0"
+                        [selected]="chosen().has(message.id)"
+                        [canReply]="current.send_available && !sending()"
+                        [canReport]="
+                          message.sender === 'other' &&
+                          current.can_report_other !== false &&
+                          !reportedMessageIds().has(message.id)
+                        "
+                        (quote)="quote(message)"
+                        (copyText)="copy([message])"
+                        (selectMessage)="toggleSelection(message)"
+                        (report)="openReport(message)"
+                      />
                     }
                   </footer>
                 </article>
@@ -292,45 +420,62 @@
           </ol>
         </div>
 
-        <form class="composer" (submit)="$event.preventDefault(); send()">
-          <label for="message-draft" i18n="@@messagesComposerLabel">Message</label>
-          <textarea
-            id="message-draft"
-            name="messageDraft"
-            [(ngModel)]="draft"
-            maxlength="4000"
-            rows="3"
-            [disabled]="!current.send_available || sending()"
-            placeholder="Write a private message"
-            i18n-placeholder="@@messagesComposerPlaceholder"
-          ></textarea>
-          <div class="composer-footer">
-            <span class="character-count">{{ draft.length }} / 4000</span>
-            <button
-              class="primary"
-              type="submit"
-              [disabled]="!current.send_available || !draft.trim() || sending()"
-            >
-              @if (sending()) {
-                <span i18n="@@messagesSending">Sending…</span>
-              } @else {
-                <span i18n="@@messagesSendAction">Send message</span>
-              }
-            </button>
+        @if (selection().length) {
+          <app-message-selection
+            [count]="selection().length"
+            (copyText)="copy(selection())"
+            (cancelSelection)="chosen.set(emptySelection)"
+          />
+        } @else if (current.contact_request === 'outgoing' && !current.viewer_blocked_other) {
+          <div class="composer contact-wait" role="status" i18n="@@messagesAwaitingReply">
+            Wait for a reply before sending another message.
           </div>
-          @if (sendError()) {
-            <p class="inline-message error" role="alert">{{ sendError() }}</p>
-          }
-        </form>
+        } @else {
+          <form class="composer" (submit)="$event.preventDefault(); send()">
+            @if (current.contact_request === 'incoming' && current.send_available) {
+              <div class="contact-label">
+                <label for="message-draft" i18n="@@messagesRequest">Message request</label>
+                <app-info-disclosure
+                  class="catalogue-info"
+                  [preferAbove]="true"
+                  label="About message requests"
+                  i18n-label="@@messagesRequestInfo"
+                >
+                  <span i18n="@@messagesRequestTip"
+                    >Reply to start a conversation. Until then this collector can only send one
+                    message. You can ignore the request or block the sender.</span
+                  >
+                </app-info-disclosure>
+              </div>
+            } @else {
+              <label class="sr-only" for="message-draft" i18n="@@messagesComposerLabel"
+                >Message</label
+              >
+            }
+            <app-message-composer
+              [attempt]="messageAttempt"
+              (confirmWording)="send(true)"
+              fieldId="message-draft"
+              [attachments]="!current.contact_request && current.send_available"
+              [(upload)]="upload"
+              fieldName="messageDraft"
+              [(draft)]="draft"
+              (focused)="keepComposerVisible()"
+              [reply]="current.contact_request === 'incoming' && current.send_available"
+              [disabled]="!current.send_available"
+              [sending]="sending()"
+              [blocking]="blocking()"
+            />
+            @if (sendError()) {
+              <p class="inline-message error" role="alert">{{ sendError() }}</p>
+            }
+          </form>
+        }
       } @else {
         <div class="conversation-empty">
-          <p class="ui-eyebrow" i18n="@@messagesPrivateEyebrow">Private correspondence</p>
           <h2 id="conversation-heading" i18n="@@messagesSelectConversation">
             Select a conversation
           </h2>
-          <p i18n="@@messagesSelectConversationBody">
-            Choose a collector from your inbox to read or continue the conversation.
-          </p>
         </div>
       }
     </section>
@@ -363,7 +508,7 @@
           </button>
         </header>
         <p i18n="@@messagesReportPrivacyNote">
-          Moderators receive only this message and the bounded details you submit, not the full
+          Administrators receive only this message and the bounded details you submit, not the full
           conversation.
         </p>
         <label for="message-report-reason" i18n="@@moderationReason">Reason</label>

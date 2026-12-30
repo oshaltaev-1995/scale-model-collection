@@ -45,6 +45,7 @@ import {
   CatalogueLogoUploadIntent,
 } from '../core/catalogue-logo.service';
 import { AuthService } from '../core/auth.service';
+import { canAdministerSite } from '../core/catalogue-access';
 import { CatalogueService } from '../core/catalogue.service';
 import {
   PendingLocaleGuard,
@@ -98,7 +99,7 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   private localeGuard?: PendingLocaleGuard;
   private readonly auth = inject(AuthService);
   private readonly locale = inject(LOCALE_ID);
-  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  protected readonly isOwner = computed(() => canAdministerSite(this.auth.user()));
   private initialized = false;
   private embeddedIdentity = '';
   private generatedAttestation = false;
@@ -965,6 +966,12 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     const target = this.embeddedTarget;
     const identity = target ? `${target.kind}:${target.key}:${this.embeddedLocale ?? ''}` : '';
     if (!target || identity === this.embeddedIdentity) return;
+    // A selected local file belongs to this new record only. Any other target switch resets it.
+    const fromDraft =
+      this.embeddedIdentity === target.kind + '::' + (this.embeddedLocale ?? '') &&
+      !!target.key &&
+      !!this.selectedFile &&
+      this.editing();
     this.embeddedIdentity = identity;
     this.targetLoadVersion += 1;
     this.operationLoadVersion += 1;
@@ -973,6 +980,11 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     this.targetKey = target.key;
     this.localeScope =
       this.embeddedLocale ?? (this.locale.toLowerCase().startsWith('ru') ? 'ru' : 'en');
+    if (fromDraft) {
+      this.invalidateReview();
+      void this.loadTarget();
+      return;
+    }
     this.detail.set(null);
     this.publicPreviewUrl.set(null);
     this.publicPreviewFailed.set(false);
@@ -996,6 +1008,17 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     this.invalidateReview();
     this.error.set('');
     this.notice.set('');
+    if (!target.key) {
+      this.detail.set({
+        target: { ...target, label: '', parent_label: null, editorial_state: 'draft' },
+        locale_scope: this.localeScope,
+        active: null,
+        history: [],
+        history_next_cursor: null,
+        latest_operation: null,
+      });
+      return;
+    }
     void this.loadTarget();
   }
 

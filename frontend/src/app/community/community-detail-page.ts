@@ -1,9 +1,20 @@
+import { DraftAlert } from '../ui/draft-alert';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { catchError, distinctUntilChanged, finalize, map, of, switchMap, tap } from 'rxjs';
+import {
+  catchError,
+  distinctUntilChanged,
+  finalize,
+  map,
+  of,
+  switchMap,
+  tap,
+  timer,
+  Subscription,
+} from 'rxjs';
 
 import {
   CommunityComment,
@@ -12,14 +23,18 @@ import {
   CommunityService,
 } from '../core/community.service';
 import { CommunityPostCard } from './community-post-card';
+import { ReleaseFeatures } from '../core/release-features';
 import { SavedReturnLink } from '../ui/saved-return-link';
 import { SocialReturnLink } from '../ui/social-return-link';
+import { ReportAction } from '../ui/report-action';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 type DetailLoad = { post: CommunityPost; error: null } | { post: null; error: string };
 
 @Component({
   imports: [
+    DraftAlert,
+    ReportAction,
     CommunityPostCard,
     DatePipe,
     FormsModule,
@@ -33,6 +48,7 @@ type DetailLoad = { post: CommunityPost; error: null } | { post: null; error: st
   templateUrl: './community-detail-page.html',
 })
 export class CommunityDetailPage implements OnInit {
+  protected readonly preview = inject(ReleaseFeatures).socialEnabled;
   private readonly community = inject(CommunityService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -51,6 +67,8 @@ export class CommunityDetailPage implements OnInit {
   protected readonly reportTarget = signal<{ kind: 'post' | 'comment'; id: string } | null>(null);
   protected readonly error = signal('');
   protected readonly interactionError = signal('');
+  protected readonly commentError = signal('');
+  protected readonly editError = signal('');
   protected readonly notice = signal('');
   protected commentBody = '';
   protected editBody = '';
@@ -87,6 +105,15 @@ export class CommunityDetailPage implements OnInit {
           return;
         }
         this.post.set(result.post);
+        this.watchImages(result.post);
+        if (
+          result.post &&
+          !result.post.is_owner &&
+          result.post.can_report !== false &&
+          this.route.snapshot?.queryParamMap?.get('report') === '1'
+        ) {
+          this.openReport('post', result.post.id);
+        }
         this.loadComments(result.post.id, null, false);
       });
   }
@@ -137,7 +164,7 @@ export class CommunityDetailPage implements OnInit {
     const body = this.commentBody.trim();
     if (!post || !body || this.commentPending()) return;
     this.commentPending.set(true);
-    this.interactionError.set('');
+    this.commentError.set('');
     this.community
       .createComment(post.id, body, this.replyTo()?.id ?? null)
       .pipe(
@@ -153,11 +180,12 @@ export class CommunityDetailPage implements OnInit {
           this.commentBody = '';
           this.replyTo.set(null);
         },
-        error: (reason) => this.interactionError.set(this.community.errorMessage(reason)),
+        error: (reason) => this.commentError.set(this.community.errorMessage(reason)),
       });
   }
 
   protected startEdit(comment: CommunityComment): void {
+    this.editError.set('');
     this.editing.set(comment);
     this.editBody = comment.body ?? '';
   }
@@ -167,6 +195,7 @@ export class CommunityDetailPage implements OnInit {
     const body = this.editBody.trim();
     if (!comment || !body || this.commentPending()) return;
     this.commentPending.set(true);
+    this.editError.set('');
     this.community
       .updateComment(comment, body)
       .pipe(
@@ -180,12 +209,12 @@ export class CommunityDetailPage implements OnInit {
           );
           this.editing.set(null);
         },
-        error: (reason) => this.interactionError.set(this.community.errorMessage(reason)),
+        error: (reason) => this.editError.set(this.community.errorMessage(reason)),
       });
   }
 
   protected removeComment(comment: CommunityComment): void {
-    if (!comment.is_owner || this.commentPending()) return;
+    if (!comment.is_owner || comment.state !== 'available' || this.commentPending()) return;
     this.commentPending.set(true);
     this.community
       .removeComment(comment.id)
@@ -195,6 +224,11 @@ export class CommunityDetailPage implements OnInit {
       )
       .subscribe({
         next: () => {
+          if (this.post()?.id !== comment.post_id) return;
+          this.post.update((current) =>
+            current ? { ...current, comment_count: Math.max(0, current.comment_count - 1) } : null,
+          );
+          if (this.editing()?.id === comment.id) this.editing.set(null);
           this.comments.update((rows) =>
             rows.map((row) =>
               row.id === comment.id ? { ...row, state: 'deleted', body: null } : row,
@@ -284,7 +318,30 @@ export class CommunityDetailPage implements OnInit {
       });
   }
 
+  private imageRefresh?: Subscription;
+
+  private watchImages(post: CommunityPost, attempt = 0): void {
+    if (attempt >= 8 || !post.media.some((m) => m.state === 'processing')) return;
+    this.imageRefresh = timer(Math.min(1500 * 2 ** attempt, 12000))
+      .pipe(
+        switchMap(() => this.community.get(post.id)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (updated) => {
+          if (this.post()?.id !== updated.id) return;
+          // Don't undo a concurrent save, reaction or comment while waiting for the photos.
+          this.post.update((current) => (current ? { ...current, media: updated.media } : null));
+          this.watchImages(updated, attempt + 1);
+        },
+        error: () => {
+          /* A new visit can retry after a transient failure. */
+        },
+      });
+  }
+
   private beginPostLoad(postId: string | null): void {
+    this.imageRefresh?.unsubscribe();
     this.activePostId = postId;
     this.post.set(null);
     this.comments.set([]);
@@ -296,6 +353,8 @@ export class CommunityDetailPage implements OnInit {
     this.error.set('');
     this.interactionError.set('');
     this.notice.set('');
+    this.commentError.set('');
+    this.editError.set('');
     this.loading.set(true);
   }
 

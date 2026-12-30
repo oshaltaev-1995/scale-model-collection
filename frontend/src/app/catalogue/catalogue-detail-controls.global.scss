@@ -1,3 +1,75 @@
+app-catalogue-detail-page .detail-breadcrumbs,
+.taxonomy-page > nav.breadcrumbs {
+  width: 100%;
+  min-width: 0;
+
+  ol {
+    --crumb-gap: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--crumb-gap);
+    list-style: none;
+    overflow-wrap: anywhere;
+    // Clip a leading chevron after wrapping, leaving room for the focus outline.
+    overflow: hidden;
+    margin: -9px -3px -5px;
+    padding: 3px;
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  li + li::before {
+    content: '';
+    position: absolute;
+    left: calc(-0.5 * var(--crumb-gap) - 4.5px);
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 1.3px 1.3px 0 0;
+    transform: rotate(45deg);
+    opacity: 0.82;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--detail-maker-on-navy, #d64d50);
+  }
+
+  a:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+    box-shadow: none;
+  }
+
+  @media (width <= 767px) {
+    ol {
+      --crumb-gap: 19px;
+      margin-block: -10px -7px;
+    }
+  }
+
+  @media (width <= 340px) {
+    ol {
+      --crumb-gap: 13px;
+      letter-spacing: -0.1px;
+    }
+  }
+}
+
 // Preserve public model controls while keeping the component CSS within budget.
 app-catalogue-detail-page {
   .detail-section-header.has-record {
@@ -17,7 +89,9 @@ app-catalogue-detail-page {
   }
 
   .button-link,
-  button:not(.wishlist-action):not(.detail-image-zoom) {
+  button:not(.wishlist-action):not(.detail-image-zoom):not(
+      :where(app-garage-action *, app-catalogue-shade-picker *, app-info-disclosure *)
+    ) {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
@@ -34,7 +108,9 @@ app-catalogue-detail-page {
   }
 
   .button-link:hover,
-  button:not(.wishlist-action):not(.detail-image-zoom):hover {
+  button:not(.wishlist-action):not(.detail-image-zoom):not(
+      :where(app-garage-action *, app-catalogue-shade-picker *, app-info-disclosure *)
+    ):hover {
     border-color: #852d30;
     background: #852d30;
     color: #f5efe8;

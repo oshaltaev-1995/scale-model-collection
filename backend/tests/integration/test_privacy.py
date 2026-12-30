@@ -9,6 +9,7 @@ from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import select, text
 from tests.destructive_safety import isolated_database_url
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_collections_items import _register_verify_login
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
@@ -91,16 +92,19 @@ async def test_private_defaults_profile_gate_independence_and_wishlist_setting(
     wishlist_path = "/api/v1/privacy/wishlist"
     assert (await client.get(collection_path)).json()["reason"] == "resource_private"
 
-    public_collection = await _set_visibility(client, headers, collection_path, "public")
-    assert public_collection.json()["visibility"] == "public"
-    assert public_collection.json()["reason"] == "profile_missing"
-    public_item = await _set_visibility(client, headers, item_path, "public")
-    assert public_item.json()["reason"] == "profile_missing"
-    public_wishlist = await _set_visibility(client, headers, wishlist_path, "public")
-    assert public_wishlist.json()["reason"] == "profile_missing"
-
+    for path in (collection_path, item_path, wishlist_path):
+        current = (await client.get(path)).json()
+        denied = await client.put(
+            path,
+            headers=headers,
+            json={"visibility": "public", "expected_updated_at": current["updated_at"]},
+        )
+        assert denied.status_code == 403
+        assert denied.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
     profile = await client.post("/api/v1/public-profile", headers=headers, json=_profile_payload())
     assert profile.status_code == 201
+    for path in (collection_path, item_path, wishlist_path):
+        await _set_visibility(client, headers, path, "public")
     assert (await client.get(collection_path)).json()["effectively_public"] is True
     assert (await client.get(item_path)).json()["effectively_public"] is True
     assert (await client.get(wishlist_path)).json()["effectively_public"] is True
@@ -151,7 +155,7 @@ async def test_visibility_is_owner_only_stale_safe_and_adds_no_public_content_ro
     privacy_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
     owner, database, settings = privacy_context
-    owner_headers = await _register_verify_login(
+    owner_headers = await sign_in_member(
         owner, database, settings, email="visibility-owner@example.com"
     )
     collection = (await owner.get("/api/v1/collections")).json()[0]
@@ -181,7 +185,7 @@ async def test_visibility_is_owner_only_stale_safe_and_adds_no_public_content_ro
         transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
     )
     try:
-        other_headers = await _register_verify_login(
+        other_headers = await sign_in_member(
             other, database, settings, email="visibility-other@example.com"
         )
         assert (await other.get(collection_path)).status_code == 404
@@ -217,7 +221,7 @@ async def test_private_media_remains_private_when_item_is_public(
     privacy_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
     client, database, settings = privacy_context
-    headers = await _register_verify_login(
+    headers = await sign_in_member(
         client, database, settings, email="private-media-owner@example.com"
     )
     collection = (await client.get("/api/v1/collections")).json()[0]

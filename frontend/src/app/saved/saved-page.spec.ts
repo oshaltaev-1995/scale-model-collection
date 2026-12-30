@@ -69,12 +69,16 @@ describe('SavedPage', () => {
   it('renders mixed safe targets and a detail-free unavailable relationship', async () => {
     const { fixture } = await render(publicPage);
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(fixture.nativeElement.querySelector('h1')?.textContent).toBe('Bookmarks');
     expect(text).toContain('Public model');
     expect(text).toContain('Public Owner');
     expect(text).toContain('This content is currently unavailable');
     expect(text).not.toContain('private title');
     expect(text).not.toContain('private owner');
-    expect(text).toContain('Favourites remain');
+    expect(text).not.toContain('Only you can see your bookmarks');
+    (fixture.nativeElement.querySelector('.info-trigger') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Use the heart in the catalogue');
   });
 
   it('uses compact text-first rows when Saved content has no image', async () => {
@@ -93,7 +97,9 @@ describe('SavedPage', () => {
     const query = new BehaviorSubject(convertToParamMap({ kind: 'unknown', cursor: 'bad!' }));
     const { fixture, listUnified } = await render(publicPage, query);
     expect(listUnified).not.toHaveBeenCalled();
-    expect(fixture.nativeElement.textContent).toContain('no longer valid');
+    expect(fixture.nativeElement.textContent).toContain(
+      'This bookmark page is no longer available',
+    );
     expect(fixture.nativeElement.textContent).toContain('Return to first page');
   });
 
@@ -114,7 +120,7 @@ describe('SavedPage', () => {
     oldRequest.complete();
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Nothing saved here yet');
+    expect(fixture.nativeElement.textContent).toContain('No bookmarks here yet');
     expect(fixture.nativeElement.textContent).not.toContain('Public model');
   });
 
@@ -138,7 +144,7 @@ describe('SavedPage', () => {
     fixture.detectChanges();
 
     const failedText = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    expect(failedText).toContain('Saved unavailable');
+    expect(failedText).toContain('Bookmarks unavailable');
     expect(failedText).not.toContain('Public model');
     expect(fixture.nativeElement.querySelector('.saved-count')).toBeNull();
     expect(failedText).not.toContain('Next');
@@ -171,7 +177,7 @@ describe('SavedPage', () => {
     fixture.detectChanges();
     expect(removeUnified).toHaveBeenCalledWith('public_content', 'saved-public');
     expect(fixture.nativeElement.textContent).not.toContain('Public model');
-    expect(fixture.nativeElement.textContent).toContain('Saved unavailable');
+    expect(fixture.nativeElement.textContent).toContain('Bookmarks unavailable');
   });
 
   it('treats the source and saved ID together as relationship identity', async () => {
@@ -190,7 +196,7 @@ describe('SavedPage', () => {
     );
 
     const buttons = [...fixture.nativeElement.querySelectorAll('button')].filter(
-      (button: Element) => button.textContent?.trim() === 'Remove from Saved',
+      (button: Element) => button.textContent?.trim() === 'Remove from bookmarks',
     ) as HTMLButtonElement[];
     buttons[0]?.click();
     await fixture.whenStable();
@@ -201,12 +207,12 @@ describe('SavedPage', () => {
     expect(fixture.nativeElement.textContent).toContain('This content is currently unavailable');
     expect(
       [...fixture.nativeElement.querySelectorAll('button')].filter(
-        (button: Element) => button.textContent?.trim() === 'Remove from Saved',
+        (button: Element) => button.textContent?.trim() === 'Remove from bookmarks',
       ),
     ).toHaveLength(1);
   });
 
-  it('refreshes the current first page without relying on same-URL navigation', async () => {
+  it('updates on return to the tab without a refresh button or extra background queries', async () => {
     const listUnified = vi.fn(() => of(publicPage));
     const { fixture } = await render(
       publicPage,
@@ -214,14 +220,52 @@ describe('SavedPage', () => {
       listUnified,
     );
 
-    const refresh = [...fixture.nativeElement.querySelectorAll('button')].find((button: Element) =>
-      button.textContent?.includes('Refresh'),
-    ) as HTMLButtonElement;
-    refresh.click();
+    expect(fixture.nativeElement.textContent).not.toContain('Refresh');
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(listUnified).toHaveBeenCalledTimes(1);
+    visibility.mockReturnValue('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
     await fixture.whenStable();
 
     expect(listUnified).toHaveBeenCalledTimes(2);
     expect(listUnified).toHaveBeenLastCalledWith('all', null);
+  });
+
+  it('only shows the selected filter total and keeps its cursor when the tab returns', async () => {
+    const query = new BehaviorSubject(convertToParamMap({ kind: 'items', cursor: 'second' }));
+    const filtered = {
+      ...publicPage,
+      kind: 'items' as const,
+      items: publicPage.items.slice(0, 1),
+      total: 25,
+    };
+    const listUnified = vi
+      .fn()
+      .mockReturnValueOnce(of(filtered))
+      .mockReturnValueOnce(of({ ...filtered, total: 26 }));
+    const { fixture } = await render(filtered, query, listUnified);
+    const tabs = fixture.nativeElement.querySelector('.saved-tabs') as HTMLElement;
+    expect(tabs.querySelectorAll('.saved-count')).toHaveLength(1);
+    expect(tabs.querySelector('[aria-current] .saved-count')?.textContent).toBe('25');
+    expect(tabs.querySelector('[aria-current]')?.textContent).toContain('Physical items');
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
+    fixture.detectChanges();
+    expect(listUnified).toHaveBeenLastCalledWith('items', 'second');
+    expect(tabs.querySelector('[aria-current] .saved-count')?.textContent).toBe('26');
+  });
+
+  it('explains how to bookmark a collection and where to find collectors', async () => {
+    const query = new BehaviorSubject(convertToParamMap({ kind: 'collections' }));
+    const { fixture } = await render(
+      { items: [], total: 0, kind: 'collections', next_cursor: null },
+      query,
+    );
+    expect(fixture.nativeElement.textContent).toContain('select “Add to bookmarks”');
+    expect(fixture.nativeElement.querySelector('.explore')?.getAttribute('href')).toBe(
+      '/collectors',
+    );
   });
 
   it('does not double-decrement a fresh visit when an old removal completes late', async () => {
@@ -269,7 +313,7 @@ describe('SavedPage', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(fixture.nativeElement.querySelector('.saved-count strong')?.textContent).toBe('1');
     expect(text).toContain('This content is currently unavailable');
-    expect(text).not.toContain('The content was removed from Saved.');
+    expect(text).not.toContain('Bookmark removed.');
     expect(listUnified).toHaveBeenCalledTimes(3);
   });
 
@@ -295,7 +339,8 @@ describe('SavedPage', () => {
 
     const buttons = [...fixture.nativeElement.querySelectorAll('button')] as HTMLButtonElement[];
     buttons.find((button) => button.textContent?.includes('Remove'))?.click();
-    buttons.find((button) => button.textContent?.includes('Refresh'))?.click();
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
     await fixture.whenStable();
     removeResponse.next(undefined);
     removeResponse.complete();
@@ -500,7 +545,97 @@ describe('SavedPage', () => {
     expect(fixture.nativeElement.textContent).toContain('Public model');
     expect(fixture.nativeElement.querySelector('.saved-count strong')?.textContent).toBe('2');
     expect(remove.disabled).toBe(false);
-    expect(fixture.nativeElement.textContent).toContain('Saved unavailable');
+    expect(fixture.nativeElement.textContent).toContain('Bookmarks unavailable');
+  });
+
+  it('shows a 503 on the failed card and retries only its source and saved ID', async () => {
+    const page = {
+      ...publicPage,
+      items: publicPage.items.map((entry) => ({ ...entry, saved_id: 'shared' })),
+    };
+    const retryResponse = new Subject<undefined>();
+    const removeUnified = vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => ({ status: 503 })))
+      .mockReturnValueOnce(retryResponse);
+    const { fixture, listUnified } = await render(
+      page,
+      new BehaviorSubject(convertToParamMap({ kind: 'all' })),
+      vi.fn(() => of(page)),
+      removeUnified,
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    const cards = root.querySelectorAll<HTMLElement>('.saved-card');
+    const remove = cards[1].querySelector<HTMLButtonElement>('.remove-action')!;
+    // A pointer click in WebKit can keep focus on the page rather than the button.
+    root.tabIndex = -1;
+    root.focus();
+    expect(document.activeElement).toBe(root);
+    remove.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const alert = cards[1].querySelector<HTMLElement>('[role="alert"]')!;
+    expect(alert.textContent).toContain('Bookmarks unavailable');
+    expect(root.querySelectorAll('[role="alert"]')).toHaveLength(1);
+    expect(root.querySelector('.saved-count strong')?.textContent).toBe('2');
+    const retry = alert.querySelector('button')!;
+    expect(retry.textContent?.trim()).toBe('Retry');
+    expect(document.activeElement).toBe(retry);
+    retry.click();
+    fixture.detectChanges();
+    expect(remove.disabled).toBe(true);
+    expect(root.querySelector('[role="alert"]')).toBeNull();
+    expect(removeUnified.mock.calls).toEqual([
+      ['post', 'shared'],
+      ['post', 'shared'],
+    ]);
+    expect(listUnified).toHaveBeenCalledTimes(1);
+
+    retryResponse.next(undefined);
+    retryResponse.complete();
+    fixture.detectChanges();
+    expect(listUnified).toHaveBeenCalledTimes(2);
+    expect(root.querySelectorAll('.saved-card')).toHaveLength(1);
+    expect(root.querySelector('.saved-card')).toBe(cards[0]);
+    expect(root.querySelector('.saved-count strong')?.textContent).toBe('1');
+    expect(root.querySelector('[role="alert"]')).toBeNull();
+  });
+
+  it('keeps failed removals independent and clears retries on navigation and account changes', async () => {
+    const query = new BehaviorSubject(convertToParamMap({ kind: 'all' }));
+    const first = new Subject<undefined>();
+    const removeUnified = vi
+      .fn()
+      .mockReturnValueOnce(first)
+      .mockReturnValue(throwError(() => ({ status: 503 })));
+    const { fixture, authUser } = await render(
+      publicPage,
+      query,
+      vi.fn(() => of(publicPage)),
+      removeUnified,
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    const buttons = root.querySelectorAll<HTMLButtonElement>('.remove-action');
+    buttons[0].click();
+    buttons[1].focus();
+    first.error({ status: 503 });
+    fixture.detectChanges();
+    expect(document.activeElement).toBe(buttons[1]);
+    buttons[1].click();
+    fixture.detectChanges();
+    expect(root.querySelectorAll('.saved-card [role="alert"]')).toHaveLength(2);
+
+    query.next(convertToParamMap({ kind: 'all', cursor: 'next-cursor' }));
+    fixture.detectChanges();
+    expect(root.querySelector('[role="alert"]')).toBeNull();
+    root.querySelector<HTMLButtonElement>('.remove-action')!.click();
+    fixture.detectChanges();
+    expect(root.querySelectorAll('.saved-card [role="alert"]')).toHaveLength(1);
+    authUser.set({ id: 'viewer-b' });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector('[role="alert"]')).toBeNull();
   });
 
   it('isolates a late Remove confirmation from a different signed-in account', async () => {
@@ -524,7 +659,7 @@ describe('SavedPage', () => {
 
     expect(fixture.nativeElement.textContent).toContain('Public model');
     expect(fixture.nativeElement.querySelector('.saved-count strong')?.textContent).toBe('2');
-    expect(fixture.nativeElement.textContent).not.toContain('The content was removed from Saved.');
+    expect(fixture.nativeElement.textContent).not.toContain('Bookmark removed.');
   });
 
   it('drops pending list and Remove callbacks when the page is destroyed', async () => {
@@ -537,10 +672,8 @@ describe('SavedPage', () => {
       vi.fn(() => removeResponse),
     );
     (fixture.nativeElement.querySelector('.remove-action') as HTMLButtonElement).click();
-    const refresh = [...fixture.nativeElement.querySelectorAll('button')].find((button: Element) =>
-      button.textContent?.includes('Refresh'),
-    ) as HTMLButtonElement;
-    refresh.click();
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
     fixture.destroy();
 
     expect(() => {
@@ -588,7 +721,7 @@ async function render(
           listUnified,
           removeUnified,
           stateInvalid: vi.fn(() => false),
-          errorMessage: vi.fn(() => 'Saved unavailable'),
+          errorMessage: vi.fn(() => 'Bookmarks unavailable'),
         },
       },
     ],

@@ -1,7 +1,88 @@
+@use '../ui/edit-control';
 @use '../ui/admin-controls' as admin;
 
+// Shared by the manufacturer, series and model editors, including embedded controls.
+:is(app-catalogue-manage-page, app-catalogue-item-workspace-page) {
+  --picker-label-color: var(--smc-graphite);
+  display: block;
+  background: var(--ov-ivory-100);
+
+  > :is(.manage-page, .item-workspace) {
+    display: grid;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    width: min(1140px, 100% - 48px);
+    margin-inline: auto;
+    padding-block: 24px 64px;
+    min-height: 60vh;
+    @media (width <= 640px) {
+      width: calc(100% - 32px);
+      gap: 16px;
+      padding-block: 16px 40px;
+    }
+  }
+
+  :is(.editor-card, .record-editor) {
+    min-width: 0;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid var(--smc-border);
+    background: #fbf8f4;
+    box-shadow: none;
+
+    @media (width <= 640px) {
+      padding: 20px 16px;
+    }
+  }
+
+  :is(.localized-details, .advanced-fields, .translations) > summary {
+    width: fit-content;
+    font-weight: 600;
+    line-height: 1.5;
+    min-height: 44px;
+    padding-block: 10px;
+    cursor: pointer;
+  }
+
+  label {
+    color: var(--smc-graphite);
+  }
+  // WebKit can include long option text in the page width on narrow screens.
+  .rights-fields select {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  // Reserve space for the clear button only after a selection.
+  .picker-control:not(:has(.picker-clear)) input[type='search'][role='combobox'] {
+    padding-inline-end: 10px;
+    text-overflow: ellipsis;
+  }
+  .canonical-name-field {
+    display: grid;
+    gap: var(--ov-space-2);
+    min-width: 0;
+  }
+  .canonical-name-label {
+    display: flex;
+    align-items: center;
+  }
+  .editor-help-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--ov-space-2);
+  }
+  .editor-help-heading h2 {
+    margin: 0;
+  }
+  .grouping-help {
+    margin-inline-start: var(--ov-space-2);
+    vertical-align: middle;
+  }
+}
+
 /*
- * Below-the-fold candidate/history surfaces are globally scoped to this route host.
+ * Candidate and history surfaces are scoped to this route host.
  * Keeping them out of the already large workspace component stylesheet preserves
  * Angular's per-component CSS budget without leaking any selector to other pages.
  */
@@ -166,7 +247,9 @@ app-catalogue-item-workspace-page {
   .candidate-thumb-empty {
     align-self: center;
     color: var(--smc-muted);
-    font-size: 1.5rem;
+    font: 400 14px/1.35 var(--ov-font-ui);
+    padding-inline: 32px;
+    text-align: center;
     justify-self: center;
   }
   .candidate-copy {
@@ -309,40 +392,10 @@ app-catalogue-item-workspace-page {
     margin: 0;
   }
 
-  .upload-form {
-    align-items: start;
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: minmax(15rem, 0.75fr) minmax(0, 1.25fr);
-  }
-  :is(.file-preview, .rights-form) {
-    display: grid;
-    gap: 0.9rem;
-    min-width: 0;
-  }
   .field-pair {
     display: grid;
     gap: 0.8rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .image-source-details {
-    display: grid;
-    gap: 16px;
-    border: 1px solid #d8d5d0;
-    border-radius: 12px;
-    padding: 16px;
-  }
-  .image-source-details > summary {
-    cursor: pointer;
-    font-weight: 600;
-  }
-  .image-source-details[open] > summary {
-    margin-bottom: 16px;
-  }
-  .admin-upload-attestation {
-    color: #526274;
-    font-size: 15px;
   }
 
   .other-image-actions {
@@ -375,99 +428,113 @@ app-catalogue-item-workspace-page {
   .record-photo .image-frame {
     aspect-ratio: 3 / 2;
   }
-  .photo-edit-action {
-    position: absolute;
-    inset: 12px 12px auto auto;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    min-height: 48px;
-    padding: 0;
-    border: 1px solid #243447;
-    border-radius: 50%;
-    background: #f5efe8;
-    color: #243447;
-    box-shadow: 0 2px 6px #17243020;
-    cursor: pointer;
+  .record-photo .image-frame {
+    position: relative;
+    min-width: 0;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    border-radius: 14px;
   }
-  .photo-preview:has(figcaption) .photo-edit-action {
-    top: 44px;
+  .record-photo .image-open.framed {
+    cursor: var(--frame-cursor, zoom-in);
   }
-  .photo-edit-action:not(:disabled):hover {
-    background: #243447;
-    color: #f5efe8;
+  .record-photo .image-open.framed > img,
+  .record-photo .local-photo > img {
+    object-fit: cover;
+    object-position: var(--frame-position, center);
+    user-select: none;
   }
-  .photo-edit-action:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-  .photo-edit-action:focus-visible {
-    outline: 2px solid #a63d40;
-    outline-offset: 3px;
-  }
-  .photo-edit-action svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .photo-edit-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .empty-image-state.photo-empty {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: 0;
-    padding: 0;
-    aspect-ratio: 3 / 2;
-    border: 1px solid #d8d5d0;
-    border-radius: 16px;
-    overflow: hidden;
-  }
-  .photo-empty app-catalogue-media-placeholder {
-    align-self: stretch;
-    min-height: 0;
-  }
-  .photo-empty .catalogue-media-placeholder {
-    padding: 12px;
+  .record-photo .draft-photo-actions {
     gap: 8px;
+    button {
+      flex: 1 1 115px;
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 14px;
+      line-height: 1.25;
+      box-shadow: none;
+    }
   }
-  .photo-empty .catalogue-media-placeholder img {
-    max-height: 70px;
-    max-width: 60%;
-    width: auto;
-  }
-  .photo-add-action {
-    justify-self: center;
-    margin: 0 12px 16px;
+  .draft-photo-actions .photo-edit-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #243447;
+    border: 1px solid #b5bec8;
+    border-radius: 999px;
+    background: transparent;
+    &:enabled:hover {
+      border-color: currentColor;
+    }
+    svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
   }
   .photo-help {
-    margin: 0;
-    color: #526170;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    font-weight: 400;
+    color: #526274;
     font-size: 14px;
-    line-height: 1.5;
+  }
+  .photo-save {
+    display: grid;
+    gap: 12px;
+    border-top: 1px solid #d8d5d0;
+    padding-top: 14px;
+    p {
+      margin: 0;
+      font-size: 14px;
+      color: #526274;
+      line-height: 1.45;
+    }
+    .upload-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .upload-actions button {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 14px;
+    }
+    .quick-record-confirmation input {
+      width: 18px;
+      height: 18px;
+      min-height: 0;
+      margin: 0;
+    }
+    .quick-record-confirmation {
+      align-items: center;
+    }
+  }
+  .photo-add-action {
+    @include admin.upload-tile;
+    grid-auto-flow: column;
+    align-items: center;
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+    min-height: 0;
+    aspect-ratio: 3/2;
+    border-radius: 14px;
+    border: 1.5px dashed #9ba8b5;
+    background: #f5efe8;
+    font-size: 18px;
   }
 }
 
 app-catalogue-item-workspace-page {
-  // The image is part of the record form; pending image tasks remain a separate flow.
-  .workspace-main.owner-flow {
-    width: min(100%, 480px);
-    margin-inline: auto;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'task';
-  }
   .record-photo {
     width: min(100%, 480px);
     margin: 0;
@@ -480,15 +547,12 @@ app-catalogue-item-workspace-page {
     background: transparent;
     grid-area: auto;
   }
-  .record-photo #workspace-visual-title {
-    font:
-      600 17px / 1.4 'IBM Plex Sans Variable',
-      'IBM Plex Sans',
-      sans-serif;
-  }
   .record-form .localized-grid {
     align-items: start;
     gap: 20px 24px;
+  }
+  .record-form details + details {
+    margin-top: -12px;
   }
   :is(#workspace-description-ru, #workspace-description-en) {
     min-height: 132px;
@@ -511,20 +575,6 @@ app-catalogue-item-workspace-page {
     align-items: start;
     gap: 24px 32px;
   }
-  .canonical-name-field {
-    display: grid;
-    gap: 8px;
-    min-width: 0;
-  }
-  .canonical-name-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 28px;
-  }
-  .canonical-name-label .required {
-    margin-inline-start: auto;
-  }
   .record-primary-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -540,29 +590,15 @@ app-catalogue-item-workspace-page {
   app-catalogue-item-workspace-page .record-editor .record-form {
     grid-template-columns: minmax(0, 1fr);
   }
+  app-catalogue-item-workspace-page .record-photo {
+    justify-self: center;
+  }
 }
 @media (width <= 600px) {
   app-catalogue-item-workspace-page .record-primary-fields {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .workspace-header .editor-back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    width: fit-content;
-    min-height: 44px;
-    color: #f5efe8;
-    text-decoration: none;
-  }
-  .workspace-header .editor-back-link:hover {
-    color: #fff;
-    text-decoration: underline;
-  }
-  .workspace-header .editor-back-link:focus-visible {
-    outline: 2px solid #f5efe8;
-    outline-offset: 3px;
-  }
   .field-help {
     margin: 0;
     color: #526170;

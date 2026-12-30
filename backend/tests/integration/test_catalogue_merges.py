@@ -423,7 +423,7 @@ async def test_merge_preview_is_reviewer_only_non_mutating_and_requires_identity
 
 
 @pytest.mark.integration
-async def test_r1c_reviewer_can_preview_but_only_owner_can_execute_merge(
+async def test_r1c_site_admin_can_preview_but_only_owner_can_execute_merge(
     merge_context: tuple[AsyncClient, AsyncClient, Database, Settings],
 ) -> None:
     _normal, reviewer, database, _settings = merge_context
@@ -433,6 +433,7 @@ async def test_r1c_reviewer_can_preview_but_only_owner_can_execute_merge(
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
         reviewer_user.is_owner_admin = False
+        reviewer_user.is_site_admin = True
 
     pair = {
         "survivor_item_id": str(ids["survivor"]),
@@ -448,7 +449,7 @@ async def test_r1c_reviewer_can_preview_but_only_owner_can_execute_merge(
         json={
             **pair,
             "preview_sha256": preview.json()["preview_sha256"],
-            "reason": "A reviewer may inspect but not mutate the canonical graph.",
+            "reason": "A delegated site administrator may inspect but not mutate the canonical graph.",
             "confirmed": True,
         },
     )

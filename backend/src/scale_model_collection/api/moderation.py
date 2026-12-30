@@ -8,8 +8,8 @@ from fastapi import APIRouter, Path, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field
 
 from scale_model_collection.api.moderation_auth import (
-    CommunityModeratorAuth,
-    CommunityModeratorUnsafeAuth,
+    ModerationAuth,
+    ModerationUnsafeAuth,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, audit, auth_error
 from scale_model_collection.community_abuse import (
@@ -20,13 +20,19 @@ from scale_model_collection.community_abuse import (
     impose_posting_restriction,
     revoke_posting_restriction,
 )
+from scale_model_collection.email import ModerationNotice
 from scale_model_collection.models import (
     DiscussionReportReason,
     DiscussionReportResolutionOutcome,
 )
 from scale_model_collection.moderation import can_moderate_community
+from scale_model_collection.moderation_email import (
+    enqueue_moderation_email,
+    enqueue_removal_warning,
+)
 from scale_model_collection.moderation_queue import (
     MODERATOR_NOTE_MAX_LENGTH,
+    ModerationQueueStatus,
     ModerationReportEntry,
     ModerationReportNotFoundError,
     ModerationTargetNotActionableError,
@@ -172,14 +178,15 @@ def _parsed_report_id(report_id: str) -> UUID:
 
 @router.get("/reports", response_model=ModerationReportPageResponse)
 async def get_moderation_reports(
-    _auth: CommunityModeratorAuth,
+    _auth: ModerationAuth,
     session: DBSession,
-    queue_status: Annotated[Literal["open", "resolved", "all"], Query(alias="status")] = "open",
+    queue_status: Annotated[ModerationQueueStatus, Query(alias="status")] = "open",
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 25,
 ) -> ModerationReportPageResponse:
     result = await list_moderation_reports(
         session,
+        moderator_user_id=_auth.user.id,
         queue_status=queue_status,
         page=page,
         page_size=page_size,
@@ -195,11 +202,13 @@ async def get_moderation_reports(
 @router.get("/reports/{report_id}", response_model=ModerationReportResponse)
 async def get_moderation_report_detail(
     report_id: Annotated[str, Path(min_length=1, max_length=64)],
-    _auth: CommunityModeratorAuth,
+    _auth: ModerationAuth,
     session: DBSession,
 ) -> ModerationReportResponse:
     try:
-        entry = await get_moderation_report(session, report_id=_parsed_report_id(report_id))
+        entry = await get_moderation_report(
+            session, report_id=_parsed_report_id(report_id), moderator_user_id=_auth.user.id
+        )
     except ModerationReportNotFoundError as error:
         raise auth_error("MODERATION_REPORT_NOT_FOUND", status.HTTP_404_NOT_FOUND) from error
     return _report_response(entry)
@@ -210,7 +219,7 @@ async def post_moderation_report_resolution(
     payload: ModerationResolveRequest,
     request: Request,
     report_id: Annotated[str, Path(min_length=1, max_length=64)],
-    auth: CommunityModeratorUnsafeAuth,
+    auth: ModerationUnsafeAuth,
     session: DBSession,
 ) -> ModerationReportResponse:
     try:
@@ -223,6 +232,8 @@ async def post_moderation_report_resolution(
                 note=payload.note,
             )
             if created:
+                if payload.outcome == DiscussionReportResolutionOutcome.CONTENT_REMOVED:
+                    await enqueue_removal_warning(session, request.app.state.settings, entry.report)
                 audit(
                     session,
                     action="discussion_report.resolved",
@@ -252,7 +263,7 @@ async def post_moderation_posting_restriction(
     payload: ModerationRestrictionRequest,
     request: Request,
     report_id: Annotated[str, Path(min_length=1, max_length=64)],
-    auth: CommunityModeratorUnsafeAuth,
+    auth: ModerationUnsafeAuth,
     session: DBSession,
 ) -> ModerationReportResponse:
     parsed_report_id = _parsed_report_id(report_id)
@@ -264,6 +275,13 @@ async def post_moderation_posting_restriction(
                 moderator_user_id=auth.user.id,
                 duration=payload.duration,
                 reason=payload.reason,
+            )
+            await enqueue_moderation_email(
+                session,
+                request.app.state.settings,
+                recipient_id=result.restriction.user_id,
+                notice=ModerationNotice.RESTRICTED,
+                event_id=result.restriction.id,
             )
             audit(
                 session,
@@ -280,6 +298,7 @@ async def post_moderation_posting_restriction(
             )
             entry = await get_moderation_report(
                 session,
+                moderator_user_id=auth.user.id,
                 report_id=parsed_report_id,
             )
     except ModerationReportNotFoundError as error:
@@ -304,7 +323,7 @@ async def post_moderation_posting_restriction(
 async def post_moderation_posting_restriction_revocation(
     request: Request,
     restriction_id: Annotated[str, Path(min_length=1, max_length=64)],
-    auth: CommunityModeratorUnsafeAuth,
+    auth: ModerationUnsafeAuth,
     session: DBSession,
 ) -> ModerationRestrictionActionResponse:
     try:
@@ -319,6 +338,17 @@ async def post_moderation_posting_restriction_revocation(
                 moderator_user_id=auth.user.id,
             )
             if result.changed:
+                if (
+                    result.restriction.revoked_at
+                    and result.restriction.revoked_at < result.restriction.expires_at
+                ):
+                    await enqueue_moderation_email(
+                        session,
+                        request.app.state.settings,
+                        recipient_id=result.restriction.user_id,
+                        notice=ModerationNotice.REVOKED,
+                        event_id=result.restriction.id,
+                    )
                 audit(
                     session,
                     action="community_posting_restriction.revoked",

@@ -3,14 +3,24 @@
   [attr.inert]="leaveState.open() || localeNavigation.leaving() ? '' : null"
 >
   <header class="account-hero">
-    <h1 i18n="@@accountMyAccountTitle">My account</h1>
-    <p i18n="@@accountHeroDescription">
-      Manage your personal information, password and favourite models.
-    </p>
+    @if (communityEnabled) {
+      <h1 i18n="@@circleAccountSettings">Account settings</h1>
+      <p i18n="@@circleSettingsLead">
+        Manage your personal information, public profile and privacy.
+      </p>
+    } @else {
+      <h1 i18n="@@accountMyAccountTitle">My account</h1>
+      <p i18n="@@accountHeroDescription">
+        Manage your personal information, password and favourite models.
+      </p>
+    }
   </header>
+  @if (communityEnabled && auth.user() && !deletionReceipt()) {
+    <app-account-nav class="context-hero" />
+  }
   @if (deletionReceipt(); as receipt) {
     <section class="account-content action-result" aria-labelledby="deletion-requested-title">
-      <h2 id="deletion-requested-title" i18n="@@accountDeletionRequested">
+      <h2 id="deletion-requested-title" tabindex="-1" i18n="@@accountDeletionRequested">
         Account deletion requested
       </h2>
       <p i18n="@@accountDeletionScheduled">
@@ -229,9 +239,13 @@
         @if (!status.terms_accepted || !status.privacy_policy_acknowledged) {
           <section class="account-panel legal-panel" aria-labelledby="account-legal-title">
             <h2 id="account-legal-title" i18n="@@accountLegalHeading">Terms and privacy</h2>
-            <p i18n="@@accountLegalRequired">
-              Review the current documents before using social features.
-            </p>
+            @if (communityEnabled) {
+              <p i18n="@@accountLegalRequired">
+                Review the current documents before using social features.
+              </p>
+            } @else {
+              <p i18n="@@accountReviewDocuments">Review the latest versions of these documents.</p>
+            }
             <form [formGroup]="legalChoices" (ngSubmit)="acceptLegal()">
               <label class="legal-choice"
                 ><input type="checkbox" formControlName="acceptTerms" /><span
@@ -248,10 +262,12 @@
                   {{ privacyPolicyVersion }}).</span
                 ></label
               >
-              <p class="field-help" i18n="@@accountLegalBasisNote">
-                This acknowledgement is not consent to publish a profile. Public-profile consent is
-                a separate, optional control.
-              </p>
+              @if (communityEnabled) {
+                <p class="field-help" i18n="@@accountLegalBasisNote">
+                  This acknowledgement is not consent to publish a profile. Public-profile consent
+                  is a separate, optional control.
+                </p>
+              }
               <button
                 class="primary"
                 type="submit"

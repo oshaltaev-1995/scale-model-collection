@@ -1,11 +1,12 @@
 <section class="followers-page">
   <header class="page-heading">
-    <div>
-      <p class="ui-eyebrow" i18n="@@followersEyebrow">Private relationships</p>
+    <div class="people-title">
       <h1 id="followers-heading" tabindex="-1" i18n="@@followersHeading">Followers</h1>
-      <p i18n="@@followersIntroduction">
-        Only you can see this list and its exact total. Following never unlocks private content.
-      </p>
+      <app-info-disclosure class="copy-info" label="Collectors" i18n-label="@@peopleHeading"
+        ><p i18n="@@followersIntroduction">
+          Only you can see this list and its exact total. Following never unlocks private content.
+        </p></app-info-disclosure
+      >
     </div>
     @if (result(); as page) {
       <p class="followers-count">
@@ -14,17 +15,7 @@
       </p>
     }
   </header>
-
-  <nav
-    class="relationship-tabs"
-    aria-label="Follow relationships"
-    i18n-aria-label="@@followRelationshipTabs"
-  >
-    <a routerLink="/following" i18n="@@followingHeading">Following</a>
-    <a routerLink="/followers" aria-current="page" class="active" i18n="@@followersHeading"
-      >Followers</a
-    >
-  </nav>
+  <app-people-nav active="followers" />
 
   @if (error()) {
     <div class="workspace-message error" role="alert">

@@ -1,11 +1,13 @@
 """P6.1 public Item discussion authorization, lifecycle, and privacy tests."""
 
 from datetime import timedelta
+from typing import Any
 from uuid import UUID
 
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
+from tests.integration.community_members import publish_profile, sign_in_member
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_feed import _logout
 from tests.integration.test_public_collection_views import (
@@ -93,6 +95,7 @@ async def test_aliased_reply_projection_rechecks_current_optional_field_consent(
     )
     assert reply.status_code == 201, reply.text
     await _logout(client, reply_headers)
+    await _login(client, email="reply-consent-owner@example.com")
 
     replies_path = f"/api/v1/comments/{root.json()['id']}/replies"
     visible = await client.get(replies_path)
@@ -129,7 +132,7 @@ async def test_aliased_reply_projection_rechecks_current_optional_field_consent(
 
 
 @pytest.mark.integration
-async def test_public_item_comments_are_flat_bounded_anonymous_and_public_profile_authored(
+async def test_public_item_comments_are_flat_bounded_and_member_only(
     public_views_context: tuple[AsyncClient, Database, Settings, object],
 ) -> None:
     client, database, settings, _storage = public_views_context
@@ -144,12 +147,10 @@ async def test_public_item_comments_are_flat_bounded_anonymous_and_public_profil
     first = await client.post(
         path,
         headers=owner_headers,
-        json={"body": "  First line\r\n<script>alert('x')</script> & URL https://example.test  "},
+        json={"body": "  First line\r\n<script>alert('x')</script> & text  "},
     )
     assert first.status_code == 201, first.text
-    assert (
-        first.json()["body"] == "First line\n<script>alert('x')</script> & URL https://example.test"
-    )
+    assert first.json()["body"] == "First line\n<script>alert('x')</script> & text"
     assert set(first.json()) == {
         "kind",
         "id",
@@ -168,9 +169,11 @@ async def test_public_item_comments_are_flat_bounded_anonymous_and_public_profil
     assert second.status_code == 201
 
     await _logout(client, owner_headers)
-    anonymous = await client.get(path)
-    assert anonymous.status_code == 200
-    assert anonymous.json()["total"] == 2
+    assert (await client.get(path)).status_code == 401
+    reader = await sign_in_member(client, database, settings, email="thread-reader@example.com")
+    visible = await client.get(path)
+    assert visible.status_code == 200
+    assert visible.json()["total"] == 2
     first_page = await client.get(path, params={"page": 1, "page_size": 1})
     second_page = await client.get(path, params={"page": 2, "page_size": 1})
     assert first_page.status_code == second_page.status_code == 200
@@ -188,8 +191,9 @@ async def test_public_item_comments_are_flat_bounded_anonymous_and_public_profil
         "seller",
         "share_token",
     )
-    assert all(value not in anonymous.text for value in forbidden)
+    assert all(value not in visible.text for value in forbidden)
 
+    await _logout(client, reader)
     no_profile_headers = await _register_verify_login(
         client,
         database,
@@ -197,11 +201,12 @@ async def test_public_item_comments_are_flat_bounded_anonymous_and_public_profil
         email="comment-no-profile@example.com",
     )
     no_profile = await client.post(path, headers=no_profile_headers, json={"body": "Hello"})
-    assert no_profile.status_code == 409
-    assert no_profile.json()["detail"]["code"] == "COMMENT_PUBLIC_PROFILE_REQUIRED"
+    assert no_profile.status_code == 403
+    assert no_profile.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
     async with database.sessions() as session:
         assert await session.scalar(select(func.count()).select_from(PublicItemComment)) == 2
 
+    await publish_profile(client, no_profile_headers)
     invalid_bodies = ["   ", "control\u0007character", "x" * 2001]
     for body in invalid_bodies:
         invalid = await client.post(path, headers=no_profile_headers, json={"body": body})
@@ -210,6 +215,7 @@ async def test_public_item_comments_are_flat_bounded_anonymous_and_public_profil
 
 @pytest.mark.integration
 async def test_comment_target_and_author_lifecycle_fail_closed_and_restore_without_rewrite(
+    member_viewer: AsyncClient,
     public_views_context: tuple[AsyncClient, Database, Settings, object],
 ) -> None:
     client, database, settings, _storage = public_views_context
@@ -241,7 +247,7 @@ async def test_comment_target_and_author_lifecycle_fail_closed_and_restore_witho
         f"/api/v1/privacy/items/{item['id']}",
         "private",
     )
-    assert (await client.get(path)).status_code == 404
+    assert (await member_viewer.get(path)).status_code == 404
     assert (
         await client.post(path, headers=target_headers, json={"body": "Hidden"})
     ).status_code == 404
@@ -251,7 +257,7 @@ async def test_comment_target_and_author_lifecycle_fail_closed_and_restore_witho
         f"/api/v1/privacy/items/{item['id']}",
         "public",
     )
-    assert (await client.get(path)).json()["comments"][0]["id"] == comment_id
+    assert (await member_viewer.get(path)).json()["comments"][0]["id"] == comment_id
 
     async with database.sessions.begin() as session:
         target_profile = await session.scalar(
@@ -259,7 +265,7 @@ async def test_comment_target_and_author_lifecycle_fail_closed_and_restore_witho
         )
         assert target_profile is not None
         target_profile.status = PublicProfileStatus.INACTIVE
-    assert (await client.get(path)).status_code == 404
+    assert (await member_viewer.get(path)).status_code == 404
     async with database.sessions.begin() as session:
         target_profile = await session.scalar(
             select(PublicProfile).where(PublicProfile.handle == "discussion-target")
@@ -271,7 +277,7 @@ async def test_comment_target_and_author_lifecycle_fail_closed_and_restore_witho
         )
         assert target is not None
         target.status = UserStatus.DISABLED
-    assert (await client.get(path)).status_code == 404
+    assert (await member_viewer.get(path)).status_code == 404
     async with database.sessions.begin() as session:
         target = await session.scalar(
             select(User).where(User.email == "discussion-target@example.com")
@@ -283,7 +289,7 @@ async def test_comment_target_and_author_lifecycle_fail_closed_and_restore_witho
         )
         assert author_profile is not None
         author_profile.status = PublicProfileStatus.INACTIVE
-    hidden_author = await client.get(path)
+    hidden_author = await member_viewer.get(path)
     assert hidden_author.status_code == 200
     assert hidden_author.json()["total"] == 0
     assert "Lifecycle comment" not in hidden_author.text
@@ -294,7 +300,7 @@ async def test_comment_target_and_author_lifecycle_fail_closed_and_restore_witho
         headers=author_headers,
         json={"body": "Should remain private"},
     )
-    assert inactive_author_post.status_code == 409
+    assert inactive_author_post.status_code == 403
     async with database.sessions.begin() as session:
         author_profile = await session.scalar(
             select(PublicProfile).where(PublicProfile.handle == "discussion-author")
@@ -306,7 +312,7 @@ async def test_comment_target_and_author_lifecycle_fail_closed_and_restore_witho
         )
         assert author is not None
         author.status = UserStatus.DISABLED
-    assert (await client.get(path)).json()["total"] == 0
+    assert (await member_viewer.get(path)).json()["total"] == 0
     disabled_author_post = await client.post(
         path,
         headers=author_headers,
@@ -323,13 +329,13 @@ async def test_comment_target_and_author_lifecycle_fail_closed_and_restore_witho
         assert stored_item is not None
         stored_item.lifecycle_status = "sold"
         stored_item.archived_at = utcnow()
-    assert (await client.get(path)).status_code == 404
+    assert (await member_viewer.get(path)).status_code == 404
     async with database.sessions.begin() as session:
         stored_item = await session.get(CollectionItem, UUID(str(item["id"])))
         assert stored_item is not None
         stored_item.deleted_at = utcnow()
         stored_item.purge_after = utcnow() + timedelta(days=30)
-    assert (await client.get(path)).status_code == 404
+    assert (await member_viewer.get(path)).status_code == 404
 
 
 @pytest.mark.integration
@@ -425,3 +431,65 @@ async def test_private_share_only_item_has_no_discussion_or_comment_side_channel
     async with database.sessions() as session:
         assert await session.scalar(select(func.count()).select_from(PublicItemComment)) == 0
         assert await session.scalar(select(func.count()).select_from(ShareLink)) == 1
+
+
+@pytest.mark.integration
+async def test_reportability_follows_each_author_without_disclosing_admin_roles(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    email = "owner-reports@example.com"
+    handle = "owner-reports"
+    owner, item = await _public_item(client, database, settings, email=email, handle=handle)
+    path = _comments_path(handle, item)
+    root = await client.post(path, headers=owner, json={"body": "About this model"})
+    assert root.status_code == 201
+    replies_path = f"/api/v1/comments/{root.json()['id']}/replies"
+    reply = await client.post(replies_path, headers=owner, json={"body": "The scale is 1:43"})
+    assert reply.status_code == 201
+    await _logout(client, owner)
+
+    async def set_owner_status(protected: bool) -> None:
+        async with database.sessions.begin() as session:
+            user = (await session.scalars(select(User).where(User.email == email))).one()
+            user.is_site_admin = True
+            user.is_owner_admin = protected
+
+    async def read_responses(*, protected: bool = False) -> list[dict[str, Any]]:
+        responses = []
+        for url in (
+            f"/api/v1/public-profiles/{handle}",
+            path.removesuffix("/comments"),
+            path,
+            replies_path,
+        ):
+            response = await client.get(url)
+            assert response.status_code == 200
+            assert "no-store" in response.headers["cache-control"]
+            assert "is_owner_admin" not in response.text
+            assert "is_site_admin" not in response.text
+            assert email not in response.text
+            if not protected:
+                assert "can_report" not in response.text
+            responses.append(response.json())
+        return responses
+
+    await set_owner_status(True)
+    assert (await client.get(path)).status_code == 401
+    viewer, _ = await _profile_and_default_collection(
+        client, database, settings, email="viewer-reports@example.com", handle="viewer-reports"
+    )
+    other = await client.post(replies_path, headers=viewer, json={"body": "Very nice!"})
+    assert other.status_code == 201
+    profile, model, discussion, page = await read_responses(protected=True)
+    assert profile["can_report"] is False
+    assert model["can_report"] is False
+    comment = discussion["comments"][0]
+    assert comment["can_report"] is False
+    for replies in (comment["replies"], page["replies"]):
+        assert {entry["id"]: entry.get("can_report", True) for entry in replies} == {
+            reply.json()["id"]: False,
+            other.json()["id"]: True,
+        }
+    await set_owner_status(False)
+    await read_responses()

@@ -1,0 +1,79 @@
+@let report = view();
+<div class="heading">
+  <h3 i18n="@@ledgerHighlights">Period summary</h3>
+  @if (report.summary.positions; as positions) {
+    <small>{{ positions.scope }}</small>
+  }
+</div>
+<div class="cards">
+  @for (card of report.cards; track card[0]) {
+    <div>
+      <span>{{ card[0] }}</span
+      ><strong>{{ card[1] }}</strong>
+    </div>
+  }
+</div>
+@if (report.summary.positions; as positions) {
+  <dl class="positions">
+    @for (column of positions.columns; track column.label) {
+      <div>
+        <dt>{{ column.label }}</dt>
+        <dd>{{ column.value }}</dd>
+      </div>
+    }
+  </dl>
+  @if (positions.hint) {
+    <small class="bounds">{{ positions.hint }}</small>
+  }
+} @else {
+  <div class="change">
+    <span i18n="@@ledgerChange">Acquisitions minus departures</span>
+    <b>{{ report.summary.signed }}</b>
+  </div>
+}
+@if (report.empty) {
+  <p class="notice" i18n="@@ledgerEmpty">No transactions recorded for this period.</p>
+}
+@for (block of report.blocks; track block.title) {
+  <details [open]="$first">
+    <summary>{{ block.title }}</summary>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            @for (col of block.columns; track col) {
+              <th scope="col" [class.num]="$index >= block.numeric">{{ col }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of block.rows.slice(0, 30); track $index) {
+            <tr>
+              @for (cell of row; track $index) {
+                <td
+                  [class.num]="$index >= block.numeric"
+                  [class.blank]="!cell"
+                  [attr.data-column]="block.columns[$index]"
+                >
+                  {{ cell }}
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (block.rows.length > 30) {
+      <small i18n="@@ledgerPreview"
+        >The first 30 rows are shown. Download the PDF for the full list.</small
+      >
+    }
+  </details>
+}
+@if (report.notes.length) {
+  <div class="notes">
+    @for (note of report.notes; track note) {
+      <span>{{ note }}</span>
+    }
+  </div>
+}

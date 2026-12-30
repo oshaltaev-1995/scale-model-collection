@@ -1,0 +1,162 @@
+{
+  "item_id": "b965e337-b547-41b6-a107-556d5491ca0d",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "За водителем «Комби» поместился ещё один ряд сидений. Снаружи его выдают боковые окна перед закрытой грузовой частью. Так легче отличить «Комби» от фургона того же семейства. Саратовская миниатюра появилась в 2004 году. В старых описаниях встречается название «3302 Комби». На заводской упаковке «Моссара» у «Комби» указан индекс 2705, а обозначение 3302 относится к грузовику.",
+    "en": "The crew van has an extra row of seats behind the driver. Look for its side windows ahead of the enclosed cargo area to distinguish it from the panel van. The Saratov miniature appeared in 2004. Early accounts sometimes call it the “3302 Kombi”. Mossar packaging identifies the Kombi as a 2705 and uses 3302 for the truck."
+  },
+  "generations": [
+    {
+      "key": "nose",
+      "production_ref": "reissue",
+      "period": "2004+",
+      "label": {
+        "ru": "Чёрная решётка",
+        "en": "Black grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, тёмная облицовка",
+        "en": "Rectangular headlamps and dark trim"
+      },
+      "text": {
+        "ru": "На синей почтовой машине найдите окно позади водителя. Точно такое окно есть у красной машины с надписью «Москва» и числом 15. У пожарного фургона с той же надписью борт глухой. Этот признак помогает даже на снимке, где решётки почти не видно.",
+        "en": "Look for the window behind the driver on the blue postal van. The red Moscow number 15 crew van has the same window. A panel van with identical lettering has a solid side, a useful clue even when the grille is out of sight."
+      }
+    },
+    {
+      "key": "facelift",
+      "production_ref": "reissue",
+      "period": "≈2006–2012",
+      "label": {
+        "ru": "Косые фары",
+        "en": "Swept-back headlamps"
+      },
+      "clue": {
+        "ru": "Наружные углы фар подняты к крыльям",
+        "en": "The outer corners of the lights sweep up towards the wings"
+      },
+      "text": {
+        "ru": "Косые фары встречаются на серо-бежевой и бордовой машинах, а также на красно-белой пожарной «01». У пожарной проверьте, где заканчивается остекление. У похожего микроавтобуса окна идут до самого заднего ряда.",
+        "en": "Swept-back lights appear on grey-beige and burgundy crew vans and on the red and white 01 fire vehicle. Check where the glazing ends. On the similar fire minibus the windows continue to the last row."
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "execution_id": "5b7933c2-4995-5f97-9c2f-c72eb7088a78",
+      "generation": "nose",
+      "colour_id": "f407abb9-af26-51e3-8ec0-9d6366b8a45d",
+      "colour_key": "documented-colour",
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель» Комби"
+    },
+    {
+      "execution_id": "e33ac579-d399-5316-80f3-78304f27576e",
+      "generation": "facelift",
+      "colour_id": "acdb7d07-db33-5a63-bc58-b2ec7975cdef",
+      "colour_key": "documented-colour",
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель» Комби"
+    },
+    {
+      "execution_id": "d05192c1-c4fb-5614-a014-2e42c5f338dd",
+      "generation": "facelift",
+      "colour_id": "9d9a0372-81db-592a-ba57-2a6744bdb214",
+      "colour_key": "documented-colour",
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель» Комби"
+    },
+    {
+      "execution_id": "4f3f3bdf-e6ef-528a-b67f-ef883dbfd587",
+      "generation": "nose",
+      "colour_id": "6b3e7081-87d2-54e6-b110-805c8ac9a378",
+      "colour_key": "documented-colour",
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель» Комби"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "83509ce5-0f70-5bf4-891e-0830cdb7fee7",
+      "colour_id": "1faeef0f-df6f-594e-b09c-4659c6131da9",
+      "colour_key": "red-white",
+      "evidence": "HomeRailway 13781, фото 81310 с обоих бортов. За кабиной есть окно."
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "e33ac579-d399-5316-80f3-78304f27576e",
+      "colour_id": "756a7d47-8cd2-5054-a4ac-02b130bc55fa",
+      "colour_key": "burgundy",
+      "evidence": "HomeRailway 13771, фото 83110. Цвет по снимку, оттенок ориентировочный."
+    }
+  ],
+  "options": [
+    {
+      "id": "5b7933c2-4995-5f97-9c2f-c72eb7088a78",
+      "generations": [
+        "nose"
+      ],
+      "shades": [],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель» Комби"
+    },
+    {
+      "id": "e33ac579-d399-5316-80f3-78304f27576e",
+      "generations": [
+        "facelift"
+      ],
+      "shades": [
+        {
+          "key": "burgundy",
+          "name": {
+            "ru": "Бордовый",
+            "en": "Burgundy"
+          },
+          "hex": "#672F3C",
+          "generations": [
+            "facelift"
+          ],
+          "evidence": "HomeRailway 13771, фото 83110. Цвет по снимку, оттенок ориентировочный."
+        }
+      ],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель» Комби"
+    },
+    {
+      "id": "d05192c1-c4fb-5614-a014-2e42c5f338dd",
+      "generations": [
+        "facelift"
+      ],
+      "shades": [],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель» Комби"
+    },
+    {
+      "id": "4f3f3bdf-e6ef-528a-b67f-ef883dbfd587",
+      "generations": [
+        "nose"
+      ],
+      "shades": [],
+      "evidence": "Досье «ГАЗели» 04.12, контур модели и карточка каталога · ГАЗ-2705 «ГАЗель» Комби"
+    },
+    {
+      "id": "83509ce5-0f70-5bf4-891e-0830cdb7fee7",
+      "name": {
+        "ru": "Пожарная «Москва, 15»",
+        "en": "Moscow fire brigade, unit 15"
+      },
+      "generations": [
+        "nose"
+      ],
+      "shades": [
+        {
+          "key": "red-white",
+          "name": {
+            "ru": "Красный с белой полосой",
+            "en": "Red with a white stripe"
+          },
+          "hex": "#C82A2D",
+          "generations": [
+            "nose"
+          ],
+          "evidence": "HomeRailway 13781, фото 81310 с обоих бортов. За кабиной есть окно."
+        }
+      ],
+      "evidence": "HomeRailway 13781, фото 81310 с обоих бортов. За кабиной есть окно.",
+      "previous_id": "guide-moscow"
+    }
+  ]
+}

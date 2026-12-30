@@ -72,6 +72,9 @@ async def test_safety_privacy_and_health_routes_remain_reachable_off() -> None:
         messaging_exchange_enabled=False,
     )
     app = create_app(settings=settings, database=_Database())  # type: ignore[arg-type]
+    paths = app.openapi()["paths"]
+    assert not any(path.startswith("/api/v1/imports") for path in paths)
+    assert "/api/v1/exports" in paths and "/api/v1/restores" in paths
     lifecycle_routers = (moderation_router, transfers_router)
     included = [
         route

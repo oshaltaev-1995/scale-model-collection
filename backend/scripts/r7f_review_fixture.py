@@ -130,7 +130,7 @@ async def _create_role_user(
                 preferred_locale="en",
                 preferred_currency="EUR",
                 status=UserStatus.ACTIVE,
-                is_catalogue_reviewer=reviewer,
+                is_site_admin=reviewer,
                 is_owner_admin=False,
                 closed_alpha_participant=True,
                 onboarding_version=1,
@@ -181,7 +181,7 @@ async def _prepare_owner(
         owner.preferred_locale = "en"
         owner.status = UserStatus.ACTIVE
         owner.is_owner_admin = True
-        owner.is_catalogue_reviewer = False
+        owner.is_site_admin = False
         owner.closed_alpha_participant = True
         owner.onboarding_version = 1
         owner.onboarding_outcome = "skipped"

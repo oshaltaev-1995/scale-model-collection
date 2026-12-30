@@ -1,12 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   afterNextRender,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   ElementRef,
   HostListener,
   inject,
   Injector,
+  NgZone,
   OnInit,
   signal,
   viewChild,
@@ -14,13 +16,16 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { catchError, finalize, of, switchMap, take, timeout } from 'rxjs';
+import { catchError, finalize, map, of, switchMap, take, timeout } from 'rxjs';
 
-import { AuthService } from '../core/auth.service';
-import { safeReleaseReturnUrl } from '../core/release-features';
+import { AuthService, SignOutNavigation } from '../core/auth.service';
+import { ProfileAccessService } from '../core/profile-onboarding.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
+import { ReleaseFeatures, safeReleaseReturnUrl } from '../core/release-features';
 import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from '../core/legal-documents';
 import { LocaleService } from '../core/locale.service';
 import { PendingLocaleNavigationService } from '../core/pending-locale-navigation.service';
+import { passwordLength } from '../account/password-length';
 import { AccountPasswordField } from '../account/password-field';
 import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
 
@@ -34,6 +39,10 @@ type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
 })
 export class AuthPage implements OnInit {
   private readonly auth = inject(AuthService);
+  private readonly changes = inject(ChangeDetectorRef);
+  private readonly entryForm = viewChild<ElementRef<HTMLFormElement>>('entryForm');
+  protected readonly communityEnabled = inject(ReleaseFeatures).socialEnabled;
+  protected readonly offerProfile = signal(false);
   private readonly locale = inject(LocaleService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -45,6 +54,8 @@ export class AuthPage implements OnInit {
   private readonly verificationTarget = viewChild<ElementRef<HTMLElement>>('verificationTarget');
   protected readonly authLinkQuery = { returnUrl: this.requestedReturnUrl() };
   protected readonly mode = this.route.snapshot.data['mode'] as AuthMode;
+  protected readonly signedOut =
+    this.router.currentNavigation?.()?.extras.info instanceof SignOutNavigation;
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly success = signal('');
@@ -57,6 +68,8 @@ export class AuthPage implements OnInit {
   protected readonly resendStatus = signal('');
   protected readonly resendError = signal('');
   protected readonly loginNeedsVerification = signal(false);
+  protected readonly accountDisabled = signal(false);
+  private readonly signInTarget = viewChild<ElementRef<HTMLElement>>('signInTarget');
   protected readonly termsVersion = TERMS_VERSION;
   protected readonly privacyPolicyVersion = PRIVACY_POLICY_VERSION;
   protected readonly sessionUnavailable = signal(
@@ -65,11 +78,11 @@ export class AuthPage implements OnInit {
   protected readonly form = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [Validators.required, Validators.email, Validators.pattern(/@[^@]+\.[^.]+$/u)],
     }),
     password: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.minLength(15), Validators.maxLength(128)],
+      validators: [Validators.required, passwordLength(this.mode === 'login')],
     }),
     token: new FormControl(this.route.snapshot.queryParamMap.get('token') ?? '', {
       nonNullable: true,
@@ -88,6 +101,18 @@ export class AuthPage implements OnInit {
   );
 
   constructor() {
+    // iOS Keychain and password managers may fill or clear both inputs without
+    // events. Watch only the mounted credential form, outside change detection.
+    if (this.mode === 'login' || this.mode === 'register') {
+      const zone = inject(NgZone);
+      afterNextRender(() => {
+        this.refreshCredentials();
+        const timer = zone.runOutsideAngular(() =>
+          window.setInterval(() => this.refreshCredentials(), 250),
+        );
+        this.destroyRef.onDestroy(() => window.clearInterval(timer));
+      });
+    }
     this.destroyRef.onDestroy(() => {
       this.localeGuard.destroy();
       this.leaveState.destroy();
@@ -147,8 +172,60 @@ export class AuthPage implements OnInit {
     }
   }
 
-  protected submit(): void {
-    if (this.busy() || !this.canSubmit()) return;
+  protected get passwordInvalid(): boolean {
+    const password = this.form.controls.password;
+    return password.touched && password.invalid;
+  }
+
+  protected get consentMissing(): boolean {
+    const { acceptTerms, acknowledgePrivacy } = this.form.controls;
+    return (
+      (acceptTerms.touched && acceptTerms.invalid) ||
+      (acknowledgePrivacy.touched && acknowledgePrivacy.invalid)
+    );
+  }
+
+  @HostListener('window:pageshow')
+  @HostListener('document:visibilitychange')
+  protected refreshCredentials(): void {
+    const form = this.entryForm()?.nativeElement;
+    if (form && !document.hidden && !this.busy()) this.syncCredentials(form);
+  }
+
+  // Autofill and restored pages can change native inputs without sending
+  // Angular an input event. Read only the fields of the current form.
+  protected syncCredentials(form: HTMLFormElement): void {
+    if (this.mode !== 'login' && this.mode !== 'register') return;
+    for (const key of ['email', 'password'] as const) {
+      const field = form.elements.namedItem(key);
+      const control = this.form.controls[key];
+      if (field instanceof HTMLInputElement && field.value !== control.value) {
+        control.setValue(field.value, { emitModelToViewChange: false });
+        control.markAsDirty();
+        this.changes.markForCheck();
+      }
+    }
+  }
+
+  protected submit(entryForm?: HTMLFormElement): void {
+    if (this.busy()) return;
+    if (entryForm) this.syncCredentials(entryForm);
+    if (!this.canSubmit()) {
+      if (entryForm && (this.mode === 'login' || this.mode === 'register')) {
+        this.error.set('');
+        this.form.markAllAsTouched();
+        const fields = this.form.controls;
+        const id = fields.email.invalid
+          ? 'email'
+          : fields.password.invalid
+            ? 'password'
+            : fields.acceptTerms.invalid
+              ? 'accept-terms'
+              : 'acknowledge-privacy';
+        entryForm.querySelector<HTMLInputElement>('#' + id)?.focus();
+      }
+      return;
+    }
     this.error.set('');
     this.success.set('');
     this.loginNeedsVerification.set(false);
@@ -191,16 +268,25 @@ export class AuthPage implements OnInit {
                     take(1),
                   ),
             ),
+            switchMap(() => this.loginDestination()),
             takeUntilDestroyed(this.destroyRef),
             finalize(() => this.busy.set(false)),
           )
           .subscribe({
-            next: () => {
+            next: (destination) => {
               this.localeBaseline = submittedSnapshot;
-              void this.router.navigateByUrl(this.returnUrl());
+              void this.router.navigateByUrl(destination);
             },
             error: (error: unknown) => {
-              this.loginNeedsVerification.set(this.errorCode(error) === 'AUTH_EMAIL_NOT_VERIFIED');
+              const code = this.errorCode(error);
+              if (code === 'AUTH_ACCOUNT_DISABLED') {
+                this.form.reset();
+                this.localeBaseline = this.formSnapshot();
+                this.sessionUnavailable.set(false);
+                this.showAccountRestriction(true);
+                return;
+              }
+              this.loginNeedsVerification.set(code === 'AUTH_EMAIL_NOT_VERIFIED');
               this.error.set(this.auth.handleError(error));
             },
           });
@@ -213,6 +299,11 @@ export class AuthPage implements OnInit {
       },
       error: (error: unknown) => this.error.set(this.auth.handleError(error)),
     });
+  }
+
+  protected showAccountRestriction(disabled: boolean): void {
+    this.accountDisabled.set(disabled);
+    afterNextRender(() => this.signInTarget()?.nativeElement.focus(), { injector: this.injector });
   }
 
   private confirmAddress(token: string): void {
@@ -231,6 +322,7 @@ export class AuthPage implements OnInit {
               ? $localize`:@@verificationAlreadyComplete:Your email is already confirmed. Sign in to continue.`
               : $localize`:@@verificationComplete:Email verified. You can now sign in.`,
           );
+          this.offerProfile.set(this.communityEnabled && !result.already_verified);
           this.verificationFinished.set(true);
           this.focusVerificationTarget();
         },
@@ -309,6 +401,28 @@ export class AuthPage implements OnInit {
           else this.sessionUnavailable.set(false);
         },
       });
+  }
+
+  private loginDestination() {
+    const destination = this.returnUrl();
+    if (!this.communityEnabled || this.route.snapshot.queryParamMap.get('welcome') !== 'profile')
+      return of(destination);
+    const access = this.injector.get(ProfileAccessService);
+    return this.injector
+      .get(RuntimeCapabilityService)
+      .loadCommunity()
+      .pipe(
+        switchMap((enabled) => (enabled ? access.ensureLoaded() : of(null))),
+        map((active) =>
+          active === false && access.missing()
+            ? this.router.createUrlTree(['/profile'], {
+                queryParams: { ...this.authLinkQuery, welcome: 'profile' },
+              })
+            : destination,
+        ),
+        timeout(4000),
+        catchError(() => of(destination)),
+      );
   }
 
   private requestedReturnUrl(): string | null {

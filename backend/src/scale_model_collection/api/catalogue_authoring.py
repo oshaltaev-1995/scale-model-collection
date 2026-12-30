@@ -1,4 +1,4 @@
-"""Owner-only, audited Catalogue authoring with optimistic concurrency."""
+"""Site administrator, audited Catalogue authoring with optimistic concurrency."""
 
 import re
 from datetime import date, datetime
@@ -11,7 +11,7 @@ from sqlalchemy import and_, func, or_, select
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.catalogue_group_authoring import change_group_member
-from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
+from scale_model_collection.api.owner_admin_auth import SiteAdminAuth, SiteAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_content_revisions import (
     publish_item_scope_revisions,
@@ -329,7 +329,7 @@ async def _require_published_parents(
 def _audit(
     request: Request,
     session: DBSession,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     row: Any,
     action: str,
     *,
@@ -393,7 +393,7 @@ async def _item_response(session: DBSession, row: CatalogueItem, locale: str) ->
 
 
 @router.get("/overview", response_model=AuthoringOverview)
-async def overview(_auth: OwnerAdminAuth, session: DBSession) -> AuthoringOverview:
+async def overview(_auth: SiteAdminAuth, session: DBSession) -> AuthoringOverview:
     async def counts(model: Any) -> dict[str, int]:
         rows = (
             await session.execute(
@@ -410,7 +410,7 @@ async def overview(_auth: OwnerAdminAuth, session: DBSession) -> AuthoringOvervi
 
 
 @router.get("/manufacturers", response_model=list[ManufacturerResponse])
-async def manufacturers(_auth: OwnerAdminAuth, session: DBSession) -> list[ManufacturerResponse]:
+async def manufacturers(_auth: SiteAdminAuth, session: DBSession) -> list[ManufacturerResponse]:
     rows = (
         await session.scalars(
             select(CatalogueManufacturer).order_by(
@@ -423,7 +423,7 @@ async def manufacturers(_auth: OwnerAdminAuth, session: DBSession) -> list[Manuf
 
 @router.get("/manufacturers/{row_id}", response_model=ManufacturerResponse)
 async def get_manufacturer(
-    row_id: UUID, _auth: OwnerAdminAuth, session: DBSession
+    row_id: UUID, _auth: SiteAdminAuth, session: DBSession
 ) -> ManufacturerResponse:
     row = await session.get(CatalogueManufacturer, row_id)
     if row is None:
@@ -435,7 +435,7 @@ async def get_manufacturer(
     "/manufacturers", response_model=ManufacturerResponse, status_code=status.HTTP_201_CREATED
 )
 async def create_manufacturer(
-    payload: ManufacturerCreate, request: Request, auth: OwnerAdminUnsafeAuth, session: DBSession
+    payload: ManufacturerCreate, request: Request, auth: SiteAdminUnsafeAuth, session: DBSession
 ) -> ManufacturerResponse:
     name, normalized = normalize_catalogue_name(payload.name, maximum_length=200)
     async with session.begin():
@@ -470,7 +470,7 @@ async def update_manufacturer(
     row_id: UUID,
     payload: ManufacturerUpdate,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> ManufacturerResponse:
     async with session.begin():
@@ -485,7 +485,7 @@ async def update_manufacturer(
 
 
 @router.get("/series", response_model=list[SeriesResponse])
-async def series(_auth: OwnerAdminAuth, session: DBSession) -> list[SeriesResponse]:
+async def series(_auth: SiteAdminAuth, session: DBSession) -> list[SeriesResponse]:
     rows = (
         await session.scalars(
             select(CatalogueSeries).order_by(
@@ -497,7 +497,7 @@ async def series(_auth: OwnerAdminAuth, session: DBSession) -> list[SeriesRespon
 
 
 @router.get("/series/{row_id}", response_model=SeriesResponse)
-async def get_series(row_id: UUID, _auth: OwnerAdminAuth, session: DBSession) -> SeriesResponse:
+async def get_series(row_id: UUID, _auth: SiteAdminAuth, session: DBSession) -> SeriesResponse:
     row = await session.get(CatalogueSeries, row_id)
     if row is None:
         raise auth_error("CATALOGUE_AUTHORING_NOT_FOUND", status.HTTP_404_NOT_FOUND)
@@ -506,7 +506,7 @@ async def get_series(row_id: UUID, _auth: OwnerAdminAuth, session: DBSession) ->
 
 @router.post("/series", response_model=SeriesResponse, status_code=status.HTTP_201_CREATED)
 async def create_series(
-    payload: SeriesCreate, request: Request, auth: OwnerAdminUnsafeAuth, session: DBSession
+    payload: SeriesCreate, request: Request, auth: SiteAdminUnsafeAuth, session: DBSession
 ) -> SeriesResponse:
     name, normalized = normalize_catalogue_name(payload.name, maximum_length=200)
     async with session.begin():
@@ -538,7 +538,7 @@ async def update_series(
     row_id: UUID,
     payload: SeriesUpdate,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> SeriesResponse:
     async with session.begin():
@@ -553,7 +553,7 @@ async def update_series(
 
 
 @router.get("/items", response_model=list[ItemResponse])
-async def items(request: Request, auth: OwnerAdminAuth, session: DBSession) -> list[ItemResponse]:
+async def items(request: Request, auth: SiteAdminAuth, session: DBSession) -> list[ItemResponse]:
     rows = (
         await session.scalars(
             select(CatalogueItem)
@@ -568,7 +568,7 @@ async def items(request: Request, auth: OwnerAdminAuth, session: DBSession) -> l
 @router.get("/items/page", response_model=ItemPage)
 async def item_page(
     request: Request,
-    auth: OwnerAdminAuth,
+    auth: SiteAdminAuth,
     session: DBSession,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
@@ -627,7 +627,7 @@ async def item_page(
 
 @router.get("/items/{row_id}", response_model=ItemResponse)
 async def get_item(
-    row_id: UUID, request: Request, auth: OwnerAdminAuth, session: DBSession
+    row_id: UUID, request: Request, auth: SiteAdminAuth, session: DBSession
 ) -> ItemResponse:
     row = await session.get(CatalogueItem, row_id)
     if row is None or row.merged_into_id is not None:
@@ -637,7 +637,7 @@ async def get_item(
 
 @router.post("/items", response_model=ItemResponse, status_code=status.HTTP_201_CREATED)
 async def create_item(
-    payload: ItemCreate, request: Request, auth: OwnerAdminUnsafeAuth, session: DBSession
+    payload: ItemCreate, request: Request, auth: SiteAdminUnsafeAuth, session: DBSession
 ) -> ItemResponse:
     name, normalized = normalize_catalogue_name(payload.name)
     values = payload.model_dump(
@@ -731,7 +731,7 @@ async def update_item(
     row_id: UUID,
     payload: ItemUpdate,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> ItemResponse:
     async with session.begin():
@@ -882,7 +882,7 @@ async def _state_change(
     row_id: UUID,
     payload: VersionedMutation,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
     target: EditorialState,
 ) -> BaseModel:
@@ -953,7 +953,7 @@ async def publish_manufacturer(
     row_id: UUID,
     payload: VersionedMutation,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> ManufacturerResponse:
     return cast(
@@ -976,7 +976,7 @@ async def archive_manufacturer(
     row_id: UUID,
     payload: VersionedMutation,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> ManufacturerResponse:
     return cast(
@@ -999,7 +999,7 @@ async def publish_series(
     row_id: UUID,
     payload: VersionedMutation,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> SeriesResponse:
     return cast(
@@ -1015,7 +1015,7 @@ async def archive_series(
     row_id: UUID,
     payload: VersionedMutation,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> SeriesResponse:
     return cast(
@@ -1031,7 +1031,7 @@ async def publish_item(
     row_id: UUID,
     payload: VersionedMutation,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> ItemResponse:
     return cast(
@@ -1047,7 +1047,7 @@ async def archive_item(
     row_id: UUID,
     payload: VersionedMutation,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> ItemResponse:
     return cast(
@@ -1063,7 +1063,7 @@ async def delete_item(
     row_id: UUID,
     payload: VersionedMutation,
     request: Request,
-    auth: OwnerAdminUnsafeAuth,
+    auth: SiteAdminUnsafeAuth,
     session: DBSession,
 ) -> ItemResponse:
     """Withdraw one exact record permanently from public use and retain its references."""

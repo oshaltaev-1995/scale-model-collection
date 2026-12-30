@@ -50,6 +50,35 @@ def test_jpeg_orientation_no_upscale_and_derivative_metadata_stripping() -> None
             assert "icc_profile" not in rendered.info
 
 
+@pytest.mark.parametrize("mode", ["RGB", "RGBA"])
+def test_only_generated_catalogue_detail_is_signed(mode: str) -> None:
+    # Identical input may also be a collector's own upload. Only the trusted
+    # catalogue job can opt in, never a filename or image dimension.
+    raw = _encoded(Image.new(mode, (1536, 1024), "white"), "PNG")
+    settings = _settings()
+    original = process_image(raw, "image/png", settings)
+    catalogue = process_image(raw, "image/png", settings, catalogue_illustration=True)
+    assert (catalogue.width, catalogue.height) == (1536, 1024)
+    assert {d.kind: (d.width, d.height) for d in catalogue.derivatives} == {
+        "thumbnail": (320, 213),
+        "gallery": (900, 600),
+        "detail": (1200, 800),
+    }
+    for item in (original, catalogue):
+        for derivative in item.derivatives:
+            with Image.open(BytesIO(derivative.body)) as image:
+                lightness = image.convert("L")
+                if item is catalogue and derivative.kind == "detail":
+                    # Check real encoded pixels, including the 17% alpha blend.
+                    low = lightness.crop((880, 710, 1160, 762)).getextrema()[0]
+                    assert 200 < low < 234
+                    assert lightness.crop((0, 0, 1200, 700)).getextrema()[0] >= 250
+                    assert lightness.crop((1160, 0, 1200, 800)).getextrema()[0] >= 250
+                else:
+                    assert lightness.getextrema()[0] >= 250
+    assert process_image(raw, "image/png", settings) == original
+
+
 def test_heif_python_314_decoder_gate_round_trip() -> None:
     image = Image.new("RGB", (32, 18), "navy")
     exif = Image.Exif()

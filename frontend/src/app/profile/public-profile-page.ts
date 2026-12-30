@@ -1,6 +1,16 @@
+import { communityPreview } from '../core/community-preview';
 import { PublicShowcaseImage } from '../public-collections/public-showcase-image';
 import { DatePipe, Location } from '@angular/common';
-import { Component, DestroyRef, HostListener, inject, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  HostListener,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
@@ -19,9 +29,11 @@ import {
 
 import { AuthService } from '../core/auth.service';
 import { CommunityPost, CommunityService } from '../core/community.service';
+import { conditionLabel } from '../core/condition-label';
 import { FollowService, FollowState } from '../core/follow.service';
 import { localizedCountNoun } from '../core/localized-count';
 import { ExchangeService, PublicExchangeOffer } from '../core/exchange.service';
+import { MessageAttempt } from '../core/message-attempt';
 import { ConversationLookupResponse, MessagingService } from '../core/messaging.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import {
@@ -34,6 +46,7 @@ import {
   PublicProfileItemSummary,
   PublicProfileService,
 } from '../core/public-profile.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { CommunityPostCard } from '../community/community-post-card';
@@ -41,8 +54,17 @@ import { CollectorDirectoryReturnLink } from '../ui/collector-directory-return-l
 import { FollowersReturnLink } from '../ui/followers-return-link';
 import { SocialReturnLink } from '../ui/social-return-link';
 
+import { SubjectReport } from '../ui/subject-report';
+
+import { MessageComposer } from '../messages/message-composer';
+
+type ProfilePanel = 'posts' | 'models' | 'exchange';
+
 @Component({
   imports: [
+    CataloguePreview,
+    MessageComposer,
+    SubjectReport,
     PublicShowcaseImage,
     CommunityPostCard,
     CollectorDirectoryReturnLink,
@@ -73,6 +95,16 @@ export class PublicProfilePage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly title = inject(Title);
 
+  protected readonly preview = communityPreview;
+  protected readonly conditionLabel = conditionLabel;
+  protected readonly guestView = signal(false);
+  private readonly selectedPanel = signal<ProfilePanel>('posts');
+  protected readonly panel = computed<ProfilePanel>(() => {
+    const selected = this.selectedPanel();
+    if (selected === 'exchange' && this.capabilities.messagingExchangeEnabled()) return 'exchange';
+    if (selected === 'models' || !this.capabilities.communityNetworkEnabled()) return 'models';
+    return 'posts';
+  });
   protected readonly profile = signal<PublicProfile | null>(null);
   protected readonly content = signal<PublicProfileContent | null>(null);
   protected readonly loading = signal(true);
@@ -88,7 +120,7 @@ export class PublicProfilePage implements OnInit {
   protected readonly messageError = signal('');
   protected readonly messageLookup = signal<ConversationLookupResponse | null>(null);
   protected messageDraft = '';
-  private pendingClientMessageId: string | null = null;
+  protected readonly messageAttempt = new MessageAttempt();
   private exchangeRequest?: Subscription;
   private requestGeneration = 0;
 
@@ -133,12 +165,25 @@ export class PublicProfilePage implements OnInit {
     });
     combineLatest([this.route.paramMap, this.route.queryParamMap])
       .pipe(
-        tap(([path]) => {
+        tap(([path, query]) => {
           this.routeVisit += 1;
           this.requestGeneration += 1;
           this.exchangeRequest?.unsubscribe();
           this.postsRequest?.unsubscribe();
           this.currentHandle = path.get('handle') ?? '';
+          const state = this.location.getState() as {
+            publicProfilePanel?: { handle: string; panel: string };
+          } | null;
+          const saved = state?.publicProfilePanel;
+          const paginated = query.has('collectionsPage') || query.has('itemsPage');
+          this.selectedPanel.set(
+            saved?.handle === this.currentHandle &&
+              (saved.panel === 'posts' || saved.panel === 'models' || saved.panel === 'exchange')
+              ? saved.panel
+              : paginated
+                ? 'models'
+                : 'posts',
+          );
           this.loading.set(true);
           this.notFound.set(false);
           this.error.set('');
@@ -152,7 +197,7 @@ export class PublicProfilePage implements OnInit {
           this.messageSending.set(false);
           this.messageDialogOpen.set(false);
           this.messageDraft = '';
-          this.pendingClientMessageId = null;
+          this.messageAttempt.clear();
           this.messageReturnKey = '';
         }),
         switchMap(([path, query]) => {
@@ -161,19 +206,32 @@ export class PublicProfilePage implements OnInit {
           const itemsPage = this.page(query.get('itemsPage'));
           this.requestedReturnKey = query.get('socialReturn') ?? '';
           return this.auth.ensureInitialized().pipe(
-            switchMap((user) => {
+            switchMap((account) => {
+              this.guestView.set(this.preview && query.get('preview') === '1' && !!account);
+              const user = this.guestView() ? null : account;
               this.viewerAuthenticated.set(Boolean(user));
               this.accountId = user?.id ?? '';
               return forkJoin({
                 profile: this.profiles.getPublic(handle),
                 content: this.profiles.getPublicContent(handle, collectionsPage, itemsPage),
-                followState: user
+                contact: (user
                   ? this.follows.state(handle).pipe(catchError(() => of(null)))
-                  : of(null),
-                messageLookup:
-                  user && this.capabilities.messagingExchangeEnabled()
-                    ? this.messaging.findConversationWith(handle).pipe(catchError(() => of(null)))
-                    : of(null),
+                  : of(null)
+                ).pipe(
+                  switchMap((followState) => {
+                    if (
+                      !followState ||
+                      followState.reason === 'self' ||
+                      !this.capabilities.messagingExchangeEnabled()
+                    ) {
+                      return of({ followState, messageLookup: null });
+                    }
+                    return this.messaging.findConversationWith(handle).pipe(
+                      catchError(() => of(null)),
+                      map((messageLookup) => ({ followState, messageLookup })),
+                    );
+                  }),
+                ),
                 exchange: this.exchange.listProfileOffers(handle).pipe(
                   catchError(() => {
                     this.exchangeError.set(this.exchange.publicErrorMessage());
@@ -195,8 +253,8 @@ export class PublicProfilePage implements OnInit {
           if (result) {
             this.profile.set(result.profile);
             this.content.set(result.content);
-            this.followState.set(result.followState);
-            this.messageLookup.set(result.messageLookup);
+            this.followState.set(result.contact.followState);
+            this.messageLookup.set(result.contact.messageLookup);
             if (result.exchange) this.adoptExchangePage(result.exchange, false);
             const restored =
               this.requestedReturnKey &&
@@ -230,6 +288,15 @@ export class PublicProfilePage implements OnInit {
           else this.error.set(this.profiles.errorMessage(error));
         },
       });
+  }
+
+  protected selectPanel(panel: ProfilePanel): void {
+    this.selectedPanel.set(panel);
+    // Keep the tab on this visit only, without adding a Back step or reloading the profile.
+    this.location.replaceState(this.location.path(true), '', {
+      ...(this.location.getState() as Record<string, unknown>),
+      publicProfilePanel: { handle: this.currentHandle, panel },
+    });
   }
 
   protected loadMoreExchange(): void {
@@ -288,6 +355,7 @@ export class PublicProfilePage implements OnInit {
   }
 
   private resetExchange(): void {
+    this.exchangeComposeOffer.set(null);
     this.exchangeOffers.set([]);
     this.exchangeTotal.set(0);
     this.exchangeCursor.set(null);
@@ -338,6 +406,7 @@ export class PublicProfilePage implements OnInit {
     if (
       !profile ||
       !this.auth.user() ||
+      !this.followState() ||
       this.followState()?.reason === 'self' ||
       this.messageOpening()
     )
@@ -458,23 +527,24 @@ export class PublicProfilePage implements OnInit {
 
   protected closeMessageDialog(): void {
     if (this.messageSending()) return;
+    this.messageAttempt.dismissWarning();
     this.messageDialogOpen.set(false);
     this.messageError.set('');
   }
 
-  protected startConversation(): void {
+  protected startConversation(confirmed = false): void {
     const profile = this.profile();
     const body = this.messageDraft.trim();
     if (!profile || !body || body.length > 4000 || this.messageSending()) return;
-    const clientMessageId = this.pendingClientMessageId ?? crypto.randomUUID();
-    this.pendingClientMessageId = clientMessageId;
+    const clientMessageId = this.messageAttempt.begin(profile.handle, body, confirmed);
+    if (!clientMessageId) return;
     this.messageSending.set(true);
     this.messageError.set('');
     const generation = this.requestGeneration;
     const handle = profile.handle;
     const accountId = this.accountId;
     this.messaging
-      .startConversation(profile.handle, body, clientMessageId)
+      .startConversation(profile.handle, body, clientMessageId, undefined, confirmed)
       .pipe(
         finalize(() => {
           if (
@@ -494,7 +564,7 @@ export class PublicProfilePage implements OnInit {
             accountId !== this.accountId
           )
             return;
-          this.pendingClientMessageId = null;
+          this.messageAttempt.clear();
           this.messageDraft = '';
           this.messageDialogOpen.set(false);
           this.messaging.loadUnreadCount();
@@ -506,6 +576,7 @@ export class PublicProfilePage implements OnInit {
             handle === this.currentHandle &&
             accountId === this.accountId
           ) {
+            if (this.messageAttempt.warn(error, clientMessageId)) return;
             this.messageError.set(this.messaging.errorMessage(error));
           }
         },
@@ -584,7 +655,10 @@ export class PublicProfilePage implements OnInit {
             accountId !== this.accountId
           )
             return;
-          this.profilePosts.update((rows) => (append ? [...rows, ...page.items] : page.items));
+          const visible = this.guestView()
+            ? page.items.filter((post) => post.audience === 'public')
+            : page.items;
+          this.profilePosts.update((rows) => (append ? [...rows, ...visible] : visible));
           this.postsCursor.set(page.next_cursor);
           if (append && cursor && !this.loadedPostCursors.includes(cursor)) {
             this.loadedPostCursors.push(cursor);
@@ -599,7 +673,19 @@ export class PublicProfilePage implements OnInit {
         },
         error: (reason) => {
           if (generation === this.requestGeneration && handle === this.currentHandle) {
-            this.postsError.set(this.community.errorMessage(reason));
+            if (
+              reason instanceof HttpErrorResponse &&
+              reason.status === 404 &&
+              reason.error?.detail?.code === 'COMMUNITY_POST_NOT_FOUND'
+            ) {
+              // Access can change while paging. Never disclose a block or retain older posts.
+              this.profilePosts.set([]);
+              this.postsCursor.set(null);
+              this.postsError.set('');
+              this.loadedPostCursors = [];
+            } else {
+              this.postsError.set(this.community.errorMessage(reason));
+            }
             this.finishProfileReturn(generation, visit, accountId);
           }
         },
@@ -626,7 +712,7 @@ export class PublicProfilePage implements OnInit {
       queryParams: { socialReturn: key },
       queryParamsHandling: 'merge',
     });
-    this.location.replaceState(this.router.serializeUrl(origin));
+    this.location.replaceState(this.router.serializeUrl(origin), '', this.location.getState());
   }
 
   private navigateToMessages(commands: string[]): void {

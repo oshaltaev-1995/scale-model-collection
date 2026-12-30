@@ -10,13 +10,20 @@ import { CatalogueSearchDialog } from './catalogue-search-dialog';
   template: `
     <button id="search-trigger" type="button" (click)="open.set(true)">Open search</button>
     @if (open()) {
-      <app-catalogue-search-dialog [panelTop]="panelTop()" (dismissed)="open.set(false)" />
+      <app-catalogue-search-dialog
+        [panelTop]="panelTop()"
+        [collectorsEnabled]="collectorsEnabled()"
+        [initialScope]="initialScope()"
+        (dismissed)="open.set(false)"
+      />
     }
   `,
 })
 class SearchDialogHost {
   readonly open = signal(false);
   readonly panelTop = signal(105);
+  readonly collectorsEnabled = signal(false);
+  readonly initialScope = signal<'models' | 'collectors'>('models');
 }
 
 describe('CatalogueSearchDialog', () => {
@@ -96,6 +103,89 @@ describe('CatalogueSearchDialog', () => {
     expect(input.maxLength).toBe(200);
     expect(document.body.style.overflow).toBe('hidden');
     expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('keeps the catalogue-only search when the header has not enabled people', async () => {
+    fixture.componentInstance.initialScope.set('collectors');
+    router.url = '/collectors?q=irina';
+    const { input, form } = await open();
+    expect(fixture.nativeElement.querySelector('.search-scopes')).toBeNull();
+    expect(input.value).toBe('');
+    expect(input.maxLength).toBe(200);
+    await enterQuery(input, 'A2');
+    await submit(form);
+    expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/catalogue/search'], {
+      queryParams: { q: 'A2' },
+    });
+  });
+
+  it('switches with independent drafts, refocuses and opens the normalized directory URL', async () => {
+    fixture.componentInstance.collectorsEnabled.set(true);
+    const { input, form } = await open();
+    const [models, people] = fixture.nativeElement.querySelectorAll(
+      '.search-scopes button',
+    ) as NodeListOf<HTMLButtonElement>;
+    expect(models.getAttribute('aria-pressed')).toBe('true');
+    await enterQuery(input, 'A2');
+    people.focus();
+    people.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(input);
+    expect(people.getAttribute('aria-pressed')).toBe('true');
+    expect(input.placeholder).toBe('Name or @handle');
+    expect(input.maxLength).toBe(80);
+    expect(input.value).toBe('');
+    await enterQuery(input, '  ИРИНА   М  ');
+    models.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(input.value).toBe('A2');
+    people.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(input.value).toBe('  ИРИНА   М  ');
+    expect(router.navigate).not.toHaveBeenCalled();
+    await submit(form);
+    expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/collectors'], {
+      queryParams: { q: 'ирина м' },
+    });
+  });
+
+  it('prefills only the directory query and starts a fresh search without a cursor or return key', async () => {
+    fixture.componentInstance.collectorsEnabled.set(true);
+    fixture.componentInstance.initialScope.set('collectors');
+    router.url = '/ru/collectors?q=%40irina&cursor=two&directoryReturn=private';
+    const { input, form } = await open();
+    expect(input.value).toBe('@irina');
+    await submit(form);
+    expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/collectors'], {
+      queryParams: { q: '@irina' },
+    });
+  });
+
+  it('keeps empty or invalid people searches local and does not send names to the catalogue on sign-out', async () => {
+    fixture.componentInstance.collectorsEnabled.set(true);
+    fixture.componentInstance.initialScope.set('collectors');
+    const { input, form } = await open();
+    for (const invalid of ['', 'a', 'x'.repeat(81)]) {
+      await enterQuery(input, invalid);
+      await submit(form);
+      expect(input.getAttribute('aria-invalid')).toBe('true');
+      expect(document.activeElement).toBe(input);
+      expect(router.navigate).not.toHaveBeenCalled();
+    }
+    await enterQuery(input, 'Irina');
+    expect(input.getAttribute('aria-invalid')).toBe('false');
+    fixture.componentInstance.collectorsEnabled.set(false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('.search-scopes')).toBeNull();
+    expect(input.value).toBe('');
+    await submit(form);
+    expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/catalogue/search'], {
+      queryParams: { q: null },
+    });
   });
 
   it('positions the full-width panel below the measured header and clamps scrolled headers to zero', async () => {

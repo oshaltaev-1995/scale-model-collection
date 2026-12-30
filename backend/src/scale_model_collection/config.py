@@ -98,6 +98,8 @@ class Settings(BaseSettings):
     debug: bool = False
     log_level: str = "INFO"
     log_json: bool | None = None
+    saratov_guide_preview: bool = False
+    private_web_release: bool = False
     messaging_exchange_enabled: bool = False
     community_network_enabled: bool = False
     closed_alpha_enforced: bool = False
@@ -166,7 +168,10 @@ class Settings(BaseSettings):
     media_max_input_bytes: int = Field(default=20 * 1024 * 1024, ge=1)
     media_max_pixels: int = Field(default=50_000_000, ge=1)
     media_max_dimension: int = Field(default=12_000, ge=1)
+    # The existing setting is also used by catalogue submissions. Private shelves
+    # have a separate ceiling so a legacy value of 10 cannot raise their quota.
     media_max_photos_per_item: int = Field(default=10, ge=1, le=100)
+    personal_photos_per_item: int = Field(default=5, ge=1, le=5)
     media_heif_enabled: bool = True
     # Phase 6 quarantined XLSX import and portable export boundaries.
     import_max_input_bytes: int = Field(default=20 * 1024 * 1024, ge=1)
@@ -196,6 +201,9 @@ class Settings(BaseSettings):
             return raw
         values = dict(raw)
         deployed = values.get("environment", RuntimeEnvironment.LOCAL) in _DEPLOYED_ENVIRONMENTS
+        values.setdefault(
+            "private_web_release", values.get("environment") == RuntimeEnvironment.PRODUCTION
+        )
         if "closed_alpha_enforced" not in values:
             values["closed_alpha_enforced"] = deployed
         values.setdefault("registration_invite_only", values["closed_alpha_enforced"])
@@ -286,6 +294,7 @@ class Settings(BaseSettings):
         return "/" + parsed.path.strip("/")
 
     @field_validator(
+        "private_web_release",
         "messaging_exchange_enabled",
         "community_network_enabled",
         "closed_alpha_enforced",
@@ -352,6 +361,13 @@ class Settings(BaseSettings):
             raise ValueError(
                 "social activation requires Closed Alpha enforcement and a verified privacy contact"
             )
+
+        if self.environment is RuntimeEnvironment.PRODUCTION and not self.private_web_release:
+            raise ValueError("production requires the private web release")
+        if self.private_web_release and (
+            self.community_network_enabled or self.messaging_exchange_enabled
+        ):
+            raise ValueError("the private web release cannot enable social capabilities")
 
         parsed_database = urlparse(self.database_url.get_secret_value())
         if parsed_database.scheme != "postgresql+psycopg":
@@ -569,6 +585,7 @@ def safe_configuration_summary(settings: Settings) -> dict[str, object]:
         "email_provider": settings.email_provider,
         "environment": settings.environment.value,
         "log_json": bool(settings.log_json),
+        "private_web_release": settings.private_web_release,
         "messaging_exchange_enabled": settings.messaging_exchange_enabled,
         "community_network_enabled": settings.community_network_enabled,
         "closed_alpha_enforced": settings.closed_alpha_enforced,

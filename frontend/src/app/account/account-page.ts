@@ -1,5 +1,7 @@
-import { DatePipe } from '@angular/common';
+import { AccountNav } from '../ui/account-nav';
+import { DatePipe, ViewportScroller } from '@angular/common';
 import {
+  afterRenderEffect,
   Component,
   computed,
   DestroyRef,
@@ -30,6 +32,7 @@ import { PendingLocaleNavigationService } from '../core/pending-locale-navigatio
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
 import { AccountApiService, AccountDeletionReceipt, AccountProfile } from './account-api.service';
+import { passwordLength } from './password-length';
 import { AccountPasswordField } from './password-field';
 
 function passwordsMatch(control: AbstractControl): ValidationErrors | null {
@@ -41,6 +44,7 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
 @Component({
   selector: 'app-account-settings-page',
   imports: [
+    AccountNav,
     DatePipe,
     DialogFocusDirective,
     EditorUnsavedChangesDialog,
@@ -52,6 +56,7 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
   styleUrl: './account-page.scss',
 })
 export class AccountPage implements OnInit {
+  protected readonly communityEnabled = inject(ReleaseFeatures).socialEnabled;
   protected readonly auth = inject(AuthService);
   readonly leaveState = new EditorLeaveState();
   protected readonly localeNavigation = inject(PendingLocaleNavigationService);
@@ -109,22 +114,22 @@ export class AccountPage implements OnInit {
     {
       currentPassword: new FormControl('', {
         nonNullable: true,
-        validators: [Validators.required, Validators.maxLength(128)],
+        validators: [Validators.required, passwordLength(true)],
       }),
       newPassword: new FormControl('', {
         nonNullable: true,
-        validators: [Validators.required, Validators.minLength(15), Validators.maxLength(128)],
+        validators: [Validators.required, passwordLength(false)],
       }),
       confirmPassword: new FormControl('', {
         nonNullable: true,
-        validators: [Validators.required, Validators.maxLength(128)],
+        validators: [Validators.required, passwordLength(true)],
       }),
     },
     { validators: passwordsMatch },
   );
   protected readonly modalPassword = new FormControl('', {
     nonNullable: true,
-    validators: [Validators.required, Validators.maxLength(128)],
+    validators: [Validators.required, passwordLength(true)],
   });
   protected readonly legalChoices = new FormGroup({
     acceptTerms: new FormControl(false, {
@@ -143,6 +148,25 @@ export class AccountPage implements OnInit {
   protected readonly confirmPasswordLabel = $localize`:@@accountConfirmNewPassword:Confirm new password`;
 
   constructor() {
+    const viewport = inject(ViewportScroller);
+    // The short receipt replaces a long form. Keep it visible when the browser retains scroll.
+    afterRenderEffect(() => {
+      if (this.deletionReceipt()) viewport.scrollToAnchor('deletion-requested-title');
+    });
+
+    // On WebKit, the sections loading above this anchor push the settings back below the fold.
+    if (this.route.snapshot.fragment === 'account-settings-title') {
+      const anchor = afterRenderEffect(() => {
+        if (this.loading() || this.legalLoading()) return;
+        if (
+          this.route.snapshot.fragment === 'account-settings-title' &&
+          !this.modal() &&
+          !this.hasDraftChanges()
+        )
+          viewport.scrollToAnchor('account-settings-title');
+        anchor.destroy();
+      });
+    }
     this.destroyRef.onDestroy(() => {
       this.localeGuard.destroy();
       this.leaveState.destroy();

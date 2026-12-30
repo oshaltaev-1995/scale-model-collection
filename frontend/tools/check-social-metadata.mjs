@@ -1,10 +1,42 @@
-import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 import { publicSiteMetadata, socialImageUrl } from './site-metadata.mjs';
 
 const project = resolve(import.meta.dirname, '..');
 const output = resolve(project, process.argv[2] ?? 'dist/scale-model-collection/browser');
+const previewPages = [
+  'apps',
+  'community',
+  'community-detail',
+  'feed',
+  'profile',
+  'privacy',
+  'moderation',
+  'messages',
+  'notifications',
+  'notification-preferences',
+  'saved',
+  'public-profile',
+  'public-collection',
+  'public-item',
+  'collector-directory',
+  'followers',
+  'following',
+  'shared-resource',
+];
+for (const locale of ['en', 'ru']) {
+  const files = await readdir(resolve(output, locale));
+  for (const page of previewPages) {
+    if (files.some((file) => file.startsWith(page + '-page-') && file.endsWith('.js'))) {
+      throw new Error('Local-only page in release output: ' + page);
+    }
+  }
+  if (!files.some((file) => file.startsWith('shelf-page-') && file.endsWith('.js'))) {
+    throw new Error('Missing private collection page in ' + locale);
+  }
+}
 const requiredProperties = [
   'og:title',
   'og:description',
@@ -42,7 +74,11 @@ function attribute(html, attributeName, key, contentName = 'content') {
 }
 
 for (const locale of ['en', 'ru']) {
-  for (const page of ['site', 'apps', 'catalogue']) {
+  assert(
+    !existsSync(resolve(output, locale, 'apps', 'index.html')),
+    'Private web build exposes Apps',
+  );
+  for (const page of ['site', 'catalogue']) {
     const path = page === 'site' ? `${locale}/index.html` : `${locale}/${page}/index.html`;
     const html = await readFile(resolve(output, path), 'utf8');
     const expected = publicSiteMetadata[locale][page];

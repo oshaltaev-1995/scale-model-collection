@@ -1,12 +1,13 @@
 <section class="following-page">
   <header class="page-heading">
-    <div>
-      <p class="ui-eyebrow" i18n="@@followingEyebrow">Your social preferences</p>
+    <div class="people-title">
       <h1 i18n="@@followingHeading">Following</h1>
-      <p i18n="@@followingIntroduction">
-        Profiles you follow are private account preferences. Following never unlocks private
-        collections or items.
-      </p>
+      <app-info-disclosure class="copy-info" label="Collectors" i18n-label="@@peopleHeading"
+        ><p i18n="@@followingIntroduction">
+          Profiles you follow are private account preferences. Following never unlocks private
+          collections or items.
+        </p></app-info-disclosure
+      >
     </div>
     @if (result(); as page) {
       <p class="following-count">
@@ -15,17 +16,7 @@
       </p>
     }
   </header>
-
-  <nav
-    class="relationship-tabs"
-    aria-label="Follow relationships"
-    i18n-aria-label="@@followRelationshipTabs"
-  >
-    <a routerLink="/following" aria-current="page" class="active" i18n="@@followingHeading"
-      >Following</a
-    >
-    <a routerLink="/followers" i18n="@@followersHeading">Followers</a>
-  </nav>
+  <app-people-nav active="following" />
 
   @if (error()) {
     <p class="workspace-message error" role="alert">{{ error() }}</p>

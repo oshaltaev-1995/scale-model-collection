@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 from types import SimpleNamespace
-from typing import Any, Literal, cast
+from typing import Any, cast
 from uuid import UUID
 
 from sqlalchemy import select, text
@@ -24,6 +24,8 @@ from scale_model_collection.catalogue_media_review import (
 )
 from scale_model_collection.catalogue_selective_append import (
     ACTOR_FIELDS,
+    APPEND_SOURCE_REVISIONS,
+    AppendTargetRevision,
     SelectiveAppendError,
     _reflect,
     encode_value,
@@ -54,7 +56,7 @@ async def export_media_append(
     preserved_public_media_by_item: dict[UUID, tuple[UUID, str]],
     root_review_sha256: str,
     storage: Any,
-    target_revision: Literal["20261117_0080", "20261213_0086"] = "20261117_0080",
+    target_revision: AppendTargetRevision = "20261117_0080",
 ) -> tuple[MediaAppendBundle, dict[str, bytes]]:
     if await session.scalar(text("SHOW transaction_isolation")) not in {
         "repeatable read",
@@ -63,7 +65,8 @@ async def export_media_append(
         raise SelectiveAppendError("MEDIA_APPEND_EXPORT_CONSISTENT_SNAPSHOT_REQUIRED")
     if await session.scalar(text("SHOW transaction_read_only")) != "on":
         raise SelectiveAppendError("MEDIA_APPEND_EXPORT_READ_ONLY_TRANSACTION_REQUIRED")
-    if await session.scalar(text("SELECT version_num FROM alembic_version")) != "20261213_0086":
+    source_revision = await session.scalar(text("SELECT version_num FROM alembic_version"))
+    if source_revision not in APPEND_SOURCE_REVISIONS:
         raise SelectiveAppendError("MEDIA_APPEND_EXPORT_SOURCE_SCHEMA_CHANGED")
     if len({item.item_id for item in baseline_items}) != len(baseline_items) or {
         item.item_id for item in baseline_items
@@ -179,7 +182,7 @@ async def export_media_append(
     bundle = MediaAppendBundle.model_validate(
         {
             "schema_version": "avd-media-append-v1",
-            "source_revision": "20261213_0086",
+            "source_revision": source_revision,
             "target_revision": target_revision,
             "manufacturer_id": str(manufacturer_id),
             "expected_catalogue_item_count": expected_catalogue_item_count,

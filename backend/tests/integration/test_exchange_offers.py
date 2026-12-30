@@ -9,6 +9,7 @@ from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text
 from tests.destructive_safety import isolated_database_url
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_collections_items import _register_verify_login
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
@@ -88,10 +89,10 @@ async def test_owner_api_is_idempotent_non_disclosing_and_never_auto_publishes(
     exchange_context: tuple[AsyncClient, AsyncClient, Database, Settings],
 ) -> None:
     owner, other, database, settings = exchange_context
-    owner_headers = await _register_verify_login(
+    owner_headers = await sign_in_member(
         owner, database, settings, email="exchange-owner@example.com"
     )
-    other_headers = await _register_verify_login(
+    other_headers = await sign_in_member(
         other, database, settings, email="exchange-other@example.com"
     )
     item_id = await _new_item(owner, owner_headers, "Private unlinked exchange item")
@@ -153,7 +154,7 @@ async def test_owner_api_is_idempotent_non_disclosing_and_never_auto_publishes(
                 .select_from(PublicProfile)
                 .where(PublicProfile.owner_user_id == owner_id)
             )
-            == 0
+            == 1
         )
         assert (
             await session.scalar(
@@ -259,23 +260,23 @@ async def test_effective_policy_ignores_parent_follow_sharelink_and_block_and_re
     assert (await owner.get(path)).json()["reason"] == "catalogue_link_missing"
     async with database.sessions.begin() as session:
         item = await session.get(CollectionItem, item_id, with_for_update=True)
-        catalogue = await session.scalar(
+        loaded_catalogue = await session.scalar(
             select(CatalogueItem).where(CatalogueItem.name == "Exchange Catalogue Item")
         )
-        assert item is not None and catalogue is not None
-        item.catalogue_item_id = catalogue.id
-        profile = await session.scalar(
+        assert item is not None and loaded_catalogue is not None
+        item.catalogue_item_id = loaded_catalogue.id
+        loaded_profile = await session.scalar(
             select(PublicProfile).where(PublicProfile.owner_user_id == owner_id)
         )
-        assert profile is not None
-        profile.status = PublicProfileStatus.INACTIVE
-    assert (await owner.get(path)).json()["reason"] == "public_profile_unavailable"
+        assert loaded_profile is not None
+        loaded_profile.status = PublicProfileStatus.INACTIVE
+    assert (await owner.get(path)).json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
     async with database.sessions.begin() as session:
-        profile = await session.scalar(
+        loaded_profile = await session.scalar(
             select(PublicProfile).where(PublicProfile.owner_user_id == owner_id)
         )
-        assert profile is not None
-        profile.status = PublicProfileStatus.ACTIVE
+        assert loaded_profile is not None
+        loaded_profile.status = PublicProfileStatus.ACTIVE
         session.add(
             PublicProfilePublicationConsent(
                 user_id=owner_id,
@@ -285,8 +286,8 @@ async def test_effective_policy_ignores_parent_follow_sharelink_and_block_and_re
             )
         )
     consent_missing = await owner.get(path)
-    assert consent_missing.json()["reason"] == "public_profile_unavailable"
-    assert consent_missing.json()["effectively_public"] is False
+    assert consent_missing.status_code == 403
+    assert consent_missing.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
     async with database.sessions.begin() as session:
         item = await session.get(CollectionItem, item_id, with_for_update=True)
         assert item is not None
@@ -399,22 +400,22 @@ async def test_catalogue_merge_repoints_physical_item_without_mutating_offer(
 
     async with database.sessions() as session:
         item = await session.get(CollectionItem, item_id)
-        offer = await session.get(CollectionItemExchangeOffer, offer_id)
-        survivor = await session.get(CatalogueItem, survivor_id)
+        loaded_offer = await session.get(CollectionItemExchangeOffer, offer_id)
+        loaded_survivor = await session.get(CatalogueItem, survivor_id)
         owner_row = await session.get(User, owner_id)
-        profile = await session.scalar(
+        loaded_profile = await session.scalar(
             select(PublicProfile).where(PublicProfile.owner_user_id == owner_id)
         )
-        assert item is not None and offer is not None and survivor is not None
-        assert owner_row is not None and profile is not None
+        assert item is not None and loaded_offer is not None and loaded_survivor is not None
+        assert owner_row is not None and loaded_profile is not None
         assert item.catalogue_item_id == survivor_id
-        assert offer.collection_item_id == item_id
+        assert loaded_offer.collection_item_id == item_id
         decision = exchange_offer_eligibility(
-            offer,
+            loaded_offer,
             item=item,
-            catalogue_item=survivor,
+            catalogue_item=loaded_survivor,
             owner=owner_row,
-            profile=profile,
+            profile=loaded_profile,
         )
         assert decision.reason == ExchangeOfferReason.PUBLIC_ELIGIBLE
 
@@ -423,3 +424,98 @@ async def test_catalogue_merge_repoints_physical_item_without_mutating_offer(
     ] is True
     assert (await owner.get(f"/api/v1/catalogue/{survivor_id}/exchange-offers")).status_code == 404
     assert (await owner.get("/api/v1/exchange")).status_code == 404
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("already_public", [False, True])
+async def test_listing_requires_consent_and_retains_previous_visibility(
+    exchange_context: tuple[AsyncClient, AsyncClient, Database, Settings],
+    already_public: bool,
+) -> None:
+    owner, other, database, settings = exchange_context
+    email = "listing-owner@example.com"
+    headers = await _register_verify_login(owner, database, settings, email=email)
+    other_headers = await sign_in_member(
+        other, database, settings, email="listing-other@example.com"
+    )
+    item_id = await _new_item(owner, headers, "Garage duplicate")
+    owner_id = await _owner_id(database, email)
+    path = f"/api/v1/items/{item_id}"
+    listing = f"{path}/exchange-listing"
+    initial = ResourceVisibility.PUBLIC if already_public else ResourceVisibility.PRIVATE
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        manufacturer = await mutation.create_manufacturer("Garage")
+        catalogue = await mutation.create_item(manufacturer_id=manufacturer.id, name="Estate")
+        item = await session.get(CollectionItem, item_id)
+        assert item
+        item.catalogue_item_id = catalogue.id
+        item.holding_role = "duplicate"
+        item.visibility = initial
+        item.private_notes = "never publish this"
+        session.add_all(
+            [
+                PublicProfile(
+                    owner_user_id=owner_id,
+                    handle="garage",
+                    normalized_handle="garage",
+                    display_name="Test collector",
+                    interests_json=[],
+                    links_json=[],
+                    status=PublicProfileStatus.ACTIVE,
+                ),
+                PublicProfilePublicationConsent(
+                    user_id=owner_id,
+                    document_version="2026-10-17",
+                    fields_json=["display_name", "handle"],
+                    action="grant",
+                ),
+            ]
+        )
+    current = (await owner.get(path)).json()
+    payload = dict(
+        expected_updated_at=current["updated_at"],
+        photo_ids=[],
+        description="Blue estate wanted",
+        publish_item=True,
+    )
+    assert (await other.post(listing, headers=other_headers, json=payload)).status_code == 404
+    invalid: list[tuple[dict[str, object], int]] = [
+        ({"publish_item": False}, 422),
+        ({"photo_ids": [str(uuid4())]}, 409),
+        ({"description": "x" * 601}, 422),
+        ({"description": "More photos at example.test"}, 422),
+        ({"description": "Реклама казино. Казино, бонус за депозит"}, 422),
+        ({"expected_updated_at": "2020-01-01T10:00:00Z"}, 409),
+    ]
+    for changes, expected in invalid:
+        response = await owner.post(listing, headers=headers, json={**payload, **changes})
+        assert response.status_code == expected
+        assert (await owner.get(path)).json()["visibility"] == initial
+    response = await owner.post(listing, headers=headers, json=payload)
+    assert response.status_code == 200, response.text
+    assert (await owner.post(listing, headers=headers, json=payload)).status_code == 409
+    visible = "/api/v1/public-profiles/garage/exchange-offers"
+    offers = await other.get(visible)
+    assert offers.status_code == 200, offers.text
+    assert offers.json()["items"][0]["presentation"] == {
+        "description": "Blue estate wanted",
+        "photos": [],
+    }
+    assert "never publish this" not in offers.text
+    assert "private_notes" not in offers.text
+    current = (await owner.get(path)).json()
+    assert current["visibility"] == "public"
+    moved = await owner.post(
+        f"{path}/shelf",
+        headers=headers,
+        json={
+            "target": "collection",
+            "expected_updated_at": current["updated_at"],
+            "undo_disposition": False,
+        },
+    )
+    assert moved.status_code == 200, moved.text
+    assert moved.json()["visibility"] == initial
+    assert (await other.get(visible)).json()["total"] == 0
+    assert not (await owner.get(f"{path}/exchange-offer")).json()["offered"]

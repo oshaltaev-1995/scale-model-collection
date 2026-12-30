@@ -11,6 +11,7 @@ from httpx import ASGITransport, AsyncClient, Response
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import event, select, text
 from tests.destructive_safety import isolated_database_url
+from tests.integration.community_members import publish_profile, sign_in_member
 from tests.integration.test_collections_items import _register_verify_login
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
@@ -62,11 +63,11 @@ def _profile_payload(handle: str, display_name: str) -> dict[str, Any]:
         "bio": "PRIVATE-BIO-SENTINEL",
         "location": "PRIVATE-LOCATION-SENTINEL",
         "interests": ["PRIVATE-INTEREST-SENTINEL"],
-        "links": [{"label": "Private evidence", "url": "https://private.example.test"}],
+        "links": [],
         "publication_consent": {
             "version": "2026-10-17",
             "confirmed": True,
-            "fields": ["handle", "display_name", "bio", "location", "interests", "links"],
+            "fields": ["handle", "display_name", "bio", "location", "interests"],
         },
     }
 
@@ -133,8 +134,8 @@ async def test_directory_is_default_private_owner_controlled_and_direct_url_inde
     )
 
     hidden = await client.get("/api/v1/collectors", params={"q": "hidden"})
-    assert hidden.status_code == 200, hidden.text
-    assert hidden.json() == {"query": "hidden", "items": [], "next_cursor": None}
+    assert hidden.status_code == 403
+    assert hidden.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
     assert (await client.get("/api/v1/public-profile")).status_code == 404
     missing_update = await client.patch(
         "/api/v1/public-profile",
@@ -145,6 +146,10 @@ async def test_directory_is_default_private_owner_controlled_and_direct_url_inde
         },
     )
     assert missing_update.status_code == 404
+    await publish_profile(client, search_headers)
+    hidden = await client.get("/api/v1/collectors", params={"q": "hidden"})
+    assert hidden.status_code == 200, hidden.text
+    assert hidden.json() == {"query": "hidden", "items": [], "next_cursor": None}
     direct = await client.get("/api/v1/public-profiles/hidden-collector")
     assert direct.status_code == 200
 
@@ -226,7 +231,7 @@ async def test_directory_search_is_allowlisted_unicode_literal_and_keyset_bounde
             handle=handle,
             display_name=display_name,
         )
-    await _register_verify_login(client, database, settings, email="directory-searcher@example.com")
+    await sign_in_member(client, database, settings, email="directory-searcher@example.com")
 
     cyrillic = await client.get("/api/v1/collectors", params={"q": "  КОЛЛЕКЦИОНЕР   АЛЬФА "})
     assert cyrillic.status_code == 200, cyrillic.text
@@ -310,7 +315,7 @@ async def test_directory_display_name_case_matching_is_consistent_with_database_
             handle=f"unrelated-{suffix}",
             display_name=display_name,
         )
-    await _register_verify_login(client, database, settings, email="unicode-searcher@example.com")
+    await sign_in_member(client, database, settings, email="unicode-searcher@example.com")
 
     ipek = await client.get(
         "/api/v1/collectors",
@@ -431,7 +436,7 @@ async def test_directory_fails_closed_for_lifecycle_consent_and_symmetric_blocks
         handle="incomplete-consent",
         display_name="Directory incomplete",
     )
-    await _register_verify_login(client, database, settings, email="matrix-searcher@example.com")
+    await sign_in_member(client, database, settings, email="matrix-searcher@example.com")
     async with database.sessions.begin() as session:
         users = {
             user.email: user
@@ -509,7 +514,7 @@ async def test_directory_rechecks_eligibility_on_later_live_pages(
             handle=handle,
             display_name=f"Live Page {handle}",
         )
-    await _register_verify_login(client, database, settings, email="page-searcher@example.com")
+    await sign_in_member(client, database, settings, email="page-searcher@example.com")
     first = await client.get("/api/v1/collectors", params={"q": "live page", "page_size": 1})
     assert [item["handle"] for item in first.json()["items"]] == ["page-alpha"]
     cursor = first.json()["next_cursor"]
@@ -535,7 +540,7 @@ async def test_directory_requires_an_eligible_closed_alpha_participant(
     directory_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
     client, database, settings = directory_context
-    await _register_verify_login(client, database, settings, email="alpha-searcher@example.com")
+    await sign_in_member(client, database, settings, email="alpha-searcher@example.com")
     settings.closed_alpha_enforced = True
 
     denied = await client.get("/api/v1/collectors", params={"q": "collector"})
@@ -557,7 +562,7 @@ async def test_directory_10k_projection_stays_page_bounded(
     directory_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
     client, database, settings = directory_context
-    await _register_verify_login(client, database, settings, email="scale-searcher@example.com")
+    await sign_in_member(client, database, settings, email="scale-searcher@example.com")
     row_count = 10_000
     async with database.engine.begin() as connection:
         await connection.execute(text("SET CONSTRAINTS ALL DEFERRED"))
@@ -660,8 +665,9 @@ async def test_directory_10k_projection_stays_page_bounded(
     assert [item["handle"] for item in later.json()["items"]] == [
         f"benchmark-{value:05d}" for value in eligible_values[24:48]
     ]
-    assert initial_statements <= 2
-    assert later_statements <= 2
+    # One auth read, one current consent check and one directory query per page.
+    assert initial_statements <= 3
+    assert later_statements <= 3
     assert len(initial.content) < 5_000
     assert len(later.content) < 5_000
     print(

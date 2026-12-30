@@ -5,6 +5,7 @@ from uuid import UUID
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
+from tests.integration.community_members import publish_profile
 from tests.integration.test_comments import _comments_path, _public_item
 from tests.integration.test_feed import _logout
 from tests.integration.test_saved_content import _login
@@ -59,6 +60,7 @@ async def _three_profiles(
 
 @pytest.mark.integration
 async def test_mentions_resolve_public_profiles_and_deduplicate_base_recipient(
+    member_viewer: AsyncClient,
     public_views_context: tuple[AsyncClient, Database, Settings, object],
 ) -> None:
     client, database, settings, _storage = public_views_context
@@ -72,7 +74,7 @@ async def test_mentions_resolve_public_profiles_and_deduplicate_base_recipient(
             "body": (
                 "Hello @Mention-Create-Owner and @mention-create-third. "
                 "Again @mention-create-third; self @mention-create-author; "
-                "email name@example.com unknown @missing-profile"
+                "fragment name@example unknown @missing-profile"
             )
         },
     )
@@ -109,16 +111,10 @@ async def test_mentions_resolve_public_profiles_and_deduplicate_base_recipient(
         assert author.owner_user_id not in by_recipient
         assert all(row.idempotency_key for row in notifications)
 
-    assert third_profile_id is not None
-    async with database.sessions() as session:
-        third = await session.get(PublicProfile, third_profile_id)
-        assert third is not None
-        third.status = PublicProfileStatus.INACTIVE
-        await session.commit()
     await _logout(client, author_headers)
-    await _login(client, email="mention-create-third@example.com")
-    inactive_inbox = await client.get("/api/v1/notifications")
-    inbox_entry = inactive_inbox.json()["notifications"][0]
+    third_headers = await _login(client, email="mention-create-third@example.com")
+    inbox = await client.get("/api/v1/notifications")
+    inbox_entry = inbox.json()["notifications"][0]
     assert set(inbox_entry) == {
         "kind",
         "id",
@@ -132,7 +128,7 @@ async def test_mentions_resolve_public_profiles_and_deduplicate_base_recipient(
     assert inbox_entry["kind"] == "notification"
     assert inbox_entry["notification_type"] == "mention_created"
     forbidden = (
-        "email name@example.com",
+        "fragment name@example",
         "recipient_user_id",
         "owner_user_id",
         "email",
@@ -142,8 +138,15 @@ async def test_mentions_resolve_public_profiles_and_deduplicate_base_recipient(
         "share_token",
         "media",
     )
-    assert all(value not in inactive_inbox.text.casefold() for value in forbidden)
-    public_comment = await client.get(_comments_path("mention-create-owner", item))
+    assert all(value not in inbox.text.casefold() for value in forbidden)
+    assert third_profile_id is not None
+    async with database.sessions() as session:
+        third = await session.get(PublicProfile, third_profile_id)
+        assert third is not None
+        third.status = PublicProfileStatus.INACTIVE
+        await session.commit()
+    assert (await client.get("/api/v1/notifications")).status_code == 403
+    public_comment = await member_viewer.get(_comments_path("mention-create-owner", item))
     rendered_handles = [
         entry["handle"] for entry in public_comment.json()["comments"][0]["mentions"]
     ]
@@ -153,6 +156,8 @@ async def test_mentions_resolve_public_profiles_and_deduplicate_base_recipient(
         assert third is not None
         await session.delete(third)
         await session.commit()
+    assert (await client.get("/api/v1/notifications")).status_code == 403
+    await publish_profile(client, third_headers)
     deleted_inbox = await client.get("/api/v1/notifications")
     assert deleted_inbox.json()["notifications"][0]["kind"] == "unavailable"
 
@@ -369,7 +374,7 @@ async def test_unknown_inactive_and_over_limit_mentions_fail_without_identity_le
         third.status = PublicProfileStatus.INACTIVE
         await session.commit()
 
-    body = "@missing-profile @mention-private-third name@example.com"
+    body = "@missing-profile @mention-private-third name@example"
     created = await client.post(
         _comments_path("mention-private-owner", item),
         headers=author_headers,

@@ -1,3 +1,4 @@
+import { communityActionMessages } from './community-wording';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -12,6 +13,7 @@ export interface PublicProfileLink {
 }
 
 export interface PublicProfile {
+  can_report?: boolean;
   handle: string;
   display_name: string;
   bio: string | null;
@@ -141,6 +143,7 @@ export class PublicProfileService {
         ? error.error.detail.code
         : 'PUBLIC_PROFILE_UNAVAILABLE';
     const messages: Record<string, string> = {
+      ...communityActionMessages,
       PUBLIC_PROFILE_HANDLE_INVALID: $localize`:@@publicProfileErrorHandleInvalid:Use 3–32 lowercase letters, numbers, or single hyphens for the public handle.`,
       PUBLIC_PROFILE_HANDLE_RESERVED: $localize`:@@publicProfileErrorHandleReserved:This public handle is reserved. Choose another one.`,
       PUBLIC_PROFILE_HANDLE_TAKEN: $localize`:@@publicProfileErrorHandleTaken:This public handle is already in use.`,

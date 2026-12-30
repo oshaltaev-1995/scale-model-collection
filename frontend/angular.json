@@ -48,6 +48,12 @@
           },
           "configurations": {
             "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/preview.routes.ts",
+                  "with": "src/app/preview.routes.release.ts"
+                }
+              ],
               "serviceWorker": "ngsw-config.json",
               "optimization": {
                 "scripts": true,
@@ -72,7 +78,35 @@
               "outputHashing": "all",
               "namedChunks": true
             },
+            "community": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/core/community-preview.ts",
+                  "with": "src/app/core/community-preview.local.ts"
+                }
+              ],
+              "outputPath": "dist/community",
+              "serviceWorker": false
+            },
+            "mobile": {
+              "browser": "src/main.mobile.ts",
+              "outputPath": "dist/scale-model-collection-native-mobile",
+              "styles": ["src/styles.scss", "src/app/mobile/mobile.global.scss"]
+            },
+            "desktop": {
+              "browser": "src/main.desktop.ts"
+            },
             "native": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/preview.routes.ts",
+                  "with": "src/app/preview.routes.release.ts"
+                },
+                {
+                  "replace": "src/app/staff.routes.ts",
+                  "with": "src/app/staff.routes.native.ts"
+                }
+              ],
               "outputPath": "dist/scale-model-collection-native",
               "serviceWorker": false,
               "sourceMap": false

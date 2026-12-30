@@ -4,10 +4,11 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { SharedItem, SharedResource, ShareLinkService } from '../core/share-link.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
 import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [InfoDisclosure, RouterLink],
+  imports: [CataloguePreview, InfoDisclosure, RouterLink],
   selector: 'app-shared-resource-page',
   styleUrl: './shared-resource-page.scss',
   templateUrl: './shared-resource-page.html',

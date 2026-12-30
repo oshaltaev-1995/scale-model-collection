@@ -74,7 +74,7 @@ async def test_selective_batch_is_owner_only_idempotent_and_reports_mixed_result
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
         reviewer_user.is_owner_admin = False
-        reviewer_user.is_catalogue_reviewer = True
+        reviewer_user.is_site_admin = True
 
     new_item_id, _new_media, _new_preview = await _ready_manual_item_publication(
         owner,
@@ -138,7 +138,7 @@ async def test_selective_batch_is_owner_only_idempotent_and_reports_mixed_result
     async with database.sessions.begin() as session:
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
-        reviewer_user.is_catalogue_reviewer = False
+        reviewer_user.is_site_admin = False
     ordinary_forbidden = await reviewer.post(
         "/api/v1/catalogue/review/illustrations/items/batch-publications",
         headers=reviewer_headers,
@@ -148,7 +148,7 @@ async def test_selective_batch_is_owner_only_idempotent_and_reports_mixed_result
     async with database.sessions.begin() as session:
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
-        reviewer_user.is_catalogue_reviewer = True
+        reviewer_user.is_site_admin = True
 
     created = await owner.post(
         "/api/v1/catalogue/review/illustrations/items/batch-publications",
@@ -222,7 +222,7 @@ async def test_selective_batch_is_owner_only_idempotent_and_reports_mixed_result
     async with database.sessions.begin() as session:
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
-        reviewer_user.is_catalogue_reviewer = False
+        reviewer_user.is_site_admin = False
     ordinary_result = await reviewer.get(
         f"/api/v1/catalogue/review/illustrations/items/batch-publications/{batch_id}",
         headers=reviewer_headers,
@@ -231,7 +231,7 @@ async def test_selective_batch_is_owner_only_idempotent_and_reports_mixed_result
     async with database.sessions.begin() as session:
         reviewer_user = await session.get(User, reviewer_id)
         assert reviewer_user is not None
-        reviewer_user.is_catalogue_reviewer = True
+        reviewer_user.is_site_admin = True
     reviewer_result = await reviewer.get(
         f"/api/v1/catalogue/review/illustrations/items/batch-publications/{batch_id}",
         headers=reviewer_headers,

@@ -32,6 +32,7 @@ from scale_model_collection.models import (
     ExportStatus,
     InterestTerm,
     JobStatus,
+    ModerationAppeal,
     Post,
     PostComment,
     PostImpression,
@@ -322,6 +323,13 @@ async def _snapshot(
                     .order_by(SavedPost.created_at, SavedPost.id)
                 )
             )
+            submitted_reviews = list(
+                await session.scalars(
+                    select(ModerationAppeal)
+                    .where(ModerationAppeal.appellant_id == owner_user_id)
+                    .order_by(ModerationAppeal.created_at, ModerationAppeal.id)
+                )
+            )
             community_reports = list(
                 await session.scalars(
                     select(CommunityContentReport)
@@ -451,6 +459,20 @@ async def _snapshot(
                                 "saved_at": row.created_at.isoformat(),
                             }
                             for row in saves
+                        ],
+                        "submitted_reviews": [
+                            {
+                                "report_id": str(row.report_id),
+                                "channel": row.channel,
+                                "basis": row.basis,
+                                "requested_at": row.created_at.isoformat(),
+                                "decision": row.decision,
+                                "explanation": row.explanation,
+                                "decided_at": row.decided_at.isoformat()
+                                if row.decided_at
+                                else None,
+                            }
+                            for row in submitted_reviews
                         ],
                         "submitted_reports": [
                             {

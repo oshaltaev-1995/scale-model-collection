@@ -18,10 +18,10 @@ test('authenticated account without a PublicProfile reports visible content priv
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${englishOrigin}/u/discussion-owner/items/${itemId}`);
   await expect(page.getByText('Create and activate a public profile')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Report' })).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Report', exact: true })).toHaveCount(2);
   await expect(page.getByRole('button', { name: 'Post comment' })).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Report' }).first().click();
+  await page.getByRole('button', { name: 'Report', exact: true }).first().click();
   const dialog = page.getByRole('dialog', { name: 'Report comment' });
   await expect(dialog).toBeVisible();
   await dialog.getByLabel('Why are you reporting this?').selectOption('other');
@@ -57,7 +57,7 @@ test('report state is private, localized, and absent for anonymous viewers', asy
   await mockPublicDiscussion(page, { authenticated: true, reported, submitted: [] });
   await page.goto(`${russianOrigin}/u/discussion-owner/items/${itemId}`);
   await expect(page.getByText('Жалоба отправлена', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Пожаловаться' }).click();
+  await page.getByRole('button', { name: 'Пожаловаться', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Пожаловаться на комментарий' });
   await expect(dialog.getByRole('option', { name: 'Ненависть или дискриминация' })).toHaveCount(1);
   await dialog.getByRole('button', { name: 'Отмена' }).click();
@@ -69,7 +69,7 @@ test('report state is private, localized, and absent for anonymous viewers', asy
     submitted: [],
   });
   await anonymous.goto(`${englishOrigin}/u/discussion-owner/items/${itemId}`);
-  await expect(anonymous.getByRole('button', { name: 'Report' })).toHaveCount(0);
+  await expect(anonymous.getByRole('button', { name: 'Report', exact: true })).toHaveCount(0);
   await expect(anonymous.getByText('Sign in to comment')).toBeVisible();
 });
 

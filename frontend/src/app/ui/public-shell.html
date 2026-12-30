@@ -1,4 +1,9 @@
-<header #publicHeader class="mila-header" [attr.inert]="overlayOpen() ? '' : null">
+<header
+  [class.has-community]="social()"
+  #publicHeader
+  class="mila-header"
+  [attr.inert]="overlayOpen() ? '' : null"
+>
   <nav class="main-navigation" aria-label="Main navigation" i18n-aria-label="@@milaMainNavigation">
     <a
       routerLink="/"
@@ -35,7 +40,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
     </span>
-    @if (auth.user()?.is_owner_admin) {
+    @if (canAdministerSite(auth.user())) {
       <a
         class="management-link"
         routerLink="/admin"
@@ -56,8 +61,12 @@
     aria-haspopup="dialog"
     [attr.aria-controls]="menuOpen() ? 'mila-public-navigation' : null"
     [attr.aria-expanded]="menuOpen()"
+    [attr.aria-describedby]="menuUnread()"
   >
-    <img src="brand/mila-mobile-menu.svg" width="84" height="84" alt="" />
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+    @if (menuUnread()) {
+      <i class="unread-dot" aria-hidden="true"></i>
+    }
   </button>
   <a
     class="project-logo"
@@ -76,8 +85,7 @@
       type="button"
       class="utility-search"
       (click)="openSearch()"
-      aria-label="Search catalogue"
-      i18n-aria-label="@@milaSearchCatalogue"
+      [attr.aria-label]="searchLabel()"
       aria-haspopup="dialog"
       [attr.aria-expanded]="searchOpen()"
       [attr.aria-controls]="searchOpen() ? 'catalogue-header-search' : null"
@@ -87,6 +95,41 @@
         <path d="m15 15 7 7" />
       </svg>
     </button>
+    @if (social()) {
+      <span class="utility-divider" aria-hidden="true"></span>
+      <a
+        class="drawer-link"
+        routerLink="/community"
+        routerLinkActive="current-shelf"
+        aria-label="Feed"
+        i18n-aria-label="@@circleFeed"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M3 9h18M8 14h8m-8 3h5" />
+        </svg>
+      </a>
+      @if (capabilities.messagingExchangeEnabled()) {
+        <a
+          routerLink="/messages"
+          class="inbox drawer-link"
+          [attr.aria-describedby]="messaging.unreadConversationCount() ? 'messages-unread' : null"
+          routerLinkActive="current-shelf"
+          aria-label="Messages"
+          i18n-aria-label="@@circleMessages"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18 2 21V7a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4Z" />
+            <path d="M7 9h10M7 13h6" />
+          </svg>
+          @if (messaging.unreadConversationCount()) {
+            <i class="unread-dot" aria-hidden="true"></i
+            ><span class="sr-only" id="messages-unread" i18n="@@circleUnread">Unread messages</span>
+          }
+        </a>
+      }
+      <span class="utility-divider" aria-hidden="true"></span>
+    }
     <a routerLink="/wishlist" aria-label="Favourites" i18n-aria-label="@@navWishlist">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
@@ -95,21 +138,165 @@
       </svg>
     </a>
     <a
-      class="utility-account"
-      [routerLink]="auth.user() ? '/account' : '/login'"
-      aria-label="Account"
-      i18n-aria-label="@@navAccount"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="7" r="4" />
-        <path d="M4 22v-3a8 8 0 0 1 16 0v3Z" />
-      </svg>
-    </a>
-    <ng-container [ngTemplateOutlet]="languageLinks" />
+      class="drawer-link"
+      routerLink="/collections"
+      routerLinkActive="current-shelf"
+      ariaCurrentWhenActive="page"
+      aria-label="My collection"
+      i18n-aria-label="@@shelfTitle"
+      ><app-garage-icon
+    /></a>
+    @if (auth.user()) {
+      <div #profileZone class="user-zone">
+        <button
+          #profileTrigger
+          type="button"
+          class="utility-search"
+          [attr.aria-expanded]="profileOpen()"
+          [attr.aria-describedby]="
+            social() && notifications.unreadCount() ? 'notifications-unread' : null
+          "
+          (click)="profileOpen.set(!profileOpen())"
+          aria-label="Account"
+          i18n-aria-label="@@navAccount"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7" r="4" />
+            <path d="M4 22v-3a8 8 0 0 1 16 0v3Z" />
+          </svg>
+          @if (social() && notifications.unreadCount(); as count) {
+            <i class="unread-dot" aria-hidden="true"></i>
+            <span class="sr-only" id="notifications-unread">
+              <span i18n="@@circleNewNotifications">New notifications</span> {{ count }}
+            </span>
+          }
+        </button>
+        @if (profileOpen()) {
+          <div class="user-menu"><ng-container [ngTemplateOutlet]="socialLinks" /></div>
+        }
+      </div>
+    } @else {
+      <a
+        class="utility-account"
+        routerLink="/login"
+        aria-label="Account"
+        i18n-aria-label="@@navAccount"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7" r="4" />
+          <path d="M4 22v-3a8 8 0 0 1 16 0v3Z" />
+        </svg>
+      </a>
+    }
+    <div #languageZone class="language-zone">
+      <button
+        #languageTrigger
+        type="button"
+        class="language-toggle"
+        aria-label="Language"
+        i18n-aria-label="@@languageLabel"
+        aria-controls="header-languages"
+        [attr.aria-expanded]="languageOpen()"
+        (click)="languageOpen.set(!languageOpen())"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4.3" ry="10" />
+          <path d="M2.6 8.5h18.8m-18.8 7h18.8" />
+        </svg>
+      </button>
+      <ng-container [ngTemplateOutlet]="languageLinks" />
+    </div>
   </nav>
 </header>
+<ng-template #socialLinks>
+  @if (social()) {
+    <a routerLink="/community" [queryParams]="{ compose: 1 }" class="write-post">
+      <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="18" height="18" rx="4" />
+        <path d="M7.5 12h9M12 7.5v9" />
+      </svg>
+      <span i18n="@@circleCreate">Create post</span>
+    </a>
+    <a routerLink="/saved" [queryParams]="{ kind: 'all' }">
+      <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M5 21.5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16.5l-7-4.8Z" />
+      </svg>
+      <span i18n="@@savedHeading">Bookmarks</span>
+    </a>
+    <a routerLink="/notifications"
+      ><svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M4 17h16l-1.6-2.6c-.6-1-.6-3.1-.6-5.3a5.8 5.8 0 0 0-11.6 0c0 2.2 0 4.3-.6 5.3L4 17ZM12 3.2V2m-2.1 18a2.5 2.5 0 0 0 4.2 0"
+        />
+      </svg>
+      <span i18n="@@circleNotifications">Notifications</span>
+      @if (notifications.unreadCount(); as count) {
+        <b>{{ count }}</b>
+      }
+    </a>
+  }
+  <a routerLink="/account">
+    <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="3.1" />
+      <path
+        d="M10 2h4l.7 2.2 1.5.7 2.2-1 2.1 2.2-1 2.2.7 1.5 2 .8v3l-2 .8-.7 1.5 1 2.1-2.1 2.2-2.2-1-1.5.7L14 22h-4l-.7-2.1-1.5-.7-2.2 1L3.5 18l1-2.1-.7-1.5-2-.8v-3l2-.8.7-1.5-1-2.2 2.1-2.2 2.2 1 1.5-.7Z"
+      />
+    </svg>
+    <span i18n="@@circleSettings">Settings</span>
+  </a>
+  @if (release.socialEnabled && moderation.canModerate()) {
+    <a routerLink="/moderation">
+      <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M12 2c2.8 2.2 5.2 3.2 8 3.6v5.6c0 5-3.1 8.6-8 10.8-4.9-2.2-8-5.8-8-10.8V5.6C6.8 5.2 9.2 4.2 12 2Z"
+        />
+        <path d="m8.6 11.8 2.3 2.4 4.8-5" />
+      </svg>
+      <span i18n="@@moderationHeading">Moderation</span>
+    </a>
+  }
+  <button
+    type="button"
+    class="sign-out"
+    (click)="signOut()"
+    [disabled]="signingOut()"
+    [attr.aria-busy]="signingOut()"
+  >
+    <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5m5-14 5 5-5 5m5-5H9" />
+    </svg>
+    @if (signingOut()) {
+      <span i18n="@@circleSigningOut">Signing out…</span>
+    } @else {
+      <span i18n="@@circleExit">Sign out</span>
+    }
+  </button>
+  @if (logoutError()) {
+    <span class="sign-out-error" role="alert" i18n="@@circleExitError"
+      >Could not sign out. Please try again.</span
+    >
+  }
+</ng-template>
+<ng-template #mobileSearch>
+  <button class="mobile-search" type="button" (click)="openSearch(true)" aria-haspopup="dialog">
+    @if (social()) {
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 7 7" />
+      </svg>
+    }
+    <span i18n="@@milaSearchCatalogue">Search catalogue</span>
+  </button>
+</ng-template>
 <ng-template #languageLinks>
-  <div class="languages" role="group" aria-label="Language" i18n-aria-label="@@languageLabel">
+  <div
+    id="header-languages"
+    class="languages"
+    role="group"
+    aria-label="Language"
+    i18n-aria-label="@@languageLabel"
+  >
     <a
       [href]="localeLinks().en"
       lang="en"
@@ -153,11 +340,11 @@
     id="mila-public-navigation"
     appDialogFocus
     class="mobile-navigation"
+    [class.with-community]="social()"
     role="dialog"
     aria-modal="true"
     aria-label="Navigate"
     i18n-aria-label="@@navigationTitle"
-    (keydown.escape)="closeMobileMenu()"
   >
     <button
       class="close-menu"
@@ -166,7 +353,7 @@
       aria-label="Close navigation"
       i18n-aria-label="@@closeNavigation"
     >
-      ×
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
     </button>
     @if (mobileCatalogueOpen()) {
       <button
@@ -179,6 +366,7 @@
       >
         Back to menu
       </button>
+      <ng-container [ngTemplateOutlet]="mobileSearch" />
       <app-catalogue-mega-menu (dismissed)="closeMobileMenu()" />
     } @else {
       <a routerLink="/" (click)="closeMobileMenu()" i18n="@@milaNavHome">Home</a>
@@ -194,33 +382,46 @@
         Catalogue
       </button>
       <a routerLink="/wishlist" (click)="closeMobileMenu()" i18n="@@navWishlist">Favourites</a>
-      <button
-        class="mobile-search"
-        type="button"
-        (click)="openSearch(true)"
-        i18n="@@milaSearchCatalogue"
-      >
-        Search catalogue
-      </button>
-      @if (auth.user()?.is_owner_admin) {
+      <a routerLink="/collections" (click)="closeMobileMenu()" i18n="@@shelfTitle">My collection</a>
+      @if (social()) {
+        <a routerLink="/community" i18n="@@circleFeed">Feed</a>
+        @if (capabilities.messagingExchangeEnabled()) {
+          <a routerLink="/messages"
+            ><span i18n="@@circleMessages">Messages</span>
+            @if (messaging.unreadConversationCount(); as count) {
+              <b>{{ count }}</b>
+            }
+          </a>
+        }
+      }
+      @if (canAdministerSite(auth.user())) {
         <a routerLink="/admin" (click)="closeMobileMenu()" i18n="@@managementTitle">Management</a>
       }
-      <a
-        [routerLink]="auth.user() ? '/account' : '/login'"
-        (click)="closeMobileMenu()"
-        i18n="@@navAccount"
-        >Account</a
-      >
-      <a routerLink="/support-project" (click)="closeMobileMenu()" i18n="@@milaSupportProject"
-        >Support project</a
-      >
+      <div class="mobile-menu-footer">
+        <a routerLink="/support-project" (click)="closeMobileMenu()" i18n="@@milaSupportProject"
+          >Support project</a
+        >
+      </div>
     }
   </nav>
 }
 @if (searchOpen()) {
-  <app-catalogue-search-dialog [panelTop]="panelTop()" (dismissed)="dismissSearch()" />
+  <app-catalogue-search-dialog
+    [panelTop]="panelTop()"
+    [collectorsEnabled]="!searchFromMobileMenu && searchScope() !== 'catalogue'"
+    [initialScope]="
+      !searchFromMobileMenu && searchScope() === 'collectors' ? 'collectors' : 'models'
+    "
+    (dismissed)="dismissSearch()"
+  />
 }
-<div class="mila-content" [attr.inert]="overlayOpen() ? '' : null"><ng-content /></div>
+<div
+  [class.circle]="release.socialEnabled"
+  class="mila-content"
+  [attr.inert]="overlayOpen() ? '' : null"
+>
+  <ng-content />
+</div>
 <footer class="mila-footer" [attr.inert]="overlayOpen() ? '' : null">
   <a
     class="footer-logo"
@@ -233,6 +434,9 @@
   <nav class="footer-main" aria-label="Footer navigation" i18n-aria-label="@@milaFooterNavigation">
     <a routerLink="/" i18n="@@milaNavHome">Home</a>
     <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>
+    @if (release.appsEnabled) {
+      <a routerLink="/apps" i18n="@@navApps">Apps</a>
+    }
   </nav>
   <a class="support-button" routerLink="/support-project" i18n="@@milaSupportProject"
     >Support project</a
@@ -243,6 +447,18 @@
     i18n-aria-label="@@milaInformationNavigation"
   >
     <a routerLink="/contacts" i18n="@@milaContacts">Contacts</a>
+    <button
+      type="button"
+      class="report-error"
+      aria-haspopup="dialog"
+      (click)="reportOpen.set(true)"
+      i18n="@@reportError"
+    >
+      Report an error
+    </button>
+    @if (social()) {
+      <a routerLink="/community-guidelines" i18n="@@circleRules">Community guidelines</a>
+    }
     <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
     <a routerLink="/privacy-policy" i18n="@@privacyPolicyTitle">Personal Data Processing Policy</a>
   </nav>
@@ -250,3 +466,22 @@
     © 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.
   </p>
 </footer>
+@if (reportOpen()) {
+  <app-catalogue-report-dialog (dismiss)="reportOpen.set(false)" />
+}
+@if (release.socialEnabled && auth.user() && access.postponed()) {
+  <div class="profile-reminder" role="status">
+    <span i18n="@@profilePostponed"
+      >Your collection stays private. You can create a public profile later under Settings → Create
+      public profile.</span
+    >
+    <button
+      type="button"
+      aria-label="Close"
+      i18n-aria-label="@@closeAction"
+      (click)="access.dismissReminder()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" /></svg>
+    </button>
+  </div>
+}

@@ -1,4 +1,4 @@
-<main class="public-item-page">
+<section class="public-item-page">
   @if (preview(); as collectionId) {
     <a
       class="preview-return"
@@ -100,36 +100,26 @@
       <div class="item-copy">
         <p class="eyebrow ui-eyebrow" i18n="@@publicItemLabel">Public item</p>
         <h1>{{ current.name }}</h1>
-        <p class="owner">
-          <span i18n="@@collectedBy">Collected by</span>
-          <a [routerLink]="['/u', current.owner.handle]">{{ current.owner.display_name }}</a>
-        </p>
-        @if (!preview() && capabilities.messagingExchangeEnabled()) {
+        @let showExchange = !preview() && capabilities.messagingExchangeEnabled();
+        @let offer = showExchange && !exchangeLoading() ? exchangeOffer() : null;
+        <div class="exchange-availability">
+          @if (offer) {
+            <p class="exchange-status" i18n="@@exchangeItemAvailable">Available for exchange</p>
+          }
+          <p class="owner">
+            <span i18n="@@collectedBy">Collected by</span>
+            <a [routerLink]="['/u', current.owner.handle]">{{ current.owner.display_name }}</a>
+          </p>
+        </div>
+        @if (showExchange) {
           @if (exchangeLoading()) {
             <p class="exchange-loading" role="status" i18n="@@exchangeStatusLoading">
               Checking exchange availability…
             </p>
-          } @else if (exchangeOffer()) {
-            <p class="exchange-status">
-              <span aria-hidden="true">↔</span>
-              <span i18n="@@exchangeItemAvailable">Available for exchange</span>
+          } @else if (offer?.proposal_state === 'messaging_unavailable') {
+            <p class="exchange-action-note" i18n="@@exchangeMessagingUnavailable">
+              Exchange messaging is unavailable between these collectors.
             </p>
-            @if (exchangeOffer(); as offer) {
-              @if (mayProposeExchange(offer)) {
-                <button
-                  type="button"
-                  class="exchange-propose-action"
-                  (click)="openExchangeCompose(offer)"
-                  i18n="@@exchangeProposeAction"
-                >
-                  Propose exchange
-                </button>
-              } @else if (offer.proposal_state === 'messaging_unavailable') {
-                <p class="exchange-action-note" i18n="@@exchangeMessagingUnavailable">
-                  Exchange messaging is unavailable between these collectors.
-                </p>
-              }
-            }
           } @else if (exchangeError()) {
             <div class="exchange-status-error" role="alert">
               <span>{{ exchangeError() }}</span>
@@ -144,23 +134,53 @@
             </div>
           }
         }
-        @if (savedState(); as state) {
-          @if (state.can_save) {
+        <div class="item-actions">
+          @if (offer && mayProposeExchange(offer)) {
             <button
+              #exchangeTrigger
               type="button"
-              class="save-action"
-              [attr.aria-pressed]="state.viewer_saved"
-              [disabled]="savePending()"
-              (click)="toggleSaved()"
+              class="exchange-propose-action"
+              (click)="exchangeTrigger.focus(); openExchangeCompose(offer)"
             >
-              @if (state.viewer_saved) {
-                <span i18n="@@removeFromSaved">Remove from Saved</span>
-              } @else {
-                <span i18n="@@saveAction">Save</span>
-              }
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5" />
+              </svg>
+              <span i18n="@@exchangeProposeAction">Propose exchange</span>
             </button>
           }
-        }
+          @if (savedState(); as state) {
+            @if (state.can_save) {
+              <button
+                type="button"
+                class="save-action"
+                [title]="saveHint()"
+                [attr.aria-pressed]="state.viewer_saved"
+                [disabled]="savePending()"
+                (click)="toggleSaved()"
+              >
+                <app-bookmark-icon [filled]="state.viewer_saved" />
+                @if (state.viewer_saved) {
+                  <span i18n="@@savedState">Bookmarked</span>
+                } @else {
+                  <span i18n="@@saveAction">Save</span>
+                }
+              </button>
+            }
+          }
+          @if (reportTargets().length) {
+            <app-subject-report [targets]="reportTargets()" />
+          }
+        </div>
         @if (saveMessage()) {
           <p class="save-message" role="alert">{{ saveMessage() }}</p>
         }
@@ -238,8 +258,8 @@
                   i18n-label="@@catalogueIllustrationDisclosureLabel"
                 >
                   <p i18n="@@catalogueIllustrationDisclosure">
-                    The Catalogue uses generated illustrations of vehicle prototypes. They may
-                    differ from a specific scale model.
+                    Catalogue illustrations are generated from photos of scale models. Some details
+                    may differ from your model.
                   </p>
                 </app-info-disclosure>
               }
@@ -309,6 +329,9 @@
                             [disabled]="editPending()"
                             (input)="updateEditBody($event)"
                           ></textarea>
+                          @if (editError()) {
+                            <p role="alert" class="error" appDraftAlert>{{ editError() }}</p>
+                          }
                           <div class="comment-actions">
                             <button
                               type="submit"
@@ -368,14 +391,7 @@
                           </button>
                         }
                         @if (canReport(thread)) {
-                          <button
-                            type="button"
-                            class="text-action report-action"
-                            (click)="openReport(thread)"
-                            i18n="@@reportComment"
-                          >
-                            Report
-                          </button>
+                          <app-report-action (requested)="openReport(thread)" />
                         } @else if (isReported(thread.id)) {
                           <span class="reported-state" i18n="@@commentReported">Reported</span>
                         }
@@ -394,6 +410,9 @@
                             [disabled]="replyPending()"
                             (input)="updateReplyBody($event)"
                           ></textarea>
+                          @if (replyError()) {
+                            <p role="alert" class="error" appDraftAlert>{{ replyError() }}</p>
+                          }
                           <div class="composer-footer">
                             <span class="character-count">{{ replyBody().length }}/2000</span>
                             <div class="comment-actions">
@@ -459,6 +478,9 @@
                                   [disabled]="editPending()"
                                   (input)="updateEditBody($event)"
                                 ></textarea>
+                                @if (editError()) {
+                                  <p role="alert" class="error" appDraftAlert>{{ editError() }}</p>
+                                }
                                 <div class="comment-actions">
                                   <button
                                     type="submit"
@@ -510,14 +532,7 @@
                             }
                             @if (canReport(reply)) {
                               <div class="comment-actions">
-                                <button
-                                  type="button"
-                                  class="text-action report-action"
-                                  (click)="openReport(reply)"
-                                  i18n="@@reportComment"
-                                >
-                                  Report
-                                </button>
+                                <app-report-action (requested)="openReport(reply)" />
                               </div>
                             } @else if (isReported(reply.id)) {
                               <p class="reported-state" i18n="@@commentReported">Reported</p>
@@ -570,13 +585,16 @@
               >
               @if (postingRestriction()?.expires_at; as expiresAt) {
                 <span>
-                  <span i18n="@@communityPostingRestores">Posting restores after</span>
+                  <span i18n="@@communityPostingRestores">Posting restores after</span>&ngsp;
                   <time [attr.datetime]="expiresAt">{{ expiresAt | date: 'medium' }}</time
                   >.
                 </span>
               }
               <span i18n="@@communityRestrictionAllowedActions"
                 >You can still read, report, and delete your own comments.</span
+              >
+              <a routerLink="/privacy" fragment="restrictions" i18n="@@restrictionLink"
+                >Restrictions and appeals</a
               >
             </p>
           } @else if (canComment()) {
@@ -624,7 +642,7 @@
           <p class="comment-status" role="status">{{ reportStatus() }}</p>
         }
         @if (commentError()) {
-          <p class="error" role="alert">{{ commentError() }}</p>
+          <p class="error" role="alert" appDraftAlert>{{ commentError() }}</p>
         }
       </section>
     }
@@ -660,9 +678,9 @@
           (change)="updateReportReason($event)"
         >
           <option value="" disabled i18n="@@reportChooseReason">Choose a reason</option>
-          <option value="spam" i18n="@@reportReasonSpam">Spam</option>
+          <option value="spam" i18n="@@reportReasonSpam">Spam or advertising</option>
           <option value="harassment_or_abuse" i18n="@@reportReasonHarassment">
-            Harassment or abuse
+            Threats, harassment or abuse
           </option>
           <option value="hate_or_discrimination" i18n="@@reportReasonHate">
             Hate or discrimination
@@ -715,4 +733,4 @@
   @if (!preview() && capabilities.messagingExchangeEnabled() && exchangeComposeOffer(); as offer) {
     <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />
   }
-</main>
+</section>

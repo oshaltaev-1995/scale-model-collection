@@ -7,6 +7,7 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from PIL import ExifTags, Image
 from sqlalchemy import select, update
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_private_media import (
     MemoryStorage,
     _run_until_media_ready,
@@ -120,7 +121,7 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
     owner_client, database, settings, storage = media_context
     app = create_app(settings=settings, database=database, storage=storage)
     async with (
-        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as guest,
+        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as reader,
         AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as other,
     ):
         owner_headers, default = await _profile_and_default_collection(
@@ -169,12 +170,14 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
         other_media = await _upload_ready(
             other, database, settings, storage, other_headers, str(other_item["id"]), "other.jpg"
         )
-        profile_public = await guest.get("/api/v1/public-profiles/showcase-a/content")
+        assert (await reader.get(public_item)).status_code == 401
+        assert (await reader.get(choice_path)).status_code == 401
+        await sign_in_member(reader, database, settings, email="showcase-reader@example.com")
+        profile_public = await reader.get("/api/v1/public-profiles/showcase-a/content")
         assert profile_public.status_code == 200
         assert profile_public.json()["items"] == profile_public.json()["collections"] == []
-        assert (await guest.get(public_collection)).status_code == 404
-        assert (await guest.get(public_item)).status_code == 404
-        assert (await guest.get(choice_path)).status_code == 401
+        assert (await reader.get(public_collection)).status_code == 404
+        assert (await reader.get(public_item)).status_code == 404
         assert (await other.get(choice_path)).status_code == 404
         assert (await other.get(f"{collection_path}/showcase")).status_code == 404
 
@@ -218,13 +221,13 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
         )
         await _set_visibility(owner_client, owner_headers, collection_path)
         await _set_visibility(owner_client, owner_headers, item_path)
-        catalogue_only = await guest.get(public_collection)
+        catalogue_only = await reader.get(public_collection)
         assert catalogue_only.status_code == 200
         assert [row["public_id"] for row in catalogue_only.json()["items"]] == [item_id]
         assert catalogue_only.json()["items"][0]["selected_photo"] is None
-        assert not (await guest.get(public_item)).json()["selected_photos"]
+        assert not (await reader.get(public_item)).json()["selected_photos"]
         assert (
-            await guest.get(f"/api/v1/public-profiles/showcase-a/items/{hidden_id}")
+            await reader.get(f"/api/v1/public-profiles/showcase-a/items/{hidden_id}")
         ).status_code == 404
         owner_choice = (await owner_client.get(f"{collection_path}/showcase")).json()
         assert owner_choice["image_mode"] == "catalogue_only"
@@ -238,7 +241,7 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
             owner_client, owner_headers, collection_path, mode="selected_photos"
         )
         assert (await owner_client.get(choice_path)).json()["effectively_public"]
-        public_data = await guest.get(public_item)
+        public_data = await reader.get(public_item)
         assert public_data.status_code == 200
         assert public_data.content == (await other.get(public_item)).content
         assert public_data.content == (await owner_client.get(public_item)).content
@@ -262,17 +265,17 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
         assert public_data.json()["selected_photos"] == [photo]
         assert set(photo) == {"url", "width", "height"}
         image_url = photo["url"]
-        thumbnail = (await guest.get(public_collection)).json()["items"][0]["selected_photo"]
-        assert (await guest.get("/api/v1/public-profiles/showcase-a/content")).json()["items"][0][
+        thumbnail = (await reader.get(public_collection)).json()["items"][0]["selected_photo"]
+        assert (await reader.get("/api/v1/public-profiles/showcase-a/content")).json()["items"][0][
             "selected_photo"
         ] == thumbnail
         assert thumbnail["url"].endswith("/thumbnail")
         assert thumbnail["width"] > thumbnail["height"]
-        assert (await guest.get(thumbnail["url"])).status_code == 200
-        assert (await guest.get(image_url.replace("/detail", "/original"))).status_code == 404
-        assert (await guest.get(image_url.replace(item_id, hidden_id))).status_code == 404
-        assert (await guest.get(image_url.replace("showcase-a", "showcase-b"))).status_code == 404
-        image = await guest.get(image_url)
+        assert (await reader.get(thumbnail["url"])).status_code == 200
+        assert (await reader.get(image_url.replace("/detail", "/original"))).status_code == 404
+        assert (await reader.get(image_url.replace(item_id, hidden_id))).status_code == 404
+        assert (await reader.get(image_url.replace("showcase-a", "showcase-b"))).status_code == 404
+        image = await reader.get(image_url)
         assert image.status_code == 200 and image.headers["content-type"] == "image/webp"
         assert "no-store" in image.headers["cache-control"]
         assert image.headers["x-content-type-options"] == "nosniff"
@@ -286,7 +289,7 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
             assert media_record is not None and media_record.original_storage_key is not None
             assert storage.objects[media_record.original_storage_key] == original
         assert (await owner_client.get(f"/api/v1/items/{item_id}/media")).status_code == 200
-        assert (await guest.get(f"/api/v1/items/{item_id}/media")).status_code == 401
+        assert (await reader.get(f"/api/v1/items/{item_id}/media")).status_code == 404
         assert (await other.get(f"/api/v1/items/{item_id}/media")).status_code == 404
         assert (await other.get(f"/api/v1/media/{selected_id}/read-grant")).status_code == 404
         exported = await owner_client.post(
@@ -303,7 +306,7 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
         new_photo = await _upload_ready(
             owner_client, database, settings, storage, owner_headers, item_id, "new-upload.jpg"
         )
-        assert (await guest.get(public_item)).json()["selected_photos"] == [photo]
+        assert (await reader.get(public_item)).json()["selected_photos"] == [photo]
         assert (await owner_client.get(choice_path)).json()["selected_media_ids"] == [selected_id]
         multi = await _save_photos(
             owner_client, owner_headers, choice_path, [selected_id, unselected_id], unselected_id
@@ -312,10 +315,10 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
             multi["cover_media_id"] == unselected_id
             and new_photo not in multi["selected_media_ids"]
         )
-        public_multi = (await guest.get(public_item)).json()
+        public_multi = (await reader.get(public_item)).json()
         assert public_multi["selected_photos"][-1] == photo
         second_url = public_multi["selected_photo"]["url"]
-        assert second_url != image_url and (await guest.get(second_url)).status_code == 200
+        assert second_url != image_url and (await reader.get(second_url)).status_code == 200
 
         # Old bearer links keep their separate access rules and Catalogue-only allowlist.
         for target, target_id in (("collections", collection_id), ("items", item_id)):
@@ -323,7 +326,7 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
                 f"/api/v1/share-links/{target}/{target_id}", headers=owner_headers
             )
             assert link.status_code == 201, link.text
-            shared = await guest.get("/api/v1/shared/" + link.json()["share_path"].split("/")[-1])
+            shared = await reader.get("/api/v1/shared/" + link.json()["share_path"].split("/")[-1])
             assert shared.status_code == 200
             assert all(
                 key not in shared.text
@@ -335,23 +338,23 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
 
         # Mode, collection and item visibility are independent and checked even on a known URL.
         await _write_collection(owner_client, owner_headers, collection_path, mode="catalogue_only")
-        declined = await guest.get(image_url)
+        declined = await reader.get(image_url)
         assert declined.status_code == 404 and "no-store" in declined.headers["cache-control"]
-        assert not (await guest.get(public_item)).json()["selected_photos"]
+        assert not (await reader.get(public_item)).json()["selected_photos"]
         await _write_collection(
             owner_client, owner_headers, collection_path, mode="selected_photos"
         )
-        assert (await guest.get(image_url)).status_code == 200
+        assert (await reader.get(image_url)).status_code == 200
         await _set_visibility(owner_client, owner_headers, collection_path, "private")
-        assert (await guest.get(public_collection)).status_code == 404
-        standalone = await guest.get(public_item)
+        assert (await reader.get(public_collection)).status_code == 404
+        standalone = await reader.get(public_item)
         assert standalone.status_code == 200 and standalone.json()["collection"] is None
         assert not standalone.json()["selected_photos"]
-        assert (await guest.get(image_url)).status_code == 404
+        assert (await reader.get(image_url)).status_code == 404
         await _set_visibility(owner_client, owner_headers, collection_path)
         await _set_visibility(owner_client, owner_headers, item_path, "private")
-        assert (await guest.get(public_item)).status_code == 404
-        assert (await guest.get(image_url)).status_code == 404
+        assert (await reader.get(public_item)).status_code == 404
+        assert (await reader.get(image_url)).status_code == 404
         await _set_visibility(owner_client, owner_headers, item_path)
 
         # A visibility change while fetching the derivative denies delivery before bytes leave.
@@ -364,14 +367,14 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
 
         with monkeypatch.context() as effect:
             effect.setattr(storage, "get", pause_collection_during_read)
-            during_revoke = await guest.get(image_url)
+            during_revoke = await reader.get(image_url)
             assert during_revoke.status_code == 404 and during_revoke.content != image.content
         await _set_visibility(owner_client, owner_headers, collection_path)
 
         # Removing one selection destroys that URL without removing the private photo.
         await _save_photos(owner_client, owner_headers, choice_path, [unselected_id], unselected_id)
-        assert (await guest.get(image_url)).status_code == 404
-        assert (await guest.get(second_url)).status_code == 200
+        assert (await reader.get(image_url)).status_code == 404
+        assert (await reader.get(second_url)).status_code == 200
         assert (
             await owner_client.get(f"/api/v1/media/{selected_id}/read-grant")
         ).status_code == 200
@@ -392,7 +395,7 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
                 )
                 is None
             )
-        assert (await guest.get(second_url)).status_code == 404
+        assert (await reader.get(second_url)).status_code == 404
         moved = (await owner_client.get(choice_path)).json()
         assert moved["collection_id"] == default["id"] and not moved["selected_media_ids"]
         old_write = await owner_client.put(
@@ -412,19 +415,19 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
                 .where(CollectionItem.id == item_id)
                 .values(collection_id=collection_id)
             )
-        assert (await guest.get(second_url)).status_code == 404
+        assert (await reader.get(second_url)).status_code == 404
         await _save_photos(owner_client, owner_headers, choice_path, [unselected_id], unselected_id)
-        new_url = (await guest.get(public_item)).json()["selected_photo"]["url"]
-        assert new_url != second_url and (await guest.get(new_url)).status_code == 200
+        new_url = (await reader.get(public_item)).json()["selected_photo"]["url"]
+        assert new_url != second_url and (await reader.get(new_url)).status_code == 200
 
         archived = await owner_client.post(
             f"/api/v1/collections/{collection_id}/archive", headers=owner_headers
         )
-        assert archived.status_code == 200 and (await guest.get(new_url)).status_code == 404
+        assert archived.status_code == 200 and (await reader.get(new_url)).status_code == 404
         restored = await owner_client.post(
             f"/api/v1/collections/{collection_id}/restore", headers=owner_headers
         )
-        assert restored.status_code == 200 and (await guest.get(new_url)).status_code == 200
+        assert restored.status_code == 200 and (await reader.get(new_url)).status_code == 200
 
         disposed = await owner_client.post(
             f"/api/v1/items/{item_id}/disposition",
@@ -439,12 +442,12 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
         archived_item = await owner_client.post(
             f"/api/v1/items/{item_id}/archive", headers=owner_headers, json={"confirmed": True}
         )
-        assert archived_item.status_code == 200 and (await guest.get(new_url)).status_code == 404
-        assert (await guest.get(public_item)).status_code == 404
+        assert archived_item.status_code == 200 and (await reader.get(new_url)).status_code == 404
+        assert (await reader.get(public_item)).status_code == 404
         unarchived = await owner_client.post(
             f"/api/v1/items/{item_id}/unarchive", headers=owner_headers, json={}
         )
-        assert unarchived.status_code == 200 and (await guest.get(new_url)).status_code == 200
+        assert unarchived.status_code == 200 and (await reader.get(new_url)).status_code == 200
 
         profile = (await owner_client.get("/api/v1/public-profile")).json()
         deactivated = await owner_client.patch(
@@ -452,13 +455,13 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
             headers=owner_headers,
             json={"active": False, "expected_updated_at": profile["updated_at"]},
         )
-        assert deactivated.status_code == 200 and (await guest.get(new_url)).status_code == 404
+        assert deactivated.status_code == 200 and (await reader.get(new_url)).status_code == 404
         reactivated = await owner_client.patch(
             "/api/v1/public-profile",
             headers=owner_headers,
             json={"active": True, "expected_updated_at": deactivated.json()["updated_at"]},
         )
-        assert reactivated.status_code == 200 and (await guest.get(new_url)).status_code == 200
+        assert reactivated.status_code == 200 and (await reader.get(new_url)).status_code == 200
 
         archived_item = await owner_client.post(
             f"/api/v1/items/{item_id}/archive", headers=owner_headers, json={"confirmed": True}
@@ -475,8 +478,8 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
             },
         )
         assert deleted_item.status_code == 200, deleted_item.text
-        assert (await guest.get(new_url)).status_code == 404
-        assert (await guest.get(public_item)).status_code == 404
+        assert (await reader.get(new_url)).status_code == 404
+        assert (await reader.get(public_item)).status_code == 404
         restored_item = await owner_client.post(
             f"/api/v1/items/{item_id}/restore",
             headers=owner_headers,
@@ -486,15 +489,15 @@ async def test_public_showcase_explicit_selection_is_viewer_invariant_and_revoca
                 "expected_deleted_at": deleted_item.json()["deleted_at"],
             },
         )
-        assert restored_item.status_code == 200 and (await guest.get(new_url)).status_code == 404
+        assert restored_item.status_code == 200 and (await reader.get(new_url)).status_code == 404
         unarchived = await owner_client.post(
             f"/api/v1/items/{item_id}/unarchive", headers=owner_headers, json={}
         )
-        assert unarchived.status_code == 200 and (await guest.get(new_url)).status_code == 200
+        assert unarchived.status_code == 200 and (await reader.get(new_url)).status_code == 200
 
         who = (await owner_client.get("/api/v1/auth/me")).json()
         async with database.sessions.begin() as session:
             await session.execute(
                 update(User).where(User.id == who["id"]).values(status=UserStatus.DISABLED)
             )
-        assert (await guest.get(new_url)).status_code == 404
+        assert (await reader.get(new_url)).status_code == 404

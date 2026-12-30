@@ -1,10 +1,13 @@
-import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { ActionHintsDirective } from './ui/action-hints.directive';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   computed,
   effect,
   HostBinding,
   HostListener,
+  Injector,
+  untracked,
   inject,
   OnDestroy,
   OnInit,
@@ -22,22 +25,23 @@ import {
 import { filter, Subscription } from 'rxjs';
 
 import { AuthService } from './core/auth.service';
-import { canManageCatalogue } from './core/catalogue-access';
+import { canAdministerSite } from './core/catalogue-access';
 import { AppLocale, LocaleService } from './core/locale.service';
 import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
 import { NavigationScrollService } from './core/navigation-scroll.service';
 import { NativeRuntimeService } from './core/native-runtime.service';
 import { NotificationService } from './core/notification.service';
+import { ProfileAccessService } from './core/profile-onboarding.service';
 import { PwaStatusService } from './core/pwa-status.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 import { ReleaseFeatures } from './core/release-features';
-import { isDemoPath } from './core/workspace-scope';
 import { ThemeService } from './core/theme.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
 import { PublicShell } from './ui/public-shell';
 
 @Component({
+  hostDirectives: [ActionHintsDirective],
   imports: [
     DialogFocusDirective,
     NgTemplateOutlet,
@@ -51,6 +55,7 @@ import { PublicShell } from './ui/public-shell';
   templateUrl: './app.html',
 })
 export class App implements OnInit, OnDestroy {
+  protected readonly canAdministerSite = canAdministerSite;
   protected readonly auth = inject(AuthService);
   protected readonly locale = inject(LocaleService);
   protected readonly moderation = inject(ModerationService);
@@ -61,14 +66,12 @@ export class App implements OnInit, OnDestroy {
   protected readonly capabilities = inject(RuntimeCapabilityService);
   protected readonly release = inject(ReleaseFeatures);
   protected readonly theme = inject(ThemeService);
-  protected readonly demoActive = signal(isDemoPath(inject(DOCUMENT).location?.pathname ?? ''));
-  private webInitialized = false;
+  private readonly injector = inject(Injector);
   private readonly navigationScroll = inject(NavigationScrollService);
   @HostBinding('class.native-runtime')
   protected readonly nativeRuntime = this.native.isNative;
   protected readonly mobileMenuOpen = signal(false);
   protected readonly publicMenuOpen = signal(false);
-  protected readonly canManageCatalogue = canManageCatalogue;
   private readonly router = inject(Router);
   private readonly routePath = signal(this.router.url.split(/[?#]/u, 1)[0]);
   protected readonly publicDesign = computed(
@@ -93,22 +96,40 @@ export class App implements OnInit, OnDestroy {
   constructor() {
     let notificationUserId: string | null = null;
     let messagingUserId: string | null = null;
+    let moderationUserId: string | null = null;
+    effect((onCleanup) => {
+      const userId = this.auth.user()?.id;
+      if (userId && this.release.socialEnabled && this.capabilities.communityNetworkEnabled()) {
+        const request = untracked(() =>
+          this.injector
+            .get(ProfileAccessService)
+            .ensureLoaded()
+            .subscribe({ error: () => undefined }),
+        );
+        onCleanup(() => request.unsubscribe());
+      }
+    });
     effect(() => {
-      if (this.demoActive()) return;
       const userId = this.auth.user()?.id ?? null;
-      const socialUserId = this.release.socialEnabled ? userId : null;
+      const memberId =
+        this.release.socialEnabled && this.capabilities.communityNetworkEnabled() ? userId : null;
+      const socialUserId =
+        memberId && this.injector.get(ProfileAccessService).active() ? memberId : null;
       const enabled = this.release.exchangeEnabled && this.capabilities.messagingExchangeEnabled();
+      if (memberId !== moderationUserId) {
+        moderationUserId = memberId;
+        if (memberId) this.moderation.refreshCapabilities();
+        else this.moderation.reset();
+      }
       if (socialUserId !== notificationUserId) {
         notificationUserId = socialUserId;
         if (socialUserId) {
           this.notifications.loadUnreadCount();
-          this.moderation.refreshCapabilities();
         } else {
           this.notifications.reset();
-          this.moderation.reset();
         }
       }
-      const nextMessagingUserId = enabled ? userId : null;
+      const nextMessagingUserId = enabled ? socialUserId : null;
       if (nextMessagingUserId !== messagingUserId) {
         messagingUserId = nextMessagingUserId;
         if (nextMessagingUserId) this.messaging.loadUnreadCount();
@@ -122,7 +143,7 @@ export class App implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (!this.native.isNative) this.theme.setPreference('light');
-    this.initializeWebOutsideDemo();
+    this.initializeWeb();
     this.navigationScroll.start();
     this.lastRoutePath = this.router.url.split(/[?#]/u, 1)[0];
     this.routeFocusSubscription = this.router.events
@@ -139,8 +160,6 @@ export class App implements OnInit, OnDestroy {
         }
         const routePath = event.urlAfterRedirects.split(/[?#]/u, 1)[0];
         this.routePath.set(routePath);
-        this.demoActive.set(isDemoPath(routePath));
-        this.initializeWebOutsideDemo();
         if (!this.routeNavigationSeen) {
           this.routeNavigationSeen = true;
           this.lastRoutePath = routePath;
@@ -158,9 +177,8 @@ export class App implements OnInit, OnDestroy {
       });
   }
 
-  private initializeWebOutsideDemo(): void {
-    if (this.native.isNative || this.demoActive() || this.webInitialized) return;
-    this.webInitialized = true;
+  private initializeWeb(): void {
+    if (this.native.isNative) return;
     if (this.release.socialEnabled || this.release.exchangeEnabled)
       this.capabilities.load().subscribe();
     this.auth.initialize();

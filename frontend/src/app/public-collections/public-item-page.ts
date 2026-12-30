@@ -1,5 +1,6 @@
+import { DraftAlert } from '../ui/draft-alert';
 import { DatePipe } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, ParamMap, RouterLink } from '@angular/router';
@@ -29,9 +30,12 @@ import { OwnerPublicProfile, PublicProfileService } from '../core/public-profile
 import { SavedContentService, SavedState } from '../core/saved-content.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import type { HistoricalDate } from '../core/collection.service';
+import { catalogueViewerUrl } from '../ui/catalogue-preview';
 import { PhotoViewer, PhotoViewerImage } from '../ui/photo-viewer';
+import { ReportAction } from '../ui/report-action';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { InfoDisclosure } from '../ui/info-disclosure';
+import { BookmarkIcon } from '../ui/bookmark-icon';
 import { SavedReturnLink } from '../ui/saved-return-link';
 import { SocialReturnLink } from '../ui/social-return-link';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
@@ -39,8 +43,13 @@ import { MentionText } from './mention-text';
 import { PublicShowcaseImage } from './public-showcase-image';
 import { showcasePreview } from './showcase-preview';
 
+import { ReportTarget, SubjectReport } from '../ui/subject-report';
+
 @Component({
   imports: [
+    DraftAlert,
+    SubjectReport,
+    ReportAction,
     DatePipe,
     PhotoViewer,
     PublicShowcaseImage,
@@ -49,6 +58,7 @@ import { showcasePreview } from './showcase-preview';
     DialogFocusDirective,
     ExchangeMessageDialog,
     InfoDisclosure,
+    BookmarkIcon,
     SavedReturnLink,
     SocialReturnLink,
   ],
@@ -103,6 +113,8 @@ export class PublicItemPage implements OnInit {
   protected readonly deletingCommentId = signal<string | null>(null);
   protected readonly commentMessage = signal('');
   protected readonly commentError = signal('');
+  protected readonly replyError = signal('');
+  protected readonly editError = signal('');
   protected readonly replyRootId = signal<string | null>(null);
   protected readonly replyBody = signal('');
   protected readonly replyPending = signal(false);
@@ -121,6 +133,37 @@ export class PublicItemPage implements OnInit {
   protected readonly exchangeLoading = signal(false);
   protected readonly exchangeError = signal('');
   protected readonly exchangeComposeOffer = signal<PublicExchangeOffer | null>(null);
+  protected readonly saveHint = computed(() =>
+    this.savedState()?.viewer_saved
+      ? $localize`:@@savedRemoveAction:Remove from bookmarks`
+      : $localize`:@@savedAddAction:Add to bookmarks`,
+  );
+  protected readonly reportTargets = computed<ReportTarget[]>(() => {
+    const item = this.item();
+    if (
+      !item ||
+      item.can_report === false ||
+      this.preview() ||
+      !this.profileStateReady() ||
+      !this.viewerAuthenticated() ||
+      !this.capabilities.communityNetworkEnabled() ||
+      this.ownProfile()?.handle === item.owner.handle
+    )
+      return [];
+
+    const targets: ReportTarget[] = [];
+    const offer = this.exchangeOffer();
+    if (this.capabilities.messagingExchangeEnabled() && !this.exchangeLoading() && offer) {
+      if (offer.proposal_state === 'self') return [];
+      targets.push({ kind: 'offer', identity: offer.offer_id });
+    }
+    for (const photo of this.gallery(item)) {
+      if (this.selectedImage(item, photo.id)) {
+        targets.push({ kind: 'showcase_photo', identity: photo.id });
+      }
+    }
+    return targets;
+  });
 
   ngOnInit(): void {
     const routeParams = (this.route as unknown as { paramMap?: Observable<ParamMap> }).paramMap;
@@ -159,7 +202,7 @@ export class PublicItemPage implements OnInit {
 
   protected gallery(item: PublicItem): PhotoViewerImage[] {
     const unavailable = this.unavailablePhotos();
-    const selected = (item.selected_photos ?? [])
+    const selected = this.selectedPhotos(item)
       .filter((photo) => !unavailable.has(photo.url))
       .map((photo) => ({ id: photo.url, src: photo.url, alt: item.name }));
     if (item.selected_photo && !unavailable.has(item.selected_photo.url)) return selected;
@@ -168,7 +211,7 @@ export class PublicItemPage implements OnInit {
     return [
       {
         id: catalogue.url,
-        src: catalogue.url,
+        src: catalogueViewerUrl(catalogue),
         alt: catalogue.alt_text || item.name,
         caption: catalogue.attribution_required
           ? (catalogue.public_attribution ?? undefined)
@@ -178,8 +221,16 @@ export class PublicItemPage implements OnInit {
     ];
   }
 
+  private selectedPhotos(item: PublicItem) {
+    return item.selected_photos?.length
+      ? item.selected_photos
+      : item.selected_photo
+        ? [item.selected_photo]
+        : [];
+  }
+
   protected selectedImage(item: PublicItem, url: string) {
-    return item.selected_photos?.find((photo) => photo.url === url) ?? null;
+    return this.selectedPhotos(item).find((photo) => photo.url === url) ?? null;
   }
 
   protected noteImageUnavailable(url: string): void {
@@ -309,6 +360,7 @@ export class PublicItemPage implements OnInit {
   protected canReport(comment: PublicItemComment): boolean {
     return (
       this.viewerAuthenticated() &&
+      comment.can_report !== false &&
       !this.canManage(comment) &&
       !this.reportedCommentIds().has(comment.id)
     );
@@ -327,10 +379,12 @@ export class PublicItemPage implements OnInit {
   }
 
   protected updateReplyBody(event: Event): void {
+    this.replyError.set('');
     this.replyBody.set((event.target as HTMLTextAreaElement).value);
   }
 
   protected updateEditBody(event: Event): void {
+    this.editError.set('');
     this.editBody.set((event.target as HTMLTextAreaElement).value);
   }
 
@@ -369,6 +423,7 @@ export class PublicItemPage implements OnInit {
 
   protected openReply(thread: PublicItemThread): void {
     if (thread.kind !== 'comment' || !this.canComment()) return;
+    this.replyError.set('');
     this.replyRootId.set(this.replyRootId() === thread.id ? null : thread.id);
     this.replyBody.set('');
     this.clearCommentFeedback();
@@ -383,6 +438,7 @@ export class PublicItemPage implements OnInit {
     event.preventDefault();
     const body = this.replyBody().trim();
     if (!body || !this.canComment() || this.replyPending()) return;
+    this.replyError.set('');
     this.replyPending.set(true);
     this.clearCommentFeedback();
     this.discussion
@@ -405,7 +461,7 @@ export class PublicItemPage implements OnInit {
           this.replyBody.set('');
           this.commentMessage.set($localize`:@@replyPosted:Reply posted.`);
         },
-        error: (reason: unknown) => this.commentError.set(this.discussion.errorMessage(reason)),
+        error: (reason: unknown) => this.replyError.set(this.discussion.errorMessage(reason)),
       });
   }
 
@@ -440,6 +496,7 @@ export class PublicItemPage implements OnInit {
 
   protected startEdit(comment: PublicItemComment): void {
     if (!this.canEdit(comment)) return;
+    this.editError.set('');
     this.editCommentId.set(comment.id);
     this.editBody.set(comment.body);
     this.cancelReply();
@@ -455,6 +512,7 @@ export class PublicItemPage implements OnInit {
     event.preventDefault();
     const body = this.editBody().trim();
     if (!body || !this.canEdit(comment) || this.editPending()) return;
+    this.editError.set('');
     this.editPending.set(true);
     this.clearCommentFeedback();
     this.discussion
@@ -469,7 +527,7 @@ export class PublicItemPage implements OnInit {
           this.cancelEdit();
           this.commentMessage.set($localize`:@@commentEdited:Comment updated.`);
         },
-        error: (reason: unknown) => this.commentError.set(this.discussion.errorMessage(reason)),
+        error: (reason: unknown) => this.editError.set(this.discussion.errorMessage(reason)),
       });
   }
 
@@ -551,6 +609,7 @@ export class PublicItemPage implements OnInit {
     if (!current || !state?.can_save || this.savePending()) return;
     this.savePending.set(true);
     this.saveMessage.set('');
+    const generation = this.itemGeneration;
     const request: Observable<string | null> =
       state.viewer_saved && state.saved_id
         ? this.saved.remove(state.saved_id).pipe(map(() => null))
@@ -559,6 +618,7 @@ export class PublicItemPage implements OnInit {
             .pipe(map((result) => result.saved_id));
     request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (savedId) => {
+        if (generation !== this.itemGeneration) return;
         this.savedState.set({
           can_save: true,
           viewer_saved: !state.viewer_saved,
@@ -568,6 +628,7 @@ export class PublicItemPage implements OnInit {
         this.savePending.set(false);
       },
       error: (reason: unknown) => {
+        if (generation !== this.itemGeneration) return;
         this.saveMessage.set(this.saved.errorMessage(reason));
         this.savePending.set(false);
       },

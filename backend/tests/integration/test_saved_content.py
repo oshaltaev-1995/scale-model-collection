@@ -6,7 +6,7 @@ from uuid import UUID
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import delete, func, select
-from tests.integration.test_collections_items import _register_verify_login
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_feed import _logout, _set_visibility
 from tests.integration.test_public_collection_views import (
     _create_item,
@@ -76,7 +76,7 @@ async def test_saved_post_projection_rechecks_current_optional_field_consent(
     )
     assert post.status_code == 201, post.text
     await _logout(client, owner_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -190,7 +190,7 @@ async def test_save_public_collection_and_item_is_private_idempotent_and_indepen
     assert self_save.status_code == 409
 
     await _logout(client, owner_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client, database, settings, email="saved-viewer@example.com"
     )
     before: dict[str, int] = {}
@@ -256,7 +256,7 @@ async def test_save_public_collection_and_item_is_private_idempotent_and_indepen
     saved_id = item_saved.json()["saved_id"]
     collection_saved_id = collection_saved.json()["saved_id"]
     await _logout(client, viewer_headers)
-    intruder_headers = await _register_verify_login(
+    intruder_headers = await sign_in_member(
         client, database, settings, email="saved-intruder@example.com"
     )
     foreign_remove = await client.delete(
@@ -341,7 +341,7 @@ async def test_saved_target_withdrawal_is_neutral_and_republication_restores_sam
     )
     assert share.status_code == 201
     await _logout(client, owner_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client, database, settings, email="saved-lifecycle-viewer@example.com"
     )
     private_collection_attempt = await client.put(
@@ -534,7 +534,7 @@ async def test_unified_saved_mixed_cursor_privacy_off_management_and_source_pari
     )
     assert post.status_code == 201, post.text
     await _logout(client, owner_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client, database, settings, email="unified-saved-viewer@example.com"
     )
 
@@ -611,7 +611,7 @@ async def test_unified_saved_mixed_cursor_privacy_off_management_and_source_pari
     assert malformed.json()["detail"]["code"] == "SAVED_CURSOR_INVALID"
 
     await _logout(client, viewer_headers)
-    intruder_headers = await _register_verify_login(
+    intruder_headers = await sign_in_member(
         client, database, settings, email="unified-saved-intruder@example.com"
     )
     foreign_remove = await client.delete(
@@ -729,7 +729,7 @@ async def test_unified_saved_required_query_failure_is_not_a_false_empty_page(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     client, database, settings, _storage = public_views_context
-    await _register_verify_login(
+    await sign_in_member(
         client, database, settings, email="unified-saved-query-failure@example.com"
     )
 

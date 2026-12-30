@@ -124,7 +124,7 @@ async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<vo
         status: 'active',
         default_collection_id: '93000000-0000-4000-8000-000000000031',
         default_collection_name: 'My Collection',
-        is_catalogue_reviewer: false,
+        is_site_admin: false,
       }),
     ),
   );
@@ -350,7 +350,7 @@ async function mockOwnerCatalogueTools(page: Page, locale: 'en' | 'ru' = 'en'): 
         default_collection_id: '93000000-0000-4000-8000-000000000031',
         default_collection_name: 'My Collection',
         is_owner_admin: true,
-        is_catalogue_reviewer: true,
+        is_site_admin: false,
       }),
     ),
   );

@@ -117,6 +117,7 @@ async def _reportable_target(
     comment, comment_author, comment_author_user, item, owner, owner_profile = row
     if (
         comment_author.status != PublicProfileStatus.ACTIVE
+        or comment_author_user.is_owner_admin
         or comment_author_user.status != UserStatus.ACTIVE
         or comment_author_user.deleted_at is not None
         or not await public_profile_consent_is_current(session, comment_author)

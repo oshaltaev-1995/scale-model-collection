@@ -256,3 +256,26 @@ def test_local_and_test_application_keep_developer_api_schema(settings: Settings
     paths = {getattr(route, "path", None) for route in app.routes}
 
     assert {"/docs", "/redoc", "/openapi.json"} <= paths
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "a" * 15,
+        "1234567890123456789",
+        "йцукенЙЦУКЕНйцукен",
+        "Password 12345678!",
+        "correct horse battery staple",
+        "ОлегОлегОлегОлег",
+        "Oma Verstas 2026!",
+        "ПАРОЛЬ-123456789",
+    ],
+)
+def test_password_blocks_common_variants_and_repeated_sequences(value: str) -> None:
+    with pytest.raises(PasswordPolicyError, match="AUTH_PASSWORD_BLOCKED"):
+        normalize_password(value)
+
+
+def test_password_phrases_and_exact_length_limits_preserve_user_input() -> None:
+    for phrase in ("тихая синяя река", "Volga GAZ 24-02", "  Волга 1970-го!  ", "End" + "x" * 125):
+        assert normalize_password(phrase) == phrase

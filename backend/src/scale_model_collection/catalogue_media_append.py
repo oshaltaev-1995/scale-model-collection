@@ -31,6 +31,8 @@ from scale_model_collection.catalogue_selective_append import (
     ACTOR_FIELDS,
     AppendObject,
     AppendPlan,
+    AppendSourceRevision,
+    AppendTargetRevision,
     SelectiveAppendError,
     StrictModel,
     _install_reserved_objects,
@@ -73,8 +75,8 @@ class PreservedPublicMedia(StrictModel):
 
 class MediaAppendBundle(StrictModel):
     schema_version: Literal["avd-media-append-v1"]
-    source_revision: Literal["20261213_0086"]
-    target_revision: Literal["20261117_0080", "20261213_0086"]
+    source_revision: AppendSourceRevision
+    target_revision: AppendTargetRevision
     manufacturer_id: UUID
     expected_catalogue_item_count: int = Field(ge=1, le=624)
     expected_catalogue_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")

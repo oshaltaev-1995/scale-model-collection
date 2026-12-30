@@ -17,10 +17,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.messaging_blocks import messaging_block_exists_between
 from scale_model_collection.models import DirectConversation, DirectMessage, User, UserStatus
+from scale_model_collection.moderation_text import needs_attention
 from scale_model_collection.security import utcnow
 
 DIRECT_MESSAGE_BODY_MAX_LENGTH = 4000
 ParticipantSlot = Literal[1, 2]
+
+
+class MessagingWordingWarning(ValueError):
+    """No message has been recorded. The sender may edit or confirm."""
 
 
 class MessagingValidationError(ValueError):
@@ -37,6 +42,10 @@ class MessagingParticipantsUnavailableError(ValueError):
 
 class MessagingBlockedError(ValueError):
     """A directed UserBlock in either direction disables sends for the pair."""
+
+
+class MessagingAwaitingReplyError(ValueError):
+    """Only the recipient of a pending first contact can add a new message."""
 
 
 class MessagingConversationUnavailableError(ValueError):
@@ -142,6 +151,7 @@ async def _append_to_locked_conversation(
     client_message_id: UUID,
     body: str,
     conversation_created: bool,
+    wording_confirmed: bool = False,
 ) -> MessagePersistenceResult:
     sender_slot = participant_slot(conversation, sender_user_id)
     existing = cast(
@@ -161,6 +171,20 @@ async def _append_to_locked_conversation(
             conversation_created=conversation_created,
             message_created=False,
         )
+
+    # Both send endpoints reach this point under the pair and conversation
+    # locks. An idempotent retry above returns the original message unchanged.
+    if conversation.contact_request:
+        incoming = (
+            conversation.participant_1_last_incoming_sequence
+            if sender_slot == 1
+            else conversation.participant_2_last_incoming_sequence
+        )
+        if incoming == 0:
+            raise MessagingAwaitingReplyError
+    if not wording_confirmed and needs_attention(body):
+        raise MessagingWordingWarning
+    conversation.contact_request = False
 
     now = utcnow()
     sequence_no = conversation.last_sequence + 1
@@ -195,6 +219,7 @@ async def create_conversation_with_first_message(
     recipient_user_id: UUID,
     client_message_id: UUID,
     body: str,
+    wording_confirmed: bool = False,
 ) -> MessagePersistenceResult:
     """Create the pair and first message, or safely append after a concurrent initiation."""
 
@@ -221,8 +246,12 @@ async def create_conversation_with_first_message(
             sender_user_id=sender_user_id,
             client_message_id=client_message_id,
             body=cleaned_body,
+            wording_confirmed=wording_confirmed,
             conversation_created=False,
         )
+
+    if not wording_confirmed and needs_attention(cleaned_body):
+        raise MessagingWordingWarning
 
     now = utcnow()
     sender_slot: ParticipantSlot = 1 if sender_user_id == participant_pair[0] else 2
@@ -265,6 +294,7 @@ async def append_message(
     sender_user_id: UUID,
     client_message_id: UUID,
     body: str,
+    wording_confirmed: bool = False,
 ) -> MessagePersistenceResult:
     """Serialize a send on the Conversation row and allocate exactly one next sequence."""
 
@@ -305,6 +335,7 @@ async def append_message(
         sender_user_id=sender_user_id,
         client_message_id=client_message_id,
         body=cleaned_body,
+        wording_confirmed=wording_confirmed,
         conversation_created=False,
     )
 

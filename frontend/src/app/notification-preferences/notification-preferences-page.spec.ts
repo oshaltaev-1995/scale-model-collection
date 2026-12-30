@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Observable, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
@@ -32,6 +33,8 @@ describe('NotificationPreferencesPage', () => {
     const element = fixture.nativeElement as HTMLElement;
     const controls = [...element.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
     expect(controls).toHaveLength(4);
+    expect(element.querySelector('app-account-nav')).not.toBeNull();
+    expect(element.querySelectorAll('.preference-grid section')).toHaveLength(2);
     expect(controls.slice(0, 3).every((control) => control.checked)).toBe(true);
     expect(controls[3].checked).toBe(false);
     expect(element.textContent).toContain('Comments on my items');
@@ -145,7 +148,7 @@ async function render(
   };
   await TestBed.configureTestingModule({
     imports: [NotificationPreferencesPage],
-    providers: [{ provide: NotificationPreferencesService, useValue: service }],
+    providers: [provideRouter([]), { provide: NotificationPreferencesService, useValue: service }],
   }).compileComponents();
   const fixture = TestBed.createComponent(NotificationPreferencesPage);
   fixture.detectChanges();

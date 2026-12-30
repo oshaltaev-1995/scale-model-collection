@@ -13,7 +13,7 @@ from scale_model_collection.auth import (
 from scale_model_collection.moderation import can_moderate_community
 
 
-def enforce_community_moderator(auth: AuthenticatedContext) -> AuthenticatedContext:
+def enforce_moderation_access(auth: AuthenticatedContext) -> AuthenticatedContext:
     """Require the current live User to hold the community moderation capability."""
 
     if not can_moderate_community(auth.user):
@@ -21,15 +21,13 @@ def enforce_community_moderator(auth: AuthenticatedContext) -> AuthenticatedCont
     return auth
 
 
-async def require_community_moderator(auth: CurrentAuth) -> AuthenticatedContext:
-    return enforce_community_moderator(auth)
+async def require_moderation_access(auth: CurrentAuth) -> AuthenticatedContext:
+    return enforce_moderation_access(auth)
 
 
-async def require_community_moderator_unsafe(auth: UnsafeAuth) -> AuthenticatedContext:
-    return enforce_community_moderator(auth)
+async def require_moderation_access_unsafe(auth: UnsafeAuth) -> AuthenticatedContext:
+    return enforce_moderation_access(auth)
 
 
-CommunityModeratorAuth = Annotated[AuthenticatedContext, Depends(require_community_moderator)]
-CommunityModeratorUnsafeAuth = Annotated[
-    AuthenticatedContext, Depends(require_community_moderator_unsafe)
-]
+ModerationAuth = Annotated[AuthenticatedContext, Depends(require_moderation_access)]
+ModerationUnsafeAuth = Annotated[AuthenticatedContext, Depends(require_moderation_access_unsafe)]

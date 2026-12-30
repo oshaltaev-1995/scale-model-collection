@@ -1437,3 +1437,93 @@ async def test_phase3_resources_are_tenant_scoped(
         ).status_code == 404
     finally:
         await other.aclose()
+
+
+@pytest.mark.integration
+async def test_immediate_purge_is_bound_to_the_exact_copy_and_generation(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(client, database, settings, email="purge@example.com")
+    _, item_id = await _create_item(client, headers, name="Same model")
+    _, keep = await _create_item(client, headers, name="Same model")
+    path = f"/api/v1/items/{item_id}"
+    deleted, _ = await remove_item(client, headers, item_id, purpose="mistaken_entry")
+    stale = restore_payload(deleted.json())
+    assert (await client.post(path + "/restore", headers=headers, json=stale)).status_code == 200
+    assert (await client.post(path + "/purge", headers=headers, json=stale)).status_code == 409
+    deleted, _ = await remove_item(client, headers, item_id, purpose="mistaken_entry")
+    data = restore_payload(deleted.json())
+    assert (await client.post(path + "/purge", headers=headers, json=stale)).status_code == 409
+    for wrong in (False, 1, "true", None):
+        result = await client.post(
+            path + "/purge", headers=headers, json={**data, "confirmed": wrong}
+        )
+        assert result.status_code == 422
+    assert (await client.post(path + "/purge", json=data)).status_code == 403
+    answer = await asyncio.gather(
+        *(client.post(path + "/purge", headers=headers, json=data) for _ in range(2))
+    )
+    assert [r.status_code for r in answer] == [202, 202]
+    assert (await client.post(path + "/restore", headers=headers, json=data)).status_code == 409
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(AuditEvent)
+                .where(
+                    AuditEvent.action == "item.purge_requested",
+                    AuditEvent.resource_id == UUID(item_id),
+                )
+            )
+            == 1
+        )
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(BackgroundJob)
+                .where(
+                    BackgroundJob.kind == "purge_collection_item",
+                    BackgroundJob.status == JobStatus.QUEUED,
+                    BackgroundJob.run_after <= utcnow(),
+                )
+            )
+            == 1
+        )
+
+    class NoEmail:
+        async def send_verification_email(self, _command: EmailCommand) -> str:
+            raise AssertionError("purge must not send email")
+
+        async def send_password_reset_email(self, _command: EmailCommand) -> str:
+            raise AssertionError("purge must not send email")
+
+    assert await Worker(database.sessions, settings, NoEmail()).run_once()
+    async with database.sessions() as session:
+        assert await session.get(CollectionItem, item_id) is None
+        assert await session.get(CollectionItem, keep) is not None
+
+
+@pytest.mark.integration
+async def test_restore_and_purge_competing_for_one_generation_have_one_winner(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="trash-race@example.com"
+    )
+    _, item_id = await _create_item(client, headers)
+    deleted, _ = await remove_item(client, headers, item_id, purpose="mistaken_entry")
+    data = restore_payload(deleted.json())
+    restored, purged = await asyncio.gather(
+        *(
+            client.post(f"/api/v1/items/{item_id}/{action}", headers=headers, json=data)
+            for action in ("restore", "purge")
+        )
+    )
+    assert (restored.status_code, purged.status_code) in {(200, 409), (409, 202)}
+    async with database.sessions() as session:
+        item = await session.get(CollectionItem, item_id)
+        assert item is not None
+        assert (item.deleted_at is None) == (restored.status_code == 200)
+        assert (item.purge_after is None) == (restored.status_code == 200)

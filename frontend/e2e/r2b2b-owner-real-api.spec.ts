@@ -312,7 +312,7 @@ test('Owner creates, resumes, publishes and safely replaces one model image', as
   }
 });
 
-test('Reviewer sees the same evidence read-only and direct mutations remain forbidden', async ({
+test('a retired reviewer cannot read private evidence or change publication', async ({
   context,
   page,
 }) => {
@@ -325,14 +325,13 @@ test('Reviewer sees the same evidence read-only and direct mutations remain forb
     const me = await context.request.get(`${gatewayOrigin}/api/v1/auth/me`);
     expect(me.status()).toBe(200);
     expect(await me.json()).toMatchObject({
-      is_catalogue_reviewer: true,
+      is_site_admin: false,
       is_owner_admin: false,
     });
 
     await page.goto(`${englishOrigin}/catalogue/manage/items/${publishedItemId}`);
-    await expect(page.getByText('Review only', { exact: true })).toBeVisible();
-    await expect(page.getByText('Review only', { exact: true })).toHaveCount(1);
-    await expect(page.getByRole('heading', { level: 2, name: 'Model images' })).toBeVisible();
+    await expect(page).toHaveURL(englishOrigin + '/');
+    await expect(page.getByRole('heading', { level: 2, name: 'Model images' })).toHaveCount(0);
     for (const name of [
       'Add replacement',
       'Approve technical result',
@@ -343,19 +342,9 @@ test('Reviewer sees the same evidence read-only and direct mutations remain forb
     ]) {
       await expect(page.getByRole('button', { name })).toHaveCount(0);
     }
-    await expect
-      .poll(() =>
-        page
-          .locator('.candidate-thumb img')
-          .evaluateAll(
-            (images) => images.length === 2 && images.every((image) => image.naturalWidth > 0),
-          ),
-      )
-      .toBe(true);
-    await capture(page, '16-reviewer-read-only-light-1440.png');
+    await expect(page.locator('.candidate-thumb img')).toHaveCount(0);
     await page.setViewportSize({ width: 390, height: 844 });
     await expectNoOverflow(page);
-    await captureViewport(page, '16a-reviewer-read-only-light-390-viewport.png');
 
     const forbiddenPublication = await context.request.post(
       `${gatewayOrigin}/api/v1/catalogue/review/illustrations/items/${publishedItemId}/publication/publish`,
@@ -369,13 +358,12 @@ test('Reviewer sees the same evidence read-only and direct mutations remain forb
     const media = await context.request.get(
       `${gatewayOrigin}/api/v1/catalogue/review/media/${publishedMediaId}`,
     );
-    expect(media.status()).toBe(200);
-    const mediaPayload = (await media.json()) as { review_fingerprint: string };
+    expect(media.status()).toBe(403);
     const forbiddenApproval = await context.request.post(
       `${gatewayOrigin}/api/v1/catalogue/review/media/${publishedMediaId}/approve`,
       {
         headers: await unsafeHeaders(context),
-        data: { review_fingerprint: mediaPayload.review_fingerprint, reason: 'forbidden' },
+        data: { review_fingerprint: 'a'.repeat(64), reason: 'forbidden' },
       },
     );
     expect(forbiddenApproval.status()).toBe(403);

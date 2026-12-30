@@ -1,0 +1,24 @@
+.save-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--smc-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-action[aria-pressed='true'],
+.save-action:hover:enabled {
+  color: var(--red, var(--smc-accent));
+}
+
+.save-message {
+  color: var(--smc-danger);
+}

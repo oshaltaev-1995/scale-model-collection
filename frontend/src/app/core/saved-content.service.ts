@@ -147,21 +147,21 @@ export class SavedContentService {
       error instanceof HttpErrorResponse &&
       error.error?.detail?.code === 'AUTH_SESSION_EXPIRED'
     ) {
-      return $localize`:@@savedSessionExpired:Sign in again to manage Saved content.`;
+      return $localize`:@@savedSessionExpired:Sign in again to manage your bookmarks.`;
     }
     if (
       error instanceof HttpErrorResponse &&
       ['SAVED_CURSOR_INVALID', 'SAVED_FILTER_INVALID'].includes(error.error?.detail?.code)
     ) {
-      return $localize`:@@savedStateInvalid:This Saved view is no longer valid. Return to the first page.`;
+      return $localize`:@@savedStateInvalid:This bookmark page is no longer available. Return to the first page.`;
     }
     if (
       error instanceof HttpErrorResponse &&
       error.error?.detail?.code === 'SAVED_READ_UNAVAILABLE'
     ) {
-      return $localize`:@@savedReadUnavailable:Saved content is temporarily unavailable. Try again.`;
+      return $localize`:@@savedReadUnavailable:Bookmarks are temporarily unavailable. Try again.`;
     }
-    return $localize`:@@savedActionError:Saved content could not be updated. Try again.`;
+    return $localize`:@@savedActionError:Could not update your bookmarks. Try again.`;
   }
 
   stateInvalid(error: unknown): boolean {

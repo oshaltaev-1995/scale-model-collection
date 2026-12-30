@@ -6,8 +6,8 @@ from uuid import UUID
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import select
+from tests.integration.community_members import publish_profile, sign_in_member
 from tests.integration.test_catalogue_contributions import _authenticated_users
-from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_public_collection_views import (
     _create_item,
     _profile_and_default_collection,
@@ -94,11 +94,11 @@ async def test_feed_requires_auth_and_composes_followed_effective_activities_wit
     await _logout(client, actor_headers)
     assert (await client.get("/api/v1/feed")).status_code == 401
 
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
-        email="feed-viewer-no-profile@example.com",
+        email="feed-viewer@example.com",
     )
     followed = await client.post(
         "/api/v1/follows/profiles/feed-actor",
@@ -167,9 +167,7 @@ async def test_feed_requires_auth_and_composes_followed_effective_activities_wit
     assert malformed.status_code == 422
     assert malformed.json()["detail"]["code"] == "FEED_CURSOR_INVALID"
     async with database.sessions.begin() as session:
-        viewer = await session.scalar(
-            select(User).where(User.email == "feed-viewer-no-profile@example.com")
-        )
+        viewer = await session.scalar(select(User).where(User.email == "feed-viewer@example.com"))
         actor = await session.scalar(select(User).where(User.email == "feed-actor@example.com"))
         assert viewer is not None
         assert actor is not None
@@ -177,7 +175,7 @@ async def test_feed_requires_auth_and_composes_followed_effective_activities_wit
             await session.scalar(
                 select(PublicProfile).where(PublicProfile.owner_user_id == viewer.id)
             )
-            is None
+            is not None
         )
         session.add(UserBlock(blocker_user_id=viewer.id, blocked_user_id=actor.id))
     assert (await client.get("/api/v1/feed")).json()["items"] == []
@@ -189,9 +187,7 @@ async def test_feed_requires_auth_and_composes_followed_effective_activities_wit
     assert len((await client.get("/api/v1/feed")).json()["items"]) == 2
 
     async with database.sessions.begin() as session:
-        viewer = await session.scalar(
-            select(User).where(User.email == "feed-viewer-no-profile@example.com")
-        )
+        viewer = await session.scalar(select(User).where(User.email == "feed-viewer@example.com"))
         actor = await session.scalar(select(User).where(User.email == "feed-actor@example.com"))
         assert viewer is not None and actor is not None
         session.add(UserBlock(blocker_user_id=actor.id, blocked_user_id=viewer.id))
@@ -226,7 +222,7 @@ async def test_feed_immediately_respects_unfollow_profile_and_publication_epochs
         old_id = str(old_activity.id)
     await _logout(client, actor_headers)
 
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -242,7 +238,7 @@ async def test_feed_immediately_respects_unfollow_profile_and_publication_epochs
     ]
 
     await _logout(client, viewer_headers)
-    actor_headers = await _register_verify_login(
+    actor_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -250,7 +246,7 @@ async def test_feed_immediately_respects_unfollow_profile_and_publication_epochs
     )
     await _set_visibility(client, actor_headers, item_path, "private")
     await _logout(client, actor_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -259,7 +255,7 @@ async def test_feed_immediately_respects_unfollow_profile_and_publication_epochs
     assert (await client.get("/api/v1/feed")).json()["items"] == []
 
     await _logout(client, viewer_headers)
-    actor_headers = await _register_verify_login(
+    actor_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -267,7 +263,7 @@ async def test_feed_immediately_respects_unfollow_profile_and_publication_epochs
     )
     await _set_visibility(client, actor_headers, item_path, "public")
     await _logout(client, actor_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,
@@ -368,7 +364,7 @@ async def test_feed_excludes_non_followed_and_share_only_private_content(
     )
     assert shared.status_code == 201
     await _logout(client, actor_headers)
-    await _register_verify_login(client, database, settings, email="feed-outsider@example.com")
+    await sign_in_member(client, database, settings, email="feed-outsider@example.com")
     response = await client.get("/api/v1/feed")
     assert response.status_code == 200
     assert response.json() == {"items": [], "next_cursor": None}
@@ -383,6 +379,7 @@ async def test_feed_includes_safe_catalogue_contribution_from_followed_profile(
     contributor_headers, reviewer_headers, viewer_headers, *_ids = await _authenticated_users(
         contribution_context
     )
+    await publish_profile(viewer, viewer_headers)
     profile = await contributor.post(
         "/api/v1/public-profile",
         headers=contributor_headers,

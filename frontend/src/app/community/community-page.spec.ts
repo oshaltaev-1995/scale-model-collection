@@ -1,5 +1,6 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
@@ -8,6 +9,7 @@ import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
 import { CommunityFeedPage, CommunityPost, CommunityService } from '../core/community.service';
 import { PublicProfileService } from '../core/public-profile.service';
+import { ReleaseFeatures } from '../core/release-features';
 import { CommunityPage } from './community-page';
 
 const post: CommunityPost = {
@@ -28,7 +30,9 @@ const post: CommunityPost = {
 };
 
 describe('CommunityPage', () => {
+  const release = { socialEnabled: false };
   let fixture: ComponentFixture<CommunityPage>;
+  const get = vi.fn(() => of(post));
   const create = vi.fn(() => of(post));
   const acknowledgeImpressions = vi.fn(() => of({ accepted: 1 }));
   const setPostRecommendationPreference = vi.fn(() =>
@@ -50,7 +54,9 @@ describe('CommunityPage', () => {
   );
 
   beforeEach(async () => {
+    release.socialEnabled = false;
     sessionStorage.clear();
+    get.mockReset();
     create.mockClear();
     listFeed.mockClear();
     acknowledgeImpressions.mockClear();
@@ -63,10 +69,12 @@ describe('CommunityPage', () => {
       imports: [CommunityPage],
       providers: [
         provideRouter([]),
+        { provide: ReleaseFeatures, useValue: release },
         { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
         {
           provide: CommunityService,
           useValue: {
+            get,
             create,
             listFeed,
             acknowledgeImpressions,
@@ -96,6 +104,28 @@ describe('CommunityPage', () => {
   afterEach(() => {
     sessionStorage.clear();
     TestBed.resetTestingModule();
+  });
+
+  it('retains the post and its audience after a wording rejection', async () => {
+    await fixture.whenStable();
+    const page = fixture.componentInstance;
+    page['body'] = 'Test post';
+    page['audience'] = 'followers';
+    create.mockReturnValueOnce(
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 422,
+            error: { detail: { code: 'COMMUNITY_WORDING_REJECTED' } },
+          }),
+      ),
+    );
+    await page['publish']();
+    expect(page['body']).toBe('Test post');
+    expect(page['audience']).toBe('followers');
+    expect(page['postingRestricted']()).toBe(false);
+    expect(page['publishing']()).toBe(false);
+    expect(create).toHaveBeenCalledTimes(1);
   });
 
   it('loads For You by default and publishes required plain text with audience', async () => {
@@ -137,11 +167,78 @@ describe('CommunityPage', () => {
     expect(composer?.querySelector('button.primary')?.textContent).toContain('Publish');
   });
 
+  it.each(['missing', 'inactive'])('keeps a readable feed when a profile is %s', async (state) => {
+    fixture.destroy();
+    release.socialEnabled = true;
+    Object.assign(TestBed.inject(PublicProfileService), {
+      getOwn: () =>
+        state === 'missing' ? throwError(() => ({ status: 404 })) : of({ status: 'inactive' }),
+      isNotFound: (error: { status: number }) => error.status === 404,
+    });
+    listFeed.mockClear();
+    fixture = TestBed.createComponent(CommunityPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('.compose-toggle')).toBeNull();
+    expect(root.querySelector('#feed-composer')).toBeNull();
+    expect(root.querySelector('.profile-gate a')).not.toBeNull();
+    expect(root.querySelector('.feed-section')?.textContent).toContain(post.body);
+    expect(listFeed).toHaveBeenCalledOnce();
+  });
+
+  it('keeps a compact two-tab feed and preserves a draft when the profile shortcut is collapsed', async () => {
+    fixture.destroy();
+    release.socialEnabled = true;
+    listFeed.mockClear();
+    fixture = TestBed.createComponent(CommunityPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const toggle = root.querySelector<HTMLButtonElement>('.community-heading .compose-toggle')!;
+    const composer = root.querySelector<HTMLElement>('#feed-composer')!;
+    expect(toggle.getAttribute('aria-controls')).toBe(composer.id);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(composer.hidden).toBe(true);
+    expect(root.querySelectorAll('[role="tab"]')).toHaveLength(2);
+    expect(root.querySelector('a[href="/collectors"]')).toBeNull();
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/?compose=1');
+    fixture.detectChanges();
+    expect(composer.hidden).toBe(false);
+    const body = composer.querySelector('textarea')!;
+    body.value = 'Draft from my collection';
+    body.dispatchEvent(new Event('input'));
+    toggle.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(composer.hidden).toBe(true);
+    expect(router.url).toBe('/');
+    toggle.click();
+    fixture.detectChanges();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(composer.querySelector('textarea')?.value).toBe('Draft from my collection');
+    const tools = composer.querySelectorAll<HTMLButtonElement>('.post-tool');
+    body.setSelectionRange(0, 5);
+    tools[2].click();
+    fixture.detectChanges();
+    composer.querySelector<HTMLButtonElement>('.post-emoji button')!.click();
+    fixture.detectChanges();
+    expect(body.value).toBe('😀 from my collection');
+    expect(composer.querySelector('.post-emoji')).toBeNull();
+    tools[1].click();
+    fixture.detectChanges();
+    expect(composer.querySelector('#community-catalogue-search')).not.toBeNull();
+    expect(body.value).toBe('😀 from my collection');
+    expect(listFeed).toHaveBeenCalledOnce();
+  });
+
   it('uses Unified Saved as the only Saved destination without loading a duplicate list', async () => {
     await fixture.whenStable();
     fixture.detectChanges();
     const link = [...fixture.nativeElement.querySelectorAll('a')].find((anchor: Element) =>
-      anchor.textContent?.includes('Open Saved Posts'),
+      anchor.textContent?.includes('Open bookmarked posts'),
     ) as HTMLAnchorElement;
     expect(link.getAttribute('href')).toContain('/saved?kind=posts');
     expect(listSaved).not.toHaveBeenCalled();
@@ -260,6 +357,74 @@ describe('CommunityPage', () => {
     fixture.detectChanges();
     expect(clearPostRecommendationPreference).toHaveBeenCalledWith('post-a');
     expect(listFeed).toHaveBeenLastCalledWith('for_you', null);
+  });
+
+  function feedback(label: number) {
+    fixture.nativeElement.querySelectorAll('.recommendation-menu button')[label].click();
+    fixture.detectChanges();
+  }
+
+  function undoWithEmptyRanking() {
+    listFeed.mockReturnValueOnce(
+      of<CommunityFeedPage>({
+        source: 'for_you',
+        items: [],
+        next_cursor: null,
+        impression_tokens: {},
+      }),
+    );
+    fixture.nativeElement.querySelector('.workspace-message button').click();
+    fixture.detectChanges();
+  }
+
+  it.each([0, 1, 2])('restores a seen card with fresh content on undo for action %i', (action) => {
+    feedback(action);
+    get.mockReturnValueOnce(of({ ...post, body: 'Fresh after undo' }));
+    undoWithEmptyRanking();
+    expect(get).toHaveBeenCalledWith(post.id);
+    expect(fixture.nativeElement.textContent).toContain('Fresh after undo');
+    expect(fixture.nativeElement.textContent).not.toContain(post.body);
+  });
+
+  it('skips missing or followers-only posts when undoing author suppression', () => {
+    const page = fixture.componentInstance as unknown as {
+      posts: { set(posts: CommunityPost[]): void };
+    };
+    page.posts.set([post, { ...post, id: 'hidden' }, { ...post, id: 'visible' }]);
+    fixture.detectChanges();
+    feedback(2);
+    get
+      .mockReturnValueOnce(throwError(() => new Error('gone')))
+      .mockReturnValueOnce(of({ ...post, id: 'hidden', audience: 'followers' as const }))
+      .mockReturnValueOnce(of({ ...post, id: 'visible', body: 'Still visible' }));
+    undoWithEmptyRanking();
+    expect(fixture.nativeElement.querySelectorAll('.community-post')).toHaveLength(1);
+    expect(fixture.nativeElement.textContent).toContain('Still visible');
+    expect(fixture.nativeElement.textContent).not.toContain(post.body);
+  });
+
+  it('does not inject a late undo into Following', () => {
+    const delayed = new Subject<CommunityPost>();
+    feedback(1);
+    get.mockReturnValueOnce(delayed);
+    undoWithEmptyRanking();
+    listFeed.mockReturnValueOnce(
+      of<CommunityFeedPage>({
+        source: 'following',
+        items: [],
+        next_cursor: null,
+        impression_tokens: {},
+      }),
+    );
+    const following = [...fixture.nativeElement.querySelectorAll('[role="tab"]')].find(
+      (button: Element) => button.textContent?.includes('Following'),
+    );
+    following.click();
+    expect(listFeed).toHaveBeenLastCalledWith('following', null);
+    delayed.next(post);
+    delayed.complete();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).not.toContain(post.body);
   });
 
   it('batches rendered impression tokens without showing ranking metadata', () => {

@@ -1,27 +1,38 @@
 <section class="notifications-page">
   <header class="page-heading">
-    <div>
-      <p class="ui-eyebrow" i18n="@@notificationsEyebrow">Your private inbox</p>
-      <h1 id="notifications-heading" tabindex="-1" i18n="@@notificationsHeading">Notifications</h1>
-      <p i18n="@@notificationsIntroduction">
-        New public Item and Community conversations appear here.
-      </p>
-    </div>
+    <h1 id="notifications-heading" tabindex="-1" i18n="@@notificationsHeading">Notifications</h1>
     <div class="heading-actions">
-      <a routerLink="/notifications/preferences" i18n="@@notificationSettingsLink"
-        >Notification settings</a
+      @if (entries().length && unreadCount() > 0) {
+        <button
+          type="button"
+          class="quiet-action mark-all"
+          [disabled]="markingAll()"
+          (click)="markAllRead()"
+          title="Mark all as read"
+          i18n-title="@@notificationsMarkAllRead"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m2 12 4 4 9-9m-4 7 2 2 9-9" />
+          </svg>
+          <span class="sr-only" i18n="@@notificationsMarkAllRead">Mark all as read</span>
+        </button>
+      }
+      <a
+        routerLink="/notifications/preferences"
+        class="preferences-link"
+        title="Notification settings"
+        i18n-title="@@notificationSettingsLink"
       >
-      <button
-        type="button"
-        [disabled]="markingAll() || unreadCount() === 0"
-        (click)="markAllRead()"
-        i18n="@@notificationsMarkAllRead"
-      >
-        Mark all as read
-      </button>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h3m5 0h10" />
+          <circle cx="8.5" cy="6" r="2.25" />
+          <circle cx="15.5" cy="12" r="2.25" />
+          <circle cx="8.5" cy="18" r="2.25" />
+        </svg>
+        <span class="sr-only" i18n="@@notificationSettingsLink">Notification settings</span>
+      </a>
     </div>
   </header>
-
   @if (error()) {
     <div class="workspace-message error" role="alert">
       <p>{{ error() }}</p>
@@ -37,26 +48,28 @@
       Loading notifications…
     </p>
   } @else if (entries().length === 0) {
-    <section class="state-card ui-surface empty-state">
-      <h2 i18n="@@notificationsEmpty">No notifications yet</h2>
-    </section>
+    @if (!error()) {
+      <div class="notification-panel empty-state">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9a6 6 0 0 1 12 0c0 3 1 5 2 7H4c1-2 2-4 2-7Zm4 10a2.25 2.25 0 0 0 4 0" />
+        </svg>
+        <p i18n="@@notificationsEmpty">No notifications yet</p>
+      </div>
+    }
   } @else {
-    <ol class="notification-list" aria-label="Notifications" i18n-aria-label="@@notificationList">
+    <ol
+      class="notification-panel notification-list"
+      aria-label="Notifications"
+      i18n-aria-label="@@notificationList"
+    >
       @for (entry of entries(); track entry.id) {
         <li
-          class="notification-card ui-surface"
+          class="notification-card"
           [class.unread]="!entry.is_read"
           [attr.data-notification]="entry.id"
         >
-          <span class="read-state">
-            @if (entry.is_read) {
-              <span i18n="@@notificationRead">Read</span>
-            } @else {
-              <strong i18n="@@notificationUnread">Unread</strong>
-            }
-          </span>
-          @if (entry.kind === 'notification') {
-            <div class="notification-copy">
+          <div class="notification-copy">
+            @if (entry.kind === 'notification') {
               <p class="notification-sentence">
                 <a class="actor-link" [routerLink]="['/u', entry.actor.handle]">{{
                   entry.actor.display_name
@@ -70,34 +83,41 @@
                   {{ entry.source.item_name }}
                 }
               </a>
-              <time [attr.datetime]="entry.created_at">{{
-                entry.created_at | date: 'medium'
-              }}</time>
+            } @else {
+              <p class="unavailable-copy" i18n="@@notificationUnavailable">
+                Notification unavailable
+              </p>
+            }
+            <div class="notification-time">
+              @if (entry.is_read) {
+                <span class="sr-only" i18n="@@notificationRead">Read</span>
+              } @else {
+                <span class="sr-only" i18n="@@notificationUnread">Unread</span>
+              }
+              <time [attr.datetime]="entry.created_at"
+                >{{ entry.created_at | date: 'mediumDate' }} ·
+                {{ entry.created_at | date: 'shortTime' }}</time
+              >
             </div>
-          } @else {
-            <div class="notification-copy unavailable-copy">
-              <p i18n="@@notificationUnavailable">Notification unavailable</p>
-              <time [attr.datetime]="entry.created_at">{{
-                entry.created_at | date: 'medium'
-              }}</time>
-            </div>
-          }
+          </div>
           @if (!entry.is_read) {
             <button
               type="button"
-              class="mark-read"
-              [disabled]="marking().has(entry.id)"
+              class="quiet-action mark-read"
+              [disabled]="marking().has(entry.id) || markingAll()"
               (click)="markRead(entry)"
-              i18n="@@notificationMarkRead"
+              title="Mark as read"
+              i18n-title="@@notificationMarkRead"
             >
-              Mark as read
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 10-10" /></svg>
+              <span class="sr-only" i18n="@@notificationMarkRead">Mark as read</span>
             </button>
           }
         </li>
       }
     </ol>
-    <div class="load-more" aria-live="polite">
-      @if (hasMore()) {
+    @if (hasMore()) {
+      <div class="load-more" aria-live="polite">
         <button type="button" [disabled]="loadingMore()" (click)="loadMore()">
           @if (loadingMore()) {
             <span i18n="@@notificationsLoadingMore">Loading…</span>
@@ -105,7 +125,7 @@
             <span i18n="@@notificationsLoadMore">Load more</span>
           }
         </button>
-      }
-    </div>
+      </div>
+    }
   }
 </section>

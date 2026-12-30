@@ -123,13 +123,79 @@ describe('CatalogueManagePage inline record editor', () => {
     fixture.detectChanges();
   }
 
-  it('creates a stable draft before showing its fixed-target logo in the same editor', async () => {
+  it.each(['manufacturers', 'series'])(
+    'shows required markers and contextual help for %s',
+    async (kind) => {
+      const root = await render({ kind, create: '1' });
+      const form = root.querySelector<HTMLFormElement>('.record-editor')!;
+      const marks = form.querySelectorAll('.required-trigger .required-mark');
+      expect(marks).toHaveLength(kind === 'series' ? 2 : 1);
+      expect(marks[0].closest('.canonical-name-label')?.querySelector('label')?.htmlFor).toBe(
+        'record-name',
+      );
+      expect(form.querySelectorAll('.canonical-name-label button')).toHaveLength(1);
+      expect(marks[0].textContent?.trim()).toBe('*');
+      expect(form.querySelector<HTMLInputElement>('#record-name')!.required).toBe(true);
+      expect(form.querySelector<HTMLElement>('#catalogue-save-requirement')!.hidden).toBe(true);
+      const save = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+      expect(save.disabled).toBe(true);
+      expect(save.getAttribute('aria-describedby')).toBe('catalogue-save-requirement');
+      form.querySelector<HTMLButtonElement>('.canonical-name-label .info-trigger')!.click();
+      fixture.detectChanges();
+      expect(form.querySelector('[role=note]')!.textContent).toContain('cannot be changed');
+      expect(form.querySelector('.editor-actions app-info-disclosure')).toBeNull();
+      expect(form.querySelector('#catalogue-save-requirement')!.textContent).toContain(
+        'Enter the original name',
+      );
+      await type(root, '#record-name', 'Test name');
+      fixture.detectChanges();
+      if (kind === 'series') {
+        expect(form.querySelector('#catalogue-save-requirement')!.textContent).toContain(
+          'Choose a manufacturer',
+        );
+        expect(save.disabled).toBe(true);
+      } else {
+        expect(form.querySelector('#catalogue-save-requirement')).toBeNull();
+        expect(save.hasAttribute('aria-describedby')).toBe(false);
+        expect(save.disabled).toBe(false);
+      }
+      expect(api.create).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(['manufacturers', 'series'])(
+    'keeps the secondary translation in a closed group for %s',
+    async (kind) => {
+      const root = await render({ kind, edit: kind === 'series' ? SERIES.id : MAKER.id });
+      const translation = root.querySelector<HTMLDetailsElement>('details.translations')!;
+      expect(translation.open).toBe(false);
+      expect(translation.querySelector('[required], [aria-required="true"]')).toBeNull();
+      expect(translation.querySelector('#record-name-ru')).not.toBeNull();
+      expect(translation.querySelector('#record-description-ru')).not.toBeNull();
+      expect(translation.querySelector('#record-name-en')).toBeNull();
+      expect(root.querySelector('.mila-editor-back svg')).not.toBeNull();
+      translation.open = true;
+      await type(root, '#record-description-ru', 'Описание');
+      translation.open = false;
+      await submit(root);
+      expect(api.update).toHaveBeenCalledWith(
+        kind,
+        expect.anything(),
+        expect.objectContaining({
+          description_ru: 'Описание',
+          display_name_ru: MAKER.display_name_ru,
+        }),
+      );
+    },
+  );
+
+  it('stages localized logos before creating a stable target', async () => {
     const root = await render();
     expect(root.querySelector('.record-list')).toBeNull();
     expect(root.querySelector('[role="tablist"]')).toBeNull();
-    expect(root.querySelector('app-catalogue-logo-page')).toBeNull();
+    expect(root.querySelectorAll('app-catalogue-logo-page input[type=file]')).toHaveLength(2);
     expect(api.list).not.toHaveBeenCalled();
-    expect(root.textContent).toContain('Save this record to add its logo here.');
+    expect(logo.getTarget).not.toHaveBeenCalled();
     await type(root, '#record-name', 'New maker');
     await submit(root);
     expect(api.create).toHaveBeenCalledWith(
@@ -183,8 +249,18 @@ describe('CatalogueManagePage inline record editor', () => {
       expect.objectContaining({ lock_version: 3 }),
       'publish',
     );
-    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
-    root.querySelector<HTMLButtonElement>('.danger-outline')!.click();
+    const archive = root.querySelector<HTMLButtonElement>('.editor-actions .archive-record')!;
+    archive.click();
+    fixture.detectChanges();
+    expect(root.querySelector('app-confirm-action h2')?.textContent).toContain(
+      'Archive this record?',
+    );
+    root.querySelector<HTMLButtonElement>('app-confirm-action .cancel')!.click();
+    fixture.detectChanges();
+    expect(api.action).toHaveBeenCalledTimes(1);
+    archive.click();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('app-confirm-action .confirm')!.click();
     await fixture.whenStable();
     expect(api.action).toHaveBeenLastCalledWith(
       'manufacturers',
@@ -199,7 +275,10 @@ describe('CatalogueManagePage inline record editor', () => {
     api.isConflict.mockReturnValue(true);
     api.errorMessage.mockReturnValue('This record changed in another session.');
     await submit(root);
-    expect(root.querySelector('[role="alert"]')!.textContent).toContain('another session');
+    const issue = root.querySelector('[role="alert"]')!;
+    expect(issue.textContent).toContain('another session');
+    expect(issue.nextElementSibling).toBe(root.querySelector('.editor-actions'));
+    expect(document.activeElement).toBe(issue);
     expect(api.get).toHaveBeenCalledTimes(1);
     [...root.querySelectorAll<HTMLButtonElement>('button')]
       .find((b) => b.textContent?.includes('Reload latest version'))!
@@ -325,12 +404,11 @@ describe('CatalogueManagePage inline record editor', () => {
     expect(root.querySelector('details.advanced-fields')).toBeNull();
     expect(root.querySelector('#record-website')).not.toBeNull();
     expect(root.querySelector('.lifecycle-options')).toBeNull();
-    expect(
-      root
-        .querySelector('.inline-logo')!
-        .compareDocumentPosition(root.querySelector('.archive-panel')!) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
+    expect(root.querySelector('.inline-logo')).not.toBeNull();
+    expect(root.querySelector('.archive-panel')).toBeNull();
+    const archive = root.querySelectorAll('.editor-actions [data-record-action="archive"]');
+    expect(archive).toHaveLength(1);
+    expect(archive[0].textContent?.trim()).toBe('Archive record');
     await submit(root);
     expect(api.update).toHaveBeenCalledWith(
       'manufacturers',
@@ -495,8 +573,9 @@ describe('CatalogueManagePage inline record editor', () => {
       'Pending description',
     );
     expect(root.textContent).toContain('Unsaved changes');
-    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
-    root.querySelector<HTMLButtonElement>('.archive-panel .danger-outline')!.click();
+    root.querySelector<HTMLButtonElement>('.editor-actions .archive-record')!.click();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('app-confirm-action .confirm')!.click();
     fixture.detectChanges();
     expect(root.querySelector('app-catalogue-localized-logos')).toBeNull();
     expect(root.textContent).toContain('Restore this record to edit its logo.');
@@ -510,8 +589,7 @@ describe('CatalogueManagePage inline record editor', () => {
       logoDirty: { set(value: boolean): void };
     };
     component.logoDirty.set(true);
-    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
-    root.querySelector<HTMLButtonElement>('.archive-panel .danger-outline')!.click();
+    root.querySelector<HTMLButtonElement>('.editor-actions .archive-record')!.click();
     fixture.detectChanges();
     expect(api.action).not.toHaveBeenCalled();
     root.querySelector<HTMLButtonElement>('[role=alertdialog] .primary')!.click();
@@ -519,10 +597,13 @@ describe('CatalogueManagePage inline record editor', () => {
     fixture.detectChanges();
     expect(root.querySelector('app-catalogue-localized-logos')).not.toBeNull();
     expect(api.action).not.toHaveBeenCalled();
-    root.querySelector<HTMLButtonElement>('.archive-panel .danger-outline')!.click();
+    root.querySelector<HTMLButtonElement>('.editor-actions .archive-record')!.click();
     fixture.detectChanges();
     root.querySelector<HTMLButtonElement>('[role=alertdialog] .danger-outline')!.click();
     await fixture.whenStable();
+    fixture.detectChanges();
+    expect(api.action).not.toHaveBeenCalled();
+    root.querySelector<HTMLButtonElement>('app-confirm-action .confirm')!.click();
     fixture.detectChanges();
     expect(api.action).toHaveBeenCalledWith(
       'manufacturers',

@@ -154,6 +154,10 @@ test('anonymous Collection and Item capability pages are safe, neutral, responsi
   await expect(page.getByText('Коллекция по ссылке')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Unlisted cabinet' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Сохранить', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'В закладки', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Убрать из закладок', exact: true })).toHaveCount(
+    0,
+  );
   await expect(page.getByText('PRIVATE NOTE')).toHaveCount(0);
   expect(privateMediaRequests).toBe(0);
   await expectNoOverflow(page);
@@ -182,6 +186,10 @@ test('anonymous Collection and Item capability pages are safe, neutral, responsi
   await page.goto(`${englishOrigin}/s/${itemToken}`);
   await expect(page.getByText('Shared item')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Save', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Add to bookmarks', exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole('button', { name: 'Remove from bookmarks', exact: true }),
+  ).toHaveCount(0);
   await expect(page.getByText('Private parent collection')).toHaveCount(0);
 
   const invalidToken = '0000000000000000000000000000000000000000000';

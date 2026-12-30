@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict
 from sqlalchemy import func, select
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.api.closed_alpha_auth import require_community_profile
 from scale_model_collection.api.public_collection_views import (
     PublicCollectionSummary,
     PublicOwnerSummary,
@@ -211,6 +212,7 @@ async def get_share_link_state(
 @owner_router.post(
     "/{target_path}/{target_id}",
     response_model=ShareLinkCreated,
+    dependencies=[Depends(require_community_profile)],
     status_code=status.HTTP_201_CREATED,
 )
 async def create_share_link(
@@ -305,6 +307,7 @@ async def revoke_share_link(
 @owner_router.post(
     "/{target_path}/{target_id}/regenerate",
     response_model=ShareLinkCreated,
+    dependencies=[Depends(require_community_profile)],
 )
 async def regenerate_share_link(
     target_path: TargetPath,

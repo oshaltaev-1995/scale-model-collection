@@ -1,5 +1,15 @@
 import { DatePipe } from '@angular/common';
-import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  DestroyRef,
+  effect,
+  HostListener,
+  inject,
+  Injector,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { finalize, Subscription } from 'rxjs';
@@ -16,6 +26,9 @@ import {
   SavedPagePredecessor,
   SavedReturnContextService,
 } from '../core/saved-return-context.service';
+import { CataloguePreview } from '../ui/catalogue-preview';
+import { BookmarkIcon } from '../ui/bookmark-icon';
+import { InfoDisclosure } from '../ui/info-disclosure';
 
 interface SavedRouteState {
   kind: UnifiedSavedFilter;
@@ -26,7 +39,7 @@ interface SavedRouteState {
 }
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [CataloguePreview, BookmarkIcon, DatePipe, InfoDisclosure, RouterLink],
   selector: 'app-saved-page',
   styleUrl: './saved-page.scss',
   templateUrl: './saved-page.html',
@@ -38,6 +51,7 @@ export class SavedPage implements OnInit {
   private readonly router = inject(Router);
   private readonly returnContexts = inject(SavedReturnContextService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
   private readonly returnKeys = new Map<string, string>();
   private readonly confirmedRemoved = new Set<string>();
   private request?: Subscription;
@@ -47,13 +61,19 @@ export class SavedPage implements OnInit {
   private resultSignature = '';
   private accountId = '';
   private routeReady = false;
-  private hasReturnContext = false;
+  protected readonly filters = [
+    { kind: 'all', label: $localize`:@@allFilter:All` },
+    { kind: 'items', label: $localize`:@@itemsFilter:Physical items` },
+    { kind: 'collections', label: $localize`:@@collectionsFilter:Collections` },
+    { kind: 'posts', label: $localize`:@@savedPostsFilter:Posts` },
+  ] as const;
 
   protected readonly result = signal<UnifiedSavedPageResponse | null>(null);
   protected readonly filter = signal<UnifiedSavedFilter>('all');
   protected readonly cursor = signal<string | null>(null);
   protected readonly loading = signal(true);
   protected readonly removing = signal<ReadonlySet<string>>(new Set());
+  protected readonly removalErrors = signal<ReadonlyMap<string, string>>(new Map());
   protected readonly failedImages = signal<ReadonlySet<string>>(new Set());
   protected readonly error = signal('');
   protected readonly invalidState = signal(false);
@@ -76,11 +96,13 @@ export class SavedPage implements OnInit {
       this.returnKeys.clear();
       this.confirmedRemoved.clear();
       this.removing.set(new Set());
+      this.removalErrors.set(new Map());
       this.failedImages.set(new Set());
       this.result.set(null);
       this.resultSignature = '';
       this.status.set('');
       this.error.set('');
+      this.refreshError.set('');
       this.updatePreviousPage();
       if (accountId && !this.invalidState()) this.reload();
       else this.loading.set(false);
@@ -100,9 +122,9 @@ export class SavedPage implements OnInit {
       this.generation += 1;
       this.visitId += 1;
       this.request?.unsubscribe();
-      this.hasReturnContext = state.returnKey !== null;
       this.filter.set(state.kind);
       this.cursor.set(state.cursor);
+      this.removalErrors.set(new Map());
       this.status.set('');
       this.refreshError.set('');
       if (!state.valid) {
@@ -113,7 +135,7 @@ export class SavedPage implements OnInit {
         this.previousPage.set(null);
         this.invalidState.set(true);
         this.error.set(
-          $localize`:@@savedStateInvalid:This Saved view is no longer valid. Return to the first page.`,
+          $localize`:@@savedStateInvalid:This bookmark page is no longer available. Return to the first page.`,
         );
         return;
       }
@@ -138,13 +160,18 @@ export class SavedPage implements OnInit {
     });
   }
 
-  protected remove(entry: UnifiedSavedEntry): void {
+  protected remove(entry: UnifiedSavedEntry, card: HTMLElement): void {
     const relationshipKey = this.entryKey(entry);
     if (this.removing().has(relationshipKey)) return;
+    const initialFocus = document.activeElement;
     const originVisit = this.visitId;
     const accountId = this.accountId;
     this.removing.update((current) => new Set(current).add(relationshipKey));
-    this.error.set('');
+    if (this.removalErrors().has(relationshipKey)) {
+      const remaining = new Map(this.removalErrors());
+      remaining.delete(relationshipKey);
+      this.removalErrors.set(remaining);
+    }
     this.status.set('');
     this.saved
       .removeUnified(entry.source, entry.saved_id)
@@ -158,18 +185,20 @@ export class SavedPage implements OnInit {
           this.confirmedRemoved.add(relationshipKey);
           this.reconcileConfirmedRemoval(relationshipKey);
           if (originVisit !== this.visitId) return;
-          this.status.set($localize`:@@savedRemoved:The content was removed from Saved.`);
+          this.status.set($localize`:@@savedRemoved:Bookmark removed.`);
           this.reload(true);
         },
         error: (error: unknown) => {
           if (originVisit === this.visitId && accountId === this.currentAccountId()) {
-            this.error.set(this.saved.errorMessage(error));
+            const message = this.saved.errorMessage(error);
+            this.removalErrors.update((errors) => new Map(errors).set(relationshipKey, message));
+            this.focusRemovalRetry(card, initialFocus);
           }
         },
       });
   }
 
-  protected reload(afterRemoval = false): void {
+  protected reload(background = false): void {
     if (this.invalidState()) return;
     const state: SavedRouteState = {
       kind: this.filter(),
@@ -178,19 +207,22 @@ export class SavedPage implements OnInit {
       valid: true,
       canonical: true,
     };
-    if (!afterRemoval) this.error.set('');
-    this.load(state, null, afterRemoval);
+    if (!background) this.error.set('');
+    this.load(state, null, background);
   }
 
-  protected refresh(): void {
-    if (this.cursor() === null && !this.hasReturnContext) {
-      this.reload();
-      return;
+  @HostListener('document:visibilitychange')
+  protected refreshOnReturn(): void {
+    // Reconcile bookmarks changed in another tab without losing the current page or focus.
+    if (
+      document.visibilityState === 'visible' &&
+      !this.loading() &&
+      !this.error() &&
+      this.accountId &&
+      this.accountId === this.currentAccountId()
+    ) {
+      this.reload(true);
     }
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { kind: this.filter(), cursor: null, savedReturn: null },
-    });
   }
 
   protected recover(): void {
@@ -300,13 +332,13 @@ export class SavedPage implements OnInit {
     return page.items.length > 0 && page.items.every((entry) => !entry.available);
   }
 
-  private load(state: SavedRouteState, returnKey: string | null, afterRemoval = false): void {
+  private load(state: SavedRouteState, returnKey: string | null, background = false): void {
     const generation = ++this.generation;
     const visit = this.visitId;
     const accountId = this.accountId;
     const signature = this.signature(state.kind, state.cursor);
     this.request?.unsubscribe();
-    if (!afterRemoval) this.loading.set(true);
+    if (!background) this.loading.set(true);
     this.request = this.saved
       .listUnified(state.kind, state.cursor)
       .pipe(
@@ -336,7 +368,7 @@ export class SavedPage implements OnInit {
         error: (error: unknown) => {
           if (generation !== this.generation || signature !== this.appliedSignature) return;
           const message = this.saved.errorMessage(error);
-          if (afterRemoval && this.result()) this.refreshError.set(message);
+          if (background && this.result()) this.refreshError.set(message);
           else {
             this.error.set(message);
             this.invalidState.set(this.saved.stateInvalid(error));
@@ -406,6 +438,24 @@ export class SavedPage implements OnInit {
 
   private currentAccountId(): string {
     return this.auth.user()?.id ?? '';
+  }
+
+  private focusRemovalRetry(card: HTMLElement, initialFocus: Element | null): void {
+    afterNextRender(
+      () => {
+        const alert = card.querySelector<HTMLElement>('.remove-error');
+        if (!alert?.isConnected) return;
+        // WebKit can leave the original focus in place on pointer clicks.
+        // Disabling a focused button may also return focus to the body.
+        const active = document.activeElement;
+        if (active !== document.body && active !== initialFocus) return;
+        const { top, bottom } = card.getBoundingClientRect();
+        if (bottom < 0 || top > window.innerHeight) return;
+        alert.querySelector('button')?.focus({ preventScroll: true });
+        alert.scrollIntoView?.({ block: 'nearest' });
+      },
+      { injector: this.injector },
+    );
   }
 
   private finishRemove(relationshipKey: string, accountId: string): void {

@@ -1,0 +1,172 @@
+@if (offer()?.offered) {
+  <button
+    type="button"
+    class="outline"
+    aria-haspopup="dialog"
+    (click)="open(panel, 'withdraw')"
+    [disabled]="loading()"
+    i18n="@@circleWithdraw"
+  >
+    Withdraw offer
+  </button>
+} @else {
+  <button
+    type="button"
+    class="outline visibility"
+    (click)="open(panel, 'visibility')"
+    [disabled]="loading()"
+    aria-haspopup="dialog"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+      @if (item().visibility === 'public') {
+        <path d="m3 3 18 18" />
+      }
+    </svg>
+    <span>{{ visibilityLabel() }}</span>
+  </button>
+  @if (eligible()) {
+    <button
+      type="button"
+      class="outline"
+      aria-haspopup="dialog"
+      (click)="open(panel, 'offer')"
+      [disabled]="loading()"
+      i18n="@@circleOffer"
+    >
+      Offer for exchange
+    </button>
+  }
+}
+<dialog
+  #panel
+  aria-labelledby="publication-title"
+  (cancel)="working() ? $event.preventDefault() : null"
+>
+  <h2 id="publication-title">
+    @switch (mode()) {
+      @case ('offer') {
+        <span i18n="@@circleExchange">Exchange fund</span>
+      }
+      @case ('withdraw') {
+        <span i18n="@@circleWithdraw">Withdraw offer</span>
+      }
+      @default {
+        <span i18n="@@circlePublic">Public profile</span>
+      }
+    }
+  </h2>
+  <strong>{{ item().name }}</strong>
+  @if (loading()) {
+    <p role="status" i18n="@@circlePreparing">Loading your model…</p>
+  } @else if (noProfile()) {
+    <p i18n="@@circleNeedProfile">Create or activate your public profile to share a model.</p>
+    <a routerLink="/profile" i18n="@@circlePublic">Public profile</a>
+  } @else if (failed()) {
+    <p role="alert" i18n="@@circleError">
+      Could not complete the request. Refresh the model and check its current status.
+    </p>
+  } @else if (visibility(); as state) {
+    @if (mode() === 'offer') {
+      <div class="offer-question">
+        <label for="listing" i18n="@@circleTerms">What would you like in exchange?</label>
+        <app-info-disclosure
+          class="copy-info"
+          label="Who can contact me about an exchange"
+          i18n-label="@@exchangeContactHelpLabel"
+        >
+          <span i18n="@@exchangeContactHelp"
+            >An active offer lets collectors contact you about this model even if you chose
+            “Nobody”. A new contact you don’t follow can send one request until you reply. You
+            arrange the exchange and delivery directly.</span
+          >
+        </app-info-disclosure>
+      </div>
+      <textarea
+        id="listing"
+        name="listing"
+        [(ngModel)]="description"
+        rows="3"
+        maxlength="600"
+        [disabled]="working()"
+      ></textarea>
+      @if (media().length) {
+        <p i18n="@@circleChooseOffer">
+          Choose photos for your offer. Only the selected photos will be added.
+        </p>
+        <div class="circle-photos">
+          @for (m of media(); track m.id; let i = $index) {
+            <button
+              type="button"
+              [disabled]="working()"
+              [attr.aria-pressed]="selected().includes(m.id)"
+              (click)="pick(m.id)"
+            >
+              <img [src]="source(m)" [alt]="i + 1" />
+              @if (selected().includes(m.id)) {
+                <span>✓</span>
+              }
+            </button>
+          }
+        </div>
+      }
+    }
+    @if (mode() === 'withdraw') {
+      <p i18n="@@circleEnd">
+        Remove this offer from the catalogue and your profile? The model will stay in Duplicates.
+      </p>
+    } @else if (mode() === 'visibility' && state.visibility === 'public') {
+      <p i18n="@@circleMakePrivate">Hide the public model page and withdraw any exchange offer?</p>
+    } @else {
+      <p i18n="@@circleDisclosure">
+        The model name, description and specifications will be public. Purchase details and private
+        notes will stay private.
+      </p>
+      @if (item().description) {
+        <blockquote>{{ item().description }}</blockquote>
+      }
+      <label class="confirm"
+        ><input
+          type="checkbox"
+          name="publishConsent"
+          [disabled]="working()"
+          [(ngModel)]="confirmed"
+        />
+        @if (mode() === 'offer') {
+          <span i18n="@@circleOfferConsent"
+            >Publish the model and this offer on my profile and in the catalogue</span
+          >
+        } @else {
+          <span i18n="@@circleConsentProfile">Publish this model on my profile</span>
+        }
+      </label>
+    }
+  }
+  <div class="panel-actions">
+    @if (visibility() && !failed()) {
+      <button
+        type="button"
+        [disabled]="
+          working() ||
+          ((mode() === 'offer' ||
+            (mode() === 'visibility' && visibility()?.visibility === 'private')) &&
+            !confirmed)
+        "
+        (click)="apply(panel)"
+        i18n="@@circleConfirm"
+      >
+        Confirm
+      </button>
+    }
+    <button
+      type="button"
+      class="outline"
+      [disabled]="working()"
+      (click)="panel.close()"
+      i18n="@@circleCancel"
+    >
+      Cancel
+    </button>
+  </div>
+</dialog>

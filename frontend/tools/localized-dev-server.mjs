@@ -12,13 +12,25 @@ import {
 
 const toolsDirectory = dirname(fileURLToPath(import.meta.url));
 const projectDirectory = resolve(toolsDirectory, '..');
-const outputDirectory = resolve(projectDirectory, 'dist/scale-model-collection/browser');
-const host = process.env['SMC_LOCALIZED_HOST'] ?? '0.0.0.0';
-const port = Number(process.env['SMC_LOCALIZED_PORT'] ?? '4200');
+const communityPreview = process.argv.includes('--community');
+const outputDirectory = resolve(
+  projectDirectory,
+  communityPreview ? 'dist/community/browser' : 'dist/scale-model-collection/browser',
+);
+const host = process.env['SMC_LOCALIZED_HOST'] ?? (communityPreview ? '127.0.0.1' : '0.0.0.0');
+const port = Number(process.env['SMC_LOCALIZED_PORT'] ?? (communityPreview ? '24324' : '4200'));
 const watch = process.env['SMC_LOCALIZED_WATCH'] !== 'false';
 const backend = new URL(process.env['SMC_BACKEND_PROXY_TARGET'] ?? 'http://localhost:8000');
 const accountBackend = isolatedAccountTarget(process.env['SMC_ISOLATED_ACCOUNT_PROXY_TARGET']);
-const disableServiceWorker = process.env['SMC_LOCALIZED_DISABLE_SERVICE_WORKER'] === 'true';
+const disableServiceWorker =
+  communityPreview || process.env['SMC_LOCALIZED_DISABLE_SERVICE_WORKER'] === 'true';
+if (
+  communityPreview &&
+  (!['127.0.0.1', 'localhost'].includes(host) ||
+    !['127.0.0.1', 'localhost', '[::1]'].includes(backend.hostname))
+) {
+  throw new Error('The local community preview requires a loopback frontend and API');
+}
 if (accountBackend && !['127.0.0.1', 'localhost'].includes(host)) {
   throw new Error('Isolated account review requires a loopback frontend host');
 }
@@ -165,7 +177,15 @@ const server = createServer(async (req, res) => {
 const angular = watch
   ? spawn(
       resolve(projectDirectory, 'node_modules/.bin/ng'),
-      ['build', '--watch', '--configuration', 'development', '--localize', '--poll', '1000'],
+      [
+        'build',
+        '--watch',
+        '--configuration',
+        communityPreview ? 'development,community' : 'development',
+        '--localize',
+        '--poll',
+        '1000',
+      ],
       { cwd: projectDirectory, env: process.env, stdio: 'inherit' },
     )
   : null;

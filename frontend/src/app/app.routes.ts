@@ -1,24 +1,48 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, CanDeactivateFn, CanMatchFn, Router, Routes } from '@angular/router';
-import { catchError, map, of, switchMap } from 'rxjs';
+import { catchError, map, of, shareReplay, switchMap } from 'rxjs';
 
+import { previewRoutes } from './preview.routes';
+import { staffRoutes } from './staff.routes';
 import { AuthPage } from './auth/auth-page';
-import { AuthService } from './core/auth.service';
-import { canManageCatalogue } from './core/catalogue-access';
+import { AuthService, SignOutNavigation } from './core/auth.service';
+import { canAdministerSite } from './core/catalogue-access';
 import {
   CATALOGUE_SECTION_KEYS,
   catalogueSectionKey,
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from './core/catalogue.service';
+import { ProfileAccessService } from './core/profile-onboarding.service';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 import { isDeferredWebPath, ReleaseFeatures, safeReleaseReturnUrl } from './core/release-features';
 import { LocalCollectionsPage } from './local-collections/local-collections-page';
 import { catalogueEditorPendingChangesGuard } from './ui/editor-unsaved-changes';
 
-export const guestOnlyGuard: CanActivateFn = () => {
+export const guestOnlyGuard: CanActivateFn = (route) => {
   const auth = inject(AuthService);
   const router = inject(Router);
+  // Only an explicit menu action may end a session, after canDeactivate has accepted leaving.
+  if (route.data?.['mode'] === 'login') {
+    const navigation = router.currentNavigation();
+    const request = navigation?.extras.info;
+    if (request instanceof SignOutNavigation && auth.user()?.id === request.userId) {
+      return auth.endSession().pipe(
+        map(() => {
+          if (router.currentNavigation() !== navigation && !auth.user()) {
+            void router.navigate(['/login'], { replaceUrl: true });
+          }
+          return true;
+        }),
+        catchError(() => {
+          request.failed = true;
+          return of(false);
+        }),
+        // A subsequent click can cancel the navigation after the server accepted sign-out.
+        shareReplay({ bufferSize: 1, refCount: false }),
+      );
+    }
+  }
   return auth.ensureInitialized().pipe(map((user) => (user ? router.createUrlTree(['/']) : true)));
 };
 
@@ -50,7 +74,7 @@ export const catalogueManagerGuard: CanActivateFn = () => {
     .ensureInitialized()
     .pipe(
       map((user) =>
-        canManageCatalogue(user) ? true : router.createUrlTree(user ? ['/'] : ['/login']),
+        canAdministerSite(user) ? true : router.createUrlTree(user ? ['/'] : ['/login']),
       ),
     );
 };
@@ -101,7 +125,7 @@ export const catalogueItemWorkspaceGuard: CanActivateFn = () => {
   const router = inject(Router);
   return auth.ensureInitialized().pipe(
     map((user) => {
-      const allowed = Boolean(user?.is_owner_admin);
+      const allowed = canAdministerSite(user);
       return allowed ? true : router.createUrlTree(user ? ['/'] : ['/login']);
     }),
   );
@@ -114,12 +138,12 @@ export const ownerAdminGuard: CanActivateFn = () => {
     .ensureInitialized()
     .pipe(
       map((user) =>
-        user?.is_owner_admin ? true : router.createUrlTree(user ? ['/'] : ['/login']),
+        canAdministerSite(user) ? true : router.createUrlTree(user ? ['/'] : ['/login']),
       ),
     );
 };
 
-export const communityModeratorGuard: CanActivateFn = () => {
+export const communityModerationGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const moderation = inject(ModerationService);
   const router = inject(Router);
@@ -157,6 +181,21 @@ export const communityNetworkGuard: CanActivateFn = () => {
     .pipe(map((enabled) => (enabled ? true : router.createUrlTree(['/']))));
 };
 
+/** Community participation requires an active profile, including direct links.
+ * Account recovery, owner profile settings and staff tools have their own rules. */
+export const profileMemberGuard: CanActivateFn = () => {
+  const router = inject(Router);
+  const access = inject(ProfileAccessService);
+  const unavailable = () => router.createUrlTree(['/profile']);
+  return inject(AuthService)
+    .ensureInitialized()
+    .pipe(
+      switchMap((user) => (user ? access.ensureLoaded() : of(false))),
+      map((active) => active || unavailable()),
+      catchError(() => of(unavailable())),
+    );
+};
+
 /** Release availability precedes authentication and lazy legacy component loading. */
 export const deferredWorkspaceGuard: CanMatchFn = (route, segments) =>
   inject(ReleaseFeatures).legacyWorkspaceEnabled
@@ -181,7 +220,10 @@ const configuredRoutes: Routes = [
   },
   {
     path: 'demo',
-    loadChildren: () => import('./demo/demo.routes').then((module) => module.demoRoutes),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: '/' },
+      { path: '**', redirectTo: '/unavailable' },
+    ],
   },
   { path: 'login', component: AuthPage, canActivate: [guestOnlyGuard], data: { mode: 'login' } },
   {
@@ -234,10 +276,6 @@ const configuredRoutes: Routes = [
       import('./support/support-project-page').then((module) => module.SupportProjectPage),
   },
   {
-    path: 'apps',
-    loadComponent: () => import('./apps/apps-page').then((module) => module.AppsPage),
-  },
-  {
     path: 'account/confirm-email',
     loadComponent: () =>
       import('./account/account-action-page').then((module) => module.AccountActionPage),
@@ -255,121 +293,22 @@ const configuredRoutes: Routes = [
     canDeactivate: [catalogueEditorPendingChangesGuard],
     loadComponent: () => import('./account/account-page').then((module) => module.AccountPage),
   },
-  {
-    path: 'profile',
-    canActivate: [authenticatedGuard],
-    loadComponent: () => import('./profile/profile-page').then((module) => module.ProfilePage),
-  },
-  {
-    path: 'privacy',
-    canActivate: [authenticatedGuard],
-    loadComponent: () => import('./privacy/privacy-page').then((module) => module.PrivacyPage),
-  },
-  {
-    path: 'community',
-    canActivate: [authenticatedGuard, communityNetworkGuard],
-    loadComponent: () =>
-      import('./community/community-page').then((module) => module.CommunityPage),
-  },
-  {
-    path: 'community/posts/:postId',
-    canActivate: [communityNetworkGuard],
-    loadComponent: () =>
-      import('./community/community-detail-page').then((module) => module.CommunityDetailPage),
-  },
-  {
-    path: 'feed',
-    canActivate: [authenticatedGuard],
-    loadComponent: () => import('./feed/feed-page').then((module) => module.FeedPage),
-  },
-  {
-    path: 'following',
-    canActivate: [authenticatedGuard],
-    loadComponent: () =>
-      import('./following/following-page').then((module) => module.FollowingPage),
-  },
-  {
-    path: 'followers',
-    canActivate: [authenticatedGuard],
-    loadComponent: () =>
-      import('./followers/followers-page').then((module) => module.FollowersPage),
-  },
-  {
-    path: 'collectors',
-    canActivate: [authenticatedGuard],
-    loadComponent: () =>
-      import('./collectors/collector-directory-page').then(
-        (module) => module.CollectorDirectoryPageComponent,
-      ),
-  },
-  {
-    path: 'saved',
-    canActivate: [authenticatedGuard],
-    loadComponent: () => import('./saved/saved-page').then((module) => module.SavedPage),
-  },
-  {
-    path: 'messages',
-    canActivate: [authenticatedGuard, messagingExchangeGuard],
-    loadComponent: () => import('./messages/messages-page').then((module) => module.MessagesPage),
-  },
-  {
-    path: 'messages/:conversationId',
-    canActivate: [authenticatedGuard, messagingExchangeGuard],
-    loadComponent: () => import('./messages/messages-page').then((module) => module.MessagesPage),
-  },
-  {
-    path: 'notifications/preferences',
-    canActivate: [authenticatedGuard],
-    loadComponent: () =>
-      import('./notification-preferences/notification-preferences-page').then(
-        (module) => module.NotificationPreferencesPage,
-      ),
-  },
-  {
-    path: 'notifications',
-    canActivate: [authenticatedGuard],
-    loadComponent: () =>
-      import('./notifications/notifications-page').then((module) => module.NotificationsPage),
-  },
-  {
-    path: 'moderation',
-    canActivate: [communityModeratorGuard],
-    loadComponent: () =>
-      import('./moderation/moderation-page').then((module) => module.ModerationPage),
-  },
-  {
-    path: 'admin/catalogue-archive',
-    canActivate: [ownerAdminGuard],
-    loadComponent: () =>
-      import('./catalogue/catalogue-archive-page').then((module) => module.CatalogueArchivePage),
-  },
-  {
-    path: 'admin',
-    canActivate: [ownerAdminGuard],
-    loadComponent: () => import('./admin/admin-page').then((module) => module.AdminPage),
-  },
-  {
-    path: 's/:token',
-    loadComponent: () =>
-      import('./share/shared-resource-page').then((module) => module.SharedResourcePage),
-  },
-  {
-    path: 'u/:handle/collections/:collectionSlug',
-    loadComponent: () =>
-      import('./public-collections/public-collection-page').then(
-        (module) => module.PublicCollectionPage,
-      ),
-  },
-  {
-    path: 'u/:handle/items/:publicItemId',
-    loadComponent: () =>
-      import('./public-collections/public-item-page').then((module) => module.PublicItemPage),
-  },
-  {
-    path: 'u/:handle',
-    loadComponent: () =>
-      import('./profile/public-profile-page').then((module) => module.PublicProfilePage),
-  },
+  ...previewRoutes({
+    authenticatedGuard,
+    communityNetworkGuard,
+    profileMemberGuard,
+    messagingExchangeGuard,
+    pendingChangesGuard,
+    communityModerationGuard,
+  }),
+  ...staffRoutes({
+    ownerAdminGuard,
+    pendingChangesGuard,
+    catalogueEditorPendingChangesGuard,
+    catalogueItemWorkspaceGuard,
+    authenticatedGuard,
+    catalogueManagerGuard,
+  }),
   {
     path: 'home',
     canMatch: [legacyHomeGuard],
@@ -386,7 +325,28 @@ const configuredRoutes: Routes = [
     component: LocalCollectionsPage,
   },
   {
+    path: 'collections/new',
+    canActivate: [authenticatedGuard],
+    canDeactivate: [pendingChangesGuard],
+    loadComponent: () => import('./shelf/shelf-model-page').then((m) => m.ShelfModelPage),
+  },
+  {
+    path: 'collections/models/:itemId',
+    canActivate: [authenticatedGuard],
+    canDeactivate: [pendingChangesGuard],
+    loadComponent: () => import('./shelf/shelf-model-page').then((m) => m.ShelfModelPage),
+  },
+  {
     path: 'collections',
+    pathMatch: 'full',
+    canMatch: [() => !inject(ReleaseFeatures).legacyWorkspaceEnabled],
+    canActivate: [authenticatedGuard],
+    loadComponent: () => import('./shelf/shelf-page').then((m) => m.ShelfPage),
+  },
+  {
+    path: 'collections',
+    pathMatch: 'full',
+    canMatch: [() => inject(ReleaseFeatures).legacyWorkspaceEnabled],
     loadComponent: () =>
       import('./collections/collections-page').then((module) => module.CollectionsPage),
   },
@@ -430,6 +390,12 @@ const configuredRoutes: Routes = [
       import('./catalogue/catalogue-page').then((module) => module.CataloguePage),
   },
   {
+    path: 'catalogue/items/:catalogueItemId/guide',
+    canDeactivate: [catalogueEditorPendingChangesGuard],
+    loadComponent: () =>
+      import('./catalogue/catalogue-guide-page').then((module) => module.CatalogueGuidePage),
+  },
+  {
     path: 'catalogue/items/:catalogueItemId',
     loadComponent: () =>
       import('./catalogue/catalogue-detail-page').then((module) => module.CatalogueDetailPage),
@@ -445,56 +411,6 @@ const configuredRoutes: Routes = [
       import('./catalogue/series-page').then((module) => module.CatalogueSeriesPage),
   },
   {
-    path: 'catalogue/manage/items/:catalogueItemId',
-    canActivate: [catalogueItemWorkspaceGuard],
-    canDeactivate: [catalogueEditorPendingChangesGuard],
-    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
-    loadComponent: () =>
-      import('./catalogue/catalogue-item-workspace-page').then(
-        (module) => module.CatalogueItemWorkspacePage,
-      ),
-  },
-  {
-    path: 'catalogue/manage',
-    canActivate: [ownerAdminGuard],
-    canDeactivate: [catalogueEditorPendingChangesGuard],
-    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
-    loadComponent: () =>
-      import('./catalogue/catalogue-manage-page').then((module) => module.CatalogueManagePage),
-  },
-  {
-    path: 'catalogue/logos',
-    canActivate: [ownerAdminGuard],
-    canDeactivate: [catalogueEditorPendingChangesGuard],
-    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
-    loadComponent: () =>
-      import('./catalogue/catalogue-logo-page').then((module) => module.CatalogueLogoPage),
-  },
-  {
-    path: 'catalogue/contributions',
-    canActivate: [authenticatedGuard],
-    loadComponent: () =>
-      import('./catalogue/contributions-page').then((module) => module.ContributionsPage),
-  },
-  {
-    path: 'catalogue/media',
-    canActivate: [ownerAdminGuard],
-    loadComponent: () =>
-      import('./catalogue/media-page').then((module) => module.CatalogueMediaPage),
-  },
-  {
-    path: 'catalogue/media-review',
-    canActivate: [catalogueManagerGuard],
-    loadComponent: () =>
-      import('./catalogue/media-review-page').then((module) => module.CatalogueMediaReviewPage),
-  },
-  {
-    path: 'catalogue/duplicates',
-    canActivate: [catalogueManagerGuard],
-    loadComponent: () =>
-      import('./catalogue/duplicate-review-page').then((module) => module.DuplicateReviewPage),
-  },
-  {
     path: 'items/:itemId',
     canDeactivate: [pendingChangesGuard],
     loadComponent: () => import('./collections/item-page').then((module) => module.ItemPage),
@@ -506,7 +422,7 @@ const configuredRoutes: Routes = [
   },
   // Preserve a useful destination for old links beneath deferred sections too.
   ...[
-    'demo',
+    'apps',
     'getting-started',
     'collections',
     'items',
@@ -525,7 +441,6 @@ const configuredRoutes: Routes = [
     'moderation',
     's',
     'u',
-    'apps',
     'catalogue/contributions',
     'catalogue/media',
     'catalogue/media-review',

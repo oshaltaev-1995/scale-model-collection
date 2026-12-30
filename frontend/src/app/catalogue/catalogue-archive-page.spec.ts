@@ -124,8 +124,12 @@ describe('CatalogueArchivePage', () => {
     expect(root.querySelectorAll('.archive-records > li')).toHaveLength(1);
     expect(root.textContent).toContain(MAKER.name);
     expect(root.textContent).not.toContain('Public maker');
-    expect(root.textContent).toContain('Archiving does not cascade');
-    expect(root.textContent).toContain('Restore publishes the selected record again');
+    expect(root.querySelector('.archive-help')).toBeNull();
+    expect(root.querySelector('.archive-count')?.textContent?.trim()).toBe('1');
+    root.querySelector<HTMLButtonElement>('app-info-disclosure button')!.click();
+    fixture.detectChanges();
+    expect(root.textContent).toContain('Archive models first');
+    expect(root.textContent).toContain('Each record is published separately');
     expect(api.list).toHaveBeenCalledWith('manufacturers', '');
     expect(api.listItemsPage).not.toHaveBeenCalled();
     expect(root.querySelector('a[href="/admin"]')).not.toBeNull();
@@ -151,10 +155,26 @@ describe('CatalogueArchivePage', () => {
     const root = await render({ kind: 'manufacturers', q: 'nothing' });
     expect(root.textContent).toContain('No archived records match this search.');
     expect(root.textContent).not.toContain('No archived records in this category.');
+    root.querySelector<HTMLButtonElement>('.search-clear')!.click();
+    expect(navigate).toHaveBeenLastCalledWith(['/admin/catalogue-archive'], {
+      queryParams: { kind: 'manufacturers', q: null },
+    });
     data.manufacturers = [];
     query.next(convertToParamMap({ kind: 'manufacturers' }));
     fixture.detectChanges();
     expect(root.textContent).toContain('No archived records in this category.');
+  });
+
+  it('returns keyboard focus to the same record after cancelling restore', async () => {
+    const root = await render();
+    const trigger = root.querySelector<HTMLButtonElement>('.restore-action')!;
+    trigger.focus();
+    openRestore(root);
+    root.querySelector<HTMLButtonElement>('[data-dialog-initial-focus]')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(trigger);
+    expect(api.action).not.toHaveBeenCalled();
   });
 
   it('restores with the observed version only after explicit publish confirmation', async () => {
@@ -163,7 +183,7 @@ describe('CatalogueArchivePage', () => {
     expect(api.action).not.toHaveBeenCalled();
     const dialog = root.querySelector('[role=dialog]')!;
     expect(dialog.textContent).toContain('Restore and publish this record?');
-    expect(dialog.textContent).toContain('Child records are restored separately');
+    expect(dialog.textContent).toContain('Only this record will return');
     dialog.querySelector<HTMLButtonElement>('.dialog-actions .primary')!.click();
     fixture.detectChanges();
     expect(api.action).toHaveBeenCalledExactlyOnceWith(

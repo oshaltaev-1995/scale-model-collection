@@ -10,6 +10,7 @@ from uuid import UUID, uuid4
 from sqlalchemy import func, literal, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from scale_model_collection.catalogue_display_images import display_derivative
 from scale_model_collection.catalogue_media import (
     PUBLIC_MEDIA_POLICY_VERSION,
     PUBLISHED_STATUS,
@@ -1490,6 +1491,7 @@ async def public_rows_from_cohort_publications(
     item_ids: list[UUID],
     *,
     derivative_kind: str,
+    zoom_keys: dict[UUID, str] | None = None,
 ) -> dict[UUID, tuple[CatalogueMedia, CatalogueMediaDerivative]]:
     requested = set(item_ids)
     if not requested:
@@ -1806,9 +1808,7 @@ async def public_rows_from_cohort_publications(
             )
         ):
             continue
-        derivative = next(
-            (candidate for candidate in derivatives if candidate.kind == derivative_kind), None
-        )
+        derivative = display_derivative(media, derivatives, derivative_kind, zoom_keys)
         if derivative is not None:
             result[item_id] = (media, derivative)
     return result

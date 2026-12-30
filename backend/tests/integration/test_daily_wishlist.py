@@ -1080,3 +1080,29 @@ async def test_conversion_rolls_back_when_acquisition_insert_fails(
         )
     assert row.fulfilled_at is None and row.fulfilled_collection_item_id is None
     assert orphan_count == 0
+
+
+@pytest.mark.integration
+async def test_marque_query_matches_the_same_models_in_shelf_collection_and_wishlist(
+    phase5_context: tuple[AsyncClient, Database, Settings, FastAPI],
+) -> None:
+    owner, database, settings, _app = phase5_context
+    headers = await _register_verify_login(owner, database, settings, email="marque@example.com")
+    collection = (await owner.get("/api/v1/collections")).json()[0]["id"]
+    items = f"/api/v1/collections/{collection}/items"
+    wishlist = "/api/v1/wishlist"
+    for name in ("ЛуАЗ-969", "УАЗ-469Б", "КуАЗ-985", "КамАЗ-5320", "МАЗ-500"):
+        for endpoint in (items, wishlist):
+            result = await owner.post(endpoint, headers=headers, json={"name": name})
+            assert result.status_code == 201, result.text
+    for endpoint in (items, wishlist, "/api/v1/search/items", "/api/v1/search/shelf"):
+        for query, expected in {
+            "УАЗ": "УАЗ-469Б",
+            "UAZ469": "УАЗ-469Б",
+            "LuAZ": "ЛуАЗ-969",
+            "мАз": "МАЗ-500",
+            "КамАЗ": "КамАЗ-5320",
+        }.items():
+            result = await owner.get(endpoint, params={"q": query})
+            assert result.status_code == 200
+            assert [r["name"] for r in result.json()["items"]] == [expected], (endpoint, query)

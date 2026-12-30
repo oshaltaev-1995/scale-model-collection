@@ -1,6 +1,11 @@
 import { provideHttpClient, withInterceptors, withXsrfConfiguration } from '@angular/common/http';
 import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withHashLocation, withInMemoryScrolling } from '@angular/router';
+import {
+  provideRouter,
+  withHashLocation,
+  withInMemoryScrolling,
+  withRouterConfig,
+} from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 
 import { API_BASE_URL } from './core/api-base-url';
@@ -22,6 +27,8 @@ export const appConfig: ApplicationConfig = {
     ),
     provideRouter(
       routes,
+      // Staying in an editor after Back must preserve the previous history entry.
+      withRouterConfig({ canceledNavigationResolution: 'computed' }),
       withInMemoryScrolling({
         anchorScrolling: 'disabled',
         scrollPositionRestoration: 'disabled',
@@ -29,7 +36,7 @@ export const appConfig: ApplicationConfig = {
       ...(nativeRuntimeAvailable() ? [withHashLocation()] : []),
     ),
     provideServiceWorker('ngsw-worker.js', {
-      enabled: !isDevMode(),
+      enabled: !isDevMode() && !nativeRuntimeAvailable(),
       registrationStrategy: 'registerWhenStable:30000',
     }),
     { provide: API_BASE_URL, useValue: '/api/v1' },

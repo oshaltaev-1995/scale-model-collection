@@ -82,7 +82,10 @@ async def test_latest_and_following_are_distinct_keyset_sources(
         AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
     ],
 ) -> None:
-    author, viewer, anonymous, database, settings, _storage = community_feed_context
+    author, viewer, reader, database, settings, _storage = community_feed_context
+    await _create_profile(
+        reader, database, settings, email="observer@example.com", handle="observer"
+    )
     author_headers = await _create_profile(
         author,
         database,
@@ -101,12 +104,12 @@ async def test_latest_and_following_are_distinct_keyset_sources(
     followers = await _post(author, author_headers, "Followers chronology", "followers")
     public_new = await _post(author, author_headers, "Public chronology two")
 
-    latest = await anonymous.get("/api/v1/community/feed/latest?limit=1")
+    latest = await reader.get("/api/v1/community/feed/latest?limit=1")
     assert latest.status_code == 200, latest.text
     assert latest.json()["source"] == "latest"
     assert [row["id"] for row in latest.json()["items"]] == [public_new["id"]]
     assert latest.json()["next_cursor"] is not None
-    latest_next = await anonymous.get(
+    latest_next = await reader.get(
         "/api/v1/community/feed/latest",
         params={"limit": 1, "cursor": latest.json()["next_cursor"]},
     )
@@ -142,7 +145,7 @@ async def test_latest_and_following_are_distinct_keyset_sources(
         erased.author_user_id = None
         erased.author_public_profile_id = None
         erased.author_erased_at = utcnow()
-    erased_latest = await anonymous.get("/api/v1/community/feed/latest")
+    erased_latest = await reader.get("/api/v1/community/feed/latest")
     erased_projection = next(
         row for row in erased_latest.json()["items"] if row["id"] == public_old["id"]
     )
@@ -238,7 +241,10 @@ async def test_public_profile_posts_follow_current_audience_without_count_leakag
         AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
     ],
 ) -> None:
-    author, viewer, anonymous, database, settings, _storage = community_feed_context
+    author, viewer, reader, database, settings, _storage = community_feed_context
+    await _create_profile(
+        reader, database, settings, email="observer@example.com", handle="observer"
+    )
     author_headers = await _create_profile(
         author,
         database,
@@ -256,9 +262,9 @@ async def test_public_profile_posts_follow_current_audience_without_count_leakag
     public = await _post(author, author_headers, "Profile public")
     followers = await _post(author, author_headers, "Profile followers", "followers")
 
-    anonymous_page = await anonymous.get("/api/v1/public-profiles/profile-post-author/posts")
-    assert [row["id"] for row in anonymous_page.json()["items"]] == [public["id"]]
-    assert "total" not in anonymous_page.json()
+    reader_page = await reader.get("/api/v1/public-profiles/profile-post-author/posts")
+    assert [row["id"] for row in reader_page.json()["items"]] == [public["id"]]
+    assert "total" not in reader_page.json()
 
     await viewer.post(
         "/api/v1/follows/profiles/profile-post-author", headers=viewer_headers, json={}
@@ -276,7 +282,10 @@ async def test_feed_projection_query_count_does_not_grow_per_post(
         AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
     ],
 ) -> None:
-    author, _viewer, anonymous, database, settings, _storage = community_feed_context
+    author, _viewer, reader, database, settings, _storage = community_feed_context
+    await _create_profile(
+        reader, database, settings, email="observer@example.com", handle="observer"
+    )
     headers = await _create_profile(
         author,
         database,
@@ -294,7 +303,7 @@ async def test_feed_projection_query_count_does_not_grow_per_post(
 
     event.listen(database.engine.sync_engine, "before_cursor_execute", count_statement)
     try:
-        first = await anonymous.get("/api/v1/community/feed/latest?limit=12")
+        first = await reader.get("/api/v1/community/feed/latest?limit=12")
         assert first.status_code == 200
         one_post_queries = statements
         event.remove(database.engine.sync_engine, "before_cursor_execute", count_statement)
@@ -304,7 +313,7 @@ async def test_feed_projection_query_count_does_not_grow_per_post(
 
         statements = 0
         event.listen(database.engine.sync_engine, "before_cursor_execute", count_statement)
-        many = await anonymous.get("/api/v1/community/feed/latest?limit=12")
+        many = await reader.get("/api/v1/community/feed/latest?limit=12")
         assert many.status_code == 200
         assert len(many.json()["items"]) == 6
         assert statements <= one_post_queries + 1

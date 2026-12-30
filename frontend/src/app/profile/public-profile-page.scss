@@ -2,7 +2,6 @@
   display: block;
   width: 100%;
   min-width: 0;
-  max-width: calc(100vw - 1.5rem);
 }
 
 .public-profile-page {
@@ -24,12 +23,11 @@
 
 .display-name {
   hyphens: manual;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   word-break: normal;
 }
 
-.technical-identity,
-.link-list a {
+.technical-identity {
   overflow-wrap: anywhere;
 }
 
@@ -350,8 +348,7 @@
   box-shadow: var(--smc-shadow-raised);
 }
 
-.message-dialog header,
-.message-dialog-actions {
+.message-dialog header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -363,14 +360,8 @@
   margin: 0;
 }
 
-.message-dialog textarea {
-  width: 100%;
-}
-
-.message-dialog-count {
-  color: var(--smc-muted);
-  font-size: 0.8rem;
-  text-align: right;
+.message-dialog-actions {
+  min-width: 0;
 }
 
 .message-dialog-error {
@@ -380,15 +371,11 @@
   color: var(--ov-error);
 }
 
-.message-dialog-actions {
-  justify-content: flex-end;
-}
-
 .follow-actions button {
   min-width: 7rem;
 }
 
-.follow-actions span {
+.follow-actions > span {
   color: var(--smc-muted);
   font-size: 0.85rem;
 }
@@ -500,8 +487,7 @@ h1 {
   font-size: 1rem;
 }
 
-.interest-list,
-.link-list {
+.interest-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
@@ -515,12 +501,6 @@ h1 {
   border: 1px solid var(--smc-border);
   border-radius: 999px;
   background: var(--smc-surface-subtle);
-}
-
-.link-list a {
-  display: inline-block;
-  min-height: 2.75rem;
-  padding: 0.65rem 0.85rem;
 }
 
 .not-found,
@@ -571,4 +551,23 @@ h1 {
   .profile-exchange-card {
     grid-template-columns: minmax(6.5rem, 32%) minmax(0, 1fr);
   }
+}
+
+.offer-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.offer-cover {
+  position: relative;
+  min-width: 0;
+  align-self: start;
+}
+.offer-cover app-subject-report {
+  position: absolute;
+  bottom: 0.4rem;
+  right: 0.4rem;
+  background: var(--smc-surface, #fff);
+  border-radius: 50%;
 }

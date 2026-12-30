@@ -132,14 +132,15 @@
           <p class="eyebrow">{{ item.manufacturer_name }}</p>
           <h2>{{ item.name }}</h2>
           <p>{{ itemMeta(item) }}</p>
-          <a
-            class="button-link admin-action"
-            [routerLink]="['/catalogue/manage/items', item.id]"
-            [queryParams]="{ return: workspaceReturnUrl() }"
-            i18n="@@catalogueWorkspaceOpenModel"
-            >Open model workspace</a
-          >
-
+          @if (auth.user()?.is_owner_admin || auth.user()?.is_site_admin) {
+            <a
+              class="button-link admin-action"
+              [routerLink]="['/catalogue/manage/items', item.id]"
+              [queryParams]="{ return: workspaceReturnUrl() }"
+              i18n="@@catalogueWorkspaceOpenModel"
+              >Open model workspace</a
+            >
+          }
           <div class="status-pair">
             <div>
               <span i18n="@@catalogueIllustrationReviewStatus">Review status</span>

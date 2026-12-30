@@ -1,10 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, Page, test } from '@playwright/test';
 
-import type { CommunityPost } from '../src/app/core/community.service';
+import type { CommunityComment, CommunityPost } from '../src/app/core/community.service';
+import type { UnifiedSavedEntry } from '../src/app/core/saved-content.service';
 import { englishOrigin, russianOrigin } from './environment';
 
 const postId = '97000000-0000-4000-8000-000000000001';
+const createdPostId = '97000000-0000-4000-8000-000000000008';
+const savedPostId = '97000000-0000-4000-8000-000000000005';
 const json = (body: unknown, status = 200) => ({
   status,
   contentType: 'application/json',
@@ -16,27 +19,30 @@ test('Community composer publishes a plain-text Post and opens its safe structur
 }) => {
   const fixture = await mockCommunity(page, { isOwner: false });
   await page.goto(`${englishOrigin}/community`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Community' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Feed', exact: true })).toBeVisible();
   await expect(page.getByText('An editorial collector observation.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Neutral catalogue model' })).toBeVisible();
   await expect(page.getByRole('tab', { name: 'For You' })).toHaveAttribute('aria-selected', 'true');
 
   await page.getByRole('tab', { name: 'Following' }).click();
   await expect(page.getByText('Follow collectors to see their public')).toBeVisible();
-  await page.getByRole('button', { name: 'Explore Latest' }).click();
+  await page.getByRole('button', { name: 'Explore For You' }).click();
   await expect(page.getByText('An editorial collector observation.')).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'For You' })).toHaveAttribute('aria-selected', 'true');
 
-  await page.getByText('Share with the community', { exact: true }).click();
+  await page.getByRole('link', { name: 'Open post' }).click();
+  await expect(page).toHaveURL((url) => url.pathname === `/en/community/posts/${postId}`);
+  await expect(page.getByText('An editorial collector observation.')).toBeVisible();
+  await page.goBack();
+  await page.getByRole('button', { name: 'Create post', exact: true }).click();
   await page.getByLabel('Post text').fill('A newly shared plain-text note.');
   await page.getByLabel('Audience').selectOption('followers');
   await page.getByRole('button', { name: 'Publish' }).click();
-  await expect(page.getByText('Your post was shared.')).toBeVisible();
+  await expect(page).toHaveURL((url) => url.pathname === `/en/community/posts/${createdPostId}`);
   expect(fixture.createdBodies()).toEqual(['A newly shared plain-text note.']);
   expect(fixture.createdAudiences()).toEqual(['followers']);
 
-  await page.getByRole('link', { name: 'Open post' }).first().click();
-  await expect(page).toHaveURL((url) => url.pathname === `/en/community/posts/${postId}`);
-  await expect(page.getByText('An editorial collector observation.')).toBeVisible();
+  await expect(page.getByText('A newly shared plain-text note.')).toBeVisible();
   await expect(page.getByText('owner_user_id')).toHaveCount(0);
   await expectNoSeriousAxeViolations(page);
 });
@@ -48,18 +54,84 @@ test('Community is localized, responsive, accessible, and fails closed while OFF
   for (const width of [320, 390, 768, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
     await page.goto(`${russianOrigin}/community`);
-    await expect(page.getByRole('heading', { level: 1, name: 'Сообщество' })).toBeVisible();
-    await page.getByText('Поделиться с сообществом', { exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Лента', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Создать публикацию', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Опубликовать' })).toBeVisible();
-    await expect(page.getByLabel('Параметры рекомендаций')).toBeVisible();
+    await expect(page.locator('summary[aria-label="Действия с публикацией"]')).toBeVisible();
     await expectNoOverflow(page, width);
   }
   await expectNoSeriousAxeViolations(page);
 
   fixture.disable();
   await page.goto(`${englishOrigin}/community`);
-  await expect(page).toHaveURL(/\/home$/u);
-  await expect(page.getByRole('link', { name: 'Community', exact: true })).toHaveCount(0);
+  await expect(page).toHaveURL(`${englishOrigin}/`);
+  await expect(page.locator('a[href$="/community"]')).toHaveCount(0);
+  await expect(page.locator('app-community-post-card')).toHaveCount(0);
+});
+
+test('Feed reactions and bookmarks remain independent across the feed, post and bookmarks', async ({
+  page,
+}) => {
+  const fixture = await mockCommunity(page, { isOwner: false });
+  await page.goto(`${englishOrigin}/community`);
+  const card = page
+    .locator('app-community-post-card')
+    .filter({ hasText: 'An editorial collector observation.' });
+  const button = (name: string) => card.getByRole('button', { name, exact: true });
+  const checkState = async (liked: boolean, saved: boolean) => {
+    await expect(button(liked ? 'Appreciate 1' : 'Appreciate 0')).toHaveAttribute(
+      'aria-pressed',
+      String(liked),
+    );
+    await expect(button(saved ? 'Remove from bookmarks' : 'Add to bookmarks')).toHaveAttribute(
+      'aria-pressed',
+      String(saved),
+    );
+  };
+  await checkState(false, false);
+  await button('Appreciate 0').click();
+  await checkState(true, false);
+  await button('Add to bookmarks').click();
+  await checkState(true, true);
+  await page.reload();
+  await checkState(true, true);
+  await button('Appreciate 1').click();
+  await checkState(false, true);
+  await button('Appreciate 0').click();
+  await checkState(true, true);
+  await button('Remove from bookmarks').click();
+  await checkState(true, false);
+  await button('Add to bookmarks').click();
+  await checkState(true, true);
+  expect(fixture.reactionMutations()).toBe(3);
+  expect(fixture.saveMutations()).toBe(3);
+
+  await page.goto(`${englishOrigin}/saved?kind=posts`);
+  const posts = page.getByRole('link', { name: 'Posts', exact: true });
+  await expect(posts).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByText('An editorial collector observation.')).toBeVisible();
+  await page.getByRole('link', { name: 'Open discussion' }).click();
+  await expect(page).toHaveURL((url) => url.pathname === `/en/community/posts/${postId}`);
+  await checkState(true, true);
+  await page.getByRole('link', { name: /Back to Bookmarks/u }).click();
+  await expect(posts).toHaveAttribute('aria-current', 'page');
+  await page.getByRole('button', { name: 'Remove from bookmarks', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'No bookmarks here yet' })).toBeVisible();
+  await page.goto(`${englishOrigin}/community`);
+  await checkState(true, false);
+});
+
+test('Feed reaction and bookmark controls are responsive and accessible', async ({ page }) => {
+  await mockCommunity(page, { isOwner: false });
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
+    await page.goto(`${englishOrigin}/community`);
+    const card = page.locator('app-community-post-card');
+    await expect(card.getByRole('button', { name: 'Appreciate 0', exact: true })).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Add to bookmarks', exact: true })).toBeVisible();
+    await expectNoOverflow(page, width);
+    await expectNoSeriousAxeViolations(page);
+  }
 });
 
 test('Community detail supports calm reactions, saves, discussion, reporting, mobile, and Axe', async ({
@@ -74,15 +146,19 @@ test('Community detail supports calm reactions, saves, discussion, reporting, mo
   await expect(appreciate).toHaveAttribute('aria-pressed', 'true');
   await expect(appreciate).toContainText('1');
 
-  const save = page.getByRole('button', { name: 'Save' });
-  await save.click();
-  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Add to bookmarks', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Remove from bookmarks', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
 
   await page.getByLabel('Comment').fill('A thoughtful public reply.');
   await page.getByRole('button', { name: 'Add comment' }).click();
   await expect(page.getByText('A thoughtful public reply.')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Report' }).first().click();
+  const actions = page.locator('.recommendation-menu');
+  await expect(actions.getByRole('button', { name: 'Report', exact: true })).toBeHidden();
+  await actions.locator('summary').click();
+  await actions.getByRole('button', { name: 'Report', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Report content' })).toBeVisible();
   await page.getByRole('button', { name: 'Submit report' }).click();
   await expect(page.getByText('Report received. Thank you.')).toBeVisible();
@@ -106,11 +182,14 @@ test('For You records rendered impressions and keeps reversible feedback separat
   await expect.poll(() => fixture.impressionBatches().length).toBe(1);
   expect(fixture.impressionBatches()[0]).toEqual(['signed-delivery-a']);
 
-  await page.getByLabel('Recommendation options').click();
+  const actions = page.locator('summary[aria-label="Post actions"]');
+  await actions.click();
   await expect(page.getByRole('button', { name: 'Not interested' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Hide post' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Don’t recommend this collector' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Report' })).toBeVisible();
+  const report = page.getByRole('link', { name: 'Report', exact: true });
+  await expect(report).toBeVisible();
+  await expect(report).toHaveAttribute('href', `/en/community/posts/${postId}?report=1`);
   await page.getByRole('button', { name: 'Not interested' }).click();
   await expect(page.getByText('Your recommendations have been adjusted.')).toBeVisible();
   await expect(page.getByText('An editorial collector observation.')).toHaveCount(0);
@@ -120,14 +199,14 @@ test('For You records rendered impressions and keeps reversible feedback separat
   await expect(page.getByText('An editorial collector observation.')).toBeVisible();
   expect(fixture.feedbackClears()).toBe(1);
 
-  await page.getByLabel('Recommendation options').click();
+  await actions.click();
   await page.getByRole('button', { name: 'Hide post' }).click();
   await expect(page.getByText('Post hidden from For You.')).toBeVisible();
   await expect(page.getByText('An editorial collector observation.')).toHaveCount(0);
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(page.getByText('An editorial collector observation.')).toBeVisible();
 
-  await page.getByLabel('Recommendation options').click();
+  await actions.click();
   await page.getByRole('button', { name: 'Don’t recommend this collector' }).click();
   await expect(page.getByText('This collector will no longer be recommended')).toBeVisible();
   await expect(page.getByText('An editorial collector observation.')).toHaveCount(0);
@@ -165,18 +244,8 @@ async function mockCommunity(
   const createdBodies: string[] = [];
   const createdAudiences: string[] = [];
   const createdComments: string[] = [];
-  const comments: Array<{
-    id: string;
-    post_id: string;
-    parent_comment_id: string | null;
-    author: CommunityPost['author'];
-    state: 'available';
-    body: string;
-    created_at: string;
-    updated_at: string;
-    edited_at: null;
-    is_owner: boolean;
-  }> = [];
+  const comments: CommunityComment[] = [];
+  let created: CommunityPost | undefined;
   let post: CommunityPost = {
     id: postId,
     author: { state: 'active', handle: 'editorial-collector', display_name: 'Editorial Collector' },
@@ -304,25 +373,69 @@ async function mockCommunity(
       return route.fulfill(json({ id: 'author-preference-a', kind: 'suppress' }));
     }
     if (path === '/api/v1/community/posts' && route.request().method() === 'POST') {
-      const payload = route.request().postDataJSON() as { body: string; audience: string };
+      const payload = route.request().postDataJSON() as Pick<CommunityPost, 'body' | 'audience'>;
       createdBodies.push(payload.body);
       createdAudiences.push(payload.audience);
-      return route.fulfill(json({ ...post, body: payload.body, audience: payload.audience }, 201));
+      created = {
+        ...post,
+        id: createdPostId,
+        body: payload.body,
+        audience: payload.audience,
+        is_owner: true,
+        linked_objects: [],
+      };
+      return route.fulfill(json(created, 201));
     }
+    if (created && path === `/api/v1/community/posts/${created.id}`) {
+      return route.fulfill(json(created));
+    }
+    if (created && path === `/api/v1/community/posts/${created.id}/comments`) {
+      return route.fulfill(json({ items: [], next_cursor: null }));
+    }
+    const method = route.request().method();
     if (
       path === `/api/v1/community/posts/${postId}/reaction` &&
-      route.request().method() === 'PUT'
+      (method === 'PUT' || method === 'DELETE')
     ) {
       reactionMutations += 1;
-      post = { ...post, reaction_count: 1, viewer_reacted: true };
-      return route.fulfill(json({ reaction_count: 1, viewer_reacted: true }));
+      const state = { viewer_reacted: method === 'PUT', reaction_count: method === 'PUT' ? 1 : 0 };
+      post = { ...post, ...state };
+      return route.fulfill(json(state));
     }
-    if (path === `/api/v1/community/posts/${postId}/save` && route.request().method() === 'PUT') {
+    if (
+      path === `/api/v1/community/posts/${postId}/save` &&
+      (method === 'PUT' || method === 'DELETE')
+    ) {
       saveMutations += 1;
-      post = { ...post, viewer_saved: true };
+      post = { ...post, viewer_saved: method === 'PUT' };
       return route.fulfill(
-        json({ viewer_saved: true, saved_id: '97000000-0000-4000-8000-000000000005' }),
+        json({ viewer_saved: post.viewer_saved, saved_id: post.viewer_saved ? savedPostId : null }),
       );
+    }
+    if (path === '/api/v1/saved/unified' && method === 'GET') {
+      const kind = url.searchParams.get('kind') ?? 'all';
+      const items: UnifiedSavedEntry[] =
+        post.viewer_saved && (kind === 'all' || kind === 'posts')
+          ? [
+              {
+                source: 'post',
+                saved_id: savedPostId,
+                saved_at: post.created_at,
+                target_kind: 'community_post',
+                available: true,
+                can_remove: true,
+                owner: null,
+                collection: null,
+                item: null,
+                post,
+              },
+            ]
+          : [];
+      return route.fulfill(json({ items, next_cursor: null, total: items.length, kind }));
+    }
+    if (path === `/api/v1/saved/unified/post/${savedPostId}` && method === 'DELETE') {
+      post = { ...post, viewer_saved: false };
+      return route.fulfill({ status: 204 });
     }
     if (path === `/api/v1/community/posts/${postId}/comments`) {
       if (route.request().method() === 'GET') {

@@ -499,18 +499,17 @@ async def test_role_repair_is_explicit_independent_and_audited(
 ) -> None:
     database, _ = recovery_context
     user = await _user(database, email="roles@example.com")
-    for role in ("catalogue_reviewer", "community_moderator"):
-        async with database.sessions.begin() as session:
-            await change_role(
-                session,
-                selector=UserSelector(user_id=user.id),
-                role=role,  # type: ignore[arg-type]
-                grant=True,
-                operator_label="operator.roles",
-                reason=f"Approved narrow {role} assignment",
-                dry_run=False,
-                confirmation=f"RECOVER:{user.id}:grant-{role.replace('_', '-')}",
-            )
+    async with database.sessions.begin() as session:
+        await change_role(
+            session,
+            selector=UserSelector(user_id=user.id),
+            role="closed_alpha_participant",
+            grant=True,
+            operator_label="operator.roles",
+            reason="Approved participant access",
+            dry_run=False,
+            confirmation=f"RECOVER:{user.id}:grant-closed-alpha-participant",
+        )
     async with database.sessions() as session:
         current = await session.get(User, user.id)
         events = (
@@ -519,12 +518,18 @@ async def test_role_repair_is_explicit_independent_and_audited(
             )
         ).all()
     assert current is not None
-    assert current.is_catalogue_reviewer and current.is_community_moderator
-    assert len(events) == 2
-    assert {event.action for event in events} == {
-        "operator.role.catalogue_reviewer_granted",
-        "operator.role.community_moderator_granted",
-    }
+    assert current.closed_alpha_participant and not current.can_administer_site
+    assert [event.action for event in events] == ["operator.role.closed_alpha_participant_granted"]
+
+
+@pytest.mark.parametrize("operation", ["grant", "revoke"])
+def test_operator_cannot_assign_a_standalone_moderation_role(
+    operation: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit) as exc:
+        admin_recovery._parser().parse_args(["roles", operation, "--role", "community_moderator"])
+    assert exc.value.code == 2
+    assert "invalid choice" in capsys.readouterr().err
 
 
 @pytest.mark.integration
@@ -566,8 +571,8 @@ async def test_owner_assignment_is_verified_explicit_atomic_and_audited(
     assert current is not None and event is not None
     assert current.is_owner_admin
     assert current.closed_alpha_participant
-    assert current.is_catalogue_reviewer
-    assert current.is_community_moderator
+    assert not current.is_catalogue_reviewer
+    assert current.can_administer_site
 
 
 @pytest.mark.integration

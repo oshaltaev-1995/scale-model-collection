@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular
 import { FormsModule } from '@angular/forms';
 
 import {
+  isLocalTrash,
   LocalCollection,
   LocalCollectionItem,
   LocalCollectionService,
@@ -26,6 +27,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected readonly native = inject(NativeRuntimeService);
   protected readonly collections = signal<LocalCollection[]>([]);
   protected readonly selectedId = signal('');
+  protected readonly trash = signal<LocalCollectionItem[]>([]);
   protected readonly items = signal<LocalCollectionItem[]>([]);
   protected readonly selectedItem = signal<LocalCollectionItem | null>(null);
   protected readonly photos = signal<(LocalPhoto & { url: string })[]>([]);
@@ -47,6 +49,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly persistence = signal<boolean | null>(null);
   protected readonly estimate = signal<StorageEstimate | null>(null);
+  protected readonly restoreFeedback = signal(false);
   protected readonly restorePreview = signal<LocalRestorePreview | null>(null);
   protected readonly restoreFilename = signal('');
   protected readonly showItemForm = signal(false);
@@ -167,6 +170,13 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     });
   }
 
+  protected async restoreItem(item: LocalCollectionItem): Promise<void> {
+    await this.run(async () => {
+      await this.storage.restoreFromTrash(item);
+      await this.refreshItems();
+    });
+  }
+
   protected async deleteItem(item: LocalCollectionItem): Promise<void> {
     if (
       !confirm(
@@ -262,26 +272,37 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     await this.refreshItems();
   }
 
+  private clearRestore(): void {
+    this.restoreFile = null;
+    this.restoreFilename.set('');
+    this.restorePreview.set(null);
+  }
+
+  private async previewFile(file: File, generation: number): Promise<void> {
+    this.restoreFilename.set(file.name);
+    const preview = await this.storage.inspectPortableZip(file);
+    if (!this.isCurrentOperation(generation)) return;
+    this.restoreFile = file;
+    this.restorePreview.set(preview);
+  }
+
   protected async inspectRestore(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
-    this.restoreFile = file ?? null;
-    this.restoreFilename.set(file?.name ?? '');
-    this.restorePreview.set(null);
-    if (!file) return;
-    await this.run(async () => {
-      this.restorePreview.set(await this.storage.inspectPortableZip(file));
-    });
+    input.value = '';
+    await this.run(async (generation) => {
+      this.clearRestore();
+      if (file) await this.previewFile(file, generation);
+    }, 'restore');
   }
 
   protected async inspectNativeRestore(): Promise<void> {
-    await this.run(async () => {
+    await this.run(async (generation) => {
+      this.clearRestore();
       const selected = await this.native.pickPortableZip();
-      if (!selected) return;
-      this.restoreFile = selected.file;
-      this.restoreFilename.set(selected.file.name);
-      this.restorePreview.set(await this.storage.inspectPortableZip(selected.file));
-    });
+      if (selected && this.isCurrentOperation(generation))
+        await this.previewFile(selected.file, generation);
+    }, 'restore');
   }
 
   protected async restore(): Promise<void> {
@@ -290,15 +311,13 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     if (!file || !preview) return;
     await this.run(async () => {
       const result = await this.storage.importPortableZip(file);
+      this.clearRestore();
       await this.refreshCollections();
-      this.restoreFile = null;
-      this.restoreFilename.set('');
-      this.restorePreview.set(null);
       await this.updateEstimate();
       this.status.set(
-        $localize`:@@localRestoreComplete:Restore complete: ${result.collections}:collections: collections, ${result.items}:items: items and ${result.photos}:photos: photos were created locally.`,
+        $localize`:@@localRestoreComplete:Restore complete. Collections · ${result.collections}:collections:, models · ${result.items}:items:, photos · ${result.photos}:photos:.`,
       );
-    });
+    }, 'restore');
   }
 
   protected async exportCollection(): Promise<void> {
@@ -434,6 +453,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     const id = this.selectedId();
     if (!id) {
       this.items.set([]);
+      this.trash.set([]);
       this.stats.set(null);
       this.revokeItemPhotoUrls();
       return;
@@ -454,9 +474,11 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     if (this.destroyed || generation !== this.itemListGeneration || this.selectedId() !== id) {
       return;
     }
-    this.items.set(items);
+    const visible = items.filter((item) => !isLocalTrash(item));
+    this.items.set(visible);
+    this.trash.set(items.filter(isLocalTrash));
     this.stats.set(stats);
-    await this.refreshItemPhotos(items);
+    await this.refreshItemPhotos(visible);
   }
 
   private async loadPhotos(itemId: string): Promise<void> {
@@ -579,7 +601,11 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
     this.estimate.set(await this.storage.storageEstimate());
   }
 
-  private async run(operation: (generation: number) => Promise<void>): Promise<void> {
+  private async run(
+    operation: (generation: number) => Promise<void>,
+    location: 'main' | 'restore' = 'main',
+  ): Promise<void> {
+    this.restoreFeedback.set(location === 'restore');
     const generation = ++this.operationGeneration;
     this.busy.set(true);
     this.error.set('');
@@ -611,6 +637,7 @@ export class LocalCollectionsPage implements OnInit, OnDestroy {
   }
 
   private resetOperationContext(): void {
+    this.restoreFeedback.set(false);
     this.operationGeneration += 1;
     this.busy.set(false);
     this.error.set('');
@@ -648,12 +675,14 @@ function localError(error: unknown): string {
     LOCAL_RESTORE_ACCOUNT_DATA_UNSUPPORTED: $localize`:@@localAccountDataUnsupported:Account-data ZIP is not a Portable ZIP backup and cannot be restored here.`,
     LOCAL_RESTORE_CHECKSUM: $localize`:@@localRestoreChecksumError:The backup checksum does not match. Nothing was restored.`,
     LOCAL_RESTORE_PATH: $localize`:@@localRestorePathError:The ZIP contains an unsafe path. Nothing was restored.`,
-    LOCAL_MONEY_INVALID: $localize`:@@localMoneyInvalid:Enter a non-negative amount with at most two decimal places.`,
+    LOCAL_MONEY_INVALID: $localize`:@@localMoneyInvalid:Enter a non-negative amount with up to 16 digits before the decimal point and 4 after it.`,
     LOCAL_CURRENCY_INVALID: $localize`:@@localCurrencyInvalid:Use a three-letter currency code such as RUB or EUR.`,
   };
   return (
     messages[code] ??
-    $localize`:@@localOperationError:The local operation could not be completed. Your existing local data was not replaced.`
+    (code.startsWith('LOCAL_RESTORE_')
+      ? $localize`:@@shelfZipInvalid:This file is not a valid OMA VERSTAS backup. Choose another ZIP.`
+      : $localize`:@@localOperationError:The local operation could not be completed. Your existing local data was not replaced.`)
   );
 }
 

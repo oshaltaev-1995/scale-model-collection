@@ -41,6 +41,24 @@ describe('Personal photo framing on the shelf', () => {
     expect(img.style.objectPosition).toBe('');
   });
 
+  it('prefers the synchronized position, including an explicit reset, over a legacy device preference', () => {
+    localStorage.setItem(key, JSON.stringify({ x: 60, y: 5 }));
+    const fixture = TestBed.createComponent(CoverTest);
+    const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    for (const [x, y] of [
+      [0, 100],
+      [50, 50],
+    ]) {
+      fixture.componentInstance.image.set({
+        source: 'personal',
+        media_id: id,
+        frame: { x, y },
+      } as OwnerDisplayImage);
+      fixture.detectChanges();
+      expect(img.style.objectPosition).toBe(x + '% ' + y + '%');
+    }
+  });
+
   it('still fills the frame if preferences cannot be read', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('Storage unavailable');

@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
+import type { PhotoFramePosition } from './photo-position';
 import { API_BASE_URL } from './api-base-url';
 import type { CataloguePrimaryImage } from './catalogue.service';
 import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
@@ -105,6 +106,7 @@ export type OwnerDisplayImageContentKind =
   'personal_photo' | 'photograph' | 'prototype_illustration';
 
 export interface OwnerDisplayImage {
+  frame?: PhotoFramePosition | null;
   source: 'personal' | 'catalogue';
   media_id: string;
   content_kind: OwnerDisplayImageContentKind;
@@ -281,6 +283,7 @@ export interface MediaDerivative {
 }
 
 export interface ItemMedia {
+  frame?: PhotoFramePosition | null;
   id: string;
   collection_item_id: string;
   original_filename: string;
@@ -1217,6 +1220,10 @@ export class CollectionService {
       `${this.apiBase}/media/${mediaId}/read-grant`,
       { params: { kind } },
     );
+  }
+
+  setMediaFrame(mediaId: string, frame: PhotoFramePosition): Observable<ItemMedia> {
+    return this.http.patch<ItemMedia>(`${this.apiBase}/media/${mediaId}/frame`, frame);
   }
 
   setPrimaryMedia(mediaId: string): Observable<ItemMedia> {

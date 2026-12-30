@@ -1,0 +1,1909 @@
+diff --git a/scripts/operational_schema_head.py b/scripts/operational_schema_head.py
+--- a/scripts/operational_schema_head.py
++++ b/scripts/operational_schema_head.py
+@@ -7,7 +7,7 @@
+ from collections.abc import Iterable
+ from pathlib import Path
+
+-EXPECTED_RELEASE_SCHEMA_HEAD = "20261229_0097"
++EXPECTED_RELEASE_SCHEMA_HEAD = "20261230_0098"
+ _REVISION_LINE = re.compile(r"(?P<revision>[A-Za-z0-9][A-Za-z0-9_.-]*)(?:\s+\(head\))?")
+
+
+diff --git a/backend/alembic/versions/20261230_0098_private_photo_frame.py b/backend/alembic/versions/20261230_0098_private_photo_frame.py
+new file mode 100644
+--- /dev/null
++++ b/backend/alembic/versions/20261230_0098_private_photo_frame.py
+@@ -0,0 +1,31 @@
++"""Store optional owner framing separately from originals and derivatives."""
++
++import sqlalchemy as sa
++from alembic import op
++
++revision = "20261230_0098"
++down_revision = "20261229_0097"
++branch_labels = None
++depends_on = None
++
++_TABLES = ("media", "media_replacements")
++
++
++def upgrade() -> None:
++    for table in _TABLES:
++        op.add_column(table, sa.Column("frame_x", sa.SmallInteger(), nullable=True))
++        op.add_column(table, sa.Column("frame_y", sa.SmallInteger(), nullable=True))
++        op.create_check_constraint(
++            f"ck_{table}_frame",
++            table,
++            "(frame_x IS NULL AND frame_y IS NULL) OR "
++            "(frame_x IS NOT NULL AND frame_y IS NOT NULL "
++            "AND frame_x BETWEEN 0 AND 100 AND frame_y BETWEEN 0 AND 100)",
++        )
++
++
++def downgrade() -> None:
++    for table in reversed(_TABLES):
++        op.drop_constraint(f"ck_{table}_frame", table, type_="check")
++        op.drop_column(table, "frame_y")
++        op.drop_column(table, "frame_x")
+diff --git a/backend/src/scale_model_collection/api/media.py b/backend/src/scale_model_collection/api/media.py
+--- a/backend/src/scale_model_collection/api/media.py
++++ b/backend/src/scale_model_collection/api/media.py
+@@ -14,6 +14,7 @@
+ from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+ from scale_model_collection.config import Settings
+ from scale_model_collection.create_receipts import claim_creation
++from scale_model_collection.media_frame import PhotoFrame
+ from scale_model_collection.media_jobs import enqueue_media_job
+ from scale_model_collection.models import (
+     Media,
+@@ -116,6 +117,7 @@
+     is_primary: bool
+     upload_expires_at: datetime
+     derivatives: list[DerivativeResponse]
++    frame: PhotoFrame | None
+
+
+ class UploadIntentResponse(BaseModel):
+@@ -205,6 +207,29 @@
+     )
+
+
++async def _owned_upload_with_item_lock(
++    session: AsyncSession, *, owner_user_id: UUID, media_id: UUID
++) -> Media | MediaReplacement:
++    """A pending replacement becomes a Media with the same id under the item lock."""
++    candidate = select(MediaReplacement).where(
++        MediaReplacement.id == media_id, MediaReplacement.owner_user_id == owner_user_id
++    )
++    item_id = await session.scalar(candidate.with_only_columns(MediaReplacement.collection_item_id))
++    if item_id is None:
++        return await _owned_media_with_item_lock(
++            session, owner_user_id=owner_user_id, media_id=media_id
++        )
++    await _owned_item(session, owner_user_id, item_id, lock=True)
++    pending = await session.scalar(candidate.with_for_update())
++    if pending is None:
++        # The worker may have finished while waiting for the item lock.
++        return await _owned_media(
++            session, owner_user_id=owner_user_id, media_id=media_id, lock=True
++        )
++    await _owned_media(session, owner_user_id=owner_user_id, media_id=pending.target_id)
++    return pending
++
++
+ async def _responses(
+     rows: list[Media], session: AsyncSession, storage: ObjectStorage, settings: Settings
+ ) -> list[MediaResponse]:
+@@ -250,6 +275,7 @@
+             photo_type=row.photo_type,
+             sort_order=row.sort_order,
+             is_primary=row.is_primary,
++            frame=row.frame,
+             upload_expires_at=row.upload_expires_at,
+             derivatives=[
+                 DerivativeResponse(
+@@ -291,6 +317,7 @@
+             sort_order=0,
+             is_primary=False,
+             derivatives=[],
++            frame=row.frame,
+         )
+     return (await _responses([row], session, storage, settings))[0]
+
+@@ -496,22 +523,9 @@
+     settings = _settings(request)
+     rejection: tuple[str, int] | None = None
+     async with session.begin():
+-        row: Media | MediaReplacement
+-        pending = await session.scalar(
+-            select(MediaReplacement)
+-            .where(
+-                MediaReplacement.id == media_id,
+-                MediaReplacement.owner_user_id == auth.user.id,
+-            )
+-            .with_for_update()
+-        )
+-        if pending is None:
+-            row = await _owned_media_with_item_lock(
+-                session, owner_user_id=auth.user.id, media_id=media_id
+-            )
+-        else:
+-            await _owned_item(session, auth.user.id, pending.collection_item_id)
+-            row = pending
++        row = await _owned_upload_with_item_lock(
++            session, owner_user_id=auth.user.id, media_id=media_id
++        )
+         database_time = cast(datetime, await session.scalar(select(func.clock_timestamp())))
+         if row.processing_status in {
+             MediaStatus.QUARANTINED,
+@@ -664,6 +678,25 @@
+     return await _responses(ordered, session, storage, _settings(request))
+
+
++@router.patch("/media/{media_id}/frame", response_model=MediaResponse)
++async def update_photo_frame(
++    media_id: UUID,
++    payload: PhotoFrame,
++    request: Request,
++    auth: UnsafeAuth,
++    session: DBSession,
++    storage: Storage,
++) -> MediaResponse:
++    async with session.begin():
++        row = await _owned_upload_with_item_lock(
++            session, owner_user_id=auth.user.id, media_id=media_id
++        )
++        if row.processing_status not in ACTIVE_QUOTA_STATUSES:
++            raise auth_error("MEDIA_NOT_READY", status.HTTP_409_CONFLICT)
++        row.frame = payload
++    return await _response(row, session, storage, _settings(request))
++
++
+ @router.patch("/media/{media_id}/type", response_model=MediaResponse)
+ async def update_media_type(
+     media_id: UUID,
+diff --git a/backend/src/scale_model_collection/api/native_sync.py b/backend/src/scale_model_collection/api/native_sync.py
+--- a/backend/src/scale_model_collection/api/native_sync.py
++++ b/backend/src/scale_model_collection/api/native_sync.py
+@@ -47,6 +47,7 @@
+ from scale_model_collection.catalogue_presentation_groups import saratov_copy_ids
+ from scale_model_collection.catalogue_selection import InvalidChoice, resolve_choice
+ from scale_model_collection.create_receipts import claim_creation
++from scale_model_collection.media_frame import PhotoFrame
+ from scale_model_collection.models import (
+     Acquisition,
+     AuditEvent,
+@@ -72,6 +73,7 @@
+     sort_order: int
+     is_primary: bool
+     sha256: str | None
++    frame: PhotoFrame | None
+
+
+ class SyncItem(ItemResponse):
+@@ -157,6 +159,7 @@
+                     sort_order=row.sort_order,
+                     is_primary=row.is_primary,
+                     sha256=digest,
++                    frame=row.frame,
+                 )
+             )
+         elif row.processing_status != MediaStatus.FAILED:
+@@ -244,7 +247,14 @@
+         # Avoid locale-dependent labels and ephemeral delivery details. The
+         # fingerprint includes history and gallery edits that do not bump the item.
+         raw = data.model_dump_json(
+-            exclude={"catalogue_factory", "catalogue_section_key", "revision", "written_revision"}
++            exclude={
++                "catalogue_factory": True,
++                "catalogue_section_key": True,
++                "revision": True,
++                "written_revision": True,
++                # Keep pre-frame revisions valid until a frame is actually chosen.
++                "media": {i: {"frame"} for i, photo in enumerate(images) if photo.frame is None},
++            }
+         )
+         data.revision = hashlib.sha256(raw.encode()).hexdigest()
+         result.append(data)
+diff --git a/backend/src/scale_model_collection/api/sync_media.py b/backend/src/scale_model_collection/api/sync_media.py
+--- a/backend/src/scale_model_collection/api/sync_media.py
++++ b/backend/src/scale_model_collection/api/sync_media.py
+@@ -22,6 +22,7 @@
+ from scale_model_collection.api.media import Storage, UploadIntentRequest, _settings, _storage_error
+ from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+ from scale_model_collection.config import Settings
++from scale_model_collection.media_frame import PhotoFrame
+ from scale_model_collection.media_jobs import enqueue_media_job
+ from scale_model_collection.media_processing import (
+     ALLOWED_DECLARED_TYPES,
+@@ -69,6 +70,7 @@
+     filename: str | None = Field(default=None, min_length=1, max_length=255)
+     media_type: str | None = Field(default=None, max_length=100)
+     is_primary: StrictBool
++    frame: PhotoFrame | None = None
+
+     @model_validator(mode="after")
+     def check_reference(self) -> PhotoReference:
+@@ -271,6 +273,7 @@
+         processing_status=MediaStatus.READY,
+         sort_order=index,
+         is_primary=ref.is_primary,
++        frame=ref.frame,
+         upload_expires_at=intent.run_after,
+     )
+     session.add(photo)
+@@ -369,3 +372,6 @@
+         elif ref.id is not None:
+             existing[ref.id].is_primary = ref.is_primary
+             existing[ref.id].sort_order = index
++            # Earlier clients reorder photos without knowing about their frames.
++            if "frame" in ref.model_fields_set:
++                existing[ref.id].frame = ref.frame
+diff --git a/backend/src/scale_model_collection/jobs.py b/backend/src/scale_model_collection/jobs.py
+--- a/backend/src/scale_model_collection/jobs.py
++++ b/backend/src/scale_model_collection/jobs.py
+@@ -1067,6 +1067,7 @@
+             quarantine_storage_key=candidate.quarantine_storage_key,
+             upload_expires_at=candidate.upload_expires_at,
+             photo_type=old.photo_type,
++            frame=candidate.frame,
+             sort_order=old.sort_order,
+             processing_status=MediaStatus.PROCESSING,
+         )
+diff --git a/backend/src/scale_model_collection/media_frame.py b/backend/src/scale_model_collection/media_frame.py
+new file mode 100644
+--- /dev/null
++++ b/backend/src/scale_model_collection/media_frame.py
+@@ -0,0 +1,35 @@
++"""Owner-selected percentages for presenting a private photo without altering its bytes."""
++
++from pydantic import BaseModel, ConfigDict, Field
++from sqlalchemy import SmallInteger
++from sqlalchemy.orm import Mapped, mapped_column
++
++
++class PhotoFrame(BaseModel):
++    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
++
++    x: int = Field(ge=0, le=100)
++    y: int = Field(ge=0, le=100)
++
++
++FRAME_CONSTRAINT = (
++    "(frame_x IS NULL AND frame_y IS NULL) OR "
++    "(frame_x IS NOT NULL AND frame_y IS NOT NULL "
++    "AND frame_x BETWEEN 0 AND 100 AND frame_y BETWEEN 0 AND 100)"
++)
++
++
++class PhotoFrameMixin:
++    frame_x: Mapped[int | None] = mapped_column(SmallInteger)
++    frame_y: Mapped[int | None] = mapped_column(SmallInteger)
++
++    @property
++    def frame(self) -> PhotoFrame | None:
++        if self.frame_x is None or self.frame_y is None:
++            return None
++        return PhotoFrame(x=self.frame_x, y=self.frame_y)
++
++    @frame.setter
++    def frame(self, value: PhotoFrame | None) -> None:
++        self.frame_x = value.x if value is not None else None
++        self.frame_y = value.y if value is not None else None
+diff --git a/backend/src/scale_model_collection/models.py b/backend/src/scale_model_collection/models.py
+--- a/backend/src/scale_model_collection/models.py
++++ b/backend/src/scale_model_collection/models.py
+@@ -28,6 +28,7 @@
+ from sqlalchemy.orm import Mapped, mapped_column
+
+ from scale_model_collection.database import Base
++from scale_model_collection.media_frame import FRAME_CONSTRAINT, PhotoFrameMixin
+
+
+ class UserStatus(StrEnum):
+@@ -6385,7 +6386,7 @@
+     voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+-class Media(TimestampMixin, Base):
++class Media(PhotoFrameMixin, TimestampMixin, Base):
+     __tablename__ = "media"
+     __table_args__ = (
+         UniqueConstraint("id", "owner_user_id", name="uq_media_id_owner"),
+@@ -6408,6 +6409,7 @@
+             "'packaging', 'marking', 'defect', 'other')",
+             name="ck_media_photo_type",
+         ),
++        CheckConstraint(FRAME_CONSTRAINT, name="ck_media_frame"),
+         CheckConstraint("sort_order >= 0", name="ck_media_sort_order"),
+         CheckConstraint("byte_size IS NULL OR byte_size >= 0", name="ck_media_byte_size"),
+         CheckConstraint("width IS NULL OR width > 0", name="ck_media_width"),
+@@ -6461,7 +6463,7 @@
+     objects_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+-class MediaReplacement(Base):
++class MediaReplacement(PhotoFrameMixin, Base):
+     """Quarantined candidate for one occupied photo slot. Never a gallery entry."""
+
+     __tablename__ = "media_replacements"
+@@ -6472,6 +6474,7 @@
+             ondelete="CASCADE",
+         ),
+         UniqueConstraint("target_id", name="uq_media_replacement_target"),
++        CheckConstraint(FRAME_CONSTRAINT, name="ck_media_replacements_frame"),
+     )
+     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+     target_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True))
+diff --git a/backend/src/scale_model_collection/personal_image_projection.py b/backend/src/scale_model_collection/personal_image_projection.py
+--- a/backend/src/scale_model_collection/personal_image_projection.py
++++ b/backend/src/scale_model_collection/personal_image_projection.py
+@@ -21,6 +21,7 @@
+ from scale_model_collection.catalogue_media import approved_primary_rows
+ from scale_model_collection.catalogue_selection import saved_selection
+ from scale_model_collection.config import Settings
++from scale_model_collection.media_frame import PhotoFrame
+ from scale_model_collection.models import CatalogueItem, CollectionItem, Media, MediaDerivative
+ from scale_model_collection.storage import ObjectStorage, ReadGrant, StorageError
+
+@@ -43,6 +44,7 @@
+     public_attribution: str | None = None
+     attribution_required: bool = False
+     is_primary: bool | None = None
++    frame: PhotoFrame | None = None
+
+
+ class OwnerPersonalMediaSummaryResponse(BaseModel):
+@@ -261,6 +263,7 @@
+                     height=derivative.height if derivative else None,
+                     alt_text=item.name,
+                     is_primary=media.is_primary,
++                    frame=media.frame,
+                 ),
+                 display_delivery_state="ready" if grant else "unavailable",
+                 personal_media_state=personal_state,
+diff --git a/backend/tests/integration/test_import_export.py b/backend/tests/integration/test_import_export.py
+--- a/backend/tests/integration/test_import_export.py
++++ b/backend/tests/integration/test_import_export.py
+@@ -2414,6 +2414,8 @@
+                     quarantine_storage_key=f"quarantine/{owner_id}/{media_id}/upload",
+                     original_storage_key=key,
+                     original_filename="same-name.jpg",
++                    frame_x=0 if primary else None,
++                    frame_y=75 if primary else None,
+                     declared_media_type="image/jpeg",
+                     detected_media_type="image/jpeg",
+                     byte_size=len(body),
+@@ -2643,6 +2645,10 @@
+             "same-name.jpg",
+         ]
+         assert len({row.id for row in restored_media}) == 2
++        assert {(row.is_primary, row.frame_x, row.frame_y) for row in restored_media} == {
++            (True, 0, 75),
++            (False, None, None),
++        }
+         assert {storage.objects[str(row.original_storage_key)] for row in restored_media} == {
+             original_photo,
+             second_photo,
+diff --git a/backend/tests/integration/test_native_sync.py b/backend/tests/integration/test_native_sync.py
+--- a/backend/tests/integration/test_native_sync.py
++++ b/backend/tests/integration/test_native_sync.py
+@@ -3,6 +3,7 @@
+ import asyncio
+ import base64
+ import hashlib
++import json
+ from datetime import timedelta
+ from typing import Any, cast
+ from uuid import UUID, uuid4
+@@ -466,3 +467,73 @@
+     assert cleared["copy_history"]["packaging"] == "In box"
+     assert cleared["media"] == created["media"]
+     assert (await _snapshot(client))["items"][0]["revision"] == cleared["revision"]
++
++
++async def test_frame_changes_conflict_with_stale_devices_and_survive_legacy_edits(
++    media_context: Context,  # noqa: F811
++) -> None:
++    client, db, settings, storage = media_context
++    h = await _register_login(client, db, settings, "frame-legacy@example.com")
++    model = await _create_item(client, h)
++    web = await _upload_ready(client, db, settings, storage, h, model, "web.jpeg")
++    row = (await _snapshot(client))["items"][0]
++    # The old JSON fingerprint did not contain a frame field on untouched photos.
++    legacy = {key: value for key, value in row.items() if key != "revision"}
++    legacy["media"] = [{k: v for k, v in row["media"][0].items() if k != "frame"}]
++    raw = json.dumps(legacy, ensure_ascii=False, separators=(",", ":"))
++    assert row["media"][0]["frame"] is None
++    assert row["revision"] == hashlib.sha256(raw.encode()).hexdigest()
++
++    centre = {"x": 50, "y": 50}
++    url = f"/api/v1/media/{web}/frame"
++    assert (await client.patch(url, headers=h, json=centre)).status_code == 200
++    updated = (await _snapshot(client))["items"][0]
++    assert updated["revision"] != row["revision"]
++    assert updated["updated_at"] == row["updated_at"]
++    assert updated["media"][0]["frame"] == centre
++    assert (await client.patch(url, headers=h, json=centre)).status_code == 200
++    assert (await _snapshot(client))["items"][0] == updated
++
++    ref = {"id": web, "is_primary": True}
++    stale = await client.post(ITEMS, headers=h, json={**_change(row, name="Stale"), "media": [ref]})
++    assert stale.status_code == 409 and "SYNC_ITEM_CHANGED" in stale.text
++    assert (await _snapshot(client))["items"][0] == updated
++    current = await _apply(client, h, {**_change(updated, name="Legacy"), "media": [ref]})
++    assert current["media"] == updated["media"]
++    assert (await _snapshot(client))["items"][0]["revision"] == current["revision"]
++
++
++async def test_sync_frame_on_new_and_existing_photos_and_replay(
++    media_context: Context,  # noqa: F811
++) -> None:
++    client, db, settings, storage = media_context
++    h = await _register_login(client, db, settings, "native-frame@example.com")
++    await _create_item(client, h)
++    row = (await _snapshot(client))["items"][0]
++    upload = await _upload(client, h, _jpeg())
++    frame = {"x": 17, "y": 100}
++    cmd = {**_change(row), "media": [{**upload, "frame": frame}]}
++    row = await _apply(client, h, cmd)
++    assert row["media"][0]["frame"] == frame
++    gallery = f"/api/v1/items/{row['id']}/media"
++    assert (await client.get(gallery)).json()[0]["frame"] == frame
++    files = storage.objects.copy()
++    ref = {"id": upload["upload_id"], "is_primary": True}
++    edit = _change(row)
++    for invalid in ({"x": -2, "y": 30}, {"x": "1", "y": 100}, {"x": 0, "y": True}):
++        bad = await client.post(
++            ITEMS, headers=h, json={**edit, "media": [{**ref, "frame": invalid}]}
++        )
++        assert bad.status_code == 422
++    edge = {"x": 100, "y": 0}
++    update = {**edit, "media": [{**ref, "frame": edge}]}
++    changed = await _apply(client, h, update)
++    assert changed["media"] == [{**row["media"][0], "frame": edge}]
++    assert (await client.get(gallery)).json()[0]["frame"] == edge
++    assert await _apply(client, h, update) == changed
++    mismatch = await client.post(ITEMS, headers=h, json={**edit, "media": [ref]})
++    assert mismatch.status_code == 409 and "CREATE_REQUEST_CONFLICT" in mismatch.text
++    restored = await _apply(client, h, {**_change(changed), "media": [{**ref, "frame": None}]})
++    assert restored["media"][0]["frame"] is None
++    assert (await client.get(gallery)).json()[0]["frame"] is None
++    assert storage.objects == files
+diff --git a/backend/tests/integration/test_private_media.py b/backend/tests/integration/test_private_media.py
+--- a/backend/tests/integration/test_private_media.py
++++ b/backend/tests/integration/test_private_media.py
+@@ -427,6 +427,11 @@
+         await client.post(f"/api/v1/media/{media_id}/finalize", headers=foreign_headers)
+     ).status_code == 404
+     assert (await client.get(f"/api/v1/media/{media_id}/read-grant")).status_code == 404
++    assert (
++        await client.patch(
++            f"/api/v1/media/{media_id}/frame", headers=foreign_headers, json={"x": 0, "y": 100}
++        )
++    ).status_code == 404
+     assert (
+         await client.post(f"/api/v1/media/{media_id}/primary", headers=foreign_headers)
+     ).status_code == 404
+@@ -1421,6 +1426,10 @@
+         new = intent.json()["media"]["id"]
+         finalize = f"/api/v1/media/{new}/finalize"
+         assert (await client.post(finalize, headers=headers)).status_code == 200
++        frame = {"x": 80, "y": 12}
++        candidate = await client.patch(f"/api/v1/media/{new}/frame", headers=headers, json=frame)
++        assert candidate.json()["frame"] == frame
++        assert (await client.get(url)).json()[0]["frame"] is None
+         assert (
+             await client.post(f"{url}/upload-intent", headers=headers, json=payload)
+         ).status_code == 409
+@@ -1433,4 +1442,57 @@
+         gallery = (await client.get(url)).json()
+         assert gallery[0]["is_primary"]
+         assert [x["id"] for x in gallery] == ([new, *ids[1:]] if valid else ids)
++        assert gallery[0]["frame"] == (frame if valid else None)
+         assert result.status_code == (200 if valid else 409)
++
++
++async def test_private_frame_is_strict_and_survives_upload_processing(
++    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
++) -> None:
++    client, db, settings, storage = media_context
++    h = await _register_login(client, db, settings, "frames@example.com")
++    item_id = await _create_item(client, h)
++    item = f"/api/v1/items/{item_id}"
++    intent = await client.post(
++        f"{item}/media/upload-intent",
++        headers=h,
++        json={"filename": "own.jpg", "media_type": "image/jpeg"},
++    )
++    pending = intent.json()["media"]
++    assert pending["frame"] is None
++    path = f"/api/v1/media/{pending['id']}"
++    url = f"{path}/frame"
++    edge = {"x": 0, "y": 100}
++    assert (await client.patch(url, json=edge)).status_code == 403
++    for invalid in (
++        {"x": -1, "y": 50},
++        {"x": 20, "y": 101},
++        {"x": 99.1, "y": 0},
++        {"x": 1, "y": "50"},
++        {"x": False, "y": 10},
++        {"x": 0},
++        {"x": 1, "y": None},
++        {**edge, "unexpected": True},
++    ):
++        assert (await client.patch(url, headers=h, json=invalid)).status_code == 422
++    assert (await client.patch(url, headers=h, json=edge)).json()["frame"] == edge
++    storage.objects[intent.json()["upload"]["fields"]["key"]] = _jpeg()
++    assert (await client.post(f"{path}/finalize", headers=h)).json()["frame"] == edge
++    await _run_until_media_ready(db, settings, storage, pending["id"])
++    photo = (await client.get(f"{item}/media")).json()[0]
++    assert photo["frame"] == edge and photo["processing_status"] == "ready"
++    files = storage.objects.copy()
++    before = (await client.get(item)).json()
++    assert before["display_image"]["frame"] == edge
++    centre = {"x": 50, "y": 50}
++    res = await client.patch(url, headers=h, json=centre)
++    assert res.status_code == 200 and res.json()["frame"] == centre
++    assert res.json()["id"] == pending["id"] and len(res.json()["derivatives"]) == 3
++    after = (await client.get(item)).json()
++    assert after["updated_at"] == before["updated_at"]
++    assert after["display_image"]["frame"] == centre
++    shelf = (await client.get("/api/v1/search/shelf")).json()["items"][0]
++    assert shelf["display_image"]["frame"] == centre
++    assert storage.objects == files
++    assert (await client.delete(path, headers=h)).status_code == 204
++    assert (await client.patch(url, headers=h, json=edge)).status_code == 404
+diff --git a/backend/tests/unit/test_deploy_safety.py b/backend/tests/unit/test_deploy_safety.py
+--- a/backend/tests/unit/test_deploy_safety.py
++++ b/backend/tests/unit/test_deploy_safety.py
+@@ -212,6 +212,7 @@
+         "20261226_0095_admin_moderation.py",
+         "20261229_0096_photo_replacement.py",
+         "20261229_0097_create_request_receipts.py",
++        "20261230_0098_private_photo_frame.py",
+     ]
+     with pytest.raises(DeploySafetyError, match="unknown"):
+         migration_path(scripts, current_revision="unknown_revision", target_revision=target)
+diff --git a/compose.backup-test.yaml b/compose.backup-test.yaml
+--- a/compose.backup-test.yaml
++++ b/compose.backup-test.yaml
+@@ -1,6 +1,6 @@
+ name: scale-model-collection-backup-test
+
+-x-current-alembic-revision: &current-alembic-revision "20261229_0097"
++x-current-alembic-revision: &current-alembic-revision "20261230_0098"
+
+ x-garage: &garage
+   image: dxflrs/garage:v2.3.0
+@@ -164,7 +164,7 @@
+       SMC_RESTORE_S3_BUCKET: p713-restore
+       SMC_RESTORE_S3_ACCESS_KEY_FILE: /run/secrets/restore_access_key
+       SMC_RESTORE_S3_SECRET_KEY_FILE: /run/secrets/restore_secret_key
+-      SMC_EXPECTED_ALEMBIC_REVISION: ${P713_EXPECTED_ALEMBIC_REVISION:-20261229_0097}
++      SMC_EXPECTED_ALEMBIC_REVISION: ${P713_EXPECTED_ALEMBIC_REVISION:-20261230_0098}
+     secrets:
+       - db_password
+       - source_access_key
+diff --git a/frontend/src/app/core/collection-sync.engine.ts b/frontend/src/app/core/collection-sync.engine.ts
+--- a/frontend/src/app/core/collection-sync.engine.ts
++++ b/frontend/src/app/core/collection-sync.engine.ts
+@@ -6,6 +6,7 @@
+   outgoingItem,
+ } from './collection-sync.records';
+ import { photoReads, photoWrites } from './collection-sync.media';
++import { legacyPhotoPosition } from './photo-position';
+ import {
+   isLocalTrash,
+   portableMatch,
+@@ -17,6 +18,7 @@
+ import type {
+   SyncBinding,
+   SyncItem,
++  SyncLink,
+   SyncPending,
+   SyncSnapshot,
+   SyncVersion,
+@@ -92,6 +94,7 @@
+       // During website processing the ready-photo subset is not a complete gallery.
+       // Leave such copies untouched and finish the other models independently.
+       const processing = data.items.some((row) => row.media_pending);
++      await this.db.migratePhotoFrames(this.localId, this.binding.ownerId, remote, this.check);
+       const local = await this.db.listItems(this.localId);
+       this.check();
+       for (const [id, removed] of Object.entries(this.binding.removed)) {
+@@ -238,10 +241,26 @@
+   private async pull(server: SyncItem, row?: LocalCollectionItem) {
+     this.check();
+     const images = await photoReads(this.db, row?.id, server, this.request);
+-    const next = incomingItem(server, this.localId, row);
++    const next: LocalCollectionItem & { sync: SyncLink } = incomingItem(server, this.localId, row);
++    delete next.framesOnly;
++    // The website changed since the old installation's last sync. Only carry a
++    // legacy position over to the same verified original, never a new file.
++    if (row?.sync && unchanged(row, row.sync)) {
++      for (const image of images) {
++        if (image.frame || image.source instanceof File || image.source.frame !== undefined)
++          continue;
++        const legacy = legacyPhotoPosition(image.source.id);
++        if (legacy) {
++          image.frame = legacy;
++          next.photoVersion = next.updatedAt;
++          next.framesOnly = true;
++        }
++      }
++    }
+     this.check();
+     await this.db.applySyncItem(this.binding.ownerId, row, next, images, this.check);
+     this.changed = true;
++    if (next.photoVersion) await this.push(next, server);
+   }
+
+   private async update(
+@@ -283,7 +302,13 @@
+     };
+     if (full && server && this.relinks(row, server)) body.allow_relink = true;
+     if (!server || full || row.sync?.photoVersion !== row.photoVersion)
+-      body.media = await photoWrites(this.db, row.id, server, this.request);
++      body.media = await photoWrites(
++        this.db,
++        row.id,
++        server,
++        this.request,
++        !full && !!server && row.sync?.revision === server.revision && !!row.framesOnly,
++      );
+     const pending = {
+       localId: row.id,
+       updatedAt: row.updatedAt,
+@@ -359,9 +384,10 @@
+       throw new Error('SYNC_INVALID');
+     await this.update((b, row) => {
+       clear(b);
+-      if (row)
++      if (row) {
++        if (row.photoVersion === photoVersion) delete row.framesOnly;
+         row.sync = { id: saved.id, revision: saved.written_revision, updatedAt, photoVersion };
+-      else
++      } else
+         b.removed[saved.id] = {
+           localId,
+           revision: saved.written_revision,
+diff --git a/frontend/src/app/core/collection-sync.media.ts b/frontend/src/app/core/collection-sync.media.ts
+--- a/frontend/src/app/core/collection-sync.media.ts
++++ b/frontend/src/app/core/collection-sync.media.ts
+@@ -5,6 +5,7 @@
+   type LocalPhoto,
+ } from './local-collection.service';
+ import type { SyncPhoto, SyncWrite, SyncItem } from './collection-sync.types';
++import { validPhotoPosition, type PhotoFramePosition } from './photo-position';
+
+ const maxPhotoBytes = 20 * 1024 * 1024;
+
+@@ -46,12 +47,13 @@
+     (await sha256(bytes)) !== expected
+   )
+     throw new Error('SYNC_MEDIA');
+-  return new File([bytes], photo.filename, { type: photo.media_type });
++  return { file: new File([bytes], photo.filename, { type: photo.media_type }), digest: expected };
+ }
+
+ function ordered(remote: SyncItem) {
+   if (
+     remote.media.length > 5 ||
++    remote.media.some((p) => p.frame != null && !validPhotoPosition(p.frame)) ||
+     new Set(remote.media.map((p) => p.id)).size !== remote.media.length ||
+     (remote.media.length && remote.media.filter((p) => p.is_primary).length !== 1)
+   )
+@@ -59,23 +61,64 @@
+   return [...remote.media].sort((a, b) => a.sort_order - b.sort_order);
+ }
+
++function sameOriginal(photo: LocalPhoto, remote: SyncPhoto, digest: string) {
++  return (
++    photo.filename === remote.filename &&
++    photo.byteSize === remote.byte_size &&
++    (remote.sha256 ? remote.sha256 === digest : remote.id === photo.syncMediaId)
++  );
++}
++
+ export async function photoWrites(
+   db: LocalCollectionService,
+   id: string,
+   remote: SyncItem | undefined,
+   request: Request,
++  framesOnly = false,
+ ) {
+   const current = remote ? ordered(remote) : [];
+   const files = await db.listPhotos(id);
+-  if (files.length > 5 || files.some((p) => p.byteSize > maxPhotoBytes))
++  if (
++    files.length > 5 ||
++    files.some(
++      (p) => p.byteSize > maxPhotoBytes || (p.frame != null && !validPhotoPosition(p.frame)),
++    )
++  )
+     throw new Error('SYNC_MEDIA');
++  // An unchanged base revision and no other gallery edits guarantee the same
++  // order, even when several website originals lack hashes or share a filename.
++  const reuseOrder =
++    framesOnly &&
++    files.length === current.length &&
++    files.every(
++      (file, i) =>
++        current[i].filename === file.filename &&
++        current[i].byte_size === file.byteSize &&
++        current[i].is_primary === file.isPrimary &&
++        (!file.syncMediaId || file.syncMediaId === current[i].id),
++    );
+   const media: NonNullable<SyncWrite['media']> = [];
+-  for (const file of files) {
++  for (const [i, file] of files.entries()) {
++    const fields = {
++      filename: file.filename,
++      media_type: file.mediaType,
++      is_primary: file.isPrimary,
++      ...(file.frame === undefined
++        ? {}
++        : { frame: file.frame && { x: file.frame.x, y: file.frame.y } }),
++    };
++    if (reuseOrder) {
++      media.push({ ...fields, id: current[i].id });
++      continue;
++    }
+     const blob = await db.photoBlob(file);
+     const digest = await sha256(await blobBytes(blob));
++    const linked = current.findIndex(
++      (p) => p.id === file.syncMediaId && sameOriginal(file, p, digest),
++    );
+     // Older website photos have no stored hash. Request it only if the local
+     // gallery has actually changed and an existing original could be reused.
+-    for (const entry of current) {
++    for (const entry of linked < 0 ? current : []) {
+       if (!entry.sha256 && entry.filename === file.filename && entry.byte_size === file.byteSize) {
+         const { sha256: hash } = await request<{ sha256: string }>(
+           'GET',
+@@ -84,12 +127,7 @@
+         entry.sha256 = hash;
+       }
+     }
+-    const index = current.findIndex((p) => p.sha256 === digest && p.filename === file.filename);
+-    const fields = {
+-      filename: file.filename,
+-      media_type: file.mediaType,
+-      is_primary: file.isPrimary,
+-    };
++    const index = linked < 0 ? current.findIndex((p) => sameOriginal(file, p, digest)) : linked;
+     if (index >= 0) {
+       media.push({ ...fields, id: current.splice(index, 1)[0].id });
+     } else {
+@@ -112,7 +150,7 @@
+   request: Request,
+ ) {
+   const files = id ? await db.listPhotos(id) : [];
+-  const inventory = [];
++  const inventory: { file: LocalPhoto; digest: string }[] = [];
+   for (const file of files) {
+     try {
+       inventory.push({ file, digest: await sha256(await blobBytes(await db.photoBlob(file))) });
+@@ -121,17 +159,29 @@
+       // A damaged local original can be repaired from the corresponding verified server file.
+     }
+   }
+-  const images: { source: LocalPhoto | File; primary: boolean }[] = [];
++  const images: {
++    source: LocalPhoto | File;
++    primary: boolean;
++    syncMediaId: string;
++    frame: PhotoFramePosition | null;
++  }[] = [];
+   for (const p of ordered(remote)) {
+-    const index = inventory.findIndex(
+-      ({ file, digest }) =>
+-        digest === p.sha256 &&
+-        file.filename === p.filename &&
+-        file.mediaType === p.media_type &&
+-        file.byteSize === p.byte_size,
+-    );
+-    const source = index < 0 ? await original(p, request) : inventory.splice(index, 1)[0].file;
+-    images.push({ source, primary: p.is_primary });
++    const match = ({ file, digest }: (typeof inventory)[number]) =>
++      sameOriginal(file, p, digest) && file.mediaType === p.media_type;
++    let index = inventory.findIndex((entry) => entry.file.syncMediaId === p.id && match(entry));
++    if (index < 0) index = inventory.findIndex(match);
++    let source: LocalPhoto | File;
++    if (index < 0) {
++      const { file, digest } = await original(p, request);
++      // Old website images lack a hash in the snapshot. Identify a matching
++      // legacy local file only after checking the bytes from the owner endpoint.
++      if (!p.sha256) {
++        p.sha256 = digest;
++        index = inventory.findIndex(match);
++      }
++      source = index < 0 ? file : inventory.splice(index, 1)[0].file;
++    } else source = inventory.splice(index, 1)[0].file;
++    images.push({ source, primary: p.is_primary, syncMediaId: p.id, frame: p.frame ?? null });
+   }
+   return images;
+ }
+diff --git a/frontend/src/app/core/collection-sync.service.spec.ts b/frontend/src/app/core/collection-sync.service.spec.ts
+--- a/frontend/src/app/core/collection-sync.service.spec.ts
++++ b/frontend/src/app/core/collection-sync.service.spec.ts
+@@ -4,7 +4,13 @@
+ import { strFromU8, unzipSync } from 'fflate';
+ import { DesktopWorkspace, sectionOfLocal } from '../desktop/workspace';
+ import { snapshot } from '../desktop/collection';
+-import { LocalCollectionService, sha256, blobBytes } from './local-collection.service';
++import {
++  LocalCollectionService,
++  sha256,
++  blobBytes,
++  type LocalPhoto,
++} from './local-collection.service';
++import { openLibrary } from './desktop-library';
+ import { NativeAccountError, NativeAccountService } from './native-account.service';
+ import { CollectionSync } from './collection-sync.service';
+ import type { SyncItem, SyncPhoto, SyncWrite } from './collection-sync.types';
+@@ -40,6 +46,26 @@
+     sha256: await sha256(bytes),
+     ...fields,
+   };
++}
++
++// Recreate the actual schema of a pre-49 library, without mutating these records
++// through the modern editor (which would register a new local gallery edit).
++async function legacyPhoto(photo: LocalPhoto, frame: unknown) {
++  const record = { ...photo };
++  delete record.frame;
++  delete record.syncMediaId;
++  const library = await openLibrary();
++  try {
++    await new Promise<void>((resolve, reject) => {
++      const tx = library.transaction('photos', 'readwrite');
++      tx.oncomplete = () => resolve();
++      tx.onabort = () => reject(tx.error);
++      tx.objectStore('photos').put(record);
++    });
++  } finally {
++    library.close();
++  }
++  localStorage.setItem('oma.photoFrame.' + photo.id, JSON.stringify(frame));
+ }
+
+ describe('CollectionSync', () => {
+@@ -340,6 +366,188 @@
+     ]);
+   });
+
++  it('migrates only this library’s old positions on an otherwise clean item without replacing a server frame', async () => {
++    const center = { x: 50, y: 50 };
++    const first = await jpg(original, { sha256: null, frame: null });
++    const second = await jpg(original, {
++      sha256: null,
++      frame: center,
++      sort_order: 1,
++      is_primary: false,
++    });
++    rows = [remote({ media: [second, first] })];
++    await sync.enable();
++    const [row] = await db.listItems(id);
++    const [a, b] = await db.listPhotos(row.id);
++    const legacy = { x: 10, y: 92 };
++    await legacyPhoto(a, legacy);
++    await legacyPhoto(b, { x: 77, y: 89 });
++    const other = await db.createCollection('Not linked');
++    const another = await db.saveItem(other.id, { name: 'Unrelated' });
++    const elsewhere = await db.addPhoto(another.id, file('abc'));
++    await legacyPhoto(elsewhere, legacy);
++    readPhoto.mockClear();
++    await sync.sync();
++    expect(sync.status()).toBe('synced');
++    expect(writes[0].media).toMatchObject([
++      { id: first.id, frame: legacy },
++      { id: second.id, frame: center },
++    ]);
++    expect(await db.listPhotos(row.id)).toMatchObject([{ frame: legacy }, { frame: center }]);
++    expect((await db.listPhotos(another.id))[0].frame).toBeUndefined();
++    expect(localStorage.getItem('oma.photoFrame.' + elsewhere.id)).toBe(JSON.stringify(legacy));
++    await sync.sync();
++    expect(writes).toHaveLength(1);
++    expect(uploaded).toEqual([]);
++    expect(readPhoto).not.toHaveBeenCalled();
++  });
++
++  it.each([null, { x: 50, y: 50 }])(
++    'preserves a concurrent website edit while migrating a legacy frame with website position %j',
++    async (frame) => {
++      const photo = await jpg(original);
++      rows = [remote({ media: [photo] })];
++      await sync.enable();
++      const [row] = await db.listItems(id);
++      const [old] = await db.listPhotos(row.id);
++      const legacy = { x: 84, y: 53 };
++      await legacyPhoto(old, legacy);
++      rows[0] = {
++        ...rows[0],
++        name: 'Changed online',
++        revision: 'v2',
++        media: [{ ...photo, frame }],
++      };
++      await sync.sync();
++      expect(sync.status()).toBe('synced');
++      expect((await db.getItem(row.id))?.name).toBe('Changed online');
++      expect(await db.listPhotos(row.id)).toMatchObject([{ id: old.id, frame: frame ?? legacy }]);
++      if (frame) expect(writes).toHaveLength(0);
++      else
++        expect(writes).toMatchObject([
++          {
++            revision: 'v2',
++            item: { name: 'Changed online' },
++            media: [{ id: photo.id, frame: legacy }],
++          },
++        ]);
++      expect(uploaded).toEqual([]);
++    },
++  );
++
++  it('migrates new local items once and ignores malformed or replaced legacy photos', async () => {
++    const row = await db.saveItem(id, { name: 'Mini' });
++    const a = await db.addPhoto(row.id, file('a'));
++    const b = await db.addPhoto(row.id, file('b'));
++    const c = await db.addPhoto(row.id, file('c'));
++    const frame = { x: 11, y: 90 };
++    await legacyPhoto(a, frame);
++    await legacyPhoto(b, { x: -50, y: 80 });
++    await legacyPhoto(c, frame);
++    await db.replacePhoto(row.id, c.id, file('d'));
++    await sync.enable();
++    expect(sync.status()).toBe('synced');
++    expect(uploaded).toEqual(['a', 'b', 'd']);
++    const media = writes[0].media!;
++    expect(media[0].frame).toEqual(frame);
++    expect(media[1].frame).toBeUndefined();
++    expect(media[2].frame).toBeNull();
++    expect((await db.listPhotos(row.id))[2].frame).toBeNull();
++  });
++
++  it.each(['remote', 'local'] as const)(
++    'resolves simultaneous crop changes, choosing %s without transferring the original',
++    async (keep) => {
++      const local = { x: 50, y: 50 };
++      const online = { x: 80, y: 94 };
++      const photo = await jpg(original, { sha256: null, frame: { x: 25, y: 10 } });
++      rows = [remote({ media: [photo] })];
++      await sync.enable();
++      const [row] = await db.listItems(id);
++      const [old] = await db.listPhotos(row.id);
++      expect(old.frame).toEqual(photo.frame);
++      readPhoto.mockClear();
++      await db.setPhotoFrame(row.id, old.id, local);
++      rows[0] = { ...rows[0], revision: 'v2', media: [{ ...photo, frame: online }] };
++      await sync.sync();
++      expect(sync.status()).toBe('conflict');
++      expect(writes).toHaveLength(0);
++      await sync.resolve(row.id, keep);
++      expect(sync.status()).toBe('synced');
++      if (keep === 'local')
++        expect(writes).toMatchObject([{ revision: 'v2', media: [{ id: photo.id, frame: local }] }]);
++      else expect(writes).toHaveLength(0);
++      expect(await db.listPhotos(row.id)).toMatchObject([
++        { id: old.id, frame: keep === 'remote' ? online : local },
++      ]);
++      expect(uploaded).toEqual([]);
++      expect(readPhoto).not.toHaveBeenCalled();
++    },
++  );
++
++  it('never applies an invalid incoming crop or changes its local version', async () => {
++    const photo = await jpg(original);
++    rows = [remote({ media: [photo] })];
++    await sync.enable();
++    const [row] = await db.listItems(id);
++    const before = await db.listPhotos(row.id);
++    rows[0] = { ...rows[0], revision: 'v2', media: [{ ...photo, frame: { x: 50, y: 105 } }] };
++    await sync.sync();
++    expect(sync.errorCode()).toBe('invalid');
++    expect(await db.listPhotos(row.id)).toEqual(before);
++    expect(await db.getItem(row.id)).toEqual(row);
++  });
++
++  it('updates just the frames on a pre-49 gallery, including a second edit during the request', async () => {
++    const first = await jpg(original, { sha256: null });
++    const second = await jpg(original, { sha256: null, sort_order: 1, is_primary: false });
++    rows = [remote({ media: [first, second] })];
++    await sync.enable();
++    const [row] = await db.listItems(id);
++    const [a, b] = await db.listPhotos(row.id);
++    await legacyPhoto(a, null);
++    await legacyPhoto(b, null);
++    const frame = { x: 82, y: 33 };
++    const newer = { x: 45, y: 50 };
++    await db.setPhotoFrame(row.id, b.id, frame);
++    readPhoto.mockClear();
++    const read = vi.spyOn(db, 'photoBlob');
++    post.mockImplementationOnce(async () => {
++      await db.setPhotoFrame(row.id, b.id, newer);
++      rows[0] = { ...rows[0], media: [first, { ...second, frame }], revision: 'v2' };
++      return { ...rows[0], written_revision: 'v2' };
++    });
++    await sync.sync();
++    await sync.sync();
++    expect(sync.status()).toBe('synced');
++    expect(writes).toMatchObject([
++      { media: [{ id: first.id }, { id: second.id, frame }] },
++      { revision: 'v2', media: [{ id: first.id }, { id: second.id, frame: newer }] },
++    ]);
++    expect(read).not.toHaveBeenCalled();
++    read.mockRestore();
++    expect(readPhoto).not.toHaveBeenCalled();
++    expect(uploaded).toEqual([]);
++    expect((await db.getItem(row.id))?.framesOnly).toBeUndefined();
++  });
++
++  it('never treats a same-name same-size replacement as a simple crop change', async () => {
++    const photo = await jpg(original, { frame: { x: 50, y: 50 } });
++    rows = [remote({ media: [photo] })];
++    await sync.enable();
++    const [row] = await db.listItems(id);
++    const [old] = await db.listPhotos(row.id);
++    await db.setPhotoFrame(row.id, old.id, { x: 97, y: 36 });
++    const next = await db.replacePhoto(row.id, old.id, file('xyz'));
++    const frame = { x: 26, y: 17 };
++    await db.setPhotoFrame(row.id, next.id, frame);
++    await sync.sync();
++    expect(sync.status()).toBe('synced');
++    expect(uploaded).toEqual(['xyz']);
++    expect(writes[0].media).toMatchObject([{ upload_id: expect.any(String), frame }]);
++    expect(writes[0].media![0].id).toBeUndefined();
++  });
++
+   it('protects a gallery edited while a remote photo was downloading', async () => {
+     rows = [remote()];
+     await sync.enable();
+diff --git a/frontend/src/app/core/collection-sync.types.ts b/frontend/src/app/core/collection-sync.types.ts
+--- a/frontend/src/app/core/collection-sync.types.ts
++++ b/frontend/src/app/core/collection-sync.types.ts
+@@ -5,6 +5,7 @@
+   ItemUpdateInput,
+   ShelfSection,
+ } from './collection.service';
++import type { PhotoFramePosition } from './photo-position';
+
+ export interface SyncPhoto {
+   id: string;
+@@ -14,6 +15,7 @@
+   byte_size: number;
+   sort_order: number;
+   sha256: string | null;
++  frame?: PhotoFramePosition | null;
+ }
+
+ export type SyncItem = CollectionItem & {
+@@ -48,6 +50,7 @@
+     filename: string;
+     media_type: string;
+     is_primary: boolean;
++    frame?: PhotoFramePosition | null;
+     upload_id?: string;
+   }[];
+ }
+diff --git a/frontend/src/app/core/collection.service.spec.ts b/frontend/src/app/core/collection.service.spec.ts
+--- a/frontend/src/app/core/collection.service.spec.ts
++++ b/frontend/src/app/core/collection.service.spec.ts
+@@ -464,6 +464,12 @@
+     const primary = http.expectOne('/api/v1/media/media-b/primary');
+     expect(primary.request.method).toBe('POST');
+     primary.flush({});
++
++    service.setMediaFrame('media-b', { x: 0, y: 100 }).subscribe();
++    const frame = http.expectOne('/api/v1/media/media-b/frame');
++    expect(frame.request.method).toBe('PATCH');
++    expect(frame.request.body).toEqual({ x: 0, y: 100 });
++    frame.flush({});
+
+     service.updateMediaType('media-b', null).subscribe();
+     const untyped = http.expectOne('/api/v1/media/media-b/type');
+diff --git a/frontend/src/app/core/collection.service.ts b/frontend/src/app/core/collection.service.ts
+--- a/frontend/src/app/core/collection.service.ts
++++ b/frontend/src/app/core/collection.service.ts
+@@ -2,6 +2,7 @@
+ import { inject, Injectable } from '@angular/core';
+ import { Observable } from 'rxjs';
+
++import type { PhotoFramePosition } from './photo-position';
+ import { API_BASE_URL } from './api-base-url';
+ import type { CataloguePrimaryImage } from './catalogue.service';
+ import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
+@@ -105,6 +106,7 @@
+   'personal_photo' | 'photograph' | 'prototype_illustration';
+
+ export interface OwnerDisplayImage {
++  frame?: PhotoFramePosition | null;
+   source: 'personal' | 'catalogue';
+   media_id: string;
+   content_kind: OwnerDisplayImageContentKind;
+@@ -281,6 +283,7 @@
+ }
+
+ export interface ItemMedia {
++  frame?: PhotoFramePosition | null;
+   id: string;
+   collection_item_id: string;
+   original_filename: string;
+@@ -1224,6 +1227,10 @@
+     );
+   }
+
++  setMediaFrame(mediaId: string, frame: PhotoFramePosition): Observable<ItemMedia> {
++    return this.http.patch<ItemMedia>(`${this.apiBase}/media/${mediaId}/frame`, frame);
++  }
++
+   setPrimaryMedia(mediaId: string): Observable<ItemMedia> {
+     return this.http.post<ItemMedia>(`${this.apiBase}/media/${mediaId}/primary`, {});
+   }
+diff --git a/frontend/src/app/core/local-collection.service.spec.ts b/frontend/src/app/core/local-collection.service.spec.ts
+--- a/frontend/src/app/core/local-collection.service.spec.ts
++++ b/frontend/src/app/core/local-collection.service.spec.ts
+@@ -248,6 +248,37 @@
+     expect(await service.listPhotos(item.id)).toEqual([]);
+   });
+
++  it('persists frame percentages on one photo, guards scope and clears them on replacement', async () => {
++    const library = await service.createCollection('A');
++    const item = await service.saveItem(library.id, { name: 'RAF' });
++    const other = await service.saveItem(library.id, { name: 'Volga' });
++    const photo = await service.addPhoto(item.id, image(1));
++    await service.connectSync(library.id, 'owner', 'website');
++    const frame = { x: 0, y: 100 };
++    await expect(service.setPhotoFrame(other.id, photo.id, frame)).rejects.toThrow(
++      'LOCAL_PHOTO_SCOPE',
++    );
++    for (const x of [-1, 101, 2.5, NaN]) {
++      await expect(service.setPhotoFrame(item.id, photo.id, { x, y: 0 })).rejects.toThrow(
++        'LOCAL_PHOTO_FRAME',
++      );
++    }
++    expect(await service.getItem(item.id)).toEqual(item);
++    const saved = await service.setPhotoFrame(item.id, photo.id, frame);
++    expect(saved).toEqual({ ...photo, frame });
++    expect(await bytes(saved)).toEqual([1]);
++    const updated = await service.getItem(item.id);
++    expect(updated?.updatedAt).toBe(item.updatedAt);
++    expect(updated?.photoVersion).toBeTruthy();
++    const reopened = new LocalCollectionService();
++    expect(await reopened.listPhotos(item.id)).toEqual([saved]);
++    await reopened.setPhotoFrame(item.id, photo.id, frame);
++    expect(await reopened.getItem(item.id)).toEqual(updated);
++    const replacement = await reopened.replacePhoto(item.id, photo.id, image(2));
++    expect(replacement.frame).toBeNull();
++    expect(await bytes(replacement)).toEqual([2]);
++  });
++
+   it('MP-10 rejects empty files on add or replace without losing the original', async () => {
+     const a = await service.createCollection('A');
+     const item = await service.saveItem(a.id, { name: 'RAF' });
+diff --git a/frontend/src/app/core/local-collection.service.ts b/frontend/src/app/core/local-collection.service.ts
+--- a/frontend/src/app/core/local-collection.service.ts
++++ b/frontend/src/app/core/local-collection.service.ts
+@@ -3,11 +3,12 @@
+ import { vehicleSearch } from './marque-search';
+ import { Injectable } from '@angular/core';
+ import { Subject } from 'rxjs';
+-import type { SyncBinding, SyncLink, SyncVersion } from './collection-sync.types';
++import type { SyncBinding, SyncItem, SyncLink, SyncVersion } from './collection-sync.types';
+ import { strFromU8, strToU8, unzipSync, Zip, ZipPassThrough } from 'fflate';
+
+ import { openDesktopLibrary, openLibrary } from './desktop-library';
+ import { desktopRuntimeAvailable } from './native-runtime.service';
++import { legacyPhotoPosition, validPhotoPosition, type PhotoFramePosition } from './photo-position';
+ const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
+ const MAX_EXPANDED_BYTES = 2 * 1024 * 1024 * 1024;
+ const MAX_ARCHIVE_MEMBERS = 20_000;
+@@ -48,6 +49,7 @@
+ export interface LocalCollectionItem {
+   sync?: SyncLink;
+   photoVersion?: string;
++  framesOnly?: true;
+   id: string;
+   collectionId: string;
+   name: string;
+@@ -75,6 +77,10 @@
+ export interface LocalPhoto {
+   id: string;
+   itemId: string;
++  // Undefined identifies a pre-49 record. Null is an image without a chosen crop.
++  frame?: PhotoFramePosition | null;
++  // The server replaces originals under a new ID. Never export this local sync link.
++  syncMediaId?: string;
+   filename: string;
+   mediaType: string;
+   byteSize: number;
+@@ -255,6 +261,7 @@
+     const item: LocalCollectionItem = {
+       ...(existing?.sync ? { sync: existing.sync } : {}),
+       ...(existing?.photoVersion ? { photoVersion: existing.photoVersion } : {}),
++      ...(existing?.framesOnly ? { framesOnly: true } : {}),
+       id: existing?.id ?? crypto.randomUUID(),
+       collectionId,
+       name,
+@@ -355,6 +362,7 @@
+     const photo: LocalPhoto = {
+       id: crypto.randomUUID(),
+       itemId,
++      frame: null,
+       filename: file.name || 'photo',
+       mediaType: file.type,
+       byteSize: file.size,
+@@ -385,6 +393,8 @@
+           : {
+               ...p,
+               storage: 'indexeddb',
++              frame: null,
++              syncMediaId: undefined,
+               body,
+               filename: file.name || 'photo',
+               mediaType: file.type,
+@@ -399,6 +409,109 @@
+   async listPhotos(itemId: string): Promise<LocalPhoto[]> {
+     const photos = await this.byIndex<LocalPhoto>('photos', 'itemId', itemId);
+     return normalizePhotos(photos);
++  }
++
++  async setPhotoFrame(
++    itemId: string,
++    photoId: string,
++    frame: PhotoFramePosition,
++  ): Promise<LocalPhoto> {
++    if (!validPhotoPosition(frame)) throw new Error('LOCAL_PHOTO_FRAME');
++    const { x, y } = frame;
++    return this.write(['collections', 'items', 'photos'], async (tx) => {
++      const store = tx.objectStore('photos');
++      const photo: LocalPhoto | undefined = await requestResult(store.get(photoId));
++      if (!photo || photo.itemId !== itemId) throw new Error('LOCAL_PHOTO_SCOPE');
++      if (photo.frame?.x === x && photo.frame.y === y) return photo;
++      await this.touchPhotos(tx, itemId, true);
++      photo.frame = { x, y };
++      store.put(photo);
++      return photo;
++    });
++  }
++
++  // Builds 46–48 stored only a percentage pair keyed by the local photo UUID.
++  // Inspect those keys, not every original in the library. Don't mark a stale
++  // item dirty before the incoming revision and its server crop are checked.
++  async migratePhotoFrames(
++    collectionId: string,
++    ownerId: string,
++    remote: ReadonlyMap<string, SyncItem>,
++    check: () => void,
++  ) {
++    const prefix = 'oma.photoFrame.';
++    let keys: string[];
++    try {
++      keys = Object.keys(localStorage).filter((key) => key.startsWith(prefix));
++    } catch {
++      return;
++    }
++    if (!keys.length) return;
++    const migrated = await this.write(
++      ['collections', 'items', 'photos'],
++      async (tx) => {
++        const library: LocalCollection | undefined = await requestResult(
++          tx.objectStore('collections').get(collectionId),
++        );
++        if (!library?.sync?.enabled || library.sync.ownerId !== ownerId)
++          throw new Error('SYNC_INACTIVE');
++        const photos = tx.objectStore('photos');
++        const moved = [];
++        const dirty = new Set<string>();
++        for (const key of keys) {
++          check();
++          const id = key.slice(prefix.length);
++          const legacy = legacyPhotoPosition(id);
++          if (!legacy) continue;
++          const photo: LocalPhoto | undefined = await requestResult(photos.get(id));
++          if (!photo || photo.frame !== undefined) continue;
++          const row: LocalCollectionItem | undefined = await requestResult(
++            tx.objectStore('items').get(photo.itemId),
++          );
++          if (!row || row.collectionId !== collectionId) continue;
++          const server = row.sync && remote.get(row.sync.id);
++          if (
++            row.sync &&
++            (!server || server.media_pending || server.revision !== row.sync.revision)
++          )
++            continue;
++          // Only the unchanged, linked gallery has a trustworthy one-to-one order.
++          const ref =
++            server && row.sync?.photoVersion === row.photoVersion
++              ? [...server.media].sort((a, b) => a.sort_order - b.sort_order)[photo.sortOrder]
++              : undefined;
++          if (ref) {
++            if (ref.filename !== photo.filename || ref.byte_size !== photo.byteSize) continue;
++            photo.syncMediaId = ref.id;
++          }
++          if (ref?.frame != null) {
++            if (!validPhotoPosition(ref.frame)) throw new Error('SYNC_MEDIA');
++            photo.frame = { x: ref.frame.x, y: ref.frame.y };
++          } else {
++            if (!ref && server?.media.some((p) => p.frame)) continue;
++            photo.frame = legacy;
++            dirty.add(row.id);
++          }
++          check();
++          photos.put(photo);
++          moved.push({ key, legacy, id });
++        }
++        for (const id of dirty) await this.touchPhotos(tx, id, true);
++        check();
++        return moved;
++      },
++      false,
++    );
++    for (const { key, legacy, id } of migrated) {
++      const current = legacyPhotoPosition(id);
++      if (current?.x === legacy.x && current.y === legacy.y) {
++        try {
++          localStorage.removeItem(key);
++        } catch {
++          /* IndexedDB is authoritative now. */
++        }
++      }
++    }
+   }
+
+   async setPrimaryPhoto(itemId: string, photoId: string): Promise<LocalPhoto[]> {
+@@ -814,7 +927,7 @@
+
+   // Photo edits do not change the editor's updatedAt token. Track them separately so that
+   // a pull can never replace a newer gallery, including a replacement with the same name and size.
+-  private async touchPhotos(tx: IDBTransaction, itemId: string) {
++  private async touchPhotos(tx: IDBTransaction, itemId: string, frameOnly = false) {
+     const store = tx.objectStore('items');
+     const row: LocalCollectionItem | undefined = await requestResult(store.get(itemId));
+     if (!row) throw new Error('LOCAL_ITEM_SCOPE');
+@@ -822,6 +935,8 @@
+       tx.objectStore('collections').get(row.collectionId),
+     );
+     if (!library.sync) return;
++    if (!frameOnly) delete row.framesOnly;
++    else if (row.sync && row.sync.photoVersion === row.photoVersion) row.framesOnly = true;
+     row.photoVersion = new Date(
+       Math.max(Date.now(), Date.parse(row.photoVersion ?? '') + 1 || 0),
+     ).toISOString();
+@@ -904,15 +1019,21 @@
+     ownerId: string,
+     expected: SyncVersion | undefined,
+     row: LocalCollectionItem & { sync: SyncLink },
+-    images: { source: File | LocalPhoto; primary: boolean }[],
++    images: {
++      source: File | LocalPhoto;
++      primary: boolean;
++      frame?: PhotoFramePosition | null;
++      syncMediaId?: string;
++    }[],
+     check: () => void,
+   ) {
+     const staged: LocalPhoto[] = [];
+     const originals = new Set<string>();
+     const photos: LocalPhoto[] = [];
+     try {
+-      for (const { source, primary } of images) {
++      for (const { source, primary, frame, syncMediaId } of images) {
+         check();
++        if (frame != null && !validPhotoPosition(frame)) throw new Error('SYNC_MEDIA');
+         let photo: LocalPhoto;
+         if (source instanceof File) {
+           photo = await this.stagePhoto(row.id, source);
+@@ -921,7 +1042,13 @@
+           photo = source;
+           originals.add(photo.id);
+         }
+-        photos.push({ ...photo, isPrimary: primary, sortOrder: photos.length });
++        photos.push({
++          ...photo,
++          isPrimary: primary,
++          sortOrder: photos.length,
++          frame: frame === undefined ? photo.frame : frame && { x: frame.x, y: frame.y },
++          syncMediaId: syncMediaId ?? photo.syncMediaId,
++        });
+       }
+       const retired = await this.write(
+         ['collections', 'items', 'photos'],
+diff --git a/frontend/src/app/core/photo-position.ts b/frontend/src/app/core/photo-position.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/app/core/photo-position.ts
+@@ -0,0 +1,23 @@
++/** Focal point in the original image, in integer percentages. */
++export interface PhotoFramePosition {
++  x: number;
++  y: number;
++}
++
++export function validPhotoPosition(value: unknown): value is PhotoFramePosition {
++  if (!value || typeof value !== 'object' || !('x' in value) || !('y' in value)) return false;
++  return [value.x, value.y].every(
++    (v) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 100,
++  );
++}
++
++export function legacyPhotoPosition(id: string): PhotoFramePosition | null {
++  if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/iu.test(id)) return null;
++  try {
++    const raw = localStorage.getItem('oma.photoFrame.' + id);
++    const value: unknown = raw && JSON.parse(raw);
++    return validPhotoPosition(value) ? { x: value.x, y: value.y } : null;
++  } catch {
++    return null;
++  }
++}
+diff --git a/frontend/src/app/desktop/collection.ts b/frontend/src/app/desktop/collection.ts
+--- a/frontend/src/app/desktop/collection.ts
++++ b/frontend/src/app/desktop/collection.ts
+@@ -24,6 +24,7 @@
+ import { dispositionStatus, localDeparture } from '../core/local-dispositions';
+ import { catalogueMakerLabel, saratovLabel } from '../core/catalogue.service';
+ import { recoverLayoutKeys, vehicleSearch } from '../core/marque-search';
++import type { PhotoFramePosition } from '../core/photo-position';
+ import { DesktopCatalogue, normalize, pageOf, searchName } from './catalogue';
+ import { DesktopWorkspace, sectionOfLocal } from './workspace';
+
+@@ -192,6 +193,7 @@
+     const display: OwnerDisplayImage | null = cover
+       ? {
+           media_id: cover.id,
++          frame: cover.frame === null ? { x: 50, y: 50 } : cover.frame,
+           source: 'personal',
+           content_kind: 'personal_photo',
+           url: src,
+@@ -508,6 +510,7 @@
+     return {
+       id: p.id,
+       collection_item_id: p.itemId,
++      frame: p.frame === null ? { x: 50, y: 50 } : p.frame,
+       original_filename: p.filename,
+       declared_media_type: p.mediaType,
+       detected_media_type: p.mediaType,
+@@ -562,6 +565,13 @@
+       if (url) URL.revokeObjectURL(url);
+       this.urls.delete(id);
+       this.photos.delete(id);
++    });
++  }
++  setMediaFrame(id: string, frame: PhotoFramePosition) {
++    return defer(async () => {
++      const photo = await this.photo(id);
++      const saved = await this.db.setPhotoFrame(photo.itemId, id, frame);
++      return this.media(saved);
+     });
+   }
+   setPrimaryMedia(id: string) {
+diff --git a/frontend/src/app/shelf/shelf-cover.spec.ts b/frontend/src/app/shelf/shelf-cover.spec.ts
+--- a/frontend/src/app/shelf/shelf-cover.spec.ts
++++ b/frontend/src/app/shelf/shelf-cover.spec.ts
+@@ -41,6 +41,24 @@
+     expect(img.style.objectPosition).toBe('');
+   });
+
++  it('prefers the synchronized position, including an explicit reset, over a legacy device preference', () => {
++    localStorage.setItem(key, JSON.stringify({ x: 60, y: 5 }));
++    const fixture = TestBed.createComponent(CoverTest);
++    const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
++    for (const [x, y] of [
++      [0, 100],
++      [50, 50],
++    ]) {
++      fixture.componentInstance.image.set({
++        source: 'personal',
++        media_id: id,
++        frame: { x, y },
++      } as OwnerDisplayImage);
++      fixture.detectChanges();
++      expect(img.style.objectPosition).toBe(x + '% ' + y + '%');
++    }
++  });
++
+   it('still fills the frame if preferences cannot be read', () => {
+     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+       throw new Error('Storage unavailable');
+diff --git a/frontend/src/app/shelf/shelf-cover.ts b/frontend/src/app/shelf/shelf-cover.ts
+--- a/frontend/src/app/shelf/shelf-cover.ts
++++ b/frontend/src/app/shelf/shelf-cover.ts
+@@ -16,6 +16,6 @@
+   private readonly frames = inject(PhotoPositions);
+   protected readonly position = computed(() => {
+     const photo = this.appShelfCover();
+-    return photo?.source === 'personal' ? this.frames.css(photo.media_id) : null;
++    return photo?.source === 'personal' ? this.frames.css(photo.media_id, photo.frame) : null;
+   });
+ }
+diff --git a/frontend/src/app/shelf/shelf-gallery.html b/frontend/src/app/shelf/shelf-gallery.html
+--- a/frontend/src/app/shelf/shelf-gallery.html
++++ b/frontend/src/app/shelf/shelf-gallery.html
+@@ -16,7 +16,7 @@
+   [disabled]="!canManage()"
+ />
+ <div class="image" [appPhotoFrame]="active()?.id ?? ''"
+-    [frameEditable]="manage() && canManage()"
++    [frameEditable]="manage() && canManage()" (frameChange)="saveFrame($event)"
+     [class.framed]="!!active()" [class.empty-image]="!main() && !active()">
+   @if (main()) {
+     <img
+@@ -115,7 +115,7 @@
+           <span i18n="@@shelfPhotoToolsHelp"
+             >Select a photo to change its cover status, replace it or remove it. Drag the thumbnails
+             or use the arrows to reorder them.</span>
+-          <span i18n="@@frameHelp">Drag the large photo to adjust the preview on this device. Enlarge it to see the full image.</span
++          <span i18n="@@shelfFrameHelp">Drag the photo to adjust the preview. With sync enabled, the same framing is used on your other devices. Enlarge the photo to see the full image.</span
+           >
+         </app-info-disclosure>
+         @if (!editing() && !pending()) {
+@@ -303,6 +303,10 @@
+   >
+ } @else if (processing()) {
+   <small role="status" i18n="@@shelfProcessingPhoto">Processing photo…</small>
++}
++@if (frameSaves.hasError()) {
++  <p role="alert" i18n="@@shelfFrameFailed">Could not save the framing. Your original photo is unchanged.</p>
++  <button class="link" type="button" (click)="frameSaves.retry()" i18n="@@shelfGalleryRetry">Try again</button>
+ }
+ @if (error()) {
+   <p #feedback role="alert" tabindex="-1">{{ error() }}</p>
+diff --git a/frontend/src/app/shelf/shelf-gallery.ts b/frontend/src/app/shelf/shelf-gallery.ts
+--- a/frontend/src/app/shelf/shelf-gallery.ts
++++ b/frontend/src/app/shelf/shelf-gallery.ts
+@@ -14,6 +14,8 @@
+ import { CollectionItem, CollectionService, ItemMedia } from '../core/collection.service';
+ import { nativeRuntimeAvailable } from '../core/native-runtime.service';
+ import { CatalogueImageActions } from '../ui/catalogue-image-actions';
++import type { PhotoFramePosition } from '../core/photo-position';
++import { ShelfPhotoFrames } from './shelf-photo-frames';
+ import { PhotoFrame, PhotoPositions } from '../ui/photo-frame';
+ import { InfoDisclosure } from '../ui/info-disclosure';
+ import { ShelfPhotoOrder } from './shelf-photo-order';
+@@ -37,7 +39,7 @@
+
+ @Component({
+   selector: 'app-shelf-gallery',
+-  providers: [PhotoPositions],
++  providers: [PhotoPositions, ShelfPhotoFrames],
+   imports: [PhotoFrame, CatalogueImageActions, InfoDisclosure, PhotoViewer, ShelfPhotoOrder],
+   templateUrl: './shelf-gallery.html',
+   styleUrl: './shelf-gallery.scss',
+@@ -52,6 +54,12 @@
+   readonly savePhotos = output<void>();
+   readonly resetMessage = output<void>();
+   protected readonly frames = inject(PhotoPositions);
++  protected readonly frameSaves = inject(ShelfPhotoFrames);
++
++  protected saveFrame({ id, value }: { id: string; value: PhotoFramePosition }) {
++    if (this.media().some((row) => row.id === id)) void this.frameSaves.save(id, value);
++  }
++
+   private readonly api = inject(CollectionService);
+   private readonly destroy = inject(DestroyRef);
+   private readonly abort = new AbortController();
+@@ -284,6 +292,7 @@
+         refreshItem ? firstValueFrom(this.api.getItem(id)) : undefined,
+       ]);
+       if (this.destroy.destroyed || version !== this.fetchVersion) return;
++      this.frameSaves.restore(rows);
+       this.media.set(rows);
+       this.broken.set(false);
+       if (current) this.updated.emit(current);
+@@ -403,7 +412,9 @@
+       for (const [index, d] of batch.entries()) {
+         this.progress.set(index + 1 + ' / ' + batch.length);
+         const row = await uploadPersonalPhoto(this.api, id, d, this.abort.signal);
+-        this.frames.saved(d.id, row.id);
++        const frame = this.frames.saved(d.id, row.id);
++        if (d.replacesId) this.frameSaves.forget(d.replacesId);
++        if (frame) await this.frameSaves.save(row.id, frame);
+         const chosen = this.draftCover() === d.id;
+         this.order.update((ids) => ids.map((key) => (key === d.id ? row.id : key)));
+         this.discard(d);
+@@ -511,6 +522,7 @@
+     try {
+       if (remove) {
+         await firstValueFrom(this.api.deleteMedia(id));
++        this.frameSaves.forget(id);
+         if (this.draftCover() === id) this.draftCover.set('');
+         this.media.update((list) => list.filter((m) => m.id !== id));
+         if (!this.photos().length) this.managerOpen.set(false);
+diff --git a/frontend/src/app/shelf/shelf-photo-frames.spec.ts b/frontend/src/app/shelf/shelf-photo-frames.spec.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/app/shelf/shelf-photo-frames.spec.ts
+@@ -0,0 +1,77 @@
++import { TestBed } from '@angular/core/testing';
++import { of, Subject, throwError } from 'rxjs';
++import { CollectionService, type ItemMedia } from '../core/collection.service';
++import { PhotoPositions } from '../ui/photo-frame';
++import { ShelfPhotoFrames } from './shelf-photo-frames';
++
++const id = '45ca9a55-6fc8-4870-8191-203a28cc0c76';
++const key = 'oma.photoFrame.' + id;
++const first = { x: 10, y: 90 };
++const last = { x: 50, y: 50 };
++function setup() {
++  const setMediaFrame = vi.fn().mockReturnValue(of({}));
++  TestBed.configureTestingModule({
++    providers: [
++      PhotoPositions,
++      ShelfPhotoFrames,
++      { provide: CollectionService, useValue: { setMediaFrame } },
++    ],
++  });
++  return {
++    frames: TestBed.inject(ShelfPhotoFrames),
++    positions: TestBed.inject(PhotoPositions),
++    setMediaFrame,
++  };
++}
++describe('Saving a personal photo frame', () => {
++  afterEach(() => {
++    localStorage.removeItem(key);
++    TestBed.resetTestingModule();
++  });
++
++  it('only imports legacy browser framing for a ready photo without a saved position', () => {
++    const { frames, positions, setMediaFrame } = setup();
++    localStorage.setItem(key, JSON.stringify(first));
++    const row = { id, processing_status: 'ready' } as ItemMedia;
++    frames.restore([{ ...row, frame: last }]);
++    expect(positions.get(id)).toEqual(last);
++    frames.restore([{ ...row, frame: null, processing_status: 'processing' }]);
++    expect(setMediaFrame).not.toHaveBeenCalled();
++    frames.restore([{ ...row, frame: null }]);
++    expect(setMediaFrame).toHaveBeenCalledExactlyOnceWith(id, first);
++  });
++
++  it('keeps gesture order on a slow connection and ignores stale gallery data during a save', async () => {
++    const { frames, positions, setMediaFrame } = setup();
++    const firstWrite = new Subject<ItemMedia>();
++    setMediaFrame.mockReturnValueOnce(firstWrite);
++    const pending = frames.save(id, first);
++    positions.set(id, last);
++    const newest = frames.save(id, last);
++    frames.restore([{ id, frame: first } as ItemMedia]);
++    expect(positions.get(id)).toEqual(last);
++    expect(setMediaFrame).toHaveBeenCalledTimes(1);
++    firstWrite.next({} as ItemMedia);
++    await Promise.all([pending, newest]);
++    expect(setMediaFrame).toHaveBeenLastCalledWith(id, last);
++    expect(frames.hasError()).toBe(false);
++  });
++
++  it('retries an interrupted write without re-uploading and forgets failures on removal', async () => {
++    const { frames, setMediaFrame } = setup();
++    const failure = throwError(() => new Error('offline'));
++    setMediaFrame.mockReturnValueOnce(failure);
++    await frames.save(id, first);
++    expect(frames.hasError()).toBe(true);
++    frames.retry();
++    await vi.waitFor(() => expect(frames.hasError()).toBe(false));
++    expect(setMediaFrame).toHaveBeenCalledTimes(2);
++    expect(setMediaFrame).toHaveBeenLastCalledWith(id, first);
++    setMediaFrame.mockReturnValueOnce(failure);
++    await frames.save(id, last);
++    frames.forget(id);
++    frames.retry();
++    expect(frames.hasError()).toBe(false);
++    expect(setMediaFrame).toHaveBeenCalledTimes(3);
++  });
++});
+diff --git a/frontend/src/app/shelf/shelf-photo-frames.ts b/frontend/src/app/shelf/shelf-photo-frames.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/app/shelf/shelf-photo-frames.ts
+@@ -0,0 +1,60 @@
++import { inject, Injectable, signal } from '@angular/core';
++import { firstValueFrom } from 'rxjs';
++import { CollectionService, type ItemMedia } from '../core/collection.service';
++import { legacyPhotoPosition, type PhotoFramePosition } from '../core/photo-position';
++import { PhotoPositions } from '../ui/photo-frame';
++
++// Serialize gestures per photo. A slow response must never replace a more recent crop.
++@Injectable()
++export class ShelfPhotoFrames {
++  private readonly api = inject(CollectionService);
++  private readonly positions = inject(PhotoPositions);
++  private readonly writes = new Map<string, Promise<void>>();
++  private readonly failed = new Map<string, PhotoFramePosition>();
++  readonly hasError = signal(false);
++
++  restore(rows: ItemMedia[]) {
++    for (const row of rows) {
++      if (this.writes.has(row.id) || this.failed.has(row.id)) continue;
++      if (row.frame) {
++        this.positions.restore(row.id, row.frame);
++      } else if (row.frame === null && row.processing_status === 'ready') {
++        // Only migrate a pre-sync web preference while the server has no position.
++        const old = legacyPhotoPosition(row.id);
++        if (old) void this.save(row.id, old);
++      }
++    }
++  }
++
++  save(id: string, value: PhotoFramePosition) {
++    const previous = this.writes.get(id);
++    const write = async () => {
++      if (previous) await previous;
++      try {
++        await firstValueFrom(this.api.setMediaFrame(id, value));
++        this.failed.delete(id);
++      } catch {
++        this.failed.set(id, value);
++      } finally {
++        this.hasError.set(this.failed.size > 0);
++      }
++    };
++    const pending = write();
++    this.writes.set(id, pending);
++    void pending.then(() => {
++      if (this.writes.get(id) === pending) this.writes.delete(id);
++    });
++    return pending;
++  }
++
++  retry() {
++    for (const [id, value] of this.failed) {
++      if (!this.writes.has(id)) void this.save(id, value);
++    }
++  }
++
++  forget(id: string) {
++    this.failed.delete(id);
++    this.hasError.set(this.failed.size > 0);
++  }
++}
+diff --git a/frontend/src/app/ui/photo-frame.ts b/frontend/src/app/ui/photo-frame.ts
+--- a/frontend/src/app/ui/photo-frame.ts
++++ b/frontend/src/app/ui/photo-frame.ts
+@@ -1,9 +1,20 @@
+-import { Directive, ElementRef, Injectable, OnDestroy, inject, input, signal } from '@angular/core';
+-
+-interface Position {
+-  x: number;
+-  y: number;
+-}
++import {
++  Directive,
++  ElementRef,
++  Injectable,
++  OnDestroy,
++  inject,
++  input,
++  output,
++  signal,
++} from '@angular/core';
++
++import {
++  legacyPhotoPosition,
++  validPhotoPosition,
++  type PhotoFramePosition as Position,
++} from '../core/photo-position';
++
+ const center = { x: 50, y: 50 };
+ const clamp = (n: number) => Math.round(Math.max(0, Math.min(100, n)));
+ const preferenceKey = (id: string) => 'oma.photoFrame.' + id;
+@@ -17,24 +28,16 @@
+
+   get(id: string) {
+     this.revision();
+-    if (!this.positions.has(id) && persisted(id)) {
+-      let value = center;
+-      try {
+-        const raw = localStorage.getItem(preferenceKey(id));
+-        if (raw) {
+-          const { x, y } = JSON.parse(raw);
+-          if (Number.isFinite(x) && Number.isFinite(y)) value = { x: clamp(x), y: clamp(y) };
+-        }
+-      } catch {
+-        /* Storage is optional for preview. */
+-      }
+-      this.positions.set(id, value);
+-    }
++    if (!this.positions.has(id) && persisted(id))
++      this.positions.set(id, legacyPhotoPosition(id) ?? center);
+     return this.positions.get(id) ?? center;
+   }
+-  css(id: string) {
+-    const { x, y } = this.get(id);
+-    return x + '% ' + y + '%';
++  restore(id: string, value: Position) {
++    if (validPhotoPosition(value)) this.set(id, value, false);
++  }
++  css(id: string, stored?: Position | null) {
++    const { x, y } = validPhotoPosition(stored) ? stored : this.get(id);
++    return `${x}% ${y}%`;
+   }
+   set(id: string, value: Position, commit = true) {
+     this.positions.set(id, value);
+@@ -48,8 +51,10 @@
+     }
+   }
+   saved(draft: string, id: string) {
+-    this.set(id, this.get(draft));
++    const value = this.positions.get(draft);
+     this.positions.delete(draft);
++    if (value) this.set(id, value);
++    return value;
+   }
+ }
+
+@@ -70,6 +75,7 @@
+ export class PhotoFrame implements OnDestroy {
+   readonly appPhotoFrame = input.required<string>();
+   readonly frameEditable = input(true);
++  readonly frameChange = output<{ id: string; value: Position }>();
+   protected readonly positions = inject(PhotoPositions);
+   private readonly host = inject(ElementRef<HTMLElement>).nativeElement;
+   protected readonly touch = signal('pan-y pinch-zoom');
+@@ -162,13 +168,18 @@
+     if (this.drag?.pointer !== e.pointerId) return;
+     if (this.moving()) {
+       this.skipClick = true;
+-      this.positions.set(
+-        this.drag.id,
+-        e.type === 'pointercancel' ? this.drag.start : this.positions.get(this.drag.id),
+-      );
++      if (e.type === 'pointercancel' || this.drag.id !== this.appPhotoFrame()) {
++        this.positions.set(this.drag.id, this.drag.start, false);
++      } else {
++        this.commit(this.drag.id, this.positions.get(this.drag.id));
++      }
+     }
+     this.drag = undefined;
+     this.moving.set(false);
++  }
++  private commit(id: string, value: Position) {
++    this.positions.set(id, value);
++    this.frameChange.emit({ id, value });
+   }
+   protected key(e: KeyboardEvent) {
+     if (
+@@ -185,7 +196,7 @@
+     const dy = range.dy > 1 ? (e.key === 'ArrowDown' ? -5 : e.key === 'ArrowUp' ? 5 : 0) : 0;
+     if (!dx && !dy && e.key !== 'Home') return;
+     e.preventDefault();
+-    this.positions.set(
++    this.commit(
+       this.appPhotoFrame(),
+       e.key === 'Home' ? center : { x: clamp(x + dx), y: clamp(y + dy) },
+     );
+diff --git a/frontend/src/locale/messages.ru.xlf b/frontend/src/locale/messages.ru.xlf
+--- a/frontend/src/locale/messages.ru.xlf
++++ b/frontend/src/locale/messages.ru.xlf
+@@ -39695,6 +39695,14 @@
+         <source>Vehicle make and model</source>
+         <target state="final">Марка и модель автомобиля</target>
+       </trans-unit>
++      <trans-unit id="shelfFrameHelp" datatype="html">
++        <source>Drag the photo to adjust the preview. With sync enabled, the same framing is used on your other devices. Enlarge the photo to see the full image.</source>
++        <target state="final">Перетащите фото, чтобы выбрать область для превью. При синхронизации кадрирование сохраняется и на других устройствах. Нажмите на лупу, чтобы увидеть снимок целиком.</target>
++      </trans-unit>
++      <trans-unit id="shelfFrameFailed" datatype="html">
++        <source>Could not save the framing. Your original photo is unchanged.</source>
++        <target state="final">Не удалось сохранить кадрирование. Оригинал фотографии сохранился без изменений.</target>
++      </trans-unit>
+       <trans-unit id="frameHelp" datatype="html">
+         <source>Drag the large photo to adjust the preview on this device. Enlarge it to see the full image.</source>
+         <target state="final">Перетащите большое фото, чтобы подогнать его под рамку на этом устройстве. При увеличении виден весь снимок.</target>
+diff --git a/frontend/src/locale/messages.xlf b/frontend/src/locale/messages.xlf
+--- a/frontend/src/locale/messages.xlf
++++ b/frontend/src/locale/messages.xlf
+@@ -34921,6 +34921,12 @@
+       <trans-unit id="shelfVehicleName" datatype="html">
+         <source>Vehicle make and model</source>
+       </trans-unit>
++      <trans-unit id="shelfFrameHelp" datatype="html">
++        <source>Drag the photo to adjust the preview. With sync enabled, the same framing is used on your other devices. Enlarge the photo to see the full image.</source>
++      </trans-unit>
++      <trans-unit id="shelfFrameFailed" datatype="html">
++        <source>Could not save the framing. Your original photo is unchanged.</source>
++      </trans-unit>
+       <trans-unit id="frameHelp" datatype="html">
+         <source>Drag the large photo to adjust the preview on this device. Enlarge it to see the full image.</source>
+       </trans-unit>

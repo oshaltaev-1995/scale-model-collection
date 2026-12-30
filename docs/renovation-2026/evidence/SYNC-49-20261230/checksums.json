@@ -1,0 +1,134 @@
+{
+  "backend/alembic/versions/20261230_0098_private_photo_frame.py": {
+    "before": null,
+    "after": "7bb96c27df70d50daed0d5e3e109347250d73ada65ad6adbd407a09a92106a4d"
+  },
+  "backend/src/scale_model_collection/api/media.py": {
+    "before": "54b0d0ae26788cf108f514f1e82d39a7c8b6b7762ddba8aa7a13c2bbe7f5d1da",
+    "after": "2cce60b4884ff719d1d58e3b9cbd0a8a43b0b38837fc8ae64537e10a09d3820d"
+  },
+  "backend/src/scale_model_collection/api/native_sync.py": {
+    "before": "8202c976372d677e056ebb563d44f3d31b4d97113185ed46889e585a34895c8c",
+    "after": "d10d4a77ac7cf21e62cb85d8e7099cefaa098895cb421787d39bc1abefe296de"
+  },
+  "backend/src/scale_model_collection/api/sync_media.py": {
+    "before": "e33aecb24d84f753eca3931aa915caa7d3c3dac888eef96b665d9687f105a24f",
+    "after": "aba2698398e83e962c36408719c3b57dad465a6dafeb1fed3e3d000ebaa3f8a0"
+  },
+  "backend/src/scale_model_collection/jobs.py": {
+    "before": "fc8ba2458c05588b3868fba6a4775b51cee06a6b9b27478c54eac85254f14703",
+    "after": "39d4b354b39c6309aa10d80039c0b422922f99564124cd652d89cd0df9b13c4e"
+  },
+  "backend/src/scale_model_collection/media_frame.py": {
+    "before": null,
+    "after": "f1c4cf677235d09d69f2e71ebd482252cd37dfb63dfdcf9ff1295081e96b22df"
+  },
+  "backend/src/scale_model_collection/models.py": {
+    "before": "34316f43d24c6febab31af427ea2f7a72c403ffd7d0bc54168ee180ffb4f30ce",
+    "after": "23b61dad70f4df5e91ac59fd1842915d92c6ce2565886b5f8a4ed579887ee114"
+  },
+  "backend/src/scale_model_collection/personal_image_projection.py": {
+    "before": "db28a7f934e04d7c323b5f4e122e721fc7aecc93fd8eeb30ef38a435d026f725",
+    "after": "4c8e5572daa02dbdfbd8d125d00eadaad923f51b61f50a248536e5348408cb16"
+  },
+  "backend/tests/integration/test_import_export.py": {
+    "before": "39fde138362f7d847d329f298bb7bceeb86630d01efa5c1cbeaaa7c99f94fbf0",
+    "after": "33e01e9ea1e6c909809f3d117d5e5a9b1dc935270d7179b16252a9cbc1ff0e97"
+  },
+  "backend/tests/integration/test_native_sync.py": {
+    "before": "a395f83c4405924a1e7573ea067d65731da6be34e3a64722efc2f4437575756e",
+    "after": "203176825f01d7ab643874d9a6cb3c372abb08f6015ef82d267bf3f99b6f8745"
+  },
+  "backend/tests/integration/test_private_media.py": {
+    "before": "507c7139b4cfe6d291f03b1963822591803cfa2adbf3bf7147dfb6ec152e3b12",
+    "after": "b009826bf2fbebc6ce3a4d2b7707f7d11e06b2fe435fdcea5862b1ba86df57be"
+  },
+  "backend/tests/unit/test_deploy_safety.py": {
+    "before": "3b621c55e8ab1a56c17498e334b02e933653430db20637cc78fb68220c289423",
+    "after": "0984bd77af8169b541c5320e5b824cc8bd36e450eae800fda2ce376b833e279c"
+  },
+  "compose.backup-test.yaml": {
+    "before": "7f705d9ff3acb923862c62370d7b7a709ba9278c52787cf7d0f200957f2ce7a4",
+    "after": "f19a49d9de5daa7b6cc74fcc94337d70bb5f3aadde3c63845f8175220ee90d66"
+  },
+  "frontend/src/app/core/collection-sync.engine.ts": {
+    "before": "1de47d3b842343c8ccec1940b05ae45bd8f7fd9bd38246e287eb6c28d749af6b",
+    "after": "fc3d68ff7a26dba91255f72fe4753683b21e24fc170c24984b35425a20200d10"
+  },
+  "frontend/src/app/core/collection-sync.media.ts": {
+    "before": "2a7dd339e4165ce00df0afa5b661bdc567b95b050cda3cce67b3ffd8f51e050e",
+    "after": "22da2c2b78b285240484b2c1918656a762abc17d873fe0096328d5468d63864d"
+  },
+  "frontend/src/app/core/collection-sync.service.spec.ts": {
+    "before": "a03ef72e312b174d4d0956c67e34294a10f5253bca6a40306afbd94d62bba0f9",
+    "after": "3655fc0381cdb6ab96a35d53add17fcec58b00af03dccdd29963b9e7ba337de6"
+  },
+  "frontend/src/app/core/collection-sync.types.ts": {
+    "before": "a85daeec58f88af34980b04b6839c2ed55690fefc968d8573bad306ffac5f7ab",
+    "after": "a831ef813156c0f3e531092e3c7254101b8337e9a40f018a9222f555122871c1"
+  },
+  "frontend/src/app/core/collection.service.spec.ts": {
+    "before": "8d1fcb822ddb530eaa4c541aa5d0381252f485902c3e05f7fdc0a4b881bfd7b4",
+    "after": "de0c760f65e232942074d8db5dd7460de4241ff03559cf3ebc6d8a50d1092017"
+  },
+  "frontend/src/app/core/collection.service.ts": {
+    "before": "f2ad4d68cb3f7ef28083711febe2f008decf484d702ee5a0af51e68a9f1f6ca7",
+    "after": "bec7c3c052b980be319d96ce308254cbb5f87fc260b435ee8ca67439fc08be26"
+  },
+  "frontend/src/app/core/local-collection.service.spec.ts": {
+    "before": "6abba27a2e52c24e8388f024eea3ad1955f4553d0a76b176c07991665471e6aa",
+    "after": "ecc99a35848a6d60b454b842bc2b72107161c3197351a53c5193268e85aa9f65"
+  },
+  "frontend/src/app/core/local-collection.service.ts": {
+    "before": "9a8d47804b5182c5ce074a7412349f355d545a9b95e32d075cb45d1514259fd6",
+    "after": "5fcf191c2c2b43d598e0f46fd0b9a0d989f87df79c7e03e262d4e2f32a56d9d6"
+  },
+  "frontend/src/app/core/photo-position.ts": {
+    "before": null,
+    "after": "e795eebcbcae3e51f985f0a2116b8cdbd7491b33ba1b4ec2139b6e483e21e047"
+  },
+  "frontend/src/app/desktop/collection.ts": {
+    "before": "138cebafcf6ffd393768c578f3a0d1bb1fb49a3817638ef4337ddb2c034ab823",
+    "after": "2239445a913042c3530997555e495f079f22c7f5a0b4b8b3ca1c04880a106c13"
+  },
+  "frontend/src/app/shelf/shelf-cover.spec.ts": {
+    "before": "94326de00f80bb1f173a26037be7e3708c9c9c4de288242c5f3d1ea02b328e45",
+    "after": "db425599ee7b635efbacf06e3758c3b1402bd7f507b84eb2ab5391ca02d5d5f2"
+  },
+  "frontend/src/app/shelf/shelf-cover.ts": {
+    "before": "7c865e4078deb314c266fb508de7def36c103c9e68efbb67305c20f666ac4e1d",
+    "after": "21623dbf096d7a68ebfb0d24d12a53ae148236f198c7797954692ba948b507d9"
+  },
+  "frontend/src/app/shelf/shelf-gallery.html": {
+    "before": "120b188a0fecfa3d90d3ad59bd2deff57339a50f28ab6c9298bb3e623275d8dc",
+    "after": "5dacbc99410aee294f335479fa522663c6b100147d257c13cc1b85dc7fb3c4e2"
+  },
+  "frontend/src/app/shelf/shelf-gallery.ts": {
+    "before": "41095c533c4f40e46125b11e6f202490fcdc3128af203932ee6d6dc489e5584f",
+    "after": "d580ea6a6dc06d63ee32348408dd329e758f16657978429fe9fac78f333e8420"
+  },
+  "frontend/src/app/shelf/shelf-photo-frames.spec.ts": {
+    "before": null,
+    "after": "aaea999588c41ba9ad1234249a39fbe8807891447afa3a1ed0c1dbaccb14580e"
+  },
+  "frontend/src/app/shelf/shelf-photo-frames.ts": {
+    "before": null,
+    "after": "59fc8b6c41229d8fee2ee9b21f90d5dae8607883ba72dc04f47e041766ec49c7"
+  },
+  "frontend/src/app/ui/photo-frame.ts": {
+    "before": "4143c7e38fae194d09e63a28b31745cb14b5d1cb70e162740913c78fe9cb441c",
+    "after": "bdb6034ff7514812edbad75fbcb3e33d6d4fef9dc75c09af98551b14a2b70899"
+  },
+  "frontend/src/locale/messages.ru.xlf": {
+    "before": "a2e6f0685f3601712824b3042fc9da723c1344ca439109da9641535aad141440",
+    "after": "7b2a72d4d492d78249a933a3115816b25f88010aab776fd7f4b6e05bf782acc9"
+  },
+  "frontend/src/locale/messages.xlf": {
+    "before": "fd4121d4eb4997e7e5ff17e536f06b1e1c1d78511e2b03520d0e9962ad0076b2",
+    "after": "d748db429ff6e20ea03bd8d8b08c9747aa4db9355a66bc42763763e6ba5f3701"
+  },
+  "scripts/operational_schema_head.py": {
+    "before": "a5ac5608550103842ddf9021c0c3b01f1a7a53cc0eb0444901ceef7b8e4a4192",
+    "after": "00a4c522582e4ebcb183d3b1a8c10ea9ed7a7077bd80a69043ecb28c0f2ceecc"
+  }
+}

@@ -16,6 +16,6 @@ export class ShelfCover {
   private readonly frames = inject(PhotoPositions);
   protected readonly position = computed(() => {
     const photo = this.appShelfCover();
-    return photo?.source === 'personal' ? this.frames.css(photo.media_id) : null;
+    return photo?.source === 'personal' ? this.frames.css(photo.media_id, photo.frame) : null;
   });
 }

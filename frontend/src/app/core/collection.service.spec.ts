@@ -465,6 +465,12 @@ describe('CollectionService', () => {
     expect(primary.request.method).toBe('POST');
     primary.flush({});
 
+    service.setMediaFrame('media-b', { x: 0, y: 100 }).subscribe();
+    const frame = http.expectOne('/api/v1/media/media-b/frame');
+    expect(frame.request.method).toBe('PATCH');
+    expect(frame.request.body).toEqual({ x: 0, y: 100 });
+    frame.flush({});
+
     service.updateMediaType('media-b', null).subscribe();
     const untyped = http.expectOne('/api/v1/media/media-b/type');
     expect(untyped.request.body).toEqual({ photo_type: null });

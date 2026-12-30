@@ -1,9 +1,20 @@
-import { Directive, ElementRef, Injectable, OnDestroy, inject, input, signal } from '@angular/core';
+import {
+  Directive,
+  ElementRef,
+  Injectable,
+  OnDestroy,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 
-interface Position {
-  x: number;
-  y: number;
-}
+import {
+  legacyPhotoPosition,
+  validPhotoPosition,
+  type PhotoFramePosition as Position,
+} from '../core/photo-position';
+
 const center = { x: 50, y: 50 };
 const clamp = (n: number) => Math.round(Math.max(0, Math.min(100, n)));
 const preferenceKey = (id: string) => 'oma.photoFrame.' + id;
@@ -17,24 +28,16 @@ export class PhotoPositions {
 
   get(id: string) {
     this.revision();
-    if (!this.positions.has(id) && persisted(id)) {
-      let value = center;
-      try {
-        const raw = localStorage.getItem(preferenceKey(id));
-        if (raw) {
-          const { x, y } = JSON.parse(raw);
-          if (Number.isFinite(x) && Number.isFinite(y)) value = { x: clamp(x), y: clamp(y) };
-        }
-      } catch {
-        /* Storage is optional for preview. */
-      }
-      this.positions.set(id, value);
-    }
+    if (!this.positions.has(id) && persisted(id))
+      this.positions.set(id, legacyPhotoPosition(id) ?? center);
     return this.positions.get(id) ?? center;
   }
-  css(id: string) {
-    const { x, y } = this.get(id);
-    return x + '% ' + y + '%';
+  restore(id: string, value: Position) {
+    if (validPhotoPosition(value)) this.set(id, value, false);
+  }
+  css(id: string, stored?: Position | null) {
+    const { x, y } = validPhotoPosition(stored) ? stored : this.get(id);
+    return `${x}% ${y}%`;
   }
   set(id: string, value: Position, commit = true) {
     this.positions.set(id, value);
@@ -48,8 +51,10 @@ export class PhotoPositions {
     }
   }
   saved(draft: string, id: string) {
-    this.set(id, this.get(draft));
+    const value = this.positions.get(draft);
     this.positions.delete(draft);
+    if (value) this.set(id, value);
+    return value;
   }
 }
 
@@ -70,6 +75,7 @@ export class PhotoPositions {
 export class PhotoFrame implements OnDestroy {
   readonly appPhotoFrame = input.required<string>();
   readonly frameEditable = input(true);
+  readonly frameChange = output<{ id: string; value: Position }>();
   protected readonly positions = inject(PhotoPositions);
   private readonly host = inject(ElementRef<HTMLElement>).nativeElement;
   protected readonly touch = signal('pan-y pinch-zoom');
@@ -162,13 +168,18 @@ export class PhotoFrame implements OnDestroy {
     if (this.drag?.pointer !== e.pointerId) return;
     if (this.moving()) {
       this.skipClick = true;
-      this.positions.set(
-        this.drag.id,
-        e.type === 'pointercancel' ? this.drag.start : this.positions.get(this.drag.id),
-      );
+      if (e.type === 'pointercancel' || this.drag.id !== this.appPhotoFrame()) {
+        this.positions.set(this.drag.id, this.drag.start, false);
+      } else {
+        this.commit(this.drag.id, this.positions.get(this.drag.id));
+      }
     }
     this.drag = undefined;
     this.moving.set(false);
+  }
+  private commit(id: string, value: Position) {
+    this.positions.set(id, value);
+    this.frameChange.emit({ id, value });
   }
   protected key(e: KeyboardEvent) {
     if (
@@ -185,7 +196,7 @@ export class PhotoFrame implements OnDestroy {
     const dy = range.dy > 1 ? (e.key === 'ArrowDown' ? -5 : e.key === 'ArrowUp' ? 5 : 0) : 0;
     if (!dx && !dy && e.key !== 'Home') return;
     e.preventDefault();
-    this.positions.set(
+    this.commit(
       this.appPhotoFrame(),
       e.key === 'Home' ? center : { x: clamp(x + dx), y: clamp(y + dy) },
     );

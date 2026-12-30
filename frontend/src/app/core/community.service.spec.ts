@@ -23,6 +23,19 @@ describe('CommunityService', () => {
 
   afterEach(() => http.verify());
 
+  it('shows the restriction deadline and handles a missing or invalid date', () => {
+    const message = (expires_at?: string) =>
+      service.errorMessage(
+        new HttpErrorResponse({
+          status: 403,
+          error: { detail: { code: 'COMMUNITY_POSTING_RESTRICTED', expires_at } },
+        }),
+      );
+    expect(message('2027-01-03T11:15:00Z')).toContain('Posting is restricted until Jan 3, 2027');
+    expect(message()).toContain('temporarily');
+    expect(message('bad date')).toBe(message());
+  });
+
   it('sends a domain-neutral typed link when creating a Post', () => {
     service
       .create({

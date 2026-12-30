@@ -1,6 +1,8 @@
 import { DatePipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   afterNextRender,
+  afterRenderEffect,
   Component,
   DestroyRef,
   ElementRef,
@@ -9,7 +11,7 @@ import {
   Injector,
   OnInit,
   signal,
-  ViewChild,
+  viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -52,7 +54,7 @@ export class MessagesPage implements OnInit {
   protected readonly blocking = signal(false);
   protected readonly historyError = signal('');
 
-  @ViewChild('messageHistory') private messageHistory?: ElementRef<HTMLElement>;
+  private readonly messageHistory = viewChild<ElementRef<HTMLElement>>('messageHistory');
 
   protected readonly inbox = signal<InboxConversation[]>([]);
   protected readonly nextCursor = signal<string | null>(null);
@@ -69,6 +71,7 @@ export class MessagesPage implements OnInit {
   protected readonly sendError = signal('');
   protected readonly actionError = signal('');
   protected readonly actionNotice = signal('');
+  protected readonly blockNotice = signal('');
   protected readonly reportedMessageIds = signal(new Set<string>());
   protected readonly reportMessage = signal<DirectMessage | null>(null);
   protected readonly reporting = signal(false);
@@ -77,6 +80,24 @@ export class MessagesPage implements OnInit {
   protected draft = '';
   protected reportReason: DiscussionReportReason = 'spam';
   protected reportDetails = '';
+
+  constructor() {
+    // Photos can finish loading after the initial scroll and before the next poll.
+    afterRenderEffect((onCleanup) => {
+      const pane = this.messageHistory()?.nativeElement;
+      const list = pane?.querySelector('ol');
+      if (!pane || !list || typeof ResizeObserver === 'undefined') return;
+      let end = pane.scrollHeight - pane.clientHeight;
+      const observer = new ResizeObserver(() => {
+        const following = Math.abs(end - pane.scrollTop) < 48;
+        end = pane.scrollHeight - pane.clientHeight;
+        if (following) pane.scrollTop = end;
+      });
+      observer.observe(list);
+      observer.observe(pane);
+      onCleanup(() => observer.disconnect());
+    });
+  }
 
   ngOnInit(): void {
     const poll = window.setInterval(() => this.refreshVisible(), 20_000);
@@ -188,7 +209,7 @@ export class MessagesPage implements OnInit {
   }
 
   private atLatest(): boolean {
-    const pane = this.messageHistory?.nativeElement;
+    const pane = this.messageHistory()?.nativeElement;
     return !!pane && pane.scrollHeight - pane.clientHeight - pane.scrollTop < 48;
   }
 
@@ -232,6 +253,13 @@ export class MessagesPage implements OnInit {
           if (!older.length) this.nextBeforeSequence.set(history.next_before_sequence);
           this.historyError.set('');
           this.messages.set([...older, ...recent]);
+          if (
+            current.send_available !== conversation.send_available ||
+            current.viewer_blocked_other !== conversation.viewer_blocked_other
+          ) {
+            this.blockNotice.set('');
+            this.sendError.set('');
+          }
           this.conversation.set(conversation);
           const known = new Set(previous.map((m) => m.id));
           const changed = recent.filter((m) => !known.has(m.id));
@@ -267,7 +295,7 @@ export class MessagesPage implements OnInit {
   protected loadOlder(): void {
     const conversation = this.conversation();
     const before = this.nextBeforeSequence();
-    const viewport = this.messageHistory?.nativeElement;
+    const viewport = this.messageHistory()?.nativeElement;
     if (!conversation || !before || !viewport || this.olderLoading()) return;
     const version = this.requestVersion;
     this.cancelRefresh();
@@ -297,7 +325,7 @@ export class MessagesPage implements OnInit {
           this.loadReportState(result.messages, version);
           afterNextRender(
             () => {
-              const current = this.messageHistory?.nativeElement;
+              const current = this.messageHistory()?.nativeElement;
               if (version === this.requestVersion && current === viewport)
                 current.scrollTop += current.scrollHeight - previousHeight;
             },
@@ -365,6 +393,18 @@ export class MessagesPage implements OnInit {
         },
         error: (error) => {
           if (version === this.requestVersion && this.conversation()?.id === conversation.id) {
+            if (
+              error instanceof HttpErrorResponse &&
+              error.status === 409 &&
+              error.error?.detail?.code === 'MESSAGING_UNAVAILABLE'
+            ) {
+              // The other collector's settings can change while this tab is open.
+              // Keep the draft, disable retries and refresh without inferring who blocked whom.
+              this.blockNotice.set('');
+              this.conversation.update((row) => row && { ...row, send_available: false });
+              this.refreshHistory(true);
+              return;
+            }
             this.sendError.set(this.messaging.errorMessage(error));
           }
         },
@@ -387,6 +427,7 @@ export class MessagesPage implements OnInit {
     this.blocking.set(true);
     this.actionError.set('');
     this.actionNotice.set('');
+    this.blockNotice.set('');
     const request = conversation.viewer_blocked_other
       ? this.messaging.unblockOther(conversation.id)
       : this.messaging.blockOther(conversation.id);
@@ -405,7 +446,8 @@ export class MessagesPage implements OnInit {
           this.inbox.update((rows) =>
             rows.map((row) => (row.id === conversation.id ? { ...row, ...state } : row)),
           );
-          this.actionNotice.set(
+          this.sendError.set('');
+          this.blockNotice.set(
             state.viewer_blocked_other
               ? $localize`:@@messagingBlockedNotice:You blocked this collector for direct messaging.`
               : state.send_available
@@ -511,6 +553,7 @@ export class MessagesPage implements OnInit {
     this.conversationError.set('');
     this.actionError.set('');
     this.actionNotice.set('');
+    this.blockNotice.set('');
     this.messages.set([]);
     this.reportMessage.set(null);
     this.draft = '';
@@ -624,7 +667,7 @@ export class MessagesPage implements OnInit {
     afterNextRender(
       () => {
         if (version !== this.requestVersion) return;
-        const viewport = this.messageHistory?.nativeElement;
+        const viewport = this.messageHistory()?.nativeElement;
         if (!viewport) return;
         viewport.scrollTop = viewport.scrollHeight;
         if (acknowledge) this.markConversationRead(acknowledge, version);

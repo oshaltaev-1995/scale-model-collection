@@ -112,6 +112,50 @@ describe('CommunityDetailPage', () => {
     confirmation.mockRestore();
   });
 
+  it('counts only successful deletions of comments and replies, keeping the thread', async () => {
+    const removeComment = vi.fn(() => of(undefined));
+    const reply = { ...comment, id: 'reply-a', is_owner: true, parent_comment_id: comment.id };
+    const source = new BehaviorSubject(convertToParamMap({ postId: post.id }));
+    await TestBed.configureTestingModule({
+      imports: [CommunityDetailPage],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: { user: () => ({ id: 'viewer-a' }) } },
+        { provide: ActivatedRoute, useValue: { paramMap: source } },
+        {
+          provide: CommunityService,
+          useValue: {
+            get: () => of({ ...post, comment_count: 2 }),
+            listComments: () =>
+              of({ items: [{ ...comment, is_owner: true }, reply], next_cursor: null }),
+            removeComment,
+            errorMessage: () => 'Try again',
+          },
+        },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CommunityDetailPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const count = () => root.querySelector('app-community-post-card a .count')?.textContent?.trim();
+    const remove = (selector: string) => {
+      const buttons = root.querySelectorAll<HTMLButtonElement>(selector + ' button');
+      [...buttons].find((button) => button.textContent?.trim() === 'Delete')!.click();
+      fixture.detectChanges();
+    };
+    expect(count()).toBe('2');
+    removeComment.mockReturnValueOnce(throwError(() => new Error('offline')));
+    remove('.comment:not(.reply)');
+    expect(count()).toBe('2');
+    remove('.comment:not(.reply)');
+    expect(count()).toBe('1');
+    expect(root.querySelector('.reply')?.textContent).toContain(reply.body);
+    remove('.reply');
+    expect(count()).toBe('0');
+    expect(root.querySelectorAll('.comment-tombstone')).toHaveLength(2);
+  });
+
   it('cancels a stale post request when the route parameter changes', async () => {
     const params = new BehaviorSubject(convertToParamMap({ postId: 'post-a' }));
     const first = new Subject<CommunityPost>();

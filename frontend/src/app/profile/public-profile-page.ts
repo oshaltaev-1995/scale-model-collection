@@ -1,5 +1,6 @@
 import { PublicShowcaseImage } from '../public-collections/public-showcase-image';
 import { DatePipe, Location } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, HostListener, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -601,7 +602,19 @@ export class PublicProfilePage implements OnInit {
         },
         error: (reason) => {
           if (generation === this.requestGeneration && handle === this.currentHandle) {
-            this.postsError.set(this.community.errorMessage(reason));
+            if (
+              reason instanceof HttpErrorResponse &&
+              reason.status === 404 &&
+              reason.error?.detail?.code === 'COMMUNITY_POST_NOT_FOUND'
+            ) {
+              // Access can change while paging. Never disclose a block or retain older posts.
+              this.profilePosts.set([]);
+              this.postsCursor.set(null);
+              this.postsError.set('');
+              this.loadedPostCursors = [];
+            } else {
+              this.postsError.set(this.community.errorMessage(reason));
+            }
             this.finishProfileReturn(generation, visit, accountId);
           }
         },

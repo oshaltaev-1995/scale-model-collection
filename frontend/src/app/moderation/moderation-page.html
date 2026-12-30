@@ -224,7 +224,7 @@
           </h3>
           @if (report.author_restriction; as restriction) {
             <p>
-              <span i18n="@@communityRestrictionActiveUntil">Posting is restricted until</span>
+              <span i18n="@@communityRestrictionActiveUntil">Posting is restricted until</span>&ngsp;
               <time [attr.datetime]="restriction.expires_at">{{
                 restriction.expires_at | date: 'medium'
               }}</time

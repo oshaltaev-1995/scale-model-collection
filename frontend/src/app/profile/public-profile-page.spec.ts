@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
@@ -468,6 +469,29 @@ describe('PublicProfilePage', () => {
     expect(root.textContent).toContain('Exchange physical item');
     expect(root.textContent).toContain('Second exchange item');
     expect(root.textContent?.match(/Collector One/g)).toBeNull();
+  });
+
+  it.each([404, 503])('handles unavailable profile posts with status %i', async (status) => {
+    const error = new HttpErrorResponse({
+      status,
+      error: { detail: { code: 'COMMUNITY_POST_NOT_FOUND' } },
+    });
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      undefined,
+      undefined,
+      vi.fn(() => of({ items: [], total: 0, next_cursor: null })),
+      vi.fn(() => throwError(() => error)),
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    if (status === 404) {
+      expect(root.textContent).toContain('No posts to show');
+      expect(root.textContent).not.toContain('Community unavailable');
+    } else {
+      expect(root.textContent).toContain('Community unavailable');
+    }
   });
 
   it('integrates viewer-authorized Community posts without exposing a total count', async () => {

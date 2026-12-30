@@ -3,7 +3,19 @@ import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { firstValueFrom, finalize, forkJoin, Subscription } from 'rxjs';
+import {
+  catchError,
+  firstValueFrom,
+  finalize,
+  forkJoin,
+  from,
+  map,
+  mergeMap,
+  of,
+  Subscription,
+  switchMap,
+  toArray,
+} from 'rxjs';
 
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
@@ -11,6 +23,7 @@ import { CollectionService, CollectionSummary } from '../core/collection.service
 import {
   CommunityPost,
   CommunityFeedSource,
+  CommunityFeedPage,
   CommunityPostLinkInput,
   CommunityService,
   PostAudience,
@@ -23,9 +36,12 @@ import {
 } from '../core/social-journey-context.service';
 import { CommunityPostCard } from './community-post-card';
 
-type RecommendationUndo =
+type RemovedPost = { id: string; index: number };
+
+type RecommendationUndo = { removed: RemovedPost[] } & (
   | { kind: 'post'; postId: string; message: string }
-  | { kind: 'author'; handle: string; message: string };
+  | { kind: 'author'; handle: string; message: string }
+);
 
 @Component({
   imports: [CommunityPostCard, FormsModule, RouterLink],
@@ -365,6 +381,7 @@ export class CommunityPage implements OnInit {
     kind: RecommendationPostPreferenceKind,
   ): void {
     if (this.recommendationPending() || this.activeFeed() !== 'for_you') return;
+    const visit = this.routeVisit;
     this.recommendationPending.set(true);
     this.community
       .setPostRecommendationPreference(post.id, kind)
@@ -374,8 +391,9 @@ export class CommunityPage implements OnInit {
       )
       .subscribe({
         next: () => {
-          this.removeRecommendedPosts((row) => row.id === post.id);
+          if (!this.currentRecommendation(visit)) return;
           this.setRecommendationUndo({
+            removed: this.removeRecommendedPosts((row) => row.id === post.id),
             kind: 'post',
             postId: post.id,
             message:
@@ -384,13 +402,17 @@ export class CommunityPage implements OnInit {
                 : $localize`:@@communityInterestAdjusted:Your recommendations have been adjusted.`,
           });
         },
-        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+        error: (reason) => {
+          if (this.currentRecommendation(visit))
+            this.error.set(this.community.errorMessage(reason));
+        },
       });
   }
 
   protected suppressRecommendationAuthor(post: CommunityPost): void {
     const handle = post.author.handle;
     if (!handle || this.recommendationPending() || this.activeFeed() !== 'for_you') return;
+    const visit = this.routeVisit;
     this.recommendationPending.set(true);
     this.community
       .suppressRecommendationAuthor(handle)
@@ -400,20 +422,25 @@ export class CommunityPage implements OnInit {
       )
       .subscribe({
         next: () => {
-          this.removeRecommendedPosts((row) => row.author.handle === handle);
+          if (!this.currentRecommendation(visit)) return;
           this.setRecommendationUndo({
+            removed: this.removeRecommendedPosts((row) => row.author.handle === handle),
             kind: 'author',
             handle,
             message: $localize`:@@communityAuthorSuppressed:This collector will no longer be recommended in For You.`,
           });
         },
-        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+        error: (reason) => {
+          if (this.currentRecommendation(visit))
+            this.error.set(this.community.errorMessage(reason));
+        },
       });
   }
 
   protected undoRecommendation(): void {
     const undo = this.recommendationUndo();
-    if (!undo || this.recommendationPending()) return;
+    if (!undo || this.recommendationPending() || this.activeFeed() !== 'for_you') return;
+    const visit = this.routeVisit;
     this.recommendationPending.set(true);
     const request =
       undo.kind === 'post'
@@ -426,12 +453,17 @@ export class CommunityPage implements OnInit {
       )
       .subscribe({
         next: () => {
+          if (!this.currentRecommendation(visit)) return;
           if (this.recommendationUndoTimer) clearTimeout(this.recommendationUndoTimer);
           this.recommendationUndo.set(null);
           this.loading.set(true);
-          this.loadPosts(null, false);
+          this.loadedPageCursors = [];
+          this.loadPosts(null, false, [], undo.removed);
         },
-        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+        error: (reason) => {
+          if (this.currentRecommendation(visit))
+            this.error.set(this.community.errorMessage(reason));
+        },
       });
   }
 
@@ -455,6 +487,7 @@ export class CommunityPage implements OnInit {
     cursor: string | null,
     append: boolean,
     restoreCursors: readonly string[] = [],
+    removed: RemovedPost[] = [],
   ): void {
     const source = this.activeFeed();
     const generation = append ? this.feedGeneration : ++this.feedGeneration;
@@ -464,6 +497,9 @@ export class CommunityPage implements OnInit {
     this.feedRequest = this.community
       .listFeed(source, cursor)
       .pipe(
+        switchMap((page) =>
+          removed.length ? this.restoreRecommendations(page, removed) : of(page),
+        ),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
           if (generation === this.feedGeneration && source === this.activeFeed()) {
@@ -478,10 +514,15 @@ export class CommunityPage implements OnInit {
             generation !== this.feedGeneration ||
             source !== this.activeFeed() ||
             visit !== this.routeVisit ||
-            accountId !== this.accountId
+            accountId !== this.accountId ||
+            (removed.length > 0 && !this.currentRecommendation(visit))
           )
             return;
-          this.posts.update((rows) => (append ? [...rows, ...page.items] : page.items));
+          this.posts.update((rows) => {
+            if (!append) return page.items;
+            const loaded = new Set(rows.map((row) => row.id));
+            return [...rows, ...page.items.filter((row) => !loaded.has(row.id))];
+          });
           this.impressionTokens.update((tokens) =>
             append ? { ...tokens, ...page.impression_tokens } : page.impression_tokens,
           );
@@ -513,6 +554,8 @@ export class CommunityPage implements OnInit {
   }
 
   private resetFeedView(): void {
+    this.recommendationUndo.set(null);
+    if (this.recommendationUndoTimer) clearTimeout(this.recommendationUndoTimer);
     this.posts.set([]);
     this.impressionTokens.set({});
     this.impressionQueue.clear();
@@ -558,12 +601,19 @@ export class CommunityPage implements OnInit {
     );
   }
 
-  private removeRecommendedPosts(predicate: (post: CommunityPost) => boolean): void {
-    const removedIds = new Set(
-      this.posts()
-        .filter(predicate)
-        .map((post) => post.id),
+  private currentRecommendation(visit: number): boolean {
+    return (
+      visit === this.routeVisit &&
+      this.activeFeed() === 'for_you' &&
+      this.auth.user()?.id === this.accountId
     );
+  }
+
+  private removeRecommendedPosts(predicate: (post: CommunityPost) => boolean): RemovedPost[] {
+    const removed = this.posts().flatMap((row, index) =>
+      predicate(row) ? [{ id: row.id, index }] : [],
+    );
+    const removedIds = new Set(removed.map((row) => row.id));
     const currentTokens = this.impressionTokens();
     for (const postId of removedIds) {
       const token = currentTokens[postId];
@@ -572,6 +622,35 @@ export class CommunityPage implements OnInit {
     this.posts.update((rows) => rows.filter((post) => !removedIds.has(post.id)));
     this.impressionTokens.update((tokens) =>
       Object.fromEntries(Object.entries(tokens).filter(([postId]) => !removedIds.has(postId))),
+    );
+    return removed;
+  }
+
+  // A recorded impression can exclude a post from the refreshed ranking for seven days.
+  // Undo restores this view only, using fresh, still-public projections and no cached content.
+  private restoreRecommendations(page: CommunityFeedPage, removed: RemovedPost[]) {
+    const missing = removed.filter(({ id }) => !page.items.some((post) => post.id === id));
+    if (!missing.length) return of(page);
+    return from(missing).pipe(
+      mergeMap(
+        ({ id, index }) =>
+          this.community.get(id).pipe(
+            map((post) => ({ index, post })),
+            catchError(() => of(null)),
+          ),
+        4,
+      ),
+      toArray(),
+      map((results) => {
+        const items = [...page.items];
+        const available = results.filter((result) => result !== null);
+        for (const { index, post } of available.sort((a, b) => a.index - b.index)) {
+          if (post.audience === 'public' && post.author.state === 'active' && !post.is_owner) {
+            items.splice(index, 0, post);
+          }
+        }
+        return { ...page, items };
+      }),
     );
   }
 

@@ -1,8 +1,9 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, LOCALE_ID } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import { postingRestrictionDeadline } from './community-abuse.service';
 import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 
 export type PostAudience = 'public' | 'followers';
@@ -124,6 +125,7 @@ export type CommunityReportReason =
 
 @Injectable({ providedIn: 'root' })
 export class CommunityService {
+  private readonly locale = inject(LOCALE_ID);
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
 
@@ -356,6 +358,7 @@ export class CommunityService {
       REQUEST_INVALID: $localize`:@@communityInvalid:Check the post and try again.`,
       COMMUNITY_UNAVAILABLE: $localize`:@@communityUnavailable:Community could not be loaded. Try again.`,
     };
-    return messages[code] ?? messages['COMMUNITY_UNAVAILABLE'];
+    const deadline = postingRestrictionDeadline(error, this.locale);
+    return deadline ?? messages[code] ?? messages['COMMUNITY_UNAVAILABLE'];
   }
 }

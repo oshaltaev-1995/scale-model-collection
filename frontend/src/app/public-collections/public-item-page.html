@@ -570,7 +570,7 @@
               >
               @if (postingRestriction()?.expires_at; as expiresAt) {
                 <span>
-                  <span i18n="@@communityPostingRestores">Posting restores after</span>
+                  <span i18n="@@communityPostingRestores">Posting restores after</span>&ngsp;
                   <time [attr.datetime]="expiresAt">{{ expiresAt | date: 'medium' }}</time
                   >.
                 </span>

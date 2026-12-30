@@ -185,7 +185,7 @@ export class CommunityDetailPage implements OnInit {
   }
 
   protected removeComment(comment: CommunityComment): void {
-    if (!comment.is_owner || this.commentPending()) return;
+    if (!comment.is_owner || comment.state !== 'available' || this.commentPending()) return;
     this.commentPending.set(true);
     this.community
       .removeComment(comment.id)
@@ -195,6 +195,11 @@ export class CommunityDetailPage implements OnInit {
       )
       .subscribe({
         next: () => {
+          if (this.post()?.id !== comment.post_id) return;
+          this.post.update((current) =>
+            current ? { ...current, comment_count: Math.max(0, current.comment_count - 1) } : null,
+          );
+          if (this.editing()?.id === comment.id) this.editing.set(null);
           this.comments.update((rows) =>
             rows.map((row) =>
               row.id === comment.id ? { ...row, state: 'deleted', body: null } : row,

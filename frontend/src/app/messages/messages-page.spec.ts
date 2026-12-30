@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
@@ -19,6 +20,41 @@ describe('MessagesPage', () => {
     expect(service['markRead']).toHaveBeenCalledWith(conversation.id, 2);
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Collector Forty Three');
     expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('<script>');
+  });
+
+  it('follows late photo loads only while the reader is at the newest message', async () => {
+    let resizeList!: () => void;
+    const disconnect = vi.fn();
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(private callback: () => void) {}
+        observe(target: Element) {
+          if (target.matches('.message-history ol')) resizeList = this.callback;
+        }
+        disconnect = disconnect;
+      },
+    );
+    const height = vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(1200);
+    try {
+      const { fixture, service } = await render();
+      const pane = fixture.nativeElement.querySelector('.message-history') as HTMLElement;
+      height.mockReturnValue(1392);
+      resizeList();
+      expect(pane.scrollTop).toBe(1392);
+      fixture.componentInstance['refreshVisible']();
+      expect(service['getMessages']).toHaveBeenCalledTimes(2);
+
+      pane.scrollTop = 350;
+      height.mockReturnValue(1584);
+      resizeList();
+      expect(pane.scrollTop).toBe(350);
+      fixture.destroy();
+      expect(disconnect).toHaveBeenCalled();
+    } finally {
+      height.mockRestore();
+      vi.unstubAllGlobals();
+    }
   });
 
   it('scrolls the newly rendered history to the newest message before acknowledging it', async () => {
@@ -189,6 +225,7 @@ describe('MessagesPage', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).toContain(
       'You blocked this collector for direct messaging.',
     );
+    expect(fixture.nativeElement.querySelector('.send-unavailable')).toBeNull();
     expect(
       (fixture.nativeElement.querySelector('#message-draft') as HTMLTextAreaElement).disabled,
     ).toBe(true);
@@ -208,6 +245,44 @@ describe('MessagesPage', () => {
       (fixture.nativeElement.querySelector('#message-draft') as HTMLTextAreaElement).disabled,
     ).toBe(false);
     confirm.mockRestore();
+  });
+
+  it('updates a stale composer after contact becomes unavailable, preserving the unsent draft', async () => {
+    const { fixture, service } = await render();
+    const page = fixture.componentInstance;
+    const pending = new Subject();
+    service['getConversation'].mockReturnValueOnce(pending);
+    service['sendMessage'].mockReturnValue(
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 409,
+            error: { detail: { code: 'MESSAGING_UNAVAILABLE' } },
+          }),
+      ),
+    );
+    page['draft'] = 'Keep this draft';
+    page['send']();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const field = fixture.nativeElement.querySelector('#message-draft') as HTMLTextAreaElement;
+    expect(field.disabled).toBe(true);
+    page['send']();
+    expect(service['sendMessage']).toHaveBeenCalledTimes(1);
+    expect(service['getConversation']).toHaveBeenCalledTimes(2);
+    pending.next({ ...conversation, send_available: false });
+    pending.complete();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.send-unavailable')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.composer .error')).toBeNull();
+    expect(page['draft']).toBe('Keep this draft');
+    page['refresh']();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(field.disabled).toBe(false);
+    expect(fixture.nativeElement.querySelector('.send-unavailable')).toBeNull();
+    expect(page['draft']).toBe('Keep this draft');
+    expect(service['sendMessage']).toHaveBeenCalledTimes(1);
   });
 
   it('gives edited retries a new id and ignores double submits', async () => {

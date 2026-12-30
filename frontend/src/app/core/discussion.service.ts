@@ -1,8 +1,9 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, LOCALE_ID } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import { postingRestrictionDeadline } from './community-abuse.service';
 import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 
 export interface CommentAuthor {
@@ -57,6 +58,7 @@ export interface ReplyPage {
 
 @Injectable({ providedIn: 'root' })
 export class DiscussionService {
+  private readonly locale = inject(LOCALE_ID);
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
 
@@ -119,6 +121,8 @@ export class DiscussionService {
       RATE_LIMITED: $localize`:@@communityRateLimited:Too many recent community actions. Wait a little and try again.`,
       COMMENT_UNAVAILABLE: $localize`:@@commentActionUnavailable:We could not complete the comment action. Try again.`,
     };
-    return messages[code] ?? messages['COMMENT_UNAVAILABLE'];
+    const message = messages[code] ?? messages['COMMENT_UNAVAILABLE'];
+    const deadline = postingRestrictionDeadline(error, this.locale);
+    return deadline ? `${message} ${deadline}` : message;
   }
 }

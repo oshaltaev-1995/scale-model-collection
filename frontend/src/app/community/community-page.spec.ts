@@ -29,6 +29,7 @@ const post: CommunityPost = {
 
 describe('CommunityPage', () => {
   let fixture: ComponentFixture<CommunityPage>;
+  const get = vi.fn((_id: string) => of(post));
   const create = vi.fn(() => of(post));
   const acknowledgeImpressions = vi.fn(() => of({ accepted: 1 }));
   const setPostRecommendationPreference = vi.fn(() =>
@@ -51,6 +52,7 @@ describe('CommunityPage', () => {
 
   beforeEach(async () => {
     sessionStorage.clear();
+    get.mockReset();
     create.mockClear();
     listFeed.mockClear();
     acknowledgeImpressions.mockClear();
@@ -67,6 +69,7 @@ describe('CommunityPage', () => {
         {
           provide: CommunityService,
           useValue: {
+            get,
             create,
             listFeed,
             acknowledgeImpressions,
@@ -260,6 +263,74 @@ describe('CommunityPage', () => {
     fixture.detectChanges();
     expect(clearPostRecommendationPreference).toHaveBeenCalledWith('post-a');
     expect(listFeed).toHaveBeenLastCalledWith('for_you', null);
+  });
+
+  function feedback(label: number) {
+    fixture.nativeElement.querySelectorAll('.recommendation-menu button')[label].click();
+    fixture.detectChanges();
+  }
+
+  function undoWithEmptyRanking() {
+    listFeed.mockReturnValueOnce(
+      of<CommunityFeedPage>({
+        source: 'for_you',
+        items: [],
+        next_cursor: null,
+        impression_tokens: {},
+      }),
+    );
+    fixture.nativeElement.querySelector('.workspace-message button').click();
+    fixture.detectChanges();
+  }
+
+  it.each([0, 1, 2])('restores a seen card with fresh content on undo for action %i', (action) => {
+    feedback(action);
+    get.mockReturnValueOnce(of({ ...post, body: 'Fresh after undo' }));
+    undoWithEmptyRanking();
+    expect(get).toHaveBeenCalledWith(post.id);
+    expect(fixture.nativeElement.textContent).toContain('Fresh after undo');
+    expect(fixture.nativeElement.textContent).not.toContain(post.body);
+  });
+
+  it('skips missing or followers-only posts when undoing author suppression', () => {
+    const page = fixture.componentInstance as unknown as {
+      posts: { set(posts: CommunityPost[]): void };
+    };
+    page.posts.set([post, { ...post, id: 'hidden' }, { ...post, id: 'visible' }]);
+    fixture.detectChanges();
+    feedback(2);
+    get
+      .mockReturnValueOnce(throwError(() => new Error('gone')))
+      .mockReturnValueOnce(of({ ...post, id: 'hidden', audience: 'followers' as const }))
+      .mockReturnValueOnce(of({ ...post, id: 'visible', body: 'Still visible' }));
+    undoWithEmptyRanking();
+    expect(fixture.nativeElement.querySelectorAll('.community-post')).toHaveLength(1);
+    expect(fixture.nativeElement.textContent).toContain('Still visible');
+    expect(fixture.nativeElement.textContent).not.toContain(post.body);
+  });
+
+  it('does not inject a late undo into Following', () => {
+    const delayed = new Subject<CommunityPost>();
+    feedback(1);
+    get.mockReturnValueOnce(delayed);
+    undoWithEmptyRanking();
+    listFeed.mockReturnValueOnce(
+      of<CommunityFeedPage>({
+        source: 'following',
+        items: [],
+        next_cursor: null,
+        impression_tokens: {},
+      }),
+    );
+    const following = [...fixture.nativeElement.querySelectorAll('[role="tab"]')].find(
+      (button: Element) => button.textContent?.includes('Following'),
+    );
+    following.click();
+    expect(listFeed).toHaveBeenLastCalledWith('following', null);
+    delayed.next(post);
+    delayed.complete();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).not.toContain(post.body);
   });
 
   it('batches rendered impression tokens without showing ranking metadata', () => {

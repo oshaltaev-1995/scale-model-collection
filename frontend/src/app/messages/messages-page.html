@@ -172,7 +172,9 @@
               {{ actionNotice() }}
             </p>
           }
-          @if (!current.send_available) {
+          @if (blockNotice()) {
+            <p class="inline-message success" role="status" aria-live="polite">{{ blockNotice() }}</p>
+          } @else if (!current.send_available) {
             <p class="send-unavailable" role="status">
               @if (current.viewer_blocked_other) {
                 <span i18n="@@messagesBlockedByYou"

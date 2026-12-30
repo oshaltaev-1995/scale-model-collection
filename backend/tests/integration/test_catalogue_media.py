@@ -4,7 +4,7 @@ import asyncio
 import hashlib
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from io import BytesIO
 from uuid import UUID, uuid4
 
@@ -17,6 +17,7 @@ from tests.destructive_safety import isolated_database_url
 from tests.integration.test_p2_3a_migration import _alembic, _migration_database
 from tests.integration.test_private_media import MemoryStorage, _register_login
 
+from scale_model_collection import catalogue_media
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_media import (
     CatalogueMediaError,
@@ -2927,6 +2928,66 @@ async def test_owner_catalogue_upload_has_no_daily_cap_and_keeps_limits_and_repl
         },
     )
     assert quick.status_code == 201, quick.text
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("historical", [True, False])
+async def test_manual_illustration_recheck_only_allows_legacy_bytes_from_before_rollout(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+    monkeypatch: pytest.MonkeyPatch,
+    historical: bool,
+) -> None:
+    owner, _, database, settings, storage = catalogue_media_context
+    headers, _, _, _ = await _authenticate(catalogue_media_context)
+    original_renderer = catalogue_media.process_image
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            catalogue_media,
+            "process_image",
+            lambda data, declared, config, **kwargs: original_renderer(data, declared, config),
+        )
+        _, media, _ = await _ready_manual_item_publication(
+            owner,
+            database,
+            settings,
+            storage,
+            headers,
+            name="Legacy illustration",
+            colour="sienna",
+            content_kind="prototype_illustration",
+            prototype_granularity="exact_modification",
+            rights={
+                "rights_basis": "generated",
+                "rights_confirmed": True,
+                "evidence_note": "Owner prepared a generated illustration.",
+            },
+        )
+    media_id = UUID(str(media["id"]))
+    async with database.sessions.begin() as session:
+        row = await session.get(CatalogueMedia, media_id)
+        assert row is not None
+        row.caption = "Updated description"
+        for d in await session.scalars(
+            select(CatalogueMediaDerivative).where(
+                CatalogueMediaDerivative.catalogue_media_id == media_id
+            )
+        ):
+            d.created_at = datetime(2026, 12, 18 if historical else 31, tzinfo=UTC)
+    path = f"/api/v1/catalogue/review/media/{media_id}"
+    info = (await owner.get(path, headers=headers)).json()
+    response = await owner.post(
+        f"{path}/technical-recheck",
+        headers=headers,
+        json={"review_fingerprint": info["technical_recheck_fingerprint"]},
+    )
+    if historical:
+        assert response.status_code == 200, response.text
+        assert response.json()["technical_recheck_required"] is False
+    else:
+        assert response.status_code == 409, response.text
+        assert (
+            response.json()["detail"]["code"] == "CATALOGUE_MEDIA_TECHNICAL_RECHECK_FILE_MISMATCH"
+        )
 
 
 @pytest.mark.integration

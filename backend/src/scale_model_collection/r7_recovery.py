@@ -27,6 +27,7 @@ from scale_model_collection.media_processing import (
     DERIVATIVE_QUALITY,
     DERIVATIVE_SPECS,
     ImageRejected,
+    illustration_processing_spec,
     process_image,
 )
 from scale_model_collection.models import (
@@ -525,6 +526,7 @@ def processor_compatibility_fingerprint(*, processor_version: str | None = None)
             "derivative_specs": {
                 key: list(value) for key, value in sorted(DERIVATIVE_SPECS.items())
             },
+            "catalogue_illustration": illustration_processing_spec(),
             "pillow_version": pillow_version,
             "processor_version": explicit_version,
             "version": 1,
@@ -1114,6 +1116,7 @@ async def _cleanup_targets(
             original,
             media.detected_media_type or media.declared_media_type,
             settings,
+            catalogue_illustration=media.content_kind == "prototype_illustration",
         )
     except ImageRejected, R7EligibilityError:
         return (), "media_bytes_invalid"

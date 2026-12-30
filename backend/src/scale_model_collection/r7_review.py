@@ -491,6 +491,7 @@ async def verify_r7_candidate_objects(
             original,
             media.declared_media_type,
             settings,
+            catalogue_illustration=media.content_kind == "prototype_illustration",
         )
         if (
             hashlib.sha256(original).digest() != media.content_sha256

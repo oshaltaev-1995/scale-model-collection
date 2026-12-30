@@ -34,7 +34,7 @@ from scale_model_collection.catalogue_media import review_fingerprint
 from scale_model_collection.models import CatalogueMedia
 from scale_model_collection.storage import S3ObjectStorage, StorageNotFound, StorageVersionMismatch
 
-# 0099 retains the 0089 Catalogue and audit schema. Private photo framing is
+# 0099 and 0100 retain the 0089 Catalogue and audit schema. Private photo framing is
 # outside the export and still covered by complete protected-row fingerprints.
 # Source and target must each name an exact reviewed revision.
 AppendSourceRevision = Literal[
@@ -43,6 +43,7 @@ AppendSourceRevision = Literal[
     "20261222_0088",
     "20261223_0089",
     "20261230_0099",
+    "20261230_0100",
 ]
 AppendTargetRevision = Literal["20261117_0080", AppendSourceRevision]
 APPEND_SOURCE_REVISIONS = get_args(AppendSourceRevision)

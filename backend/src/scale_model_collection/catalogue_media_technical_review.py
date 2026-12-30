@@ -6,6 +6,7 @@ import asyncio
 import hashlib
 import json
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from uuid import UUID
 
 from sqlalchemy import func, select
@@ -253,6 +254,17 @@ async def _verify_files(
         }
         if set(derivatives) != set(derivative_keys):
             raise CatalogueMediaError("CATALOGUE_MEDIA_TECHNICAL_RECHECK_FILE_MISMATCH")
+        # Existing manual illustrations were rendered with the standard settings
+        # before the first watermarked catalogue release. Reproduce one complete
+        # set only. The original, all metadata and every byte must still match.
+        if (
+            row.content_kind == "prototype_illustration"
+            and all(d.created_at < datetime(2026, 12, 30, tzinfo=UTC) for d in derivatives.values())
+            and any(derivatives[g.kind].byte_size != len(g.body) for g in processed.derivatives)
+        ):
+            processed = await asyncio.to_thread(
+                process_image, body, row.declared_media_type, settings
+            )
         hashes = {"original": checksum.hex()}
         for generated in processed.derivatives:
             stored = derivatives[generated.kind]

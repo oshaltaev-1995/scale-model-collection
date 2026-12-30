@@ -228,6 +228,7 @@ def test_append_accepts_only_reviewed_schema_revisions(field: str) -> None:
         "20261222_0088",
         "20261223_0089",
         "20261230_0099",
+        "20261230_0100",
     ):
         value[field] = revision
         assert getattr(SelectiveAppendBundle.model_validate(value), field) == revision

@@ -1,5 +1,6 @@
 """Untrusted still-image validation and deterministic private derivatives."""
 
+import hashlib
 import warnings
 from dataclasses import dataclass
 from io import BytesIO
@@ -33,6 +34,29 @@ DERIVATIVE_SPECS = {
 DERIVATIVE_MEDIA_TYPE = "image/webp"
 DERIVATIVE_QUALITY = 82
 ILLUSTRATION_BOUNDS = {"thumbnail": (320, 320), "gallery": (900, 600), "detail": (1200, 800)}
+
+
+# Keep the renderer and the recovery plan bound to the same catalogue settings.
+ILLUSTRATION_QUALITY = 90
+ILLUSTRATION_METHOD = 4
+ILLUSTRATION_MARK = Path(__file__).with_name("oma_verstas.png")
+ILLUSTRATION_MARK_SCALE = 4
+ILLUSTRATION_MARK_ALPHA = 0.17
+ILLUSTRATION_MARK_POSITION = (0.96, 0.948)
+
+
+def illustration_processing_spec() -> dict[str, object]:
+    """Record the exact catalogue renderer inputs before authorizing cleanup."""
+    return {
+        "version": 1,
+        "bounds": ILLUSTRATION_BOUNDS,
+        "quality": ILLUSTRATION_QUALITY,
+        "method": ILLUSTRATION_METHOD,
+        "mark_sha256": hashlib.sha256(ILLUSTRATION_MARK.read_bytes()).hexdigest(),
+        "mark_scale": ILLUSTRATION_MARK_SCALE,
+        "mark_alpha": ILLUSTRATION_MARK_ALPHA,
+        "mark_position": ILLUSTRATION_MARK_POSITION,
+    }
 
 
 class ImageRejected(Exception):
@@ -79,12 +103,17 @@ def _normalise_colour(image: Image.Image) -> Image.Image:
 
 def _sign_illustration(image: Image.Image) -> None:
     """Stamp the full frame only. The transparent wordmark is Russo One at 4x."""
-    with Image.open(Path(__file__).with_name("oma_verstas.png"), formats=["PNG"]) as art:
-        scale = min(image.width / 1200, image.height / 800)
-        size = (max(1, round(art.width * scale / 4)), max(1, round(art.height * scale / 4)))
+    with Image.open(ILLUSTRATION_MARK, formats=["PNG"]) as art:
+        width, height = ILLUSTRATION_BOUNDS["detail"]
+        scale = min(image.width / width, image.height / height)
+        size = (
+            max(1, round(art.width * scale / ILLUSTRATION_MARK_SCALE)),
+            max(1, round(art.height * scale / ILLUSTRATION_MARK_SCALE)),
+        )
         mark = art.resize(size, Image.Resampling.LANCZOS)
-    mark.putalpha(mark.getchannel("A").point(lambda a: round(a * 0.17)))
-    position = (round(image.width * 0.96) - mark.width, round(image.height * 0.948) - mark.height)
+    mark.putalpha(mark.getchannel("A").point(lambda a: round(a * ILLUSTRATION_MARK_ALPHA)))
+    x, y = ILLUSTRATION_MARK_POSITION
+    position = (round(image.width * x) - mark.width, round(image.height * y) - mark.height)
     if image.mode == "RGBA":
         image.alpha_composite(mark, position)
     else:
@@ -144,8 +173,8 @@ def process_image(
         rendered.save(
             output,
             format="WEBP",
-            quality=90 if catalogue_illustration else DERIVATIVE_QUALITY,
-            method=4 if catalogue_illustration else 6,
+            quality=ILLUSTRATION_QUALITY if catalogue_illustration else DERIVATIVE_QUALITY,
+            method=ILLUSTRATION_METHOD if catalogue_illustration else 6,
             exact=True,
         )
         derivatives.append(

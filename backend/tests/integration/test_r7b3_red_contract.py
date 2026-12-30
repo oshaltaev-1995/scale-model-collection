@@ -84,18 +84,18 @@ async def _set_user_authority(
     *,
     status: str = "active",
     owner: bool,
-    reviewer: bool,
+    site_admin: bool,
 ) -> None:
     async with database.engine.begin() as connection:
         await connection.execute(
             text(
                 "UPDATE users SET status = :status, is_owner_admin = :owner, "
-                "is_site_admin = :reviewer WHERE id = :user_id"
+                "is_site_admin = :site_admin WHERE id = :user_id"
             ),
             {
                 "status": status,
                 "owner": owner,
-                "reviewer": reviewer,
+                "site_admin": site_admin,
                 "user_id": user_id,
             },
         )
@@ -103,7 +103,7 @@ async def _set_user_authority(
 
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    ("status", "owner", "reviewer", "authority", "operation"),
+    ("status", "owner", "site_admin", "authority", "operation"),
     [
         ("active", False, False, "owner", "job_transition"),
         ("disabled", True, True, "owner", "job_transition"),
@@ -117,7 +117,7 @@ async def test_r7b3_red_user_actor_creation_requires_current_role(
     r7_database,
     status: str,
     owner: bool,
-    reviewer: bool,
+    site_admin: bool,
     authority: str,
     operation: str,
 ) -> None:  # type: ignore[no-untyped-def]
@@ -127,7 +127,7 @@ async def test_r7b3_red_user_actor_creation_requires_current_role(
         user_id,
         status=status,
         owner=owner,
-        reviewer=reviewer,
+        site_admin=site_admin,
     )
     async with r7_database.sessions.begin() as session:
         with pytest.raises(DBAPIError, match="current user authority|actor_user_allowlist"):
@@ -159,7 +159,7 @@ async def test_r7b3_red_revoked_owner_actor_cannot_write_new_evidence(r7_databas
         r7_database,
         owner_id,
         owner=False,
-        reviewer=True,
+        site_admin=True,
     )
     async with r7_database.sessions.begin() as session:
         with pytest.raises(DBAPIError, match="current user authority"):
@@ -244,12 +244,25 @@ async def test_r7b3_revoked_reviewer_actor_cannot_write_new_recommendation(r7_da
             ),
         )
 
-    await _set_user_authority(
-        r7_database,
-        graph["owner_id"],
-        owner=True,
-        reviewer=False,
-    )
+    # Since 0089 either admin role permits reviewing. Check the actor against
+    # each grant before revoking both and exercising the write trigger.
+    for owner, site_admin, can_review in (
+        (True, False, True),
+        (False, True, True),
+        (False, False, False),
+    ):
+        await _set_user_authority(
+            r7_database,
+            graph["owner_id"],
+            owner=owner,
+            site_admin=site_admin,
+        )
+        async with r7_database.sessions.begin() as session:
+            current = await session.scalar(
+                text("SELECT r7_actor_is_current(:actor, 'reviewer_recommendation_record')"),
+                {"actor": reviewer_actor.id},
+            )
+            assert current is can_review
     async with r7_database.sessions.begin() as session:
         with pytest.raises(DBAPIError, match="current user authority"):
             async with session.begin_nested():

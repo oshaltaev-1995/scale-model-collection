@@ -52,18 +52,18 @@ async def _set_user_authority(
     *,
     status: str = "active",
     owner: bool,
-    reviewer: bool,
+    site_admin: bool,
 ) -> None:
     async with database.engine.begin() as connection:
         await connection.execute(
             text(
                 "UPDATE users SET status = :status, is_owner_admin = :owner, "
-                "is_site_admin = :reviewer WHERE id = :user_id"
+                "is_site_admin = :site_admin WHERE id = :user_id"
             ),
             {
                 "status": status,
                 "owner": owner,
-                "reviewer": reviewer,
+                "site_admin": site_admin,
                 "user_id": user_id,
             },
         )
@@ -126,7 +126,7 @@ async def test_r7b4_red_exact_replay_rechecks_fresh_owner_role(r7_database) -> N
             before_revoke = await repository.transition(session_a, actor=actor, request=request)
             assert before_revoke.replayed is True
 
-        await _set_user_authority(r7_database, owner_id, owner=False, reviewer=True)
+        await _set_user_authority(r7_database, owner_id, owner=False, site_admin=True)
 
         # The same long-lived Session must not reuse its cached User authority.
         async with session_a.begin():
@@ -154,12 +154,20 @@ async def test_r7b4_red_reviewer_principal_is_fresh_after_revocation(r7_database
             assert loaded is not None and cached_user is not None
             principal = await repository.principal(session_a, loaded)
             assert principal.user_is_reviewer is True
-        await _set_user_authority(r7_database, owner_id, owner=True, reviewer=False)
-        async with session_a.begin():
-            loaded = await session_a.get(R7OperationActor, actor.id)
-            assert loaded is not None
-            principal = await repository.principal(session_a, loaded)
-            assert principal.user_is_reviewer is False
+        # Either admin role grants review authority. Keep the same ORM session
+        # through both partial revocations and the final loss of all privileges.
+        for owner, site_admin, can_review in (
+            (True, False, True),
+            (False, True, True),
+            (False, False, False),
+        ):
+            await _set_user_authority(r7_database, owner_id, owner=owner, site_admin=site_admin)
+            async with session_a.begin():
+                loaded = await session_a.get(R7OperationActor, actor.id)
+                assert loaded is not None
+                principal = await repository.principal(session_a, loaded)
+                assert principal.user_is_owner is owner
+                assert principal.user_is_reviewer is can_review
 
 
 @pytest.mark.integration

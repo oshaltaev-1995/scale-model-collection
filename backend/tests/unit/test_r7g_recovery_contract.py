@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from importlib import import_module
+from pathlib import Path
 from uuid import UUID, uuid4
 
 import pytest
@@ -159,6 +160,35 @@ def test_processor_compatibility_fingerprint_is_explicit_and_version_bound() -> 
     assert len(first) == 32
     assert first == module.processor_compatibility_fingerprint(processor_version="processor-a")
     assert first != module.processor_compatibility_fingerprint(processor_version="processor-b")
+
+
+def test_recovery_binds_illustration_parameters_and_wordmark_bytes(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    media = import_module("scale_model_collection.media_processing")
+    fingerprint = _module().processor_compatibility_fingerprint
+    expected = fingerprint()
+    for setting, replacement in (
+        ("ILLUSTRATION_QUALITY", 74),
+        ("ILLUSTRATION_METHOD", 1),
+        ("ILLUSTRATION_MARK_POSITION", (0.5, 0.5)),
+        ("ILLUSTRATION_MARK_ALPHA", 0.8),
+        ("ILLUSTRATION_MARK_SCALE", 8),
+    ):
+        with monkeypatch.context() as patch:
+            patch.setattr(media, setting, replacement)
+            assert fingerprint() != expected, setting
+    with monkeypatch.context() as patch:
+        patch.setitem(media.ILLUSTRATION_BOUNDS, "detail", (1024, 600))
+        assert fingerprint() != expected
+
+    # Moving identical artwork is harmless. Replacing it at the same path isn't.
+    mark = tmp_path / "copy.png"
+    mark.write_bytes(media.ILLUSTRATION_MARK.read_bytes())
+    monkeypatch.setattr(media, "ILLUSTRATION_MARK", mark)
+    assert fingerprint() == expected
+    mark.write_bytes(b"changed artwork")
+    assert fingerprint() != expected
 
 
 def test_exact_target_identity_contains_no_zero_uuid_or_wildcard() -> None:

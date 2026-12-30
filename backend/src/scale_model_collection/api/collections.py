@@ -2177,15 +2177,15 @@ async def shelf_history(
     rows = section_rows(owner, None, requested_locale(request, auth.user.preferred_locale or "en"))
     query = (
         select(
-            CollectionItem.id,
-            CollectionItem.name,
-            CollectionItem.lifecycle_status,
-            CollectionItem.holding_role,
+            rows.c.id,
+            rows.c.name,
+            rows.c.lifecycle_status,
+            rows.c.holding_role,
             rows.c.manufacturer,
             select(Media.id)
             .where(
                 Media.owner_user_id == owner,
-                Media.collection_item_id == CollectionItem.id,
+                Media.collection_item_id == rows.c.id,
                 Media.deleted_at.is_(None),
                 Media.processing_status.in_(
                     [MediaStatus.AWAITING_UPLOAD, MediaStatus.QUARANTINED, MediaStatus.PROCESSING]
@@ -2195,8 +2195,7 @@ async def shelf_history(
             Acquisition,
             Disposition,
         )
-        .select_from(CollectionItem)
-        .join(rows, rows.c.id == CollectionItem.id)
+        .select_from(rows)
         .options(
             load_only(
                 Acquisition.acquisition_type,
@@ -2219,17 +2218,16 @@ async def shelf_history(
         )
         .outerjoin(
             Acquisition,
-            (Acquisition.collection_item_id == CollectionItem.id)
-            & (Acquisition.owner_user_id == owner),
+            (Acquisition.collection_item_id == rows.c.id) & (Acquisition.owner_user_id == owner),
         )
         .outerjoin(
             Disposition,
-            (Disposition.collection_item_id == CollectionItem.id)
+            (Disposition.collection_item_id == rows.c.id)
             & (Disposition.owner_user_id == owner)
             & Disposition.voided_at.is_(None),
         )
-        .where(CollectionItem.owner_user_id == owner)
-        .order_by(CollectionItem.id)
+        .where(rows.c.owner_user_id == owner)
+        .order_by(rows.c.id)
     )
     return [
         LedgerEntry(

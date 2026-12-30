@@ -1148,3 +1148,52 @@ async def test_shelf_manufacturer_counts_scope_search_and_paging(
         result = (await owner.get(path, params={**params, "section": section})).json()
         assert result["total"] == 1 and result["manufacturer_counts"] == {"South": 1}
     assert "manufacturer_counts" not in (await owner.get(path)).json()
+
+
+async def test_large_shelf_after_import_does_not_repeat_or_lose_copies(
+    r3b_catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, other, database, _, _ = r3b_catalogue_media_context
+    headers, _, owner_id, _ = await _authenticate(r3b_catalogue_media_context)
+    cid, _ = await _create_physical_item(owner, headers, name="No maker", catalogue_item_id=None)
+    async with database.sessions.begin() as session:
+        session.add_all(
+            CollectionItem(
+                owner_user_id=owner_id,
+                collection_id=UUID(str(cid)),
+                name=f"Model {i:04d}",
+                model_manufacturer=("North  Wind" if i % 2 else "north wind")
+                if i < 500
+                else f"Other {i % 25}",
+            )
+            for i in range(2499)
+        )
+
+    path = "/api/v1/search/shelf"
+    initial = (await owner.get(path, params={"include_manufacturers": True})).json()
+    assert initial["total"] == sum(initial["manufacturer_counts"].values()) == 2500
+    assert len((await owner.get(path, params={"page": 53})).json()["items"]) == 4
+    ids: set[str] = set()
+    for page in range(1, 12):
+        data = (
+            await owner.get(
+                path,
+                params={
+                    "manufacturer": "North Wind",
+                    "page": page,
+                    "include_manufacturers": True,
+                },
+            )
+        ).json()
+        assert data["total"] == 500
+        assert data["manufacturer_counts"] == initial["manufacturer_counts"]
+        assert len(data["items"]) == (20 if page == 11 else 48)
+        ids.update(item["id"] for item in data["items"])
+    assert len(ids) == 500
+    single = (
+        await owner.get(path, params={"manufacturer": "North Wind", "q": "Model 0499"})
+    ).json()
+    assert single["total"] == 1 and single["items"][0]["id"] in ids
+    ledger = (await owner.get(f"{path}/history")).json()
+    assert len(ledger) == len({row["id"] for row in ledger}) == 2500
+    assert (await other.get(f"{path}/history")).json() == []

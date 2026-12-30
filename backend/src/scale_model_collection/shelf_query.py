@@ -6,6 +6,7 @@ from uuid import UUID
 
 from sqlalchemy import Numeric, and_, case, cast, func, or_, select, true, union_all
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 from sqlalchemy.sql.selectable import Subquery
 
@@ -101,7 +102,7 @@ def section_rows(owner: UUID, section: ShelfView | None, locale: str) -> Subquer
     )
     base = (
         select(
-            copy.id,
+            copy,
             public.c.id.label("catalogue_id"),
             public.c.catalogue_titles,
             saratov_copy_predicate().label("saratov"),
@@ -110,7 +111,7 @@ def section_rows(owner: UUID, section: ShelfView | None, locale: str) -> Subquer
                 else_=raw,
             ).label("maker"),
             case((use_maker, maker.id)).label("maker_id"),
-            func.coalesce(copy.scale, public.c.scale).label("scale"),
+            func.coalesce(copy.scale, public.c.scale).label("display_scale"),
             func.coalesce(copy.issue_number, public.c.issue_number).label("issue"),
             func.coalesce(
                 copy.article_number,
@@ -172,10 +173,15 @@ async def query_shelf(
 ) -> tuple[list[ShelfRow], int, dict[str, int] | None]:
     rows = section_rows(owner, section, locale)
     r = rows.c
-    copy = CollectionItem
+    # The owner-scoped projection already contains each copy. Joining it back
+    # to the entire shelf can repeat the window calculation once per item
+    # before PostgreSQL has fresh statistics after a bulk import.
+    copy = aliased(CollectionItem, rows)
     query = (
-        select(copy, r.manufacturer, r.maker_id, r.saratov, r.catalogue_id, r.scale, r.issue)
-        .join(rows, rows.c.id == copy.id)
+        select(
+            copy, r.manufacturer, r.maker_id, r.saratov, r.catalogue_id, r.display_scale, r.issue
+        )
+        .select_from(rows)
         .where(copy.owner_user_id == owner)
     )
     selected: ColumnElement[bool] = true()
@@ -199,7 +205,7 @@ async def query_shelf(
             r.number,
             r.issue,
             copy.series,
-            r.scale,
+            r.display_scale,
             copy.colour,
             copy.description,
             copy.catalogue_selection["family_number"].astext,

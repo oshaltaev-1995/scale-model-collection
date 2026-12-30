@@ -249,6 +249,43 @@ describe('CatalogueDetailPage', () => {
     expect(root.querySelector('.guide-link')?.textContent?.trim()).toBe('Model information');
   });
 
+  it('shows the dated example of a service vehicle without choosing its paint', async () => {
+    const item = saratovRecord();
+    const [standard, taxi] = executionFixtures();
+    item.guide = {
+      number: 'A25',
+      civilian_execution_id: null,
+      description: 'Guide',
+      generations: [
+        {
+          key: 'early',
+          period: '1981–1983',
+          label: 'Early',
+          clue: 'Bumper',
+          text: 'Story',
+          example_colour_id: taxi.colours[0].id,
+        },
+      ],
+      options: [standard, taxi].map((row) => ({
+        id: row.id,
+        name: row.name,
+        generations: ['early'],
+        shades: [],
+      })),
+    };
+    await configure(item, undefined, of(executionPage([standard, taxi])), { generation: 'early' });
+    const root = await render();
+    expect(root.querySelector('.detail-image-frame img')?.getAttribute('src')).toBe(
+      '/white-taxi.webp',
+    );
+    expect(queryParams.value.get('execution')).toBeNull();
+    expect(queryParams.value.get('colour')).toBeNull();
+    chooseExecution(standard.id);
+    expect(root.querySelector('.detail-image-frame img')?.getAttribute('src')).not.toBe(
+      '/white-taxi.webp',
+    );
+  });
+
   it('keeps the civilian option without dated artwork and can reopen its whole palette', async () => {
     const item = saratovRecord();
     const [standard] = executionFixtures();

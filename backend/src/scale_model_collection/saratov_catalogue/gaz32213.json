@@ -1,0 +1,260 @@
+{
+  "item_id": "bc50596f-17b9-46da-9b8a-6f39e8ccde1d",
+  "number": "",
+  "civilian_execution_id": "guide-civilian",
+  "description": {
+    "ru": "В 2002 году «Агат» выпустил пассажирскую «ГАЗель». С неё и бронеавтомобиля «Бастион» началась история семейства, которое в Саратове выпускали до 2012 года. Две жёлтые маршрутки легко принять за один выпуск. Поверните их передком к себе и сравните фары, а затем решётку между ними.",
+    "en": "Agat introduced the minibus in 2002 alongside the Bastion armoured van. The Saratov GAZelle range remained in production until 2012. Two yellow minibuses can look identical in profile. Turn them towards you and compare the headlights, then the grille between them."
+  },
+  "generations": [
+    {
+      "key": "nose",
+      "example_colour_id": null,
+      "period": "2002+",
+      "label": {
+        "ru": "Чёрная решётка",
+        "en": "Black grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, тёмная облицовка",
+        "en": "Rectangular headlamps and dark trim"
+      },
+      "text": {
+        "ru": "У ранней жёлтой маршрутки решётка почти сливается с бампером. Такой передок есть и у белой машины технического контроля ГИБДД. Милицейские микроавтобусы известны с 2004 года. На синей полосе встречаются разные надписи, поэтому прочитайте их целиком.",
+        "en": "On the early yellow route taxi the grille almost blends into the bumper. The white traffic inspection van has the same front. Militia minibuses are recorded from 2004. Read the full lettering on the blue stripe to identify the service."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    },
+    {
+      "key": "chrome",
+      "example_colour_id": null,
+      "period": "≈2004+",
+      "label": {
+        "ru": "Хромированная решётка",
+        "en": "Chrome grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, блестящая облицовка",
+        "en": "Rectangular headlamps and bright trim"
+      },
+      "text": {
+        "ru": "Вместо тёмной решётки появилась хромированная. Фары по-прежнему прямоугольные, с ровной верхней кромкой.",
+        "en": "A chrome grille replaced the dark one. The headlights retained their rectangular shape and straight upper edge."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    },
+    {
+      "key": "facelift",
+      "example_colour_id": null,
+      "period": "≈2006–2012",
+      "label": {
+        "ru": "Косые фары",
+        "en": "Swept-back headlamps"
+      },
+      "clue": {
+        "ru": "Наружные углы фар подняты к крыльям",
+        "en": "The outer corners of the lights sweep up towards the wings"
+      },
+      "text": {
+        "ru": "Примерно в 2006 году у саратовской «ГАЗели» изменился передок. На жёлтой маршрутке хорошо видно, как фары заходят на крылья. Ещё в 2011 году можно было купить и машину со старой чёрной решёткой. Год покупки здесь мало помогает в датировке.",
+        "en": "Around 2006 the Saratov miniature gained a new front. The yellow taxi shows how the lights wrap into the wings. Minibuses with the old black grille were still on sale in 2011, so a purchase date is a poor guide to the tooling."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "003eacb4-c28d-5deb-9481-fad0d15503f8",
+      "generations": [
+        "nose"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "id": "a85b890a-7f1e-5afb-a8ac-40aec15e1a09",
+      "generations": [
+        "nose"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#FFFFFF",
+          "generations": [],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "id": "e62ba9c0-ac4d-5291-ac3b-ead9eaf2ccee",
+      "generations": [
+        "facelift"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "id": "0ae27faf-3879-554c-9dab-58d27412cc1c",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "nose",
+        "chrome",
+        "facelift"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": {
+        "ru": "Гражданское исполнение показано по пассажирской «ГАЗели» с поздней облицовкой. Жёлтый цвет взят у маршрутного такси. Снимка такой машины без надписей пока нет.",
+        "en": "Reconstructed from the passenger model with the later front. The yellow finish is based on a taxi. A plain example in this shade has yet to be verified."
+      },
+      "shades": [
+        {
+          "key": "passenger-ochre",
+          "hex": "#EDB420",
+          "generations": [
+            "nose",
+            "chrome",
+            "facelift"
+          ],
+          "name": {
+            "ru": "Жёлтый · поздняя облицовка",
+            "en": "Yellow · facelift"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "id": "6567d875-4f9f-54c1-82f1-622023b3a673",
+      "previous_id": "guide-militia",
+      "generations": [],
+      "name": {
+        "ru": "Милиция, дежурная часть ГИБДД",
+        "en": "Militia, traffic police duty unit"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white-service",
+          "hex": "#F4F2E9",
+          "generations": [],
+          "name": {
+            "ru": "Белый с синей полосой",
+            "en": "White with a blue stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "nose",
+      "execution_id": "003eacb4-c28d-5deb-9481-fad0d15503f8",
+      "colour_id": "40be4010-fce9-5e26-8f8a-4f000b824c32",
+      "colour_key": "documented-colour",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "a85b890a-7f1e-5afb-a8ac-40aec15e1a09",
+      "colour_id": "9e7b2fed-43ce-5423-8019-20a4cfe1a7c4",
+      "colour_key": "documented-colour",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "e62ba9c0-ac4d-5291-ac3b-ead9eaf2ccee",
+      "colour_id": "86de8cc0-34c6-50e6-a828-bc34ed65c48a",
+      "colour_key": "documented-colour",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "0ae27faf-3879-554c-9dab-58d27412cc1c",
+      "colour_id": "6713cb6a-d818-5d95-8ac8-f1c17606aed3",
+      "colour_key": "passenger-ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "chrome",
+      "execution_id": "0ae27faf-3879-554c-9dab-58d27412cc1c",
+      "colour_id": "6713cb6a-d818-5d95-8ac8-f1c17606aed3",
+      "colour_key": "passenger-ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "0ae27faf-3879-554c-9dab-58d27412cc1c",
+      "colour_id": "6713cb6a-d818-5d95-8ac8-f1c17606aed3",
+      "colour_key": "passenger-ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "0ae27faf-3879-554c-9dab-58d27412cc1c",
+      "colour_id": "311bf379-c6da-5d16-80d9-85a306f90969",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "0ae27faf-3879-554c-9dab-58d27412cc1c",
+      "colour_id": "4a5aa140-b241-5cb3-89c9-f4b41abc1bc7",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "0ae27faf-3879-554c-9dab-58d27412cc1c",
+      "colour_id": "7102a021-30dc-54da-b0ff-c7f8085c1375",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "0ae27faf-3879-554c-9dab-58d27412cc1c",
+      "colour_id": "197cdd62-fa68-5cb2-8d27-74824da71e01",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "0ae27faf-3879-554c-9dab-58d27412cc1c",
+      "colour_id": "c1e80c99-78bf-5343-aac5-e390e70cd304",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "0ae27faf-3879-554c-9dab-58d27412cc1c",
+      "colour_id": "b99f5960-5d48-5faf-8559-e5a873a9b3be",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+    }
+  ]
+}

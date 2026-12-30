@@ -108,6 +108,7 @@ from scale_model_collection.api.share_links import public_router as share_links_
 from scale_model_collection.api.tags import router as tags_router
 from scale_model_collection.api.transfers import router as transfers_router
 from scale_model_collection.api.wishlist import router as wishlist_router
+from scale_model_collection.catalogue_renditions import load_renditions
 from scale_model_collection.config import RuntimeEnvironment, Settings, get_settings
 from scale_model_collection.database import Database, DatabaseHealth
 from scale_model_collection.feature_gate import (
@@ -118,7 +119,7 @@ from scale_model_collection.logging import configure_logging
 from scale_model_collection.privacy_quarantine import PrivacyQuarantineMiddleware
 from scale_model_collection.request_id import RequestIdMiddleware
 from scale_model_collection.schema import supported_schema_revision
-from scale_model_collection.storage import ObjectStorage, build_object_storage
+from scale_model_collection.storage import ObjectStorage, S3ObjectStorage, build_object_storage
 
 
 def create_app(
@@ -151,6 +152,11 @@ def create_app(
                 await resolved_storage.ensure_bucket(
                     allowed_origin=str(resolved_settings.public_app_url).rstrip("/")
                 )
+            if isinstance(resolved_storage, S3ObjectStorage):
+                pin = resolved_settings.catalogue_renditions_sha256
+                resolved_storage.catalogue_renditions = await load_renditions(resolved_storage, pin)
+                if pin and not resolved_storage.catalogue_renditions:
+                    logger.warning("catalogue rendition index unavailable, using reviewed previews")
             yield
         finally:
             if not resolved_settings.private_web_release:

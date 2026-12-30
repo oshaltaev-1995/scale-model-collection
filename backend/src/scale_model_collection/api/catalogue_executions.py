@@ -22,6 +22,7 @@ from scale_model_collection.catalogue_guides import (
     pilot_for_item,
 )
 from scale_model_collection.catalogue_historical_facts import HistoricalFacts, public_saratov_facts
+from scale_model_collection.catalogue_renditions import CatalogueZoomKeys
 from scale_model_collection.config import Settings
 from scale_model_collection.storage import ObjectStorage, StorageError
 
@@ -106,7 +107,7 @@ async def list_catalogue_executions(
 ) -> CatalogueExecutionPage:
     locale = requested_locale(request, auth.user.preferred_locale if auth else "en")
     settings = cast(Settings, request.app.state.settings)
-    zoom_keys: dict[UUID, str] = {}
+    zoom_keys = CatalogueZoomKeys(storage)
     try:
         rows, more = await public_execution_rows(
             session,

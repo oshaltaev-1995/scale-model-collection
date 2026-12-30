@@ -1,0 +1,162 @@
+{
+  "item_id": "cfe445d8-a363-4d3f-b363-08e891fec263",
+  "number": "A10",
+  "civilian_execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+  "description": {
+    "ru": "Ижевский 412-й выпускали недолго, во второй половине семидесятых. Его легко спутать с московским седаном, особенно если на днище стоит непривычный номер.\n\nВ саратовском семействе 408 и 412 встречаются решётки с прямоугольными фарами, с двумя круглыми и с четырьмя. Одна лишь форма фар не доказывает, что перед вами именно ижевская модель. Важно и то, как отлит двигатель под капотом и где проходит крепёжный винт.",
+    "en": "The Izhevsk 412 had a short run in the second half of the seventies. It is easily mistaken for the Moscow saloon, particularly when the base carries an unexpected number.\n\nThe Saratov 408 and 412 family used grilles with rectangular lamps, two round lamps or four round lamps. The headlights alone cannot establish that a car is the Izhevsk version. The engine casting and the position of the fixing screw matter too."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": null,
+      "period": "≈1976–1977",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Раннее положение винта",
+        "en": "Original screw position"
+      },
+      "text": {
+        "ru": "Помимо А10, известны обозначения 10А, А2 и А8. На раннем днище ещё нет английской надписи о стране производства. Проверьте, где проходит винт относительно передней оси.\n\nДля ижевского А10 характерна решётка с двумя круглыми фарами. Такая же решётка встречается и на московском 412-м.",
+        "en": "Marks include 10A, A2 and A8 as well as A10. Early bases lack the English country mark. Check the screw against the front axle.\n\nThe Izhevsk A10 typically has two round headlights. The Moscow 412 can have the same grille."
+      },
+      "production_note": {
+        "ru": "В эти годы серийный выпуск постепенно передавали с «Тантала» в Саратове на «Радон» в Марксе. Уточнить завод поможет штамп на родной коробке.",
+        "en": "Series production gradually moved from Tantal in Saratov to Radon in Marks. Check the factory stamp on the original box."
+      }
+    },
+    {
+      "key": "last",
+      "example_colour_id": null,
+      "period": "1977–1978/79",
+      "label": {
+        "ru": "Последние номерные",
+        "en": "Final numbered run"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Винт сдвинулся к оси, а крепление капота изменилось. Вскоре выпуск этой версии прекратился. Если на машинке стоят более поздние детали, стоит проверить, откуда они взялись.",
+        "en": "The screw moved towards the axle and the bonnet fitting changed. Production ended soon after. Check the origin of any later parts."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "early",
+        "last"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": {
+        "ru": "Синий Иж-412 с двумя круглыми фарами показан по фотографии из описи. Одна лишь облицовка не позволяет определить год выпуска.",
+        "en": "The blue Izh-412 with two round headlights follows a photograph from the inventory. The grille alone does not establish a year."
+      },
+      "shades": [
+        {
+          "key": "extra27-earlyblue",
+          "hex": "#1F7CC7",
+          "generations": [
+            "early",
+            "last"
+          ],
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "6c54151f-55b8-5319-b19c-48eaa5893a7c",
+      "colour_key": "extra27-earlyblue",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    },
+    {
+      "generation": "last",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "6c54151f-55b8-5319-b19c-48eaa5893a7c",
+      "colour_key": "extra27-earlyblue",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    },
+    {
+      "generation": "early",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "65c58c60-cccb-5226-8a34-0d77947c9d92",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    },
+    {
+      "generation": "early",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "e02b84e4-399e-527d-bc9b-59640dfa35ee",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    },
+    {
+      "generation": "early",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "78d85732-d799-5815-a668-f2ba634bbb4e",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    },
+    {
+      "generation": "early",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "4163af11-f3a8-5b69-8b62-ac8b3eba2909",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    },
+    {
+      "generation": "early",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "3d6646c2-1ff9-51e7-a7d3-885965e60d4b",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    },
+    {
+      "generation": "early",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "97df53d7-b355-5aab-991f-7637965cc2f6",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    },
+    {
+      "generation": "early",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "f10eef21-6200-52ed-9e5a-9f30821143aa",
+      "colour_key": "bottle-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    },
+    {
+      "generation": "early",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "dd86f84a-5f51-597d-82a3-4e6b686d7d10",
+      "colour_key": "apelsin",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    },
+    {
+      "generation": "early",
+      "execution_id": "712d33ac-42cd-5fb7-981a-21ec0e00116d",
+      "colour_id": "e4acad66-44c1-5509-aa81-a7b08ab44087",
+      "colour_key": "corrida",
+      "evidence": "Saratov web catalogue 2026-12-31 · cfe445d8-a363-4d3f-b363-08e891fec263"
+    }
+  ]
+}

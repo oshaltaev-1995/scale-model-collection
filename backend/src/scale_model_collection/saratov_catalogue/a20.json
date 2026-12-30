@@ -1,0 +1,656 @@
+{
+  "item_id": "bda9fc22-47f8-46c2-b592-976b3276321a",
+  "number": "A20",
+  "civilian_execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+  "description": {
+    "ru": "Откройте капот «Нивы» и посмотрите на запаску. Сначала её делали иначе, чем на знакомых поздних машинках. Даже у двух одинаково окрашенных «Нив» под капотом может оказаться разная оснастка.\n\nМашину продавали отдельно и вместе со «Скифом». В первом случае на коробке встречается 139Д, во втором стоит поискать 167Д и проверить, как уложен прицеп.",
+    "en": "Open the bonnet and inspect the spare wheel. Identically painted Nivas can have very different fittings underneath.\n\nThe car was sold alone as 139Д or with a Skif trailer as 167Д. Check how the trailer fits into its box."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": null,
+      "period": "1980–≈06.1981",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Зеркала-конверты и тяги",
+        "en": "Envelope mirrors and links"
+      },
+      "text": {
+        "ru": "У первых «Нив» металлические тяги, гайки у дворников и зеркала в форме конверта. Под капотом виден распределитель зажигания, углы основания ещё округлые.",
+        "en": "The first Nivas have metal links, nuts at the bases of the wipers and envelope-shaped mirrors. The distributor is visible under the bonnet, and the corners of the base are rounded."
+      }
+    },
+    {
+      "key": "early",
+      "example_colour_id": null,
+      "period": "1981–1983",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Отверстие в запаске",
+        "en": "Pierced spare wheel"
+      },
+      "text": {
+        "ru": "К концу 1981 года под запаской появилась чашка, а в самом колесе — отверстие. Но и позже на «Нивы» ставили прежние детали.",
+        "en": "By late 1981 a cup had appeared beneath the spare wheel and the wheel itself had gained a hole. Earlier fittings remained in use."
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": null,
+      "period": "1984–1985",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Более угловатое днище",
+        "en": "Squarer base"
+      },
+      "text": {
+        "ru": "Сравните очертания днища у колёсных арок с ранней машинкой. Углы стали заметно прямее, а А20 ещё можно прочесть.",
+        "en": "Compare the base near the wheel arches with an early car. Corners are squarer and A20 is still legible."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": null,
+      "period": "1986–1987",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Короткие зеркала и хром",
+        "en": "Short mirrors and chrome"
+      },
+      "text": {
+        "ru": "Длинные ножки зеркал укорачивали, а снизу ещё встречался хромированный металл без номера. Проверьте обе стороны машины, поскольку зеркала часто меняли.",
+        "en": "Mirror stalks shortened while some unnumbered bases were still plated metal. Compare both mirrors as replacements are common."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "plain",
+      "example_colour_id": null,
+      "period": "1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "От чёрного металла к пластику",
+        "en": "Black metal to plastic"
+      },
+      "text": {
+        "ru": "Сначала основание стало чёрным, затем появились пластмассовые отливки. По одному виду снизу их легко спутать. Посмотрите на край детали у оси.",
+        "en": "Black bases preceded plastic castings. Inspect an edge by the axle to distinguish materials."
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": null,
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У поздних машин сравните колёса и зеркала, затем прочтите надпись на основании. Удлинённые и обновлённые версии «Нивы» требуют отдельной проверки кузова.",
+        "en": "Compare wheels and mirrors and read the base inscription. Check the shell separately for revised Niva derivatives."
+      },
+      "production_note": {
+        "ru": "В 1996 году в Марксе на смену «Радону» пришёл «Агат», в 2006-м появился «Агат-М», а в 2007-м — «Моссар» из группы «Инкотекс». Сверьте дату и штамп на родной коробке.",
+        "en": "In Marks, Agat succeeded Radon in 1996, followed by Agat-M in 2006 and Mossar, part of the Incotex group, in 2007. Check the date and stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "yellow",
+          "hex": "#E5C554",
+          "generations": [],
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "red",
+          "hex": "#AB3B38",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "green",
+          "hex": "#527F58",
+          "generations": [
+            "post"
+          ],
+          "name": {
+            "ru": "Травяной",
+            "en": "Grass green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "golden-yellow",
+          "hex": "#FFB500",
+          "generations": [
+            "early",
+            "late",
+            "post"
+          ],
+          "name": {
+            "ru": "Ярко-жёлтый",
+            "en": "Golden yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "standard-green",
+          "hex": "#009A72",
+          "generations": [],
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "generations": [
+        "initial",
+        "early",
+        "late",
+        "post",
+        "plain",
+        "russia"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "red",
+          "hex": "#AB3B38",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "blue",
+          "hex": "#305195",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "green",
+          "hex": "#009A72",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "yellow",
+          "hex": "#E5C554",
+          "generations": [
+            "initial",
+            "early"
+          ],
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "ivory",
+          "hex": "#F1E6CA",
+          "generations": [],
+          "name": {
+            "ru": "Слоновая кость",
+            "en": "Ivory"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "emerald",
+          "hex": "#3C805F",
+          "generations": [],
+          "name": {
+            "ru": "Изумруд",
+            "en": "Emerald"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "milk-white",
+          "hex": "#F1EDE0",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Молочно-белый",
+            "en": "Milk white"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "cold-white",
+          "hex": "#F1F4F7",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Холодный белый",
+            "en": "Cool white"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "gray-white",
+          "hex": "#DADBD6",
+          "generations": [
+            "late"
+          ],
+          "name": {
+            "ru": "Бело-серый",
+            "en": "Grey-white"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "light-gray",
+          "hex": "#BDC0C1",
+          "generations": [
+            "late"
+          ],
+          "name": {
+            "ru": "Светло-серый",
+            "en": "Light grey"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "grass",
+          "hex": "#6D914D",
+          "generations": [
+            "post",
+            "plain"
+          ],
+          "name": {
+            "ru": "Травяной",
+            "en": "Grass green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "id": "8de6a20f-a548-56d4-8d96-46508f3c4646",
+      "previous_id": "guide-militia",
+      "generations": [
+        "plain"
+      ],
+      "name": {
+        "ru": "Милиция СССР",
+        "en": "Soviet police"
+      },
+      "note": {
+        "ru": "На песочной «Ниве» с тёмной полосой рядом с синим маячком стоит хромированный громкоговоритель. По одному лишь гербу СССР на дверях нельзя определить год выпуска модели.",
+        "en": "The sand-coloured Niva with a dark stripe has a chrome loudspeaker beside its blue beacon. The Soviet emblem on the doors alone does not date the model."
+      },
+      "shades": [
+        {
+          "key": "sand-stripe",
+          "hex": "#DBC087",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Песочный с тёмной полосой",
+            "en": "Sand with dark stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "id": "f1474cf2-b557-5167-a6d2-4cbe76420da6",
+      "previous_id": "guide-export",
+      "generations": [
+        "early",
+        "late",
+        "post"
+      ],
+      "name": {
+        "ru": "Экспортное исполнение",
+        "en": "Export finish"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "orange",
+          "hex": "#D58B43",
+          "generations": [
+            "post"
+          ],
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        },
+        {
+          "key": "golden-yellow",
+          "hex": "#FFB500",
+          "generations": [
+            "early",
+            "late",
+            "post"
+          ],
+          "name": {
+            "ru": "Ярко-жёлтый",
+            "en": "Golden yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "post",
+      "execution_id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "colour_id": "2e1dd790-ed07-5fd3-a949-eef173875d92",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "colour_id": "b5581cb9-daef-5996-9623-4571b188d941",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "colour_id": "e4aa4c3e-61b0-515e-ac6a-827bd7a5dab7",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "colour_id": "a28480b0-4a1d-5bd4-b2e0-c90326d42a83",
+      "colour_key": "golden-yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "late",
+      "execution_id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "colour_id": "a28480b0-4a1d-5bd4-b2e0-c90326d42a83",
+      "colour_key": "golden-yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "post",
+      "execution_id": "ef2cf60d-9523-56b0-a60a-84fd691b1b40",
+      "colour_id": "a28480b0-4a1d-5bd4-b2e0-c90326d42a83",
+      "colour_key": "golden-yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "5d29f666-209e-564c-8265-413343897f5c",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "post",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "5d29f666-209e-564c-8265-413343897f5c",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "5d29f666-209e-564c-8265-413343897f5c",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "ffa17909-8245-55bc-8cb0-67594f293fb2",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "d3df9e7c-f806-58c4-bd21-32940aa27437",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "fb280d54-3817-549a-80fe-805a6ea310fb",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "cbece2b5-02c4-5def-b7d4-c024271d9ae4",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "074ff531-02b2-5028-9395-63c21baba944",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "074ff531-02b2-5028-9395-63c21baba944",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "3129ffea-2b00-5b7a-8229-e74dad894af0",
+      "colour_key": "milk-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "ff3ad1a0-64b8-5cf2-9093-1f8da97f14f7",
+      "colour_key": "cold-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "late",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "5c88824f-fa94-5d82-96b5-cefbcc526cad",
+      "colour_key": "gray-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "late",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "f970721e-ad65-501d-8160-4db6f31b743e",
+      "colour_key": "light-gray",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "post",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "f55a439c-a412-51d7-8f59-8fe1d858e534",
+      "colour_key": "grass",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "f55a439c-a412-51d7-8f59-8fe1d858e534",
+      "colour_key": "grass",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "03993488-3285-55fe-bc14-f82a9af26b8e",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "6e95fe64-d33a-5b26-a85e-73d351137675",
+      "colour_id": "00005e55-e3c1-57aa-b4e5-5e57ec134f99",
+      "colour_key": "bottle-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "8de6a20f-a548-56d4-8d96-46508f3c4646",
+      "colour_id": "7daa22ac-8571-58ec-926b-e4b42cfdfa29",
+      "colour_key": "sand-stripe",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "post",
+      "execution_id": "f1474cf2-b557-5167-a6d2-4cbe76420da6",
+      "colour_id": "4790b67f-acac-5064-9e50-6203180347bd",
+      "colour_key": "orange",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "early",
+      "execution_id": "f1474cf2-b557-5167-a6d2-4cbe76420da6",
+      "colour_id": "c2cca04e-8a3b-5f5a-8375-b4875f88d230",
+      "colour_key": "golden-yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "late",
+      "execution_id": "f1474cf2-b557-5167-a6d2-4cbe76420da6",
+      "colour_id": "c2cca04e-8a3b-5f5a-8375-b4875f88d230",
+      "colour_key": "golden-yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    },
+    {
+      "generation": "post",
+      "execution_id": "f1474cf2-b557-5167-a6d2-4cbe76420da6",
+      "colour_id": "c2cca04e-8a3b-5f5a-8375-b4875f88d230",
+      "colour_key": "golden-yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · bda9fc22-47f8-46c2-b592-976b3276321a"
+    }
+  ],
+  "related_kits": [
+    {
+      "id": "9aa125c5-e5f7-4b1f-8eed-b881179fadad",
+      "period": {
+        "ru": "Годы выпуска не установлены",
+        "en": "Production dates unknown"
+      },
+      "title": {
+        "ru": "ВАЗ-2121 «Нива», кабриолет с сохранёнными рамками дверей",
+        "en": "VAZ-2121 Niva convertible with retained door frames"
+      },
+      "label": {
+        "ru": "Досуг",
+        "en": "Dosug"
+      },
+      "text": {
+        "ru": "ВАЗ-2121 «Нива», кабриолет с сохранёнными рамками дверей",
+        "en": "VAZ-2121 Niva convertible with retained door frames"
+      }
+    },
+    {
+      "id": "470beaa8-c3b4-43cb-8086-5806618cbd64",
+      "period": {
+        "ru": "Годы выпуска не установлены",
+        "en": "Production dates unknown"
+      },
+      "title": {
+        "ru": "ВАЗ-2121 «Нива», открытая конверсия с низкими дверями",
+        "en": "VAZ-2121 Niva open conversion with low-cut doors"
+      },
+      "label": {
+        "ru": "Досуг",
+        "en": "Dosug"
+      },
+      "text": {
+        "ru": "ВАЗ-2121 «Нива», открытая конверсия с низкими дверями",
+        "en": "VAZ-2121 Niva open conversion with low-cut doors"
+      }
+    }
+  ]
+}

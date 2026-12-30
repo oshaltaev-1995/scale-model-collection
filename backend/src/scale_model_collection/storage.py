@@ -4,13 +4,16 @@ import asyncio
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any, Protocol, cast
+from typing import TYPE_CHECKING, Any, Protocol, cast
 
 import boto3  # type: ignore[import-untyped]
 from botocore.client import Config  # type: ignore[import-untyped]
 from botocore.exceptions import BotoCoreError, ClientError  # type: ignore[import-untyped]
 
 from scale_model_collection.config import Settings
+
+if TYPE_CHECKING:
+    from scale_model_collection.catalogue_renditions import RenditionIndex
 
 
 class StorageError(Exception):
@@ -137,6 +140,8 @@ class UnavailableStorage:
 
 class S3ObjectStorage:
     """Small portable S3 subset; canonical data remains internal object keys."""
+
+    catalogue_renditions: RenditionIndex | None = None
 
     def __init__(self, settings: Settings) -> None:
         if not settings.storage_configured:

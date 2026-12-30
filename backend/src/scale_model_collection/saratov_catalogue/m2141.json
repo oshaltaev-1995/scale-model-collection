@@ -1,0 +1,575 @@
+{
+  "item_id": "79c236b7-f960-49a2-9412-0902d0efab02",
+  "number": "",
+  "civilian_execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+  "description": {
+    "ru": "Поставьте 2141 задними фонарями к свету. У самых ранних машин свет проходит сквозь цветной пластик. Позднее на том же месте появились непрозрачные детали. Затем посмотрите на крышу и на надписи снизу.\n\nПолицейское исполнение встречалось уже в 2005 году. На таких машинах особенно хорошо видны крепления оборудования на крыше и надписи на дверях.",
+    "en": "Hold the rear lights up to the light. The earliest lenses transmit light, later parts are opaque. Next inspect the roof and the underside lettering.\n\nA police version was around by 2005. The roof equipment mounts and door lettering are particularly useful clues on these cars."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": null,
+      "period": "≈1990–1991",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Прозрачные задние фонари",
+        "en": "Transparent tail lamps"
+      },
+      "text": {
+        "ru": "У ранних «Москвичей-2141» прозрачные фонари. Цвет днища и салона мог отличаться от цвета кузова. Встречается, например, сочетание голубого кузова, коричневого днища и такого же салона.",
+        "en": "Early Moskvich 2141s have clear lamp lenses. The base and interior could differ in colour from the body. A light blue body with a brown base and matching interior is one such combination."
+      }
+    },
+    {
+      "key": "transition",
+      "example_colour_id": null,
+      "period": "≈1991–1996",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Глухие фонари и сетка",
+        "en": "Opaque lamps and basket"
+      },
+      "text": {
+        "ru": "Появились непрозрачные фонари и машины с багажной сеткой. Маркировка страны тоже менялась, поэтому ранние и поздние признаки могут соседствовать.",
+        "en": "Opaque lights and roof baskets appeared. Country marks changed too, with overlapping combinations."
+      }
+    },
+    {
+      "key": "middle",
+      "example_colour_id": null,
+      "period": "≈1997–2005",
+      "label": {
+        "ru": "Сувенирные выпуски",
+        "en": "Commemorative releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На бортах появились новые рисунки, в том числе к 850-летию Москвы. У патрульной версии с электрикой стоит проверить источник питания и проводку.",
+        "en": "New artwork includes Moscow’s 850th anniversary. Inspect the power source and wiring on electric patrol cars."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈2006–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Поздние колёса",
+        "en": "Later wheels"
+      },
+      "text": {
+        "ru": "У последних партий сравните рисунок колёс и блестящее покрытие деталей. На заказной машине сохраните вкладыш с именем производителя.",
+        "en": "Compare wheel pattern and plating. On commissioned cars retain the maker’s insert."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "generations": [
+        "initial",
+        "transition",
+        "middle",
+        "reissue"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "light-beige",
+          "hex": "#E8D5B4",
+          "generations": [
+            "initial"
+          ],
+          "name": {
+            "ru": "Светло-бежевый",
+            "en": "Light beige"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        },
+        {
+          "key": "light-blue",
+          "hex": "#86B3D5",
+          "generations": [
+            "initial"
+          ],
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        },
+        {
+          "key": "red",
+          "hex": "#DD4437",
+          "generations": [
+            "initial"
+          ],
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        },
+        {
+          "key": "orange",
+          "hex": "#E58B3B",
+          "generations": [],
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        },
+        {
+          "key": "light-green",
+          "hex": "#C0CFB2",
+          "generations": [],
+          "name": {
+            "ru": "Светло-зелёный",
+            "en": "Light green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        },
+        {
+          "key": "turquoise",
+          "hex": "#609AA2",
+          "generations": [],
+          "name": {
+            "ru": "Бирюзовый",
+            "en": "Turquoise"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        },
+        {
+          "key": "white",
+          "hex": "#F4F3EE",
+          "generations": [
+            "initial"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        },
+        {
+          "key": "sand",
+          "hex": "#C9AC80",
+          "generations": [],
+          "name": {
+            "ru": "Песочный",
+            "en": "Sand"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        },
+        {
+          "key": "blue-violet",
+          "hex": "#66678C",
+          "generations": [],
+          "name": {
+            "ru": "Сине-фиолетовый",
+            "en": "Blue-violet"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        },
+        {
+          "key": "silver",
+          "hex": "#A6A7A7",
+          "generations": [],
+          "name": {
+            "ru": "Серебристый",
+            "en": "Silver"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "id": "dd44a9a1-0b36-53f4-bea3-e95db67b3986",
+      "previous_id": "guide-rack",
+      "generations": [
+        "transition"
+      ],
+      "name": {
+        "ru": "С багажной сеткой",
+        "en": "With roof rack"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "rack-red",
+          "hex": "#A52329",
+          "generations": [
+            "transition"
+          ],
+          "name": {
+            "ru": "Красный с чёрной сеткой",
+            "en": "Red with black roof rack"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "id": "9d2e71ac-6eff-5d18-94a0-c84219b31b4b",
+      "previous_id": "guide-jubilee",
+      "generations": [
+        "middle"
+      ],
+      "name": {
+        "ru": "850 лет Москве",
+        "en": "850 years of Moscow"
+      },
+      "note": {
+        "ru": "На капоте под надписью «ГАИ» виден юбилейный рисунок. На крыше один синий маячок. Борта на снимке видны лишь отчасти, поэтому их окраска показана условно.",
+        "en": "A commemorative design appears below ГАИ on the bonnet. A single blue beacon sits on the roof. The sides are only partly visible in the photograph and their colours are approximate."
+      },
+      "shades": [
+        {
+          "key": "moscow-850",
+          "hex": "#91C3DF",
+          "generations": [
+            "middle"
+          ],
+          "name": {
+            "ru": "Бело-голубой · ГАИ",
+            "en": "White with blue bonnet · traffic police"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "id": "974ec57d-5c41-597a-b4db-06540fb6a428",
+      "previous_id": "guide-gai",
+      "generations": [
+        "middle"
+      ],
+      "name": {
+        "ru": "ГАИ с электрикой",
+        "en": "Traffic police with working lights"
+      },
+      "note": {
+        "ru": "На крыше этого экземпляра два красных огня, на передней двери — «Милиция» и флаг. Встречаются и другие надписи. У электрифицированной модели стоит осмотреть плату, контакты и проводку.",
+        "en": "This example has two red lights on its roof and a flag below Милиция on its front door. Other inscriptions exist. Check the circuit board, contacts and wiring."
+      },
+      "shades": [
+        {
+          "key": "electric-green",
+          "hex": "#61A342",
+          "generations": [
+            "middle"
+          ],
+          "name": {
+            "ru": "Зелёный с белыми дверями",
+            "en": "Green and white · twin lights"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "id": "7db89733-7121-5d88-825f-bb8767ec007b",
+      "previous_id": "guide-police",
+      "generations": [],
+      "name": {
+        "ru": "ГАИ России · триколор",
+        "en": "Russian traffic police · tricolour"
+      },
+      "note": {
+        "ru": "На голубом капоте напечатано «ГАИ», на передней двери изображён российский флаг. Встречается и общее название Russian police.",
+        "en": "The blue bonnet reads ГАИ, and the front door carries a Russian flag. The car is also listed as Russian police."
+      },
+      "shades": [
+        {
+          "key": "traffic-flag",
+          "hex": "#75B0D1",
+          "generations": [],
+          "name": {
+            "ru": "Бело-голубой · флаг",
+            "en": "White and light blue · flag"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "id": "384abc65-fba5-5764-8de8-a6444444097f",
+      "previous_id": "guide-fire",
+      "generations": [],
+      "name": {
+        "ru": "Пожарная «Москва, 15»",
+        "en": "Moscow fire brigade, unit 15"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "red",
+          "hex": "#AB3B38",
+          "generations": [],
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "id": "37f51c96-7712-558f-8798-952abd7f24da",
+      "generations": [
+        "middle"
+      ],
+      "name": {
+        "ru": "ALEKO · АЗЛК",
+        "en": "ALEKO · AZLK"
+      },
+      "note": {
+        "ru": "На передних дверях белого хетчбэка красным напечатано aleko. На капоте стоят латинские буквы AZLK, а почти всю крышу занимает чёрная эмблема завода.",
+        "en": "The white hatchback carries red aleko lettering on the front doors and AZLK on the bonnet. A large black factory emblem fills most of the roof."
+      },
+      "shades": [
+        {
+          "key": "azlk",
+          "hex": "#F4F3EE",
+          "generations": [
+            "middle"
+          ],
+          "name": {
+            "ru": "Белый с красной надписью",
+            "en": "White with red lettering"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "id": "9dfbdbdf-6f74-58c1-8c6f-c3ec6d1fab5b",
+      "generations": [],
+      "name": {
+        "ru": "Такси «Москва» с плафоном",
+        "en": "Moscow taxi with roof sign"
+      },
+      "note": {
+        "ru": "У московского такси на крыше жёлтый плафон. На передней двери над щитом с шашечками напечатан телефон 349 10 20.",
+        "en": "The Moscow taxi has a yellow roof sign and the phone number 349 10 20 above a chequered shield on the front door."
+      },
+      "shades": [
+        {
+          "key": "taxi-moscow",
+          "hex": "#FFBA10",
+          "generations": [],
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "id": "0c815ee2-0148-592a-8827-793d7103dc48",
+      "generations": [],
+      "name": {
+        "ru": "ГАИ · милиция СССР",
+        "en": "GAI · Soviet militia"
+      },
+      "note": {
+        "ru": "На жёлтом кузове нет боковой полосы. На капоте синим напечатано «ГАИ», на передней двери под словом «Милиция» виден красный герб. На крыше один синий маячок.",
+        "en": "The yellow body has no side stripe. Blue ГАИ lettering appears on the bonnet, and a red emblem sits below МИЛИЦИЯ on the front door. There is a single blue roof beacon."
+      },
+      "shades": [
+        {
+          "key": "gai-yellow",
+          "hex": "#F8CE20",
+          "generations": [],
+          "name": {
+            "ru": "Жёлтый с синим маячком",
+            "en": "Yellow with a blue beacon"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "id": "b88cd122-2171-501c-b3e3-d4cb6307e7cc",
+      "generations": [],
+      "name": {
+        "ru": "ГАИ · милиция с балкой",
+        "en": "GAI · militia with light bar"
+      },
+      "note": {
+        "ru": "На белой машине поперёк крыши стоит сине-бело-красная балка. Под синей надписью «Милиция» на передней двери виден красный герб. Боковой полосы нет.",
+        "en": "A blue, white and red light bar sits across the roof. A red emblem appears below the blue МИЛИЦИЯ lettering on the front door. The sides have no stripes."
+      },
+      "shades": [
+        {
+          "key": "white-gai-bar",
+          "hex": "#F3F4F6",
+          "generations": [],
+          "name": {
+            "ru": "Белый с трёхцветной балкой",
+            "en": "White with a three-colour light bar"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "d8d19e1c-f5ed-5553-9c6e-873e0511d0b4",
+      "colour_key": "light-gray",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "f2441af9-54ef-53e1-bf57-16e64c80e2ec",
+      "colour_key": "light-beige",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "db961a58-b1a9-54ad-bff6-ab7a928abc29",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "e841d352-857d-50d1-90cd-6be7ca9b159c",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "34eec9b6-a715-5c04-8970-7484d90567e9",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "3cbc981e-6e1a-5b81-b94e-115777ef8de5",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "4511d7cd-5550-5798-9552-7f35657a92ad",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "e0496bda-c7bd-5325-b1b3-dded145c6b47",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "e0529e88-b675-5255-a0d2-94c31f5c801e",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "76ac1ef3-3d65-5140-80fa-3dc4b36cb1a9",
+      "colour_key": "apelsin",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "b63ebcb9-8b52-5c27-a7e9-be97408fd1e9",
+      "colour_id": "3c9a97aa-e7c8-5a14-bfef-080dcbf9da08",
+      "colour_key": "corrida",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "transition",
+      "execution_id": "dd44a9a1-0b36-53f4-bea3-e95db67b3986",
+      "colour_id": "5b701e80-d61c-5464-9d33-ee7379e66d55",
+      "colour_key": "rack-red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "middle",
+      "execution_id": "9d2e71ac-6eff-5d18-94a0-c84219b31b4b",
+      "colour_id": "62f20369-b58b-5896-8886-dd4743a47ab4",
+      "colour_key": "moscow-850",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "middle",
+      "execution_id": "974ec57d-5c41-597a-b4db-06540fb6a428",
+      "colour_id": "45ccc667-6f93-567b-a004-0d101697be37",
+      "colour_key": "electric-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    },
+    {
+      "generation": "middle",
+      "execution_id": "37f51c96-7712-558f-8798-952abd7f24da",
+      "colour_id": "b1146483-5d84-51be-920d-574fd68cf50a",
+      "colour_key": "azlk",
+      "evidence": "Saratov web catalogue 2026-12-31 · 79c236b7-f960-49a2-9412-0902d0efab02"
+    }
+  ],
+  "related_kits": [
+    {
+      "id": "3f375183-510c-4dc6-8726-5693b43f470d",
+      "period": {
+        "ru": "Экземпляр датируют 1992–1994 годами",
+        "en": "Example dated to 1992–1994"
+      },
+      "title": {
+        "ru": "Москвич-2141 с лодкой на крыше и двухосным прицепом-дачей",
+        "en": "Moskvich-2141 with roof-mounted boat and tandem-axle caravan"
+      },
+      "label": {
+        "ru": "Досуг",
+        "en": "Dosug"
+      },
+      "text": {
+        "ru": "На оранжевой модели зелёная лодка. У белого прицепа-дачи две оси и боковое окно.",
+        "en": "The orange model carries a green boat. The white caravan has two axles and a side window."
+      }
+    }
+  ]
+}

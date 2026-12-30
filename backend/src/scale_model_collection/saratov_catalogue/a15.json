@@ -1,0 +1,428 @@
+{
+  "item_id": "3a09931a-9b95-44d8-8494-bedf32a4c0e4",
+  "number": "A15",
+  "civilian_execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+  "description": {
+    "ru": "Даже у одинаковых с виду чёрных «Чаек» салон бывает разным. Встречаются чёрные и оливковые сиденья, а также полупрозрачные из светлого капрона. Точнее определить выпуск помогает маркировка днища.\n\nОтдельно выпускали «Чайку» с работающими фарами. У неё в багажнике было место для батарейки. Оставшиеся кузова иногда использовали и для обычных моделей.",
+    "en": "Black Chaikas that look alike from the outside can have black, olive or translucent pale nylon seats. The markings on the base are a better guide to the production period.\n\nThe version with working headlights had space for a battery in the boot. Some of these bodies were also used for standard cars."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "example_execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "period": "≈1978–1982",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Хромированные металлические детали",
+        "en": "Chrome-plated metal parts"
+      },
+      "text": {
+        "ru": "Посмотрите на посадку блестящих вставок и металлическое основание. На упаковке обычной «Чайки» встречается артикул 100Д. Для олимпийского выпуска существовала своя маркировка 100-ОЛ.\n\nУ «Чаек» 1980–1982 годов под хромированным колпаком часто встречается капроновый диск. Такие диски ставили не на все модели.\n\nДля обычных номерных «Чаек» характерен чёрный кузов. Два одинаковых с виду экземпляра могут различаться цветом сидений и материалом дисков.",
+        "en": "Check how the bright inserts fit into the metal base. The ordinary car used 100Д, the Olympic version 100-ОЛ.\n\nMany Chaikas from 1980–1982 have nylon wheel discs under the chrome hubcaps. This feature varies between examples.\n\nStandard numbered Chaikas have black bodies. Otherwise similar examples may differ in seat colour and wheel material."
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "example_execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "period": "1983–1986",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "А15 и MADE IN USSR",
+        "en": "A15 and MADE IN USSR"
+      },
+      "text": {
+        "ru": "К номеру добавилось название страны по-английски. Загляните под бамперы и проверьте покрытие металла там, где оно лучше сохранилось.",
+        "en": "The country mark joined the number. Look beneath the bumpers for plating sheltered from wear."
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": null,
+      "period": "1986–1988",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Хромированный низ без номера",
+        "en": "Unnumbered plated base"
+      },
+      "text": {
+        "ru": "Номер убрали раньше, чем отказались от хромированного металлического низа. Поэтому блестящее основание без А15 вполне возможно.\n\nПо наблюдениям коллекционеров, примерно в 1987–1988 годах наряду с чёрными появились кофейные «Чайки».",
+        "en": "The number disappeared before plated metal bases did. A shiny base without A15 fits this interval.\n\nCollectors place the first coffee-brown Chaikas alongside black cars around 1987–88."
+      }
+    },
+    {
+      "key": "plain",
+      "example_colour_id": null,
+      "period": "1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Пластмассовое основание",
+        "en": "Plastic base"
+      },
+      "text": {
+        "ru": "Низ стал пластмассовым. К 1989 году относится необычная бежевая «Чайка». Чтобы отличить старую окраску от перекраски, сравните защищённые края проёмов.\n\nК 1990–1991 годам коллекционеры относят и серые, и синие кузова. На номерные «Чайки» эти датировки не распространяются.",
+        "en": "Plastic bases arrived. An unusual beige Chaika is recorded in 1989. Check sheltered edges of openings for signs of repainting.\n\nCollectors date grey and blue bodies to around 1990–91, after the numbered series."
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": null,
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На поздних «Чайках» менялись гальваническое покрытие и пластик. Обратите внимание на пол багажника. Следы электрической версии сами по себе ещё не обещают работающих фар.",
+        "en": "Plating and plastics changed. Examine the boot floor. Traces of the electric tooling alone do not guarantee working lights."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "f29c5731-d932-5022-a8b4-4aad43285097",
+      "generations": [
+        "early"
+      ],
+      "name": null,
+      "note": {
+        "ru": "Тампопечать, 1978–1980 годы. В 1980 году продавались и сухие переводные картинки с Мишкой. При сравнении с заводской тампопечатью обратите внимание на размер рисунка, его цвет и положение на кузове.",
+        "en": "Pad print, 1978–80. Dry transfers with the Olympic bear were also sold separately in 1980. Compare the size, colour and placement of the motif with a factory print."
+      },
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain",
+        "russia"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#FFFFFF",
+          "generations": [],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        },
+        {
+          "key": "red",
+          "hex": "#AB3B38",
+          "generations": [],
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        },
+        {
+          "key": "lilac",
+          "hex": "#AFA0C2",
+          "generations": [],
+          "name": {
+            "ru": "Сиреневый",
+            "en": "Lilac"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        },
+        {
+          "key": "ivory",
+          "hex": "#F1E6CA",
+          "generations": [],
+          "name": {
+            "ru": "Слоновая кость",
+            "en": "Ivory"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        },
+        {
+          "key": "extra27-mist",
+          "hex": "#B5BBB9",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Светло-серый",
+            "en": "Light grey"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        },
+        {
+          "key": "chaika-blue",
+          "hex": "#146DBC",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "id": "dbf1cdca-34a0-5851-b278-c419be2b4ccd",
+      "generations": [
+        "early"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "black",
+          "hex": "#222222",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "id": "026baddf-61c1-5718-8485-9aaa456f7e51",
+      "generations": [
+        "early"
+      ],
+      "name": null,
+      "note": {
+        "ru": "У чёрной «Чайки» с салоном болотного цвета известен экземпляр за февраль 1980 года. Когда именно появился такой салон, пока неясно.",
+        "en": "A black Chaika with a swamp-green interior is known from February 1980. The introduction date of this interior remains uncertain."
+      },
+      "shades": [
+        {
+          "key": "black",
+          "hex": "#222222",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "id": "e464932e-295e-5ffc-8a90-21c00cdeb4fd",
+      "generations": [
+        "early",
+        "late"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "black",
+          "hex": "#222222",
+          "generations": [
+            "early",
+            "late"
+          ],
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "id": "99d164b7-6859-5555-9a34-925aba9e1eb1",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "Свадебное",
+        "en": "Wedding"
+      },
+      "note": {
+        "ru": "На крыше обеих «Чаек» стоят два переплетённых кольца. У белой машины ещё по паре золотистых колец на передних дверях. У розовой двери однотонные, а на капоте рядом с поздравлением нарисована красная роза.",
+        "en": "Both cars carry interlocking rings on the roof. The white version has gold rings on the front doors as well. The pink car has plain doors and a red rose beside the wedding greeting on the bonnet."
+      },
+      "shades": [
+        {
+          "key": "wedding-13",
+          "hex": "#F6F5EE",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Белый с кольцами",
+            "en": "White with rings"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        },
+        {
+          "key": "pink-wedding",
+          "hex": "#C58CA6",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Розовый с розой на капоте",
+            "en": "Rose pink with a rose on the bonnet"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "f29c5731-d932-5022-a8b4-4aad43285097",
+      "colour_id": "95311889-886d-5435-9a18-a212d9d91854",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "colour_id": "4c2087cc-7e80-5b22-b5ed-59bc6bfe5f04",
+      "colour_key": "beige",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "early",
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "late",
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "post",
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "colour_id": "1f81ae9a-507f-553c-aa3b-83a8251f89f8",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "colour_id": "4ca98efb-9a91-5c42-b642-f426df25d340",
+      "colour_key": "extra27-mist",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "colour_id": "8f398d2a-5796-5bb4-a697-cdb12147e0c7",
+      "colour_key": "chaika-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "post",
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "colour_id": "a1f6a32c-39b2-5d2a-87f2-8ebed4d1e746",
+      "colour_key": "coffee",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "38734a3d-cfd3-56c9-bc65-3b85c712b942",
+      "colour_id": "a1f6a32c-39b2-5d2a-87f2-8ebed4d1e746",
+      "colour_key": "coffee",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "early",
+      "execution_id": "dbf1cdca-34a0-5851-b278-c419be2b4ccd",
+      "colour_id": "609d89eb-18df-548f-b26c-ec8c4f874741",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "early",
+      "execution_id": "026baddf-61c1-5718-8485-9aaa456f7e51",
+      "colour_id": "750f86e0-791b-5362-ada1-ca28f13583bb",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "early",
+      "execution_id": "e464932e-295e-5ffc-8a90-21c00cdeb4fd",
+      "colour_id": "4ecfe949-3db9-549c-91a4-735114353486",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "late",
+      "execution_id": "e464932e-295e-5ffc-8a90-21c00cdeb4fd",
+      "colour_id": "4ecfe949-3db9-549c-91a4-735114353486",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "99d164b7-6859-5555-9a34-925aba9e1eb1",
+      "colour_id": "160d1835-c00e-522d-9bc1-23b84994f7b8",
+      "colour_key": "wedding-13",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "99d164b7-6859-5555-9a34-925aba9e1eb1",
+      "colour_id": "da836b37-5beb-521d-9dbd-1797aee72e91",
+      "colour_key": "pink-wedding",
+      "evidence": "Saratov web catalogue 2026-12-31 · 3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+    }
+  ]
+}

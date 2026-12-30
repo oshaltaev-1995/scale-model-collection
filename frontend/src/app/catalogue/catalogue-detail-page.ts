@@ -1,3 +1,4 @@
+import { NivaSet } from './niva-set';
 import { catalogueNavigationState } from './catalogue-navigation-state';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
@@ -50,6 +51,7 @@ import { ReleaseFeatures } from '../core/release-features';
 
 @Component({
   imports: [
+    NivaSet,
     CataloguePreview,
     GarageAction,
     CatalogueCollectActions,
@@ -171,18 +173,14 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly executionPeriods = computed(() => this.selectedExecution()?.periods ?? []);
   protected readonly generationExample = computed(() => {
     const id = this.selectedGeneration()?.example_colour_id;
-    const civilian = this.item()?.guide?.civilian_execution_id;
-    if (
-      !id ||
-      this.selectedColourId() ||
-      (this.selectedExecutionId() && this.selectedExecutionId() !== civilian)
-    )
-      return null;
-    return (
-      this.executions()
-        .find((row) => row.id === civilian)
-        ?.colours.find((colour) => colour.id === id)?.image ?? null
-    );
+    if (!id || this.selectedColourId()) return null;
+    const selected = this.selectedExecutionId();
+    for (const row of this.executions()) {
+      if (selected && row.id !== selected) continue;
+      const example = row.colours.find((colour) => colour.id === id);
+      if (example) return example.image ?? null;
+    }
+    return null;
   });
   protected readonly displayedImage = computed(() => {
     if (this.generationExample()) return this.generationExample();

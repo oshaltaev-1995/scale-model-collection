@@ -1,0 +1,171 @@
+{
+  "item_id": "5073811c-2749-4c38-ab59-7e6561868966",
+  "number": "A17",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Первые патрульные «Жигули» собирали на обычном днище А9. Поэтому у ранней жёлтой «копейки» ГАИ вполне может стоять индекс гражданской модели. Различия между выпусками видны по креплению капота, форме маячка и рисунку на дверях.",
+    "en": "The first patrol Zhigulis used the standard A9 base. An early yellow traffic police car can therefore carry the civilian model number. Bonnet fastenings, beacon shape and door markings help distinguish successive releases."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": null,
+      "period": "≈1977–1982",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "От А9 к А17",
+        "en": "From A9 to A17"
+      },
+      "text": {
+        "ru": "На первых машинах встречается А9, затем появляется собственный А17. Под капотом три зажима, около 1978–1979 годов их становится два, затем снова три. На крыше стоит «капля».",
+        "en": "A9 preceded the car’s own A17. Three bonnet clips briefly gave way to two around 1978–79. A teardrop beacon sits on the roof."
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": null,
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Герб и надпись на днище",
+        "en": "Crest and base lettering"
+      },
+      "text": {
+        "ru": "У поздних номерных «копеек» герб на дверях наносили тампопечатью. Пропуск герба на одной из сторон мог возникнуть при печати.",
+        "en": "Late numbered cars had pad-printed door emblems. An emblem missing from one side may be a printing omission."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": null,
+      "period": "1986–1987",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Винт снизу и форма маячка",
+        "en": "Lower screw and beacon shape"
+      },
+      "text": {
+        "ru": "Когда номер исчез, винт стали ставить снизу. Каплевидный фонарь уступал место цилиндрическому. Обе детали лучше проверять вместе.",
+        "en": "The screw came in from below as the number disappeared. A cylindrical light replaced the teardrop. Check both features together."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "plain",
+      "example_colour_id": null,
+      "period": "1987–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Бело-синяя схема",
+        "en": "White and blue livery"
+      },
+      "text": {
+        "ru": "К 1990 году относится белая машина с синей полосой. Сравните ширину полосы на дверях с её продолжением на крыльях и проверьте надписи.",
+        "en": "A white car with blue stripe is recorded in 1990. Follow the stripe from the doors onto the wings and compare the lettering."
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": null,
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Поздние надписи на бортах помогают отделить российские службы от советской милиции. Проверьте также маркировку страны на нижней части машины.",
+        "en": "Later side markings identify Russian services. Check the country mark underneath too."
+      },
+      "production_note": {
+        "ru": "В 1996 году в Марксе на смену «Радону» пришёл «Агат», в 2006-м появился «Агат-М», а в 2007-м — «Моссар» из группы «Инкотекс». Сверьте дату и штамп на родной коробке.",
+        "en": "In Marks, Agat succeeded Radon in 1996, followed by Agat-M in 2006 and Mossar, part of the Incotex group, in 2007. Check the date and stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "0cca4485-4fe4-5a83-bacd-a0d3a58418ec",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain",
+        "russia"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "yellow-stripe",
+          "hex": "#E8BB25",
+          "generations": [
+            "early",
+            "late"
+          ],
+          "name": {
+            "ru": "Жёлтый с тёмной полосой",
+            "en": "Yellow with dark stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 5073811c-2749-4c38-ab59-7e6561868966"
+        },
+        {
+          "key": "beige",
+          "hex": "#CAB99B",
+          "generations": [],
+          "name": {
+            "ru": "Бежевый",
+            "en": "Beige"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 5073811c-2749-4c38-ab59-7e6561868966"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 5073811c-2749-4c38-ab59-7e6561868966"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "plain",
+      "execution_id": "0cca4485-4fe4-5a83-bacd-a0d3a58418ec",
+      "colour_id": "740747db-2ddd-5e09-ac1c-43dc8f68fb10",
+      "colour_key": "white-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 5073811c-2749-4c38-ab59-7e6561868966"
+    },
+    {
+      "generation": "early",
+      "execution_id": "0cca4485-4fe4-5a83-bacd-a0d3a58418ec",
+      "colour_id": "08b774f4-92b4-5039-91cd-7478b4cb66ed",
+      "colour_key": "yellow-stripe",
+      "evidence": "Saratov web catalogue 2026-12-31 · 5073811c-2749-4c38-ab59-7e6561868966"
+    },
+    {
+      "generation": "late",
+      "execution_id": "0cca4485-4fe4-5a83-bacd-a0d3a58418ec",
+      "colour_id": "08b774f4-92b4-5039-91cd-7478b4cb66ed",
+      "colour_key": "yellow-stripe",
+      "evidence": "Saratov web catalogue 2026-12-31 · 5073811c-2749-4c38-ab59-7e6561868966"
+    }
+  ]
+}

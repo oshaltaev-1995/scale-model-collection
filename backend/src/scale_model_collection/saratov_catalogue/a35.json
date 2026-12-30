@@ -1,0 +1,170 @@
+{
+  "item_id": "893ca037-b9cd-47cd-bab9-9ab96851b6fe",
+  "number": "A35",
+  "civilian_execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+  "description": {
+    "ru": "У ландоле задняя часть кузова устроена иначе, чем у открытого дубль-фаэтона. Сравните пассажирское отделение и форму верха. Съёмный капот у этих машин мог быть общим, поэтому цифры внутри него порой сбивают с толку.",
+    "en": "Compare the rear passenger compartment and top with the open double phaeton. The cars could share a removable bonnet, so markings inside it can mislead."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": null,
+      "period": "≈1982–1983",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Зазор между крылом и подножкой",
+        "en": "Gap between wing and step"
+      },
+      "text": {
+        "ru": "На ранней модели передние крылья внизу ещё не соединены с подножками. Ищите два боковых фонаря, под капотом двигатель, а снизу глушитель.",
+        "en": "Early front wings are separate from the steps below. Look for two side lamps, an engine and a silencer."
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": null,
+      "period": "1983–1986",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Фары, руль и маркировка",
+        "en": "Lamps, steering wheel and mark"
+      },
+      "text": {
+        "ru": "Мотор и фонари ещё на месте. На основании появляется MADE IN USSR. Сравните форму фар и отделку руля у двух номерных машин.",
+        "en": "The engine and lamps remain as MADE IN USSR appears. Compare headlights and steering wheel finish."
+      }
+    },
+    {
+      "key": "transition",
+      "example_colour_id": null,
+      "period": "1986–1988",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Постепенное упрощение",
+        "en": "Gradual simplification"
+      },
+      "text": {
+        "ru": "Сначала осмотрите моторный отсек, потом задний и боковые фонари и замочки ящиков. Эти детали исчезали по очереди. Номер А35 встречается и на ландоле февраля 1988 года.",
+        "en": "Check the engine bay, rear and side lamps and box catches. They disappeared in steps. A numbered A35 is known as late as February 1988."
+      }
+    },
+    {
+      "key": "plain",
+      "example_colour_id": null,
+      "period": "1988–2012",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Поздняя оптика и отделка",
+        "en": "Later lights and trim"
+      },
+      "text": {
+        "ru": "У поздних ландоле менялись фары и покрытие мелких деталей. Различия особенно заметны на ободках фар.",
+        "en": "Late landaulets vary in their headlamps and the finish of the smaller fittings. The headlamp surrounds show both features."
+      },
+      "production_note": {
+        "ru": "В 1996 году в Марксе на смену «Радону» пришёл «Агат», в 2006-м появился «Агат-М», а в 2007-м — «Моссар» из группы «Инкотекс». Сверьте дату и штамп на родной коробке.",
+        "en": "In Marks, Agat succeeded Radon in 1996, followed by Agat-M in 2006 and Mossar, part of the Incotex group, in 2007. Check the date and stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "generations": [
+        "early",
+        "late",
+        "transition",
+        "plain"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "transition",
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "colour_id": "c2976e1b-2e28-58af-b5ec-768b9d64a614",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    },
+    {
+      "generation": "late",
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "colour_id": "2d3e193c-54df-5ec7-8be8-e956a3a089dd",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "colour_id": "2d3e193c-54df-5ec7-8be8-e956a3a089dd",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "colour_id": "194a3a17-aeb7-5d91-af24-10c0257eee5a",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "colour_id": "34721a4e-37d3-5cd4-8c24-4312a256557f",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "colour_id": "6aeb23d6-343c-5a32-89a7-2501cdc48356",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "colour_id": "25e80f3b-5e90-56e5-abb4-f6608250cc7b",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "colour_id": "56b0722d-6d80-5d42-8558-2f2b7d2d8b51",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "colour_id": "9c545c5b-391d-582a-8c96-44402e451656",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bd1a4541-4fa5-5cc4-be53-f60a3646341a",
+      "colour_id": "2eda0a89-cccb-5b4c-b91c-261520f120d9",
+      "colour_key": "bottle-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+    }
+  ]
+}

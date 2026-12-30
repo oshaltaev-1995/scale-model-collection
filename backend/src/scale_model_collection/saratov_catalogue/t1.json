@@ -1,0 +1,89 @@
+{
+  "item_id": "e91550cb-f7e5-4c61-ba46-5ad3111f0369",
+  "number": "Т-1",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Трактор «Беларусь» в саратовской коллекции удобнее всего узнать по небольшой кабине и пропорциям колёс. На коробке можно встретить и экспортное оформление. Обозначение Т-1 относится к миниатюре. Точный индекс большого трактора по нему не определить.",
+    "en": "A small cab and wheel proportions help identify the Belarus. T-1 designates the miniature. It cannot establish the exact full-size tractor variant."
+  },
+  "generations": [
+    {
+      "key": "soviet",
+      "example_colour_id": null,
+      "period": "1991",
+      "label": {
+        "ru": "Экспортная упаковка",
+        "en": "Export packaging"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У раннего «Беларуса» встречается красно-оранжевая окраска капота и кабины. На этом фоне выделяются чёрная решётка, ступеньки и чёрные центры колёс.",
+        "en": "One early Belarus colour scheme pairs an orange-red bonnet and cab with a black grille, steps and wheel centres."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "bf7853c8-076b-512a-958b-fe5d8f12d28e",
+      "generations": [
+        "soviet"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · e91550cb-f7e5-4c61-ba46-5ad3111f0369"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "soviet",
+      "execution_id": "bf7853c8-076b-512a-958b-fe5d8f12d28e",
+      "colour_id": "9ba4181a-21cf-53ae-a136-67072962fb74",
+      "colour_key": "red-orange",
+      "evidence": "Saratov web catalogue 2026-12-31 · e91550cb-f7e5-4c61-ba46-5ad3111f0369"
+    }
+  ],
+  "related_kits": [
+    {
+      "id": "8bebedb4-3eb7-4aca-817e-a29abf689fd1",
+      "period": {
+        "ru": "Семейство конверсий с 1992 года",
+        "en": "Conversion line launched in 1992"
+      },
+      "title": {
+        "ru": "МТЗ-82, экскаватор с передним отвалом",
+        "en": "MTZ-82 backhoe with front blade"
+      },
+      "label": {
+        "ru": "Компаньон",
+        "en": "Companion"
+      },
+      "text": {
+        "ru": "МТЗ-82, экскаватор с передним отвалом",
+        "en": "MTZ-82 backhoe with front blade"
+      }
+    },
+    {
+      "id": "ac9b3ea4-b04f-4549-8e2d-9a6d001123d1",
+      "period": {
+        "ru": "Семейство конверсий с 1992 года",
+        "en": "Conversion line launched in 1992"
+      },
+      "title": {
+        "ru": "МТЗ-82, комбинированный погрузчик-экскаватор",
+        "en": "MTZ-82 combined loader-backhoe"
+      },
+      "label": {
+        "ru": "Компаньон",
+        "en": "Companion"
+      },
+      "text": {
+        "ru": "МТЗ-82, комбинированный погрузчик-экскаватор",
+        "en": "MTZ-82 combined loader-backhoe"
+      }
+    }
+  ]
+}

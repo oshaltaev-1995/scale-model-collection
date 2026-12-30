@@ -1,4 +1,4 @@
-"""Opt-in local identification guides, independent of production catalogue identity."""
+"""Identification guides for the published Saratov catalogue and local previews."""
 
 from functools import cache
 from pathlib import Path
@@ -12,6 +12,7 @@ from scale_model_collection.saratov_production import PRODUCTION, Production
 
 
 class GuideGeneration(BaseModel):
+    suppress_cover: bool = Field(default=False, exclude_if=lambda value: not value)
     key: str
     period: str
     label: str
@@ -40,7 +41,16 @@ class GuideOption(BaseModel):
     note: str | None = None
 
 
+class RelatedKit(BaseModel):
+    id: UUID
+    label: str
+    title: str
+    period: str
+    text: str
+
+
 class ModelGuide(BaseModel):
+    related_kits: list[RelatedKit] = Field(default_factory=list, exclude_if=lambda rows: not rows)
     number: str
     civilian_execution_id: str | None
     options: list[GuideOption]
@@ -56,7 +66,20 @@ class _Text(BaseModel):
         return self.ru if locale == "ru" else self.en
 
 
+class _Kit(BaseModel):
+    id: UUID
+    label: _Text
+    title: _Text
+    period: _Text
+    text: _Text
+
+
 class _Stage(BaseModel):
+    period_en: str | None = None
+    factory: _Text | None = None
+    production_note: _Text | None = None
+    example_execution_id: UUID | None = None
+    suppress_cover: bool = False
     key: str
     period: str
     label: _Text
@@ -70,6 +93,18 @@ class _Stage(BaseModel):
     @property
     def production(self) -> Production | None:
         return PRODUCTION[self.production_ref] if self.production_ref else None
+
+    def factory_name(self, locale: str) -> str | None:
+        if self.factory:
+            return self.factory.localized(locale)
+        source = self.production
+        return source.localized(locale) if source and source.is_factory else None
+
+    def note(self, locale: str) -> str | None:
+        if self.production_note:
+            return self.production_note.localized(locale)
+        source = self.production
+        return source.localized(locale) if source and not source.is_factory else None
 
 
 class _Shade(BaseModel):
@@ -102,6 +137,7 @@ class _Binding(BaseModel):
 
 
 class _Pilot(BaseModel):
+    related_kits: list[_Kit] = Field(default_factory=list)
     item_id: UUID
     number: str
     civilian_execution_id: str | None
@@ -111,9 +147,7 @@ class _Pilot(BaseModel):
     bindings: list[_Binding]
 
 
-@cache
-def _pilots() -> dict[UUID, _Pilot]:
-    directory = Path(__file__).with_name("saratov_guides")
+def _load_guides(directory: Path) -> dict[UUID, _Pilot]:
     pilots = {}
     for path in sorted(directory.glob("*.json")):
         pilot = _Pilot.model_validate_json(path.read_bytes())
@@ -123,7 +157,19 @@ def _pilots() -> dict[UUID, _Pilot]:
     return pilots
 
 
+@cache
+def _pilots() -> dict[UUID, _Pilot]:
+    return _load_guides(Path(__file__).with_name("saratov_guides"))
+
+
+@cache
+def _catalogue() -> dict[UUID, _Pilot]:
+    return _load_guides(Path(__file__).with_name("saratov_catalogue"))
+
+
 def pilot_for_item(settings: Settings, item_id: UUID) -> _Pilot | None:
+    if settings.saratov_catalogue_enabled:
+        return _catalogue().get(item_id)
     if settings.saratov_guide_preview and settings.environment in (
         RuntimeEnvironment.LOCAL,
         RuntimeEnvironment.TEST,
@@ -136,8 +182,8 @@ def generation_factory(settings: Settings, item_id: UUID, key: str, locale: str)
     pilot = pilot_for_item(settings, item_id)
     if pilot:
         for stage in pilot.generations:
-            if stage.key == key and stage.production and stage.production.is_factory:
-                return stage.production.localized(locale)
+            if stage.key == key:
+                return stage.factory_name(locale)
     return None
 
 
@@ -148,6 +194,16 @@ def guide_for_item(settings: Settings, item: CatalogueItem, locale: str) -> Mode
     description = item.description_ru if locale == "ru" else item.description_en
     return ModelGuide(
         number=pilot.number,
+        related_kits=[
+            RelatedKit(
+                id=kit.id,
+                title=kit.title.localized(locale),
+                label=kit.label.localized(locale),
+                text=kit.text.localized(locale),
+                period=kit.period.localized(locale),
+            )
+            for kit in pilot.related_kits
+        ],
         civilian_execution_id=pilot.civilian_execution_id,
         options=[
             GuideOption(
@@ -172,17 +228,14 @@ def guide_for_item(settings: Settings, item: CatalogueItem, locale: str) -> Mode
         generations=[
             GuideGeneration(
                 key=stage.key,
-                factory=stage.production.localized(locale)
-                if stage.production and stage.production.is_factory
-                else None,
-                production_note=stage.production.localized(locale)
-                if stage.production and not stage.production.is_factory
-                else None,
+                factory=stage.factory_name(locale),
+                production_note=stage.note(locale),
+                suppress_cover=stage.suppress_cover,
                 example_colour_id=stage.example_colour_id,
                 example_caption=stage.example_caption.localized(locale)
                 if stage.example_caption
                 else None,
-                period=stage.period,
+                period=stage.period if locale == "ru" else stage.period_en or stage.period,
                 label=stage.label.localized(locale),
                 clue=stage.clue.localized(locale),
                 text=stage.text.localized(locale),

@@ -1,0 +1,265 @@
+{
+  "item_id": "2ac92f8e-c15d-42f3-819a-dd954c1769af",
+  "number": "A16",
+  "civilian_execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+  "description": {
+    "ru": "У «Запорожца» спереди багажник, сзади моторный отсек. Сначала осмотрите зазоры вокруг обеих крышек и днище. На глухом кузове контуры отлиты вместе с ним. Не поддевайте крышки для проверки.",
+    "en": "The Zaporozhets has a front boot and a rear engine bay. Inspect the panel gaps and base first. Fixed lids have cast outlines. Do not pry them open."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": "52bf8995-22ad-5634-b74d-a411fe1340f3",
+      "example_execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "period": "≈1977–1978",
+      "label": {
+        "ru": "Ранний глухой кузов",
+        "en": "Early fixed body"
+      },
+      "clue": {
+        "ru": "Обе крышки неподвижны",
+        "en": "Both lids fixed"
+      },
+      "text": {
+        "ru": "Контуры крышек обозначены на отливке. Снизу сравните рессоры, крепления и выемку под запасное колесо. Для датировки важен комплект с родной коробкой.",
+        "en": "Both lids are cast into the body. Compare the springs, mounts and spare-wheel recess. The original matching box helps date a model."
+      }
+    },
+    {
+      "key": "return",
+      "example_colour_id": null,
+      "suppress_cover": true,
+      "period": "1990-е",
+      "period_en": "1990s",
+      "label": {
+        "ru": "Сборки из старых деталей",
+        "en": "Old-stock assemblies"
+      },
+      "clue": {
+        "ru": "Глухой кузов, прежние детали",
+        "en": "Fixed body, earlier parts"
+      },
+      "text": {
+        "ru": "У глухих машин из старого задела встречается серо-бежевый металлик. Встречаются и следы прежней краски под новым слоем. На фото из лота Vitber №55982 видны Г-образные рессоры. Аукцион указывает примерно 1989 год. Точная дата сборки неизвестна.",
+        "en": "Fixed-body examples assembled from older parts can have a champagne metallic finish, sometimes over earlier paint. Vitber lot 55982 shows L-shaped springs and is listed as circa 1989. The assembly date is uncertain."
+      }
+    },
+    {
+      "key": "front",
+      "example_colour_id": "09c1cc62-a855-5454-a315-acb7a8d4e48b",
+      "example_execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "period": "Примерно с 2006 года",
+      "period_en": "From around 2006",
+      "label": {
+        "ru": "Открывается багажник",
+        "en": "Opening boot"
+      },
+      "clue": {
+        "ru": "Подвижна только передняя крышка",
+        "en": "Only the front lid moves"
+      },
+      "text": {
+        "ru": "Передняя крышка стала отдельной деталью. Сзади виден только отлитый контур. На жёлтой машине угол подъёма багажника показан условно.",
+        "en": "A separate front lid opens. The rear outline is still moulded into the body. The angle of the open lid on the yellow model is illustrative."
+      }
+    },
+    {
+      "key": "both",
+      "example_colour_id": "0cf57526-3f19-55f7-84a2-fb8286e32dee",
+      "example_execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "period": "Примерно с 2008 года",
+      "period_en": "From around 2008",
+      "label": {
+        "ru": "Открываются обе крышки",
+        "en": "Two opening lids"
+      },
+      "clue": {
+        "ru": "Багажник и моторный отсек",
+        "en": "Boot and engine bay"
+      },
+      "text": {
+        "ru": "На зелёном экземпляре под задней крышкой видна имитация двигателя. Есть упоминания о машинах с двумя подвижными крышками и пустым отсеком. Датировка этого переходного варианта пока не установлена.",
+        "en": "The green example has a simulated engine under its rear lid. Collectors also describe an empty engine bay with both lids opening. The date of that transition is uncertain."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "early",
+        "return",
+        "front",
+        "both"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": {
+        "ru": "Синий экземпляр пока не привязан к периоду.",
+        "en": "The blue example has not been dated."
+      },
+      "shades": [
+        {
+          "key": "blue",
+          "hex": "#305195",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+        },
+        {
+          "key": "red-fixed",
+          "hex": "#C93622",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Красный · глухой кузов",
+            "en": "Red · fixed panels"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+        },
+        {
+          "key": "yellow-front",
+          "hex": "#EBBA23",
+          "generations": [
+            "front",
+            "early"
+          ],
+          "name": {
+            "ru": "Жёлтый · открывается багажник",
+            "en": "Yellow · opening boot"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+        },
+        {
+          "key": "green-both",
+          "hex": "#218658",
+          "generations": [
+            "both"
+          ],
+          "name": {
+            "ru": "Зелёный · обе крышки",
+            "en": "Green · two opening lids"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+        },
+        {
+          "key": "fixed-metallic",
+          "hex": "#B9A69D",
+          "generations": [],
+          "name": {
+            "ru": "Серо-бежевый металлик · год сборки неизвестен",
+            "en": "Grey beige metallic · assembly year unknown"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    },
+    {
+      "id": "1a6c4021-f6b0-5a63-acf7-c39efb80818a",
+      "generations": [],
+      "name": {
+        "ru": "С багажником на крыше",
+        "en": "With roof rack"
+      },
+      "note": {
+        "ru": "У охристой машины на крыше серая багажная решётка. Фары, бамперы и колёса светлые, без металлизации. В описании этого экземпляра упомянуты капроновые детали и красные рессоры. Год сборки неизвестен.",
+        "en": "A grey luggage rack sits on the ochre car. The headlamps, bumpers and wheels are pale, with no metal plating. The example is described as having nylon fittings and red leaf springs. Its assembly date is unknown."
+      },
+      "shades": [
+        {
+          "key": "zaz-rack",
+          "hex": "#D7A335",
+          "generations": [],
+          "name": {
+            "ru": "Охристый со светлой фурнитурой",
+            "en": "Ochre with pale fittings"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "colour_id": "45b2eb87-c800-5086-b3fd-ed2ceacf86d4",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "colour_id": "52bf8995-22ad-5634-b74d-a411fe1340f3",
+      "colour_key": "red-fixed",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    },
+    {
+      "generation": "front",
+      "execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "colour_id": "09c1cc62-a855-5454-a315-acb7a8d4e48b",
+      "colour_key": "yellow-front",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "colour_id": "09c1cc62-a855-5454-a315-acb7a8d4e48b",
+      "colour_key": "yellow-front",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    },
+    {
+      "generation": "both",
+      "execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "colour_id": "0cf57526-3f19-55f7-84a2-fb8286e32dee",
+      "colour_key": "green-both",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "colour_id": "fa706609-b18f-5b48-9ab4-4f5879d22433",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "colour_id": "f270aa2b-a050-5840-a109-af1b33475311",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "colour_id": "d4dc8d17-02bc-5b66-9e11-ae4a9872ad2c",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "colour_id": "f74d4f91-cf86-5346-a8cd-db2e676b68ca",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    },
+    {
+      "generation": "early",
+      "execution_id": "bc587e11-ed9d-5a8f-9cd6-9692fb00e223",
+      "colour_id": "6981184c-9067-5c86-98e5-5d99f32f706a",
+      "colour_key": "bottle-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2ac92f8e-c15d-42f3-819a-dd954c1769af"
+    }
+  ]
+}

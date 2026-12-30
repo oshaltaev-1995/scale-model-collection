@@ -1,0 +1,506 @@
+{
+  "item_id": "93ef9c89-1ff8-42a2-8fad-07849a91ccc1",
+  "number": "A38",
+  "civilian_execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+  "description": {
+    "ru": "У саратовской «Волги» ГАЗ-3102 недолго сохранялся номер на днище. На месте А38 остался овал, в котором под косым светом иногда видны следы цифр. А вот упругие стержни подвески начали убирать ещё у номерных машин.\n\nК концу восьмидесятых на гладком прежде капоте появилась тонкая риска. В салоне встречаются и светлые, и чёрные приборные панели.",
+    "en": "The Saratov GAZ-3102 Volga carried a number on its base for only a short time. An oval replaced A38, sometimes with traces of the digits visible in oblique light. The spring rods had already disappeared from some numbered cars.\n\nBy the late 1980s a fine line appeared on the previously smooth bonnet. Dashboards came in light colours and black."
+  },
+  "generations": [
+    {
+      "key": "numbered",
+      "example_colour_id": null,
+      "period": "≈1986",
+      "label": {
+        "ru": "Номерные",
+        "en": "Numbered"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У первых А38 в металлическом основании есть отверстия и опоры для пружинящих стержней. Встречаются треугольные и круглые опоры. Известны и номерные днища без подвески. Сравнивайте рельеф, шрифт и фактуру площадки при боковом свете, ничего не соскабливая.\n\nНа протяжении всего выпуска саратовских «Волг» встречались салоны из капрона.",
+        "en": "Early metal bases have holes and supports for spring rods. Triangular and round supports occur, as do numbered bases without springs. Inspect relief, lettering and surface in side light without scraping.\n\nNylon interiors can be found throughout the production run of Saratov Volgas."
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": null,
+      "period": "1986–≈1988",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Овал на месте А38",
+        "en": "Oval in place of A38"
+      },
+      "text": {
+        "ru": "Номер убрали из формы. На его месте осталась овальная площадка, иногда с едва заметным следом прежней надписи. Переход относят к 1986–1988 годам. Точнее датировать машину по числу отверстий трудно. Помогают колёса и остатки опор под тяги. Смена этих деталей могла опережать смену надписи.",
+        "en": "An oval replaced the number in the mould. Faint traces may survive. Accounts place the change between 1986 and 1988. Hole counts alone cannot settle it. On 1986–88 cars also check the wheels and the supports for the suspension rods. Those details sometimes changed before the lettering did."
+      }
+    },
+    {
+      "key": "plain",
+      "example_colour_id": null,
+      "period": "≈1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Риски на капоте и багажнике",
+        "en": "Bonnet and boot lines"
+      },
+      "text": {
+        "ru": "Примерно на рубеже 1987 и 1988 годов появились раллийные «Волги». В 1989 году на части машин уже встречается капот с риской. Цвет приборной панели и сидений мог различаться даже у машин с одинаковой окраской кузова.",
+        "en": "Rally Volgas appeared around the turn of 1988. By 1989 some cars had a fine line on the bonnet. Even cars in the same body colour could have different dashboard and seat colours."
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": null,
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "В начале девяностых у горьковской «Волги» на капоте встречаются две точки. Параллельно выпускали и капоты с рисками. Уточнить место выпуска помогают маркировка основания и заводской вкладыш.\n\nУ раллийной «Волги» № 43 чёрные крылья и крыша сочетаются с голубыми дверями, капотом и крышкой багажника. Сквозь окна видны ярко-синие сиденья. Этот вариант относят к середине или второй половине 1990-х годов.",
+        "en": "In the early 1990s some Gorky Volgas had two dots on the bonnet. Bonnets with fine lines remained in use alongside them. The base markings and the factory insert help identify the maker.\n\nRally Volga no. 43 combines black wings and roof with light blue doors, bonnet and boot lid. Bright blue seats are visible through the windows. This version is thought to date from the mid to late 1990s."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "generations": [
+        "numbered",
+        "post",
+        "plain",
+        "russia"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "green",
+          "hex": "#558151",
+          "generations": [
+            "numbered"
+          ],
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        },
+        {
+          "key": "blue",
+          "hex": "#305195",
+          "generations": [
+            "numbered"
+          ],
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        },
+        {
+          "key": "scarlet",
+          "hex": "#D24938",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Алый",
+            "en": "Scarlet"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        },
+        {
+          "key": "gray",
+          "hex": "#85888A",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Серый",
+            "en": "Grey"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        },
+        {
+          "key": "extra27-black",
+          "hex": "#202124",
+          "generations": [],
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        },
+        {
+          "key": "extra27-brick",
+          "hex": "#B35946",
+          "generations": [],
+          "name": {
+            "ru": "Кирпично-красный",
+            "en": "Brick red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "id": "9bd99726-89e8-5bfa-a505-fa28817cb6b4",
+      "previous_id": "guide-aeroflot",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "Аэрофлот",
+        "en": "Aeroflot"
+      },
+      "note": {
+        "ru": "У жёлтой «Волги» красные капот и крышка багажника. По бортам на уровне дверных ручек проходит красная полоса с жёлтой надписью «Аэрофлот». На крыше нет табло.",
+        "en": "The yellow Volga has a red bonnet and boot lid. A red stripe at door-handle height carries yellow Aeroflot lettering. The roof has no sign."
+      },
+      "shades": [
+        {
+          "key": "yellow",
+          "hex": "#E5C554",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Жёлтый с красными капотом, багажником и полосой",
+            "en": "Yellow with red bonnet, boot lid and stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "id": "ec6f8c61-8a52-5681-b0e9-1712b9123fe4",
+      "previous_id": "guide-police",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "Полиция",
+        "en": "Police"
+      },
+      "note": {
+        "ru": "На сфотографированном экземпляре красный салон, надпись POLICE на капоте и «ПОЛИЦИЯ» на дверях. На крыше два красных маячка и между ними синий. Заводская установка всех трёх не подтверждена.",
+        "en": "This particular example has red seats, POLICE on the bonnet and «ПОЛИЦИЯ» on the doors. A blue beacon sits between two red ones. It is unclear whether all three were factory fitted."
+      },
+      "shades": [
+        {
+          "key": "white-stripe",
+          "hex": "#E8EDF2",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Белый с синими панелями",
+            "en": "White with blue panels"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "id": "37722fe9-e143-5106-bfb4-db48e64da68a",
+      "previous_id": "guide-gai",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "ГАИ / милиция",
+        "en": "Traffic police"
+      },
+      "note": {
+        "ru": "Для белого кузова использован рисунок синей полосы с жёлтой модели ГАИ. Цвет салона и оформление требуют подтверждения.",
+        "en": "The blue stripe on the white car follows a yellow traffic police miniature. Its interior colour and markings remain unconfirmed."
+      },
+      "shades": [
+        {
+          "key": "white-stripe",
+          "hex": "#E8EDF2",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Белый с синей полосой",
+            "en": "White with blue stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "id": "a15e3b40-d58f-5be1-8689-b0317aafb105",
+      "previous_id": "guide-vai",
+      "generations": [],
+      "name": {
+        "ru": "ВАИ",
+        "en": "Military traffic inspectorate"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "olive-white",
+          "hex": "#74744D",
+          "generations": [],
+          "name": {
+            "ru": "Оливковый с белой полосой",
+            "en": "Olive with a white stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "id": "d4dcee36-92eb-5c14-ac8f-c81bfd41977c",
+      "previous_id": "guide-rally",
+      "generations": [
+        "plain",
+        "russia"
+      ],
+      "name": {
+        "ru": "Ралли, тамповка",
+        "en": "Rally, pad print"
+      },
+      "note": {
+        "ru": "На белой и бежевой машинах номер 43 вписан в красный прямоугольник, а на задней двери виден глобус. У чёрно-голубой «Волги» синий салон. Год выпуска бежевой версии пока неизвестен.",
+        "en": "On the white and beige cars, 43 appears in a red rectangle, with a globe on the rear door. The black and blue Volga has blue seats. The year of the beige version remains unknown."
+      },
+      "shades": [
+        {
+          "key": "beige",
+          "hex": "#C6B18B",
+          "generations": [],
+          "name": {
+            "ru": "Бежевый · №43",
+            "en": "Beige · No. 43"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        },
+        {
+          "key": "rally43-black-cyan",
+          "hex": "#9FDDE6",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Чёрный с голубым · №43",
+            "en": "Black and light blue · No. 43"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        },
+        {
+          "key": "rally43-white",
+          "hex": "#F7F7F5",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Белый · №43",
+            "en": "White · No. 43"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "id": "0b387ee0-cb64-525a-bc84-5bd29af15db9",
+      "generations": [],
+      "name": {
+        "ru": "Ралли-спорт № 24 · Россия",
+        "en": "Rally Sport No. 24 · Russia"
+      },
+      "note": {
+        "ru": "Красный номер на передней двери, чёрные полосы и надпись «Россия» сзади. На крыше номер 24 в круге.",
+        "en": "Red number on the front door with black stripes and Russia lettering at the rear. Circled No. 24 on the roof."
+      },
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#FAFAF9",
+          "generations": [],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        },
+        {
+          "key": "blue",
+          "hex": "#79BDDA",
+          "generations": [],
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "russia",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "638eab3a-5b32-536c-aa71-60b06ebca816",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "638eab3a-5b32-536c-aa71-60b06ebca816",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "3771685b-81d0-59e0-94bd-45346f4e5a54",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "3771685b-81d0-59e0-94bd-45346f4e5a54",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "f1dbb8a2-d042-5760-bd49-817f2536654b",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "caa1cbe9-3094-5f11-8c10-ea0a7a2a6b05",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "0562a034-4aec-5d1e-9b66-fb855644df27",
+      "colour_key": "scarlet",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "1d117a2a-cb22-55a8-89af-e802451c8ff9",
+      "colour_key": "gray",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "07b2d4b6-96e4-565f-932f-a0a69a36a255",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "c8521658-d534-5dca-8e1c-d3356b3926c4",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "3d86c884-ad2f-51a0-8d24-68569d82e2a4",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "ecc42a8b-47c1-5692-988c-d96133cd905c",
+      "colour_id": "255e6a67-93c7-553e-b243-c8807d9200f6",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "9bd99726-89e8-5bfa-a505-fa28817cb6b4",
+      "colour_id": "88a3124c-61b0-50e3-8419-80354d23a2fe",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "ec6f8c61-8a52-5681-b0e9-1712b9123fe4",
+      "colour_id": "1ebd3c98-f770-51f8-9c53-b81a8b02c316",
+      "colour_key": "white-stripe",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "37722fe9-e143-5106-bfb4-db48e64da68a",
+      "colour_id": "1b60969d-dda6-58a8-a73f-18b17180d0c7",
+      "colour_key": "white-stripe",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "d4dcee36-92eb-5c14-ac8f-c81bfd41977c",
+      "colour_id": "64d35952-8250-53a7-8283-edb533806e76",
+      "colour_key": "rally43-black-cyan",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "d4dcee36-92eb-5c14-ac8f-c81bfd41977c",
+      "colour_id": "c6cb05a0-c89d-5a00-a72d-03b50d2c1464",
+      "colour_key": "rally43-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+    }
+  ],
+  "related_kits": [
+    {
+      "id": "4dbab85b-ad1c-4097-849b-9021edfb8e97",
+      "period": {
+        "ru": "Годы выпуска не установлены",
+        "en": "Production dates unknown"
+      },
+      "title": {
+        "ru": "ГАЗ-3102 «Волга» с лодкой на крыше и двухосным прицепом-дачей",
+        "en": "GAZ-3102 Volga with roof-mounted boat and tandem-axle caravan"
+      },
+      "label": {
+        "ru": "Досуг",
+        "en": "Dosug"
+      },
+      "text": {
+        "ru": "Лодка на багажнике и двухосный прицеп-дача.",
+        "en": "Roof rack with boat and a tandem-axle caravan."
+      }
+    }
+  ]
+}

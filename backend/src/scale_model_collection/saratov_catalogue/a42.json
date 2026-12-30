@@ -1,0 +1,291 @@
+{
+  "item_id": "20db1c3f-a635-4aaf-9d60-bf2c1adad322",
+  "number": "A42",
+  "civilian_execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+  "description": {
+    "ru": "У длинного ЗИЛа есть примета на крыше. На номерных машинах антенна бывает неподвижной или откидной. Чтобы не повредить тонкую деталь, сначала рассмотрите её основание.\n\nВ обозначениях этой машины встречаются и ЗИЛ-115, и ЗИЛ-4104. Короткий ЗИЛ-117 с индексом А31 имеет собственную историю.",
+    "en": "Numbered long ZILs can carry a fixed or folding antenna. Inspect the fitting before moving it.\n\nBoth ZIL-115 and ZIL-4104 names occur. The shorter A31 ZIL-117 has a separate history."
+  },
+  "generations": [
+    {
+      "key": "numbered",
+      "example_colour_id": "7aee6134-03a1-5c1a-855c-df8a81db44eb",
+      "example_execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "period": "1985–≈1988",
+      "label": {
+        "ru": "Номерные",
+        "en": "Numbered"
+      },
+      "clue": {
+        "ru": "Два типа антенны",
+        "en": "Two aerial types"
+      },
+      "text": {
+        "ru": "Антенну ставили лишь в самом начале номерного периода А42. У ранних ЗИЛ-115 она бывала стационарной или откидной. У откидной можно рассмотреть шарнир у основания. С 1986 года антенну уже не устанавливали.\n\nУ всех трёх вариантов номерного ЗИЛ-115 основной цвет кузова — чёрный.",
+        "en": "Only the very first numbered A42 models had a roof aerial. On the ZiL-115 it could be fixed or hinged at the base. The aerial was omitted from 1986 onwards.\n\nBlack was the standard body colour for all three numbered roof variants."
+      },
+      "example_caption": {
+        "ru": "Гражданское · Чёрный · стационарная антенна до 1986 г.",
+        "en": "Civilian · Black · fixed aerial before 1986"
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": "194db8e8-975c-52b1-80aa-e70f94991568",
+      "example_execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "period": "≈1988–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Гладкая крыша",
+        "en": "Plain roof"
+      },
+      "text": {
+        "ru": "С 1986 года крыша гладкая. Проверьте, нет ли следов обломанного крепления, а затем осмотрите днище. Отсутствие антенны само по себе не датирует исчезновение номера А42.\n\nСерые кузова, по наблюдениям коллекционеров, появились около 1990–1991 годов.",
+        "en": "From 1986 the roof was smooth. Look for signs of a broken mounting, then examine the base. The absence of an aerial alone cannot date the removal of the A42 marking.\n\nCollectors place the first grey bodies around 1990–91."
+      },
+      "example_caption": {
+        "ru": "Гражданское · Чёрный · без антенны с 1986 г.",
+        "en": "Civilian · Black · no aerial from 1986"
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": "194db8e8-975c-52b1-80aa-e70f94991568",
+      "example_execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "period": "1992–1999",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Серый или синий пластик встречается в позднем оснащении. Загляните в салон и проверьте, к какой именно детали относится оттенок.\n\nСиние кузова отмечают чуть позже серых, уже в начале 1990-х. Этот цвет встречается редко. Точную дату его появления ещё предстоит установить.",
+        "en": "Later fittings can use grey or blue plastic. Check which interior part carries the colour.\n\nBlue bodies followed the grey cars in the early 1990s. They are rare, and their precise introduction date is uncertain."
+      },
+      "example_caption": {
+        "ru": "Гражданское · Чёрный · без антенны с 1986 г.",
+        "en": "Civilian · Black · no aerial from 1986"
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": "194db8e8-975c-52b1-80aa-e70f94991568",
+      "example_execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "period": "≈2000–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Дополнительная деталировка",
+        "en": "Additional detail"
+      },
+      "text": {
+        "ru": "Примерно в 2004 году появилась более подробно проработанная версия. Сравните её оснащение с обычным ЗИЛом. Свадебный декор и заказные надписи требуют отдельной проверки.",
+        "en": "A more detailed version appeared around 2004. Compare its fittings with the standard car. Wedding accessories and custom logos need separate checks."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      },
+      "example_caption": {
+        "ru": "Гражданское · Чёрный · без антенны с 1986 г.",
+        "en": "Civilian · Black · no aerial from 1986"
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "numbered",
+        "post",
+        "russia",
+        "reissue"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": {
+        "ru": "Светло-серый ЗИЛ-115 с тёмным салоном и гладкой крышей известен по экземпляру 1991 года.",
+        "en": "A light grey ZIL-115 with dark seats and a smooth roof is known from a 1991 example."
+      },
+      "shades": [
+        {
+          "key": "black",
+          "hex": "#222222",
+          "generations": [
+            "numbered"
+          ],
+          "name": {
+            "ru": "Чёрный · стационарная антенна до 1986 г.",
+            "en": "Black · fixed aerial before 1986"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+        },
+        {
+          "key": "black-fold",
+          "hex": "#222222",
+          "generations": [
+            "numbered"
+          ],
+          "name": {
+            "ru": "Чёрный · откидная антенна до 1986 г.",
+            "en": "Black · folding aerial before 1986"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+        },
+        {
+          "key": "black-smooth",
+          "hex": "#222222",
+          "generations": [
+            "numbered",
+            "post",
+            "russia",
+            "reissue"
+          ],
+          "name": {
+            "ru": "Чёрный · без антенны с 1986 г.",
+            "en": "Black · no aerial from 1986"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+        },
+        {
+          "key": "zil115-grey",
+          "hex": "#BCC7D0",
+          "generations": [
+            "post"
+          ],
+          "name": {
+            "ru": "Светло-серый · без антенны",
+            "en": "Light grey · no antenna"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    },
+    {
+      "id": "85b9a5ba-4c4e-516e-b969-5bf1f2151735",
+      "previous_id": "guide-wedding",
+      "generations": [
+        "reissue"
+      ],
+      "name": {
+        "ru": "Свадебное",
+        "en": "Wedding"
+      },
+      "note": {
+        "ru": "У одного варианта на капоте рядом с поздравлением видна красная роза. У другого на дверях напечатаны золотистые кольца, а через капот и крышку багажника проходят тонкие цветные полоски.",
+        "en": "One version has a red rose next to the greeting on the bonnet. The other has gold rings printed on the doors and thin coloured stripes on the bonnet and boot lid."
+      },
+      "shades": [
+        {
+          "key": "wedding-115",
+          "hex": "#F6F5EE",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Белый · роза на капоте",
+            "en": "White · rose on bonnet"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+        },
+        {
+          "key": "wedding-115-gold",
+          "hex": "#F8F8F0",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Белый · золотые кольца на дверях",
+            "en": "White · gold rings on doors"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "numbered",
+      "execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "colour_id": "7aee6134-03a1-5c1a-855c-df8a81db44eb",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "colour_id": "06189810-9daf-57b3-acae-c7077553e268",
+      "colour_key": "black-fold",
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "colour_id": "194db8e8-975c-52b1-80aa-e70f94991568",
+      "colour_key": "black-smooth",
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    },
+    {
+      "generation": "post",
+      "execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "colour_id": "194db8e8-975c-52b1-80aa-e70f94991568",
+      "colour_key": "black-smooth",
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "colour_id": "194db8e8-975c-52b1-80aa-e70f94991568",
+      "colour_key": "black-smooth",
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "colour_id": "194db8e8-975c-52b1-80aa-e70f94991568",
+      "colour_key": "black-smooth",
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    },
+    {
+      "generation": "post",
+      "execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "colour_id": "18e034ab-243a-56f4-878d-9170b33a8095",
+      "colour_key": "zil115-grey",
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "4dc81e18-3212-5c58-a54f-13918841c538",
+      "colour_id": "93faabbe-340b-56b0-adb0-c3aee9019126",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "85b9a5ba-4c4e-516e-b969-5bf1f2151735",
+      "colour_id": "8f87c913-aab7-56b3-ba28-b4d5369c604d",
+      "colour_key": "wedding-115",
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "85b9a5ba-4c4e-516e-b969-5bf1f2151735",
+      "colour_id": "8c46446b-5d1a-58b5-bb64-562872360d5b",
+      "colour_key": "wedding-115-gold",
+      "evidence": "Saratov web catalogue 2026-12-31 · 20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+    }
+  ]
+}

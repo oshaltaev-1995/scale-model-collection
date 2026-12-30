@@ -1,0 +1,289 @@
+{
+  "item_id": "ae41602b-2597-4701-a7b4-d299d8d7e6b9",
+  "number": "A22",
+  "civilian_execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+  "description": {
+    "ru": "С первого саратовского «Руссо-Балта» началась целая коллекция старинных автомобилей. У открытого торпедо стоит заглянуть за заднее сиденье. На ящике встречается надпись, которая исчезла задолго до номера А22.\n\nУ машин середины восьмидесятых сравните ручки дверей с основанием. Короткие ручки могли оказаться на номерной модели. Старые детали расходовались вперемешку с новыми.",
+    "en": "Saratov’s first Russo-Balt launched a series of vintage cars. Look at the box behind the rear seat of this open tourer. Its inscription disappeared long before A22 did.\n\nShort handles can coexist with a numbered base. Old and new parts overlapped in the mid-eighties."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": null,
+      "period": "1978–1980",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Надпись на заднем ящике",
+        "en": "Inscription on the rear box"
+      },
+      "text": {
+        "ru": "У раннего торпедо сиденья часто красные или коричневые. На ящике читается «Сделано в СССР». У некоторых тентов есть заднее стекло.",
+        "en": "Early seats are often red or brown. The box bears a Russian country mark and some hoods have a rear window."
+      }
+    },
+    {
+      "key": "early",
+      "example_colour_id": null,
+      "period": "1980–1982/83",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Светлые капроновые сиденья",
+        "en": "Pale nylon seats"
+      },
+      "text": {
+        "ru": "Около 1980–1981 годов появились белые полупрозрачные сиденья. Надпись на ящике исчезла. К 1982–1983 годам страну стали указывать по-английски на основании.",
+        "en": "Translucent white seats appeared around 1980–81. The box lost its inscription and an English country mark appeared underneath around 1982–83."
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": null,
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Длина ручек и А22",
+        "en": "Handle length and A22"
+      },
+      "text": {
+        "ru": "У большинства номерных машин длинные дверные ручки. Короткие тоже встречаются, поэтому точнее всего об этом периоде говорит индекс на днище.",
+        "en": "Most numbered cars have long door handles. Some have short handles, so the number on the base is the more reliable guide to this period."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": null,
+      "period": "1986/87–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Рельеф тента",
+        "en": "Hood texture"
+      },
+      "text": {
+        "ru": "Когда номер исчезал, гладкую поверхность тента сменяла рельефная. Сочетания менялись постепенно. Особенно интересны машины с длинными ручками без номера, которым ещё нужна проверка.",
+        "en": "A textured hood replaced the smooth one as the number disappeared. Unnumbered cars with long handles still need corroboration."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": null,
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На позднем торпедо сравните пластик сидений и блеск мелкой фурнитуры. Старые коробки снова попадались в продаже, поэтому по одной упаковке возраст не определить.",
+        "en": "Compare seat plastic and fittings. Old packaging resurfaced, so the box alone cannot date a late tourer."
+      },
+      "production_note": {
+        "ru": "В 1996 году в Марксе на смену «Радону» пришёл «Агат», в 2006-м появился «Агат-М», а в 2007-м — «Моссар» из группы «Инкотекс». Сверьте дату и штамп на родной коробке.",
+        "en": "In Marks, Agat succeeded Radon in 1996, followed by Agat-M in 2006 and Mossar, part of the Incotex group, in 2007. Check the date and stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "generations": [
+        "initial",
+        "early",
+        "late",
+        "post",
+        "russia"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "mint",
+          "hex": "#A8C7B3",
+          "generations": [],
+          "name": {
+            "ru": "Мятный",
+            "en": "Mint"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+        },
+        {
+          "key": "cypress",
+          "hex": "#394B38",
+          "generations": [],
+          "name": {
+            "ru": "Кипарис",
+            "en": "Cypress"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+        },
+        {
+          "key": "turquoise-black-top",
+          "hex": "#32C6D6",
+          "generations": [],
+          "name": {
+            "ru": "Бирюзовый с чёрным тентом",
+            "en": "Turquoise with black canopy"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+        },
+        {
+          "key": "extra27-periwinkle",
+          "hex": "#829BC7",
+          "generations": [],
+          "name": {
+            "ru": "Сиренево-голубой",
+            "en": "Periwinkle blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+        },
+        {
+          "key": "extra27-winewings",
+          "hex": "#304639",
+          "generations": [],
+          "name": {
+            "ru": "Тёмно-зелёный с красными крыльями",
+            "en": "Dark green with red wings"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+        },
+        {
+          "key": "extra27-white",
+          "hex": "#F7F2DF",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+        },
+        {
+          "key": "extra27-orange",
+          "hex": "#E4843C",
+          "generations": [],
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+        },
+        {
+          "key": "extra27-redwings",
+          "hex": "#3C81AC",
+          "generations": [],
+          "name": {
+            "ru": "Синий с красными крыльями",
+            "en": "Blue with red wings"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+        },
+        {
+          "key": "extra27-bluewings",
+          "hex": "#358465",
+          "generations": [],
+          "name": {
+            "ru": "Зелёный с синими крыльями",
+            "en": "Green with blue wings"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "colour_id": "6958ef79-91e2-523a-aed4-3168454a3c24",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    },
+    {
+      "generation": "early",
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "colour_id": "73cd8d60-4212-540a-9603-1a38045203cb",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    },
+    {
+      "generation": "post",
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "colour_id": "6a814bfc-6257-56cb-9361-af378cd14416",
+      "colour_key": "lime-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    },
+    {
+      "generation": "post",
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "colour_id": "ae846938-a4c9-5631-ae1b-78259ea6a2e1",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    },
+    {
+      "generation": "early",
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "colour_id": "ae846938-a4c9-5631-ae1b-78259ea6a2e1",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    },
+    {
+      "generation": "early",
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "colour_id": "da3cfbd8-8527-589c-ab04-ca0e0250c244",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    },
+    {
+      "generation": "early",
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "colour_id": "9acbaee9-ea7f-5e00-b451-0c03ec31911b",
+      "colour_key": "extra27-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    },
+    {
+      "generation": "early",
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "colour_id": "27cb566f-fc35-5a60-9c62-6be0a73a3b8d",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    },
+    {
+      "generation": "early",
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "colour_id": "d83a6425-ba18-5939-a733-d8124cb1667b",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    },
+    {
+      "generation": "early",
+      "execution_id": "213da126-f659-5180-8dbb-913c4b5d6ef4",
+      "colour_id": "bad3946d-ae5b-5815-8515-06e9a4a92457",
+      "colour_key": "bottle-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+    }
+  ]
+}

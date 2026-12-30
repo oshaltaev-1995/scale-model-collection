@@ -1,0 +1,199 @@
+{
+  "item_id": "0ab27105-e9b2-4142-8db1-8954a8aacf5b",
+  "number": "",
+  "civilian_execution_id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+  "description": {
+    "ru": "Привычный профиль «Нивы» обманчив. Поверните машинку задней частью к себе и сравните проём багажника и фонари с ранней 2121. Именно здесь проще всего узнать обновлённый кузов «Тайги».",
+    "en": "The Niva profile changed little. Turn the model around and compare rear lights and tailgate opening with the earlier 2121 to identify the revised Taiga."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": null,
+      "period": "≈1993–1995",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Механизм поворота колёс",
+        "en": "Steering mechanism"
+      },
+      "text": {
+        "ru": "Год появления первых машин пока спорный. У раннего варианта осмотрите механизм поворота передних колёс и рычаги в салоне. На днище светло-серой «Тайги» отлито LADA 21213 NIVA. При этом на зелёной коробке сохранился прежний индекс 2121. У машины есть защитная дуга, боковые подножки и наружная запаска.",
+        "en": "The introduction year remains disputed. Check the early steering mechanism and cabin levers. A pale grey Taiga has LADA 21213 NIVA moulded into the base, although its green carton still reads 2121. It has a front guard, side steps and an external spare wheel."
+      }
+    },
+    {
+      "key": "middle",
+      "example_colour_id": null,
+      "period": "≈1996–1999",
+      "label": {
+        "ru": "Изменения салона",
+        "en": "Revised interior"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У следующей версии менялись рычаги и детали салона. К концу десятилетия появились родственные грузовые и открытые кузова. Здесь собраны закрытые трёхдверные машины.",
+        "en": "Levers and cabin fittings changed. Related pickups and open cars appeared by the end of the decade. This entry covers the closed three-door body."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈2000–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Отделка и основание",
+        "en": "Trim and base"
+      },
+      "text": {
+        "ru": "У поздних «Нив» сопоставьте покрытие бамперов, низ и маркировку. Надпись «Тайга» на упаковке полезно проверить по самой форме кузова.",
+        "en": "Compare bumper finish, base and markings. Check a Taiga box against the actual body."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "initial",
+        "middle",
+        "reissue"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": {
+        "ru": "Оба металлика известны по семейству «Нивы». Годы выпуска закрытых машин в этих цветах пока не установлены.",
+        "en": "Both metallic finishes are known in the Niva range. Dates for the closed-body cars in these colours remain uncertain."
+      },
+      "shades": [
+        {
+          "key": "metallic-green",
+          "hex": "#497956",
+          "generations": [],
+          "name": {
+            "ru": "Зелёный металлик",
+            "en": "Metallic green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+        },
+        {
+          "key": "dark-gray-metallic",
+          "hex": "#85888A",
+          "generations": [],
+          "name": {
+            "ru": "Тёмно-серый металлик",
+            "en": "Dark grey metallic"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+        },
+        {
+          "key": "light-grey",
+          "hex": "#CED3C9",
+          "generations": [
+            "initial"
+          ],
+          "name": {
+            "ru": "Светло-серый",
+            "en": "Light grey"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "initial",
+      "execution_id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+      "colour_id": "a361bb9f-d03d-5b40-be88-a05b502bc554",
+      "colour_key": "light-grey",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+      "colour_id": "58c7ad88-36e2-5918-8ad7-b51f72920f3b",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+      "colour_id": "f50f29ab-32a8-58c5-9fec-cfedebfdcfce",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+      "colour_id": "d10e91ab-b194-565a-82b2-a0f7e6bbca48",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+      "colour_id": "9a741a28-8188-5b53-b850-01aa58f1924f",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+      "colour_id": "f9f8d696-c3b2-50db-aceb-00ce2f5be0bf",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+      "colour_id": "db19214d-cc29-582d-b2c5-9a60d26bdf09",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "c7599bf2-6369-5667-a79f-3d7d86d2db9e",
+      "colour_id": "f1dd2038-611e-591a-a89f-fee1154f056c",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+    }
+  ],
+  "related_kits": [
+    {
+      "id": "504b5cb2-fa17-42a2-8201-7f43c92673a5",
+      "period": {
+        "ru": "Годы выпуска не установлены",
+        "en": "Production dates unknown"
+      },
+      "title": {
+        "ru": "ВАЗ-21213 «Нива», конверсия с защитной дугой и наружным запасным колесом",
+        "en": "VAZ-21213 Niva conversion with front protection bar and external spare wheel"
+      },
+      "label": {
+        "ru": "Досуг",
+        "en": "Dosug"
+      },
+      "text": {
+        "ru": "ВАЗ-21213 «Нива», конверсия с защитной дугой и наружным запасным колесом",
+        "en": "VAZ-21213 Niva conversion with front protection bar and external spare wheel"
+      }
+    }
+  ]
+}

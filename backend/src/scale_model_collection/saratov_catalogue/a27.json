@@ -1,0 +1,219 @@
+{
+  "item_id": "146c70fa-0249-4dbf-b397-39a56e52d218",
+  "number": "A27",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "У медицинского РАФа загляните за водительское сиденье. На первых машинах в перегородке есть окно. Проверьте и днище. На ранних экземплярах встречаются обозначения А18 и А26, позже за скорой помощью закрепился индекс А27.",
+    "en": "Look behind the driver’s seat of the ambulance. The first models have a window in the partition. Check the underside too. Early examples can carry A18 or A26, before A27 became the standard ambulance index."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": "c76b5dd4-a1d9-50a5-b70c-1409bd8fab6f",
+      "example_execution_id": "3e4b5b1f-a1f9-563b-b428-5d16aff878cc",
+      "period": "≈1980–1983",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Декаль, хром и белое днище",
+        "en": "Decals, chrome and a white base"
+      },
+      "text": {
+        "ru": "На первых декальных машинах скорой помощи в 1983 году встречался хромированный передний бампер из запасов гражданского А18, оставшихся с 1981 года. По наблюдениям коллекционера, в первые один-два месяца ставили в том числе белые днища А18. Известны также белые днища с ошибочным индексом А26. Чтобы отличить декаль от тампопечати, проверьте при боковом свете, виден ли край прозрачной плёнки.\n\nУ РАФов 1980–1982 годов под хромированным колпаком часто встречается капроновый диск. Такие диски ставили не на все модели.",
+        "en": "The first decal-decorated ambulances in 1983 could have chrome front bumpers left over from civilian A18 production in 1981. A collector reports white A18 bases during roughly the first month or two. White bases marked A26 in error are also known. To distinguish a transfer from pad printing, look for the edge of its clear film in raking light.\n\nMany RAF minibuses from 1980–1982 have nylon wheel discs under the chrome hubcaps. This feature varies between examples."
+      },
+      "example_caption": {
+        "ru": "Скорая помощь · ранняя А26 · Белый · раннее оформление",
+        "en": "Ambulance · early A26 · White · early trim"
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": "a5159962-ee67-5776-9420-10a9be973514",
+      "example_execution_id": "3e1390ee-f0c7-514b-96d7-f102d4fd211a",
+      "period": "≈1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Медицинская печать и А27",
+        "en": "Ambulance print and A27"
+      },
+      "text": {
+        "ru": "На номерных А27 с чёрным передним бампером встречается тампопечать. На экземпляре 1984–1987 годов видны красная полоса, белая надпись и синий маяк. Надпись MADE IN USSR бывает и на ранних днищах А26. Проверяйте способ нанесения полосы и маркировку вместе.",
+        "en": "Numbered A27s with black front bumpers can have pad-printed decoration. An example from 1984–1987 has a red stripe, white lettering and a blue beacon. MADE IN USSR also occurs on early A26 bases. Compare the decoration technique with the marking underneath."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      },
+      "example_caption": {
+        "ru": "Скорая помощь, тампопечать · А27 · Белый · чёрный бампер",
+        "en": "Ambulance, pad print · A27 · White · black bumper"
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": "00a8af38-2444-5252-acd5-24ae831b5088",
+      "example_execution_id": "460c3ae8-c03c-5751-97ad-009057449c83",
+      "period": "1986/87–1988",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Исчезновение номера",
+        "en": "Loss of number"
+      },
+      "text": {
+        "ru": "Номер сняли, пока низ ещё делали из металла. Переход на пластмассу стал следующим шагом.",
+        "en": "The number left while metal was still used. Plastic followed later."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      },
+      "example_caption": {
+        "ru": "Скорая помощь, позднее серийное оформление · Светло-серый",
+        "en": "Ambulance, late livery · Light grey"
+      }
+    },
+    {
+      "key": "plain",
+      "example_colour_id": "00a8af38-2444-5252-acd5-24ae831b5088",
+      "example_execution_id": "460c3ae8-c03c-5751-97ad-009057449c83",
+      "period": "1988–2012",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Позднее оснащение",
+        "en": "Later fittings"
+      },
+      "text": {
+        "ru": "У санитарных РАФов разных выпусков менялись фары, цвет сидений и форма маячка. Различались и надписи на бортах микроавтобуса.",
+        "en": "Headlights, seat colours and the shape of the beacon varied between RAF ambulance releases, as did the lettering on the sides."
+      },
+      "production_note": {
+        "ru": "В 1996 году в Марксе на смену «Радону» пришёл «Агат», в 2006-м появился «Агат-М», а в 2007-м — «Моссар» из группы «Инкотекс». Сверьте дату и штамп на родной коробке.",
+        "en": "In Marks, Agat succeeded Radon in 1996, followed by Agat-M in 2006 and Mossar, part of the Incotex group, in 2007. Check the date and stamp on the original box."
+      },
+      "example_caption": {
+        "ru": "Скорая помощь, позднее серийное оформление · Светло-серый",
+        "en": "Ambulance, late livery · Light grey"
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "3e4b5b1f-a1f9-563b-b428-5d16aff878cc",
+      "previous_id": "guide-decal",
+      "generations": [
+        "initial"
+      ],
+      "name": {
+        "ru": "Скорая помощь · ранняя А26",
+        "en": "Ambulance · early A26"
+      },
+      "note": {
+        "ru": "У ранних машин встречается декаль. Для проверки осмотрите край плёнки при боковом свете. У экземпляра на рисунке белое дно с А26, способ нанесения полосы требует подтверждения.",
+        "en": "Based on an early RAF marked A26 on its white base. Check for carrier film in raking light. The number alone cannot confirm a decal."
+      },
+      "shades": [
+        {
+          "key": "white-early",
+          "hex": "#F2F1EE",
+          "generations": [
+            "initial"
+          ],
+          "name": {
+            "ru": "Белый · раннее оформление",
+            "en": "White · early trim"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 146c70fa-0249-4dbf-b397-39a56e52d218"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 146c70fa-0249-4dbf-b397-39a56e52d218"
+    },
+    {
+      "id": "3e1390ee-f0c7-514b-96d7-f102d4fd211a",
+      "generations": [
+        "late"
+      ],
+      "name": {
+        "ru": "Скорая помощь, тампопечать · А27",
+        "en": "Ambulance, pad print · A27"
+      },
+      "note": {
+        "ru": "Белый кузов и чёрные бамперы. Владелец датирует экземпляр сентябрём 1986 года по коробке. Мелкие детали воспроизведены приблизительно.",
+        "en": "White body and black bumpers. The owner dates the model to September 1986 by its box. Small details are approximate."
+      },
+      "shades": [
+        {
+          "key": "white-print",
+          "hex": "#F4F4F0",
+          "generations": [
+            "late"
+          ],
+          "name": {
+            "ru": "Белый · чёрный бампер",
+            "en": "White · black bumper"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 146c70fa-0249-4dbf-b397-39a56e52d218"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 146c70fa-0249-4dbf-b397-39a56e52d218"
+    },
+    {
+      "id": "460c3ae8-c03c-5751-97ad-009057449c83",
+      "generations": [
+        "post",
+        "plain"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "light-gray",
+          "hex": "#BFC3C0",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Светло-серый",
+            "en": "Light grey"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 146c70fa-0249-4dbf-b397-39a56e52d218"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 146c70fa-0249-4dbf-b397-39a56e52d218"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "plain",
+      "execution_id": "460c3ae8-c03c-5751-97ad-009057449c83",
+      "colour_id": "00a8af38-2444-5252-acd5-24ae831b5088",
+      "colour_key": "light-gray",
+      "evidence": "Saratov web catalogue 2026-12-31 · 146c70fa-0249-4dbf-b397-39a56e52d218"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "3e4b5b1f-a1f9-563b-b428-5d16aff878cc",
+      "colour_id": "c76b5dd4-a1d9-50a5-b70c-1409bd8fab6f",
+      "colour_key": "white-early",
+      "evidence": "Saratov web catalogue 2026-12-31 · 146c70fa-0249-4dbf-b397-39a56e52d218"
+    },
+    {
+      "generation": "late",
+      "execution_id": "3e1390ee-f0c7-514b-96d7-f102d4fd211a",
+      "colour_id": "a5159962-ee67-5776-9420-10a9be973514",
+      "colour_key": "white-print",
+      "evidence": "Saratov web catalogue 2026-12-31 · 146c70fa-0249-4dbf-b397-39a56e52d218"
+    }
+  ]
+}

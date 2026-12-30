@@ -67,6 +67,17 @@
                 }
               </button>
             }
+            @if (notes().length) {
+              <button
+                type="button"
+                class="chapter"
+                [class.chosen]="selectedKey() === 'facts'"
+                [attr.aria-current]="selectedKey() === 'facts' ? 'location' : null"
+                (click)="jumpToNotes()"
+              >
+                {{ notesLabel }}
+              </button>
+            }
             @if (packaging(); as boxes) {
               <button
                 type="button"
@@ -143,6 +154,36 @@
           @if (error()) {
             <p role="alert">{{ error() }}</p>
           }
+          @if (guide.related_kits?.length) {
+            <section id="kits" aria-labelledby="kit-head">
+              <h2 id="kit-head">{{ russian ? 'Другие комплектации' : 'Other versions' }}</h2>
+              @for (kit of guide.related_kits; track kit.id) {
+                <a
+                  class="related-kit"
+                  [state]="catalogueState"
+                  [routerLink]="['/catalogue/items', kit.id]"
+                  [attr.title]="kit.title"
+                >
+                  <div>
+                    <strong>{{ kit.label }}</strong
+                    ><small>{{ kit.period }}</small>
+                  </div>
+                  <span>{{ kit.text }}</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    width="21"
+                    height="21"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16 M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+              }
+            </section>
+          }
           <h2 class="timeline" i18n="@@guideChanges">How the model changed</h2>
           <details class="finish-guide">
             <summary>
@@ -172,7 +213,11 @@
           </details>
           <div #sections>
             @for (stage of guide.generations; track stage.key) {
-              <section tabindex="-1" [class.chosen]="stage.key === selectedKey()">
+              <section
+                [id]="'edition-' + stage.key"
+                tabindex="-1"
+                [class.chosen]="stage.key === selectedKey()"
+              >
                 @if (stage.period) {
                   <p class="date">{{ stage.period }}</p>
                 }
@@ -192,6 +237,56 @@
               </section>
             }
           </div>
+          @if (notes().length) {
+            <section id="facts" #notesSection aria-labelledby="facts-head" tabindex="-1">
+              <h2 id="facts-head">{{ notesLabel }}</h2>
+              @for (note of notes(); track note.title) {
+                <div
+                  class="note"
+                  [class.group-start]="
+                    $index === 0 || note.category !== notes()[$index - 1]?.category
+                  "
+                >
+                  @if ($index === 0 || note.category !== notes()[$index - 1]?.category) {
+                    <p class="date">
+                      {{
+                        note.category === notesLabel
+                          ? russian
+                            ? 'Варианты и детали'
+                            : 'Variations and details'
+                          : note.category
+                      }}
+                    </p>
+                  }
+                  <h3>{{ note.title }}</h3>
+                  <p>{{ note.text }}</p>
+                  @for (part of note.sections; track part.title) {
+                    <details class="finish-guide workshop">
+                      <summary>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+                        <span>{{ part.title }}</span>
+                      </summary>
+                      <ol>
+                        @for (step of part.steps; track $index) {
+                          <li>{{ step }}</li>
+                        }
+                      </ol>
+                    </details>
+                  }
+                  @if (note.images.length) {
+                    <figure>
+                      @for (image of note.images; track image.src) {
+                        <a [href]="image.zoom" target="_blank" rel="noopener noreferrer">
+                          <img [src]="image.src" [alt]="image.alt" loading="lazy" />
+                        </a>
+                      }
+                      <figcaption>{{ note.caption }}</figcaption>
+                    </figure>
+                  }
+                </div>
+              }
+            </section>
+          }
           @if (packaging(); as boxes) {
             <app-catalogue-packaging
               #packagingSection
@@ -230,6 +325,9 @@
 } @else {
   <div class="state" role="alert">
     <p>{{ error() }}</p>
+    @if (canRetry()) {
+      <button class="retry" type="button" (click)="retry()" i18n="@@retryAction">Retry</button>
+    }
     <a routerLink="/catalogue" i18n="@@catalogueBrowseAction">Browse Catalogue</a>
   </div>
 }

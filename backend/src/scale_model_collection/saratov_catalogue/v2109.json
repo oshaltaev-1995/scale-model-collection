@@ -1,0 +1,189 @@
+{
+  "item_id": "42a408dd-d1e5-446e-b5ef-1ba124792742",
+  "number": "",
+  "civilian_execution_id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+  "description": {
+    "ru": "У «девятки» по две двери с каждой стороны. Убедившись в этом, переведите взгляд на переднее крыло. Разница между ранней 2109 и поздней ветвью 21093 заметнее всего там, где крыло встречается с передком.",
+    "en": "With two doors on each side this is the five-door Samara. The joint between front wing and nose helps separate an early 2109 from the later 21093 branch."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": null,
+      "period": "≈1990–1991",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Короткое крыло и узкие шины",
+        "en": "Short wings and narrow tyres"
+      },
+      "text": {
+        "ru": "Сначала ставили колёса от 2105 и 2107. У ранних оснований встречаются различия в отливке. Сравните расположение надписей и крепления осей.",
+        "en": "The first cars used 2105 and 2107 wheels. Compare inscriptions and axle mounts on the different early castings."
+      }
+    },
+    {
+      "key": "transition",
+      "example_colour_id": null,
+      "period": "1992–1994/95",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Изменение колёс",
+        "en": "Wheel change"
+      },
+      "text": {
+        "ru": "Появились собственные колёса «Самары» и новые надписи на основании. Кузов с прежним передком продолжал встречаться.",
+        "en": "Samara wheels and new base lettering appeared while the old nose continued."
+      }
+    },
+    {
+      "key": "branch",
+      "example_colour_id": null,
+      "period": "≈1995–2001",
+      "label": {
+        "ru": "Ветвь 21093",
+        "en": "21093 branch"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У обновлённой версии изменились крыло и передок. Сопоставьте надпись на дне с самой отливкой, прежде чем записать машинку как 21093. Сравните также рисунок шин и место под фаркоп. Эти детали помогают различить близкие выпуски одной формы.",
+        "en": "Check the revised nose and wing against the base before identifying a 21093. Compare the tyre tread and the tow hitch mounting as well. They can help distinguish releases from the same tooling."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈2002–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Упрощённое оснащение",
+        "en": "Simpler fittings"
+      },
+      "text": {
+        "ru": "У поздних машин проверьте материал кузова изнутри. Описаны и пластмассовые «Самары». Для такой находки особенно важны название предприятия и вкладыш.",
+        "en": "Inspect the inside of the shell. Plastic Samaras are reported, so keep the maker’s details and insert."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "initial",
+        "transition",
+        "branch",
+        "reissue"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "silver",
+          "hex": "#B7BAC0",
+          "generations": [],
+          "name": {
+            "ru": "Серебристый",
+            "en": "Silver"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+    },
+    {
+      "id": "c70ef419-fdd7-5845-8fda-3041e39185c8",
+      "generations": [],
+      "name": {
+        "ru": "Ралли № 53",
+        "en": "Rally No. 53"
+      },
+      "note": {
+        "ru": "Пять дверей, зелёный номер 53 и две синие полосы на крыше. На капоте красная надпись.",
+        "en": "Five doors, green No. 53 and two blue roof stripes. Red lettering on the bonnet."
+      },
+      "shades": [
+        {
+          "key": "yellow",
+          "hex": "#ECAC21",
+          "generations": [],
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "initial",
+      "execution_id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+      "colour_id": "7f62f129-2759-5f83-997d-5ea824dbb351",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+      "colour_id": "a436d632-600f-53ce-8cdd-2b59aa9a921e",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+      "colour_id": "f5da3a8f-9c31-55f2-b1d5-df43ceaba0a2",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+      "colour_id": "e07e573b-1884-5c16-93cd-5abaa54daf9b",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+      "colour_id": "942e0c9d-5033-5947-b817-080e9efc8c42",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+      "colour_id": "129c9510-637f-5f2e-ac47-fa20abdf8fe5",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "eb2b0404-43d9-5c04-b505-db5c5e5255c1",
+      "colour_id": "3017ab79-801e-58d6-bcd1-9323487b6f4b",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 42a408dd-d1e5-446e-b5ef-1ba124792742"
+    }
+  ]
+}

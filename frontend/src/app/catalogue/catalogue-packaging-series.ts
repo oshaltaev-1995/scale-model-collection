@@ -53,11 +53,13 @@ export const elers: Chapter = {
     ['1982 и 1988–1989 годы', '1982 and 1988–1989'],
     ['Экспортный блистер ELERS', 'The ELERS export blister'],
     [
-      'У блистера голубая картонная основа с тремя прорезями для подвеса. Под крупной надписью LADA · ELITE VOLGA модель закрепляли в прозрачном футляре. В такой упаковке выпускали «Москвичи» и «Жигули».',
-      'The blue backing card has three hanging slots. A clear plastic case held the model below the large LADA · ELITE VOLGA lettering. This packaging was used for Moskvich and Zhiguli models.',
+      'У блистера голубая картонная основа с тремя прорезями для подвеса. Под крупной надписью LADA · ELITE VOLGA модель закрепляли в прозрачном футляре. У сохранившихся блистеров оборот светлый, без рисунка. Две скобы стоят вертикально по бокам, третья — внизу поперёк. Дату и клеймо ставили внутри сгиба.',
+      'The blue backing card has three hanging slots. A clear plastic case held the model below the large LADA · ELITE VOLGA lettering. Surviving packs have plain light backs with two vertical staples at the sides and one horizontal staple at the bottom. The date and inspection stamp are inside the fold.',
     ],
-    front('elers'),
+    box('elers'),
   ),
+  windowFirst: true,
+  artCaption: ['Картонный задник и скобы', 'Card backing and staples'],
   caption: ['Блистер со стороны футляра', 'Front of the blister pack'],
 };
 const rainbow = chapter(
@@ -116,8 +118,8 @@ const skif = chapter(
   ['С начала 1980-х годов', 'From the early 1980s'],
   ['«Нива» со «Скифом»', 'The Niva and Skif set'],
   [
-    'В длинной жёлтой коробке у «Нивы» и прицепа общее окно. У коробки с надписью «Лада 2121» слева стоит флаг СССР. На клапанах двух таких коробок читаются штампы «МАР 1991» и «МАР 1992». По одному флажку датировать комплект нельзя. У другого варианта над окном осталось короткое «Лада», слева стоит «Сделано в России». На тёмном обороте в две строки набраны названия «Нива» и «Скиф».',
-    'One long window frames both the Niva and the trailer. The “Лада 2121” box has a Soviet flag on the left. Two examples have flaps stamped March 1991 and March 1992. The flag alone cannot date a set. Another version reads “Лада” above the window and “Сделано в России” to its left. The names “Нива” and “Скиф” fill the dark back panel in two lines.',
+    'В длинной жёлтой коробке у «Нивы» и прицепа общее окно. В экспортных комплектах над капотом иногда видна поролоновая вставка, а над крышкой «Скифа» — картонная с треугольником из красных точек. У коробки с надписью «Лада 2121» слева стоит флаг СССР. На клапанах двух таких коробок читаются штампы «МАР 1991» и «МАР 1992». По одному флажку датировать комплект нельзя. У другого варианта над окном осталось короткое «Лада», слева стоит «Сделано в России». На тёмном обороте в две строки набраны названия «Нива» и «Скиф».',
+    'One long window frames both the Niva and the trailer. Some export sets have a foam pad above the bonnet and a card spacer with a triangle of red dots above the trailer lid. The “Лада 2121” box has a Soviet flag on the left. Two examples have flaps stamped March 1991 and March 1992. The flag alone cannot date a set. Another version reads “Лада” above the window and “Сделано в России” to its left. The names “Нива” and “Скиф” fill the dark back panel in two lines.',
   ],
   box('skif', ['Лада 2121', 'Lada 2121']),
   box('skif-ru', ['Лада', 'Lada']),
@@ -485,6 +487,14 @@ const histories: Record<Key, Chapter[]> = {
   ],
   a19: [
     {
+      ...elers,
+      period: ['Декабрь 1981 года · по штампу', 'December 1981 · date on the card'],
+      body: [
+        'Известен пикап А19 в голубом блистере ELERS. Сквозь пластик читается номер на днище. На внутренней стороне картона стоит штамп за декабрь 1981 года. Первоначальную комплектность этой упаковки ещё предстоит установить.',
+        'An A19 pickup has been photographed in a blue ELERS blister. Its base number shows through the plastic. The inside of the card is stamped December 1981. Whether the two originally left the factory together remains uncertain.',
+      ],
+    },
+    {
       ...rainbow,
       body: [
         'Пикап появился, когда разные «Москвичи» уже делили одну «Радугу». Его название добавили в общий перечень на коробке. Наряду с артикулом 51Д на клапанах встречается собственный артикул пикапа — 98Д.',
@@ -572,8 +582,8 @@ const histories: Record<Key, Chapter[]> = {
     {
       ...skif,
       body: [
-        'В комплекте «Скиф-М» занимал правую часть длинной коробки. Слева стояла «Нива», а над крышкой прицепа виднелась картонная вставка с треугольником из красных точек. На клапанах двух коробок с надписью «Лада 2121» видны штампы «МАР 1991» и «МАР 1992». У другого варианта над окном написано просто «Лада».',
-        'The Skif-M sits on the right of the long carton, the Niva on the left. A card spacer with a triangle of red dots sits above the trailer lid. The flaps on two boxes marked “Лада 2121” bear stamps from March 1991 and March 1992. Another version reads simply “Лада” above the window.',
+        'В комплекте «Скиф-М» занимал правую часть длинной коробки. Над крышкой прицепа виднелась картонная вставка с треугольником из красных точек. Слева стояла «Нива». В некоторых экспортных комплектах её удерживал кусочек поролона над капотом. На клапанах двух коробок с надписью «Лада 2121» видны штампы «МАР 1991» и «МАР 1992». У другого варианта над окном написано просто «Лада».',
+        'The Skif-M sits on the right of the long carton, the Niva on the left. A card spacer with a triangle of red dots sits above the trailer lid. In some export sets a foam pad above the bonnet holds the Niva in place. The flaps on two boxes marked “Лада 2121” bear stamps from March 1991 and March 1992. Another version reads simply “Лада” above the window.',
       ],
     },
   ],
@@ -663,11 +673,14 @@ const histories: Record<Key, Chapter[]> = {
         ['Около 1980 года', 'Around 1980'],
         ['Текст на основании', 'The text on the underside'],
         [
-          'Две версии широкой коробки легко различить по глаголам. На ранней микроавтобусы «будут обеспечивать» Игры, а специальный РАФ «доставит» олимпийский огонь в Москву. На поздней уже напечатано «обеспечивали» и «доставил».',
-          'Two verbs distinguish the printings. The early text says the minibuses “будут обеспечивать” (will serve) the Games and a special RAF “доставит” (will deliver) the Olympic flame. The later text uses the past tense, “обеспечивали” and “доставил”.',
+          'Две версии широкой коробки легко различить по глаголам. На ранней микроавтобусы «будут обеспечивать» Игры, а специальный РАФ «доставит» олимпийский огонь в Москву. На поздней уже напечатано «обеспечивали» и «доставил». У одного из таких комплектов на обороте жёлтый микроавтобус с белой полосой едет по лесной дороге.',
+          'Two verbs distinguish the printings. The early text says the minibuses “будут обеспечивать” (will serve) the Games and a special RAF “доставит” (will deliver) the Olympic flame. The later text uses the past tense, “обеспечивали” and “доставил”. The reverse of one such carton shows a yellow minibus with a white stripe on a forest road.',
         ],
         front('raf-bottom-early', ['Ранняя', 'Early']),
-        front('raf-bottom', ['Поздняя', 'Later']),
+        {
+          ...box('raf-bottom', ['Поздняя', 'Later']),
+          secondCaption: ['Жёлтый РАФ на лесной дороге', 'Yellow RAF on a forest road'],
+        },
       ),
       caption: ['Основание коробки', 'Underside of the box'],
     },
@@ -727,14 +740,20 @@ const histories: Record<Key, Chapter[]> = {
       ),
       caption: ['Основание с наклейкой', 'Base with sticker'],
     },
-    chapter(
-      ['Коллекционное хранение', 'Collection display'],
-      ['Витрина на несколько «Руссо-Балтов»', 'A display case for several Russo-Balts'],
-      [
-        'В редкой витрине с деревянными торцами автомобили стоят бок о бок. Прозрачные перегородки разделяют места, и каждую площадку можно выдвинуть отдельно. На известном снимке среди нескольких кузовов виден открытый «Торпедо». Кто изготовил витрину и поставлял ли её завод вместе с моделями, пока неизвестно.',
-        'In this unusual case with wooden ends the cars sit side by side, separated by transparent partitions. Each car slides out on its own tray. The surviving photograph shows an open Torpedo among several body styles. The maker and any connection to factory deliveries remain unknown.',
-      ],
-    ),
+    {
+      ...chapter(
+        ['Коллекционное хранение', 'Collection display'],
+        ['Витрина на несколько «Руссо-Балтов»', 'A display case for several Russo-Balts'],
+        [
+          'В длинной витрине с деревянными торцами модели стоят бок о бок. У каждой своя выдвижная площадка. Так можно достать один «Руссо-Балт», не сдвигая соседние. Кто сделал витрину и поставлял ли её завод вместе с моделями, пока неизвестно.',
+          'The cars sit side by side in a long display case with wooden ends. Each rests on a sliding tray, so a single Russo-Balt can be taken out without moving the others. The maker of the case and whether it was supplied by the factory remain unknown.',
+        ],
+        box('rb-display-empty', ['', ''], 'rb-display-five'),
+      ),
+      windowFirst: true,
+      caption: ['Пустая витрина', 'Empty display case'],
+      artCaption: ['С моделями', 'With models'],
+    },
   ],
   a32: [
     {
@@ -875,11 +894,11 @@ const histories: Record<Key, Chapter[]> = {
   ],
   a42: [
     chapter(
-      ['С 1985 года', 'From 1985'],
+      ['С декабря 1985 года', 'From December 1985'],
       ['Длинная коробка ZIL•115', 'The long ZIL•115 carton'],
       [
-        'Лимузин занял почти всю длину окна. На тёмной полосе под ним в отдельной рамке стоит ZIL•115. На обороте чёрная машина выделяется на розоватом городском пейзаже. У этого выпуска на клапане встречается артикул 286Д.',
-        'The limousine fills the long window. A separate panel in the dark lower band reads ZIL•115. The black car stands out against a pale pink cityscape on the reverse. The flap can carry code 286Д.',
+        'Лимузин занял почти всю длину окна. На тёмной полосе под ним в отдельной рамке стоит ZIL•115. На обороте чёрная машина выделяется на розоватом городском пейзаже. У сохранившейся коробки на одном торце стоит «ДЕК 1985», на другом — ОТК 110 и артикул С-СО-286д. Цена лимузина — восемь рублей.',
+        'The limousine fills the long window. A separate panel in the dark lower band reads ZIL•115. The black car stands out against a pale pink cityscape on the reverse. One early carton carries ДЕК 1985, inspection mark ОТК 110 and article code С-СО-286д across its two ends. The price was eight roubles.',
       ],
       box('zil115'),
     ),
@@ -961,6 +980,21 @@ const histories: Record<Key, Chapter[]> = {
     },
     vazRu,
   ],
+  v2108_24: [
+    {
+      ...chapter(
+        ['Начало 1990-х', 'Early 1990s'],
+        ['«Спутник» в масштабе 1:24', 'Sputnik in 1:24 scale'],
+        [
+          'Под окном красными буквами напечатано «Спутник». Слева и справа от названия дважды указан масштаб 1:24. На обороте по заснеженной дороге едет белая пятидверная «девятка». Под рисунком по обе стороны от слова LADA стоят индексы ВАЗ-2108 и ВАЗ-2109. Коробка встречается и с трёхдверной «восьмёркой». Один из владельцев датирует свой металлический экземпляр 1993 годом, хотя на коробке стоит Made in USSR. На иллюстрациях торцы и верхняя грань восстановлены приблизительно.',
+          'Below the window, the name Sputnik appears in red with the scale 1:24 on either side. The reverse shows a white five-door hatchback on a snowy road. The numbers VAZ-2108 and VAZ-2109 flank the LADA logo. The three-door 2108 also came in this box. One collector dates his metal example to 1993 even though the box reads Made in USSR. The top and end panels in the illustrations are approximate reconstructions.',
+        ],
+        box('sputnik-24'),
+      ),
+      windowFirst: true,
+      artCaption: ['Оборот с зимним рисунком', 'Winter illustration on the reverse'],
+    },
+  ],
   v2108: [
     chapter(
       '1989',
@@ -1020,16 +1054,19 @@ const histories: Record<Key, Chapter[]> = {
       box('marble-2110'),
     ),
     marbleFamily,
-    chapter(
-      ['Поздние выпуски', 'Later releases'],
-      ['Две серебристые коробки', 'Two silver cartons'],
-      [
-        'На обеих коробках окно обведено синим. У «Агата» слева внизу стоят логотипы завода и Экономбанка. У дилерской коробки справа — ладья и надпись LADA, а под окном указана Международная ассоциация дилеров АО «АвтоВАЗ».',
-        'Both cartons have blue window surrounds. The Agat and Econombank logos appear at the bottom left on the factory carton. The dealer version has the sailing boat and LADA at the bottom right, with the name of the international association of AvtoVAZ dealers below the window.',
-      ],
-      front('silver-2110', ['Агат и Экономбанк', 'Agat and Econombank']),
-      front('dealer-2110', ['Дилерская LADA', 'LADA dealer carton']),
-    ),
+    {
+      ...chapter(
+        ['Поздние выпуски', 'Later releases'],
+        ['Две серебристые коробки', 'Two silver cartons'],
+        [
+          'На обеих коробках окно обведено синим. У «Агата» слева внизу стоят логотипы завода и Экономбанка. У дилерской коробки справа — ладья и надпись LADA, а под окном указана Международная ассоциация дилеров АО «АвтоВАЗ». На обороте шесть машин в два ряда, а под рамкой напечатано WWW.LADA110.RU.',
+          'Both cartons have blue window surrounds. The Agat and Econombank logos appear at the bottom left on the factory carton. The dealer version has the sailing boat and LADA at the bottom right, with the name of the international association of AvtoVAZ dealers below the window. The back shows six cars in two rows, with WWW.LADA110.RU below the border.',
+        ],
+        front('silver-2110', ['Агат и Экономбанк', 'Agat and Econombank']),
+        box('dealer-2110', ['Дилерская LADA', 'LADA dealer carton']),
+      ),
+      windowFirst: true,
+    },
     smallCase,
   ],
   v2112: [
@@ -1105,6 +1142,20 @@ const histories: Record<Key, Chapter[]> = {
     },
     trailerArtwork,
   ],
+  izh24: [
+    {
+      ...chapter(
+        ['Около 1980 года', 'Around 1980'],
+        ['Бокс на чёрной подставке', 'Display case with black base'],
+        [
+          'У олимпийского «Юпитера» широкая чёрная подставка с мелким рельефом. Под прозрачным колпаком хорошо видна белая коляска с Мишкой. При сравнении боксов важно учитывать масштаб. ИЖ 1:30, который выпускали раньше, помещался в такой же бокс, как «Днепр-2».',
+          'The Olympic Jupiter stands on a broad, finely textured black base. The clear cover leaves the white sidecar and bear visible. Check the scale when comparing cases. The earlier 1:30 IZH shared its case design with the Dnepr-2.',
+        ],
+        front('izh24'),
+      ),
+      caption: ['Бокс с моделью', 'Boxed motorcycle'],
+    },
+  ],
   dnepr2: [
     {
       ...chapter(
@@ -1141,10 +1192,10 @@ const histories: Record<Key, Chapter[]> = {
       ['Советские выпуски', 'Soviet production'],
       ['ДЗ-117 под окном', 'DZ-117 below the window'],
       [
-        'На светлой полосе под окном крупно напечатано BULLDOZER DZ-117. Окно захватывает и верх коробки, так что отвал и гусеницы можно рассмотреть с двух сторон. Т-2 — номер миниатюры в саратовской серии, а ДЗ-117 — обозначение самой машины.',
-        'BULLDOZER DZ-117 runs across the pale band below the window. The opening extends over the top, giving two views of the blade and tracks. T-2 is the Saratov miniature’s number, DZ-117 the designation of the real machine.',
+        'На светлой полосе под окном крупно напечатано BULLDOZER DZ-117. Окно захватывает и верх коробки, так что отвал и гусеницы можно рассмотреть с двух сторон. На обороте слева напечатана фотография работающего бульдозера, справа — слова RELIABILITY, QUALITY, EFFICIENCY. Т-2 — номер миниатюры в саратовской серии, а ДЗ-117 — обозначение самой машины.',
+        'BULLDOZER DZ-117 runs across the pale band below the window. The opening extends over the top, giving two views of the blade and tracks. The reverse pairs an earthmoving scene with the words RELIABILITY, QUALITY and EFFICIENCY. T-2 is the Saratov miniature’s number, DZ-117 the designation of the real machine.',
       ],
-      front('solo-t2'),
+      box('solo-t2'),
     ),
   ],
   gaz2705: [

@@ -1,0 +1,176 @@
+{
+  "item_id": "8e131fde-2401-4a1d-9f90-365809992471",
+  "number": "A24",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "На коробке медицинской «Волги» и на самой машинке обозначения могут расходиться. Посмотрите сквозь окна заднего отделения, затем на фонарь и на двери. Когда все три детали на виду, опознать санитарный универсал гораздо проще.",
+    "en": "A medical Volga and its box can carry different designations. Look through the rear windows, then check the beacon and door markings to identify the ambulance."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": null,
+      "period": "1980–1982",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Декали и «капля»",
+        "en": "Transfers and teardrop light"
+      },
+      "text": {
+        "ru": "В 1980–1982 годах красную полосу переводили с плёнки. Известны два рисунка декали. На крыше стоит маячок-«капля», а передние двери под полосой обычно пустые. Встречается и исключение — у кремовой «Волги» цифры «03» на дверях тоже нанесены декалью.\n\nНа протяжении всего выпуска саратовских «Волг» встречались салоны из капрона.\n\nУ «Волг» 1980–1982 годов под хромированным колпаком часто встречается капроновый диск. Такие диски ставили не на все модели.",
+        "en": "In 1980–82 the red stripe was applied as a transfer. Two designs are known. A teardrop beacon sits on the roof and the front doors are usually blank below the stripe. On one cream example the digits 03 on the doors were transfers too.\n\nNylon interiors can be found throughout the production run of Saratov Volgas.\n\nMany Volgas from 1980–1982 have nylon wheel discs under the chrome hubcaps. This feature varies between examples."
+      }
+    },
+    {
+      "key": "transition",
+      "example_colour_id": null,
+      "period": "1982–1983",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Начало прямой печати",
+        "en": "First direct printing"
+      },
+      "text": {
+        "ru": "Примерно с 1982 года полосу стали печатать на кузове. На передних дверях привычным стал номер «03». У первых машин с тампопечатью ещё встречается «капля», позже её сменил «стакан». Одних цифр на двери для датировки недостаточно. Рассмотрите край полосы и форму маячка.",
+        "en": "From about 1982 the stripe was pad printed and 03 became common on the front doors. Some early printed cars still have a teardrop beacon, later replaced by a cylinder. Check the edge of the stripe and the shape of the beacon as well as the number."
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": null,
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Номер и поздний фонарь",
+        "en": "Number and later light"
+      },
+      "text": {
+        "ru": "Сопоставьте печатную полосу с маркировкой А24 и MADE IN USSR. Теперь особенно важна форма фонаря и его положение на крыше.",
+        "en": "Compare the printed stripe with A24 and MADE IN USSR. Check the light’s shape and roof position."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": null,
+      "period": "1986/87–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Изменение опор дверей",
+        "en": "New door supports"
+      },
+      "text": {
+        "ru": "Индекс убрали, а дверные оси ещё могли опираться на днище. Позднее их перенесли внутрь салона. Загляните под открытую дверь, чтобы увидеть разницу.\n\nДля поздних машин характерен цилиндрический маячок — «стакан». У ранней «капли» верх плавно закруглён.",
+        "en": "Door pivots could still rest on the base after the number disappeared. Later supports moved inside.\n\nLater models typically carry a cylindrical beacon. The earlier teardrop beacon has a rounded top."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": null,
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские медицинские машины",
+        "en": "Russian ambulances"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Поздние реанимобили отличаются от ранних санитарных универсалов А24 оборудованием в салоне и на крыше. Красный крест на борту встречается у обоих вариантов.\n\nВ 2011 году появилась жёлто-оранжевая «скорая». На передних дверях под красной полосой напечатано «03». У этого варианта белые диски и синий цилиндрический маячок.",
+        "en": "Later intensive care vehicles differ from early A24 ambulances in their interior and roof equipment. Both can carry a red cross on the side.\n\nA yellow-orange ambulance appeared in 2011. The digits 03 are printed below the red stripe on the front doors. This version has white wheels and a blue cylindrical beacon."
+      },
+      "production_note": {
+        "ru": "В 1996 году в Марксе на смену «Радону» пришёл «Агат», в 2006-м появился «Агат-М», а в 2007-м — «Моссар» из группы «Инкотекс». Сверьте дату и штамп на родной коробке.",
+        "en": "In Marks, Agat succeeded Radon in 1996, followed by Agat-M in 2006 and Mossar, part of the Incotex group, in 2007. Check the date and stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "c3228ff3-5225-57b8-9d76-0bb0f2546668",
+      "generations": [
+        "early"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8e131fde-2401-4a1d-9f90-365809992471"
+    },
+    {
+      "id": "b1d39202-1a28-5d5f-b0c1-75e804eb10dd",
+      "previous_id": "guide-print",
+      "generations": [
+        "transition",
+        "late",
+        "post",
+        "russia"
+      ],
+      "name": {
+        "ru": "Скорая помощь, тампопечать",
+        "en": "Ambulance, pad print"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white-red",
+          "hex": "#FFFFFF",
+          "generations": [],
+          "name": {
+            "ru": "Белый с красными полосами",
+            "en": "White with red stripes"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8e131fde-2401-4a1d-9f90-365809992471"
+        },
+        {
+          "key": "amber",
+          "hex": "#F2AA24",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Жёлто-оранжевый · 03",
+            "en": "Yellow-orange · 03"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8e131fde-2401-4a1d-9f90-365809992471"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8e131fde-2401-4a1d-9f90-365809992471"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "c3228ff3-5225-57b8-9d76-0bb0f2546668",
+      "colour_id": "d65025ae-627e-5b59-b3da-f4932a5069e9",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8e131fde-2401-4a1d-9f90-365809992471"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "b1d39202-1a28-5d5f-b0c1-75e804eb10dd",
+      "colour_id": "62c3065a-2909-51cd-948a-bc23c03e3a61",
+      "colour_key": "amber",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8e131fde-2401-4a1d-9f90-365809992471"
+    }
+  ]
+}

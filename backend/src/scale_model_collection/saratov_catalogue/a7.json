@@ -1,0 +1,334 @@
+{
+  "item_id": "cbffb2b6-feed-4a0a-8eca-b218b0460dca",
+  "number": "A7",
+  "civilian_execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+  "description": {
+    "ru": "У 403-го два детства. Первую серию выпускали всего несколько лет. Когда модель вернулась в девяностые, её силуэт почти не изменился, зато двери уже не открывались.\n\nСначала осмотрите зазор у двери. Если створка отдельная, загляните в багажник и посмотрите, как устроены петли. Так можно различить даже соседние годы первой серии.\n\nВ продаже есть современная пластиковая копия «Москвича-403» в масштабе 1:43. На коробке указано «Мир отечественных моделей». Её предлагают в сборе и набором деталей. У разобранного экземпляра кузов и крышка багажника из окрашенной в массе пластмассы, днище из чёрного пластика. Эту копию в выпуски саратовского А7 не включаем.",
+    "en": "The 403 had two lives. Its first run lasted only a few years. When it returned in the nineties the outline was much the same, but the doors were fixed.\n\nCheck the door seams, then look inside the boot. The floor and hinges help separate even consecutive years of the first run.\n\nA modern 1:43 plastic copy of the Moskvich 403 is sold assembled and as a kit in packaging marked «Мир отечественных моделей». On the example examined, the body and boot lid are moulded in coloured plastic and the base in black plastic. This copy is separate from the Saratov A7 runs."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": null,
+      "period": "1976–1978",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Открывающиеся двери",
+        "en": "Opening doors"
+      },
+      "text": {
+        "ru": "У первых машинок чаще всего чёрное днище, хотя известны охристые и синие в цвет кузова. В 1977 году в багажнике появился пол и изменились петли. К 1978 году первая серия подошла к концу.",
+        "en": "Most early bases are black, though ochre and blue ones match the body. A boot floor and new hinges arrived in 1977. The first run ended in 1978."
+      },
+      "production_note": {
+        "ru": "В эти годы серийный выпуск постепенно передавали с «Тантала» в Саратове на «Радон» в Марксе. Уточнить завод поможет штамп на родной коробке.",
+        "en": "Series production gradually moved from Tantal in Saratov to Radon in Marks. Check the factory stamp on the original box."
+      }
+    },
+    {
+      "key": "return",
+      "example_colour_id": null,
+      "period": "≈1994–1999",
+      "label": {
+        "ru": "Возвращение в серию",
+        "en": "Return to production"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У возобновлённого 403-го рамки дверей стали частью металлического кузова. Линия по контуру двери осталась. Прежде чем пробовать её открыть, посмотрите на стойки изнутри.",
+        "en": "The door frames became integral to the metal body. The outline remained, so look inside at the pillars before trying to open a door."
+      },
+      "production_note": {
+        "ru": "В Марксе в 1996 году на смену «Радону» пришёл «Агат». Уточнить выпуск помогут дата и название предприятия на родной коробке.",
+        "en": "Agat took over from Radon in Marks in 1996. Check the date and maker on the original box."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈2000–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Упрощённая отделка",
+        "en": "Simpler trim"
+      },
+      "text": {
+        "ru": "Около 2010 года в продаже появились «Москвичи-403» с символикой московской Олимпиады. Коллекционеры связывают их с 30-летием Игр. У одних машин на капоте Мишка, а на передних дверях факелоносец. У других на капоте написано «Москва-80», а на крыше изображены кольца или эмблема Игр.",
+        "en": "Moskvich 403s with Moscow Olympic motifs went on sale around 2010. Collectors associate them with the 30th anniversary of the Games. Some show the bear on the bonnet and torchbearers on the doors. Others have Москва-80 on the bonnet and rings or the Games emblem on the roof."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "generations": [
+        "early",
+        "return",
+        "reissue"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "ochre",
+          "hex": "#B38D4A",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+        },
+        {
+          "key": "canary",
+          "hex": "#EED95A",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Канареечный",
+            "en": "Canary"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+        },
+        {
+          "key": "corrida",
+          "hex": "#B9543D",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Коррида",
+            "en": "Corrida red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+        },
+        {
+          "key": "lilac",
+          "hex": "#AFA0C2",
+          "generations": [],
+          "name": {
+            "ru": "Сиреневый",
+            "en": "Lilac"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+        },
+        {
+          "key": "scarlet",
+          "hex": "#D24938",
+          "generations": [],
+          "name": {
+            "ru": "Алый",
+            "en": "Scarlet"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "id": "b6da27a5-729c-5479-8681-78e7ff3dfc32",
+      "generations": [
+        "reissue"
+      ],
+      "name": {
+        "ru": "«Олимпиада-80» · ретровыпуск",
+        "en": "Moscow 1980 · souvenir reissue"
+      },
+      "note": {
+        "ru": "У голубого 403-го на капоте коричневый Мишка, а на передних дверях белый факелоносец на зелёном фоне. У белой машины Мишка и фон пиктограммы красные.",
+        "en": "The sky-blue 403 has a brown bear on the bonnet and a white torchbearer on a green panel on each front door. On the white car the bear and the pictogram background are red."
+      },
+      "shades": [
+        {
+          "key": "moscow-80-retro",
+          "hex": "#8AD7E5",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Голубой с зелёной пиктограммой",
+            "en": "Sky blue with a green pictogram"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+        },
+        {
+          "key": "retro-white",
+          "hex": "#F4F5F3",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Белый с красной пиктограммой",
+            "en": "White with a red pictogram"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "id": "2f6471b8-dc8b-5b5c-a797-62085a815120",
+      "generations": [
+        "reissue"
+      ],
+      "name": {
+        "ru": "«Москва-80» · эмблема на крыше",
+        "en": "Moscow 1980 · roof graphics"
+      },
+      "note": {
+        "ru": "На капоте обеих машин красная надпись «Москва-80». Рисунки на крыше разные. У кремовой машины это пять цветных колец, у белой — красная эмблема московских Игр.",
+        "en": "Both cars have red Москва-80 lettering on the bonnet. The cream car has five coloured rings on the roof, the white one the red emblem of the Moscow Games."
+      },
+      "shades": [
+        {
+          "key": "retro-rings",
+          "hex": "#E8DFB9",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Кремовый с кольцами",
+            "en": "Cream with rings"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+        },
+        {
+          "key": "retro-tower",
+          "hex": "#F5F5EF",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Белый с эмблемой Игр",
+            "en": "White with the Games emblem"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "dd1a2b07-b834-5d4b-9ab5-71bced44d2b3",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "b0e516b8-a9cc-5b76-99b8-13a9aedd33d8",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "b634578e-130e-512b-af23-6f181acad6eb",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "6654545b-aea2-53f3-bc3d-ac5090f080bf",
+      "colour_key": "canary",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "23be179d-fa10-5819-b58e-2604fbc3f8c6",
+      "colour_key": "corrida",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "9c48ca3d-d4b1-50e2-92ab-220142a6d31c",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "d5d1e70d-fe43-5669-918d-0a8460187e0d",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "198e784b-b7c6-57f1-a7c8-8090cb34d0e1",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "6eb67888-e579-51c2-a27c-484f90cd73ba",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "84caf64d-4dd7-543d-aad5-5a6625ac3f94",
+      "colour_key": "bottle-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "early",
+      "execution_id": "24be36ed-966e-53ec-abd1-a05ff4b4e9fb",
+      "colour_id": "fa0ffdd6-8191-564b-8062-1b0ac5db74f5",
+      "colour_key": "apelsin",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "b6da27a5-729c-5479-8681-78e7ff3dfc32",
+      "colour_id": "f2a8aa3c-0ced-54df-8c54-5e0204bdfb48",
+      "colour_key": "moscow-80-retro",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "b6da27a5-729c-5479-8681-78e7ff3dfc32",
+      "colour_id": "4fb118f8-3685-5a38-8ef4-f7c5b985a01f",
+      "colour_key": "retro-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "2f6471b8-dc8b-5b5c-a797-62085a815120",
+      "colour_id": "df14863f-73e7-5bfa-a67f-3c386f1cecc0",
+      "colour_key": "retro-rings",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "2f6471b8-dc8b-5b5c-a797-62085a815120",
+      "colour_id": "a0435f99-f1ee-54ed-b7e1-e02bb397e2ef",
+      "colour_key": "retro-tower",
+      "evidence": "Saratov web catalogue 2026-12-31 · cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+    }
+  ]
+}

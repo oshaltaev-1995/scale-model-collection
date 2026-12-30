@@ -1,0 +1,81 @@
+{
+  "item_id": "07a12767-1efe-4e71-8995-c86e579c0fed",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "У «Днепра-2» обратите внимание на почти квадратную фару и цилиндры, выступающие по сторонам двигателя. Справа закреплена коляска. Эти подробности помогают узнать миниатюру опытного мотоцикла среди других «Днепров».",
+    "en": "Look for the nearly square headlight, opposed cylinders and right-hand sidecar. These details help distinguish the experimental Dnepr-2 from other motorcycles."
+  },
+  "generations": [
+    {
+      "key": "sidecar",
+      "example_colour_id": null,
+      "period": "",
+      "label": {
+        "ru": "Мотоцикл с коляской",
+        "en": "Sidecar motorcycle"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У «Днепра-2» в синем металлике хорошо видны крепления коляски к раме. Отличительная деталь передней части — почти квадратная фара. У синего экземпляра двигатель окрашен в цвет мотоцикла, у красного он серебристый. Оба сохранились под прозрачными колпаками со скошенными углами.",
+        "en": "The sidecar mountings are easy to see on the metallic blue Dnepr-2. The almost square headlamp gives the front end its distinctive shape. The engine of the blue example matches the body, while the red one has a silver engine. Both survive under clear covers with bevelled corners."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "8da43c22-688b-55d9-9aef-19fd581c8006",
+      "generations": [
+        "sidecar"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "metallic-blue",
+          "hex": "#204B87",
+          "generations": [
+            "sidecar"
+          ],
+          "name": {
+            "ru": "Синий металлик",
+            "en": "Metallic blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 07a12767-1efe-4e71-8995-c86e579c0fed"
+        },
+        {
+          "key": "red",
+          "hex": "#BB2223",
+          "generations": [
+            "sidecar"
+          ],
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 07a12767-1efe-4e71-8995-c86e579c0fed"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 07a12767-1efe-4e71-8995-c86e579c0fed"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "sidecar",
+      "execution_id": "8da43c22-688b-55d9-9aef-19fd581c8006",
+      "colour_id": "bb9d9608-62de-54f1-9956-fd758a9c5a43",
+      "colour_key": "metallic-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 07a12767-1efe-4e71-8995-c86e579c0fed"
+    },
+    {
+      "generation": "sidecar",
+      "execution_id": "8da43c22-688b-55d9-9aef-19fd581c8006",
+      "colour_id": "80741a63-3081-5a8f-87ba-eaeab9d6aab3",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 07a12767-1efe-4e71-8995-c86e579c0fed"
+    }
+  ]
+}

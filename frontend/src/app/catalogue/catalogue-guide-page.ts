@@ -1,4 +1,6 @@
 import { catalogueNavigationState } from './catalogue-navigation-state';
+import { afterNextRender, Injector } from '@angular/core';
+import { notesFor } from './catalogue-guide-notes';
 import {
   Component,
   computed,
@@ -12,8 +14,17 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { catchError, distinctUntilChanged, map, of, Subscription, switchMap } from 'rxjs';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import {
+  catchError,
+  distinctUntilChanged,
+  map,
+  merge,
+  of,
+  Subject,
+  Subscription,
+  switchMap,
+} from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import { canAdministerSite } from '../core/catalogue-access';
@@ -34,6 +45,14 @@ import { Packaging, packagingFor } from './catalogue-packaging-data';
 export class CatalogueGuidePage implements OnDestroy {
   protected readonly catalogueState = catalogueNavigationState();
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly reload = new Subject<string>();
+  protected readonly canRetry = signal(false);
+  protected retry(): void {
+    const id = this.route.snapshot.paramMap.get('catalogueItemId');
+    if (id && this.canRetry()) this.reload.next(id);
+  }
   private readonly api = inject(CatalogueService);
   private readonly authoring = inject(CatalogueAuthoringService);
   private readonly destroy = inject(DestroyRef);
@@ -47,6 +66,11 @@ export class CatalogueGuidePage implements OnDestroy {
   protected readonly item = signal<(CatalogueItemReference & { packaging?: Packaging }) | null>(
     null,
   );
+  protected readonly russian = inject(LOCALE_ID).startsWith('ru');
+  private readonly injector = inject(Injector);
+  protected readonly notes = computed(() => notesFor(this.item()?.id ?? '', this.russian));
+  protected readonly notesLabel = this.russian ? 'Интересные факты' : 'Collector notes';
+  private readonly notesSection = viewChild<ElementRef<HTMLElement>>('notesSection');
   protected readonly packaging = computed(() =>
     this.route.snapshot.data?.['offlineGuide']
       ? (this.item()?.packaging ?? null)
@@ -70,25 +94,35 @@ export class CatalogueGuidePage implements OnDestroy {
   constructor() {
     inject(CatalogueReportContext).register(() => this.reportSelection());
     this.auth.ensureInitialized().pipe(takeUntilDestroyed()).subscribe();
-    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((query) => {
-      this.selectedKey.set(query.get('generation') ?? '');
+    this.route.fragment?.pipe(takeUntilDestroyed()).subscribe((anchor) => {
+      if (this.item()) this.restoreChapter(anchor);
     });
-    this.route.paramMap
-      .pipe(
+    merge(
+      this.route.paramMap.pipe(
         map((params) => params.get('catalogueItemId') ?? ''),
         distinctUntilChanged(),
+      ),
+      this.reload,
+    )
+      .pipe(
         switchMap((id) => {
           this.editorRequest?.unsubscribe();
           this.editRecord.set(null);
           this.busy.set(false);
           this.saved.set(false);
           this.loading.set(true);
+          this.canRetry.set(false);
           this.item.set(null);
           this.error.set('');
           this.imageFailed.set(false);
           return this.api.getItem(id).pipe(
             catchError((err) => {
-              this.error.set(this.api.errorMessage(err));
+              this.canRetry.set(err?.status !== 404 && err?.status !== 422);
+              this.error.set(
+                err?.status === 422
+                  ? $localize`:@@catalogueErrorNotFound:This Catalogue record is unavailable.`
+                  : this.api.errorMessage(err),
+              );
               return of(null);
             }),
           );
@@ -97,11 +131,40 @@ export class CatalogueGuidePage implements OnDestroy {
       )
       .subscribe((item) => {
         this.item.set(item);
-        if (this.packaging() && this.route.snapshot.fragment === 'packaging') {
-          this.selectedKey.set('packaging');
-        }
         this.loading.set(false);
+        if (item) this.restoreChapter(this.route.snapshot.fragment);
       });
+  }
+
+  private restoreChapter(fragment: string | null): void {
+    const stages = this.item()?.guide?.generations ?? [];
+    const key = fragment?.startsWith('edition-')
+      ? fragment.slice('edition-'.length)
+      : this.route.snapshot.queryParamMap?.get('generation');
+    const chapter =
+      fragment === 'packaging' && this.packaging()
+        ? 'packaging'
+        : fragment === 'facts' && this.notes().length
+          ? 'facts'
+          : stages.find((stage) => stage.key === key)?.key;
+    this.selectedKey.set(chapter ?? '');
+    if (!chapter) return;
+    afterNextRender(
+      () => {
+        if (chapter !== this.selectedKey()) return;
+        const anchor = this.chapterId(chapter);
+        const target = this.host.nativeElement.ownerDocument.getElementById(anchor);
+        if (target && this.host.nativeElement.contains(target)) {
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ block: 'start' });
+        }
+      },
+      { injector: this.injector },
+    );
+  }
+
+  private chapterId(key: string): string {
+    return key === 'facts' || key === 'packaging' ? key : 'edition-' + key;
   }
 
   private reportSelection() {
@@ -123,6 +186,11 @@ export class CatalogueGuidePage implements OnDestroy {
     };
   }
 
+  protected jumpToNotes(): void {
+    const target = this.notesSection();
+    if (target) this.jump('facts', target.nativeElement);
+  }
+
   protected jumpToPackaging(): void {
     const section = this.packagingSection();
     if (section) this.jump('packaging', section.nativeElement);
@@ -131,6 +199,16 @@ export class CatalogueGuidePage implements OnDestroy {
   protected jump(key: string, section: Element): void {
     if (!(section instanceof HTMLElement)) return;
     this.selectedKey.set(key);
+    const fragment = this.chapterId(key);
+    if (this.route.snapshot.fragment !== fragment) {
+      void this.router.navigate([], {
+        relativeTo: this.route,
+        queryParamsHandling: 'preserve',
+        state: this.catalogueState,
+        fragment,
+        replaceUrl: true,
+      });
+    }
     section.focus({ preventScroll: true });
     section.scrollIntoView({ block: 'start' });
   }

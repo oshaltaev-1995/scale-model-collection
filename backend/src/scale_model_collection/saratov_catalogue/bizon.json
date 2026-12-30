@@ -1,0 +1,270 @@
+{
+  "item_id": "35a52b22-fb6e-4836-bc1f-23981cc677cb",
+  "number": "",
+  "civilian_execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+  "description": {
+    "ru": "У «Бизона» за кабиной начинается грузовая площадка. За знакомым передком «Нивы» скрывается удлинённое основание. Разглядеть разницу легче всего сбоку, если совместить передние колёса двух машинок.",
+    "en": "A pickup bed sits behind the familiar Niva nose on an extended base. Line up the front wheels with a standard Niva to compare the profiles."
+  },
+  "generations": [
+    {
+      "key": "pickup",
+      "example_colour_id": null,
+      "period": "≈1998–2012",
+      "label": {
+        "ru": "Грузовой выпуск",
+        "en": "Pickup release"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У пикапа кабина и грузовая площадка закреплены на удлинённом основании. От заводской модели частную переделку порой отличают только стыки деталей, рельеф отливки и маркировка рамы.",
+        "en": "The cab and pickup bed sit on an extended base. The way the parts meet, the relief of the casting and the frame markings can help distinguish a factory model from a conversion."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "pickup"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "red-tilt-green",
+          "hex": "#AB3B38",
+          "generations": [
+            "pickup"
+          ],
+          "name": {
+            "ru": "Красная кабина, зелёный тент",
+            "en": "Red cab, green canopy"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+        },
+        {
+          "key": "red-tilt-blue",
+          "hex": "#AB3B38",
+          "generations": [
+            "pickup"
+          ],
+          "name": {
+            "ru": "Красная кабина, синий тент",
+            "en": "Red cab, blue canopy"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+        },
+        {
+          "key": "deep-cherry-tilt-green",
+          "hex": "#762336",
+          "generations": [
+            "pickup"
+          ],
+          "name": {
+            "ru": "Вишнёвая кабина, зелёный тент",
+            "en": "Cherry red cab, green canopy"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+        },
+        {
+          "key": "deep-cherry-tilt-blue",
+          "hex": "#762336",
+          "generations": [
+            "pickup"
+          ],
+          "name": {
+            "ru": "Вишнёвая кабина, синий тент",
+            "en": "Cherry red cab, blue canopy"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+        },
+        {
+          "key": "green-tilt-blue",
+          "hex": "#527F58",
+          "generations": [
+            "pickup"
+          ],
+          "name": {
+            "ru": "Зелёная кабина, синий тент",
+            "en": "Green cab, blue canopy"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+        },
+        {
+          "key": "blue-tilt-green",
+          "hex": "#305195",
+          "generations": [
+            "pickup"
+          ],
+          "name": {
+            "ru": "Синяя кабина, зелёный тент",
+            "en": "Blue cab, green canopy"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+        },
+        {
+          "key": "red-tilt-white",
+          "hex": "#D73929",
+          "generations": [
+            "pickup"
+          ],
+          "name": {
+            "ru": "Красная кабина, белый тент",
+            "en": "Red cab, white tarp"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "id": "4b4684e2-a5ca-580e-a655-b4b825c3ee4a",
+      "previous_id": "guide-trailer",
+      "generations": [
+        "pickup"
+      ],
+      "name": {
+        "ru": "С прицепом",
+        "en": "With trailer"
+      },
+      "note": {
+        "ru": "У пикапа и одноосного прицепа одинаковые красные борта и голубые тенты. Перед решёткой радиатора стоит хромированная дуга с двумя фарами.",
+        "en": "The pickup and single-axle trailer have matching red sides and pale blue covers. A chrome bar with two lamps protects the grille."
+      },
+      "shades": [
+        {
+          "key": "turquoise-blue-tilts",
+          "hex": "#14817C",
+          "generations": [
+            "pickup"
+          ],
+          "name": {
+            "ru": "Бирюзовая кабина, голубые тенты",
+            "en": "Turquoise cab, light blue covers"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "21436a23-75ee-5344-9ddc-0689840e6321",
+      "colour_key": "red-tilt-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "f566416d-621b-51c5-ae41-46e5839d6f27",
+      "colour_key": "red-tilt-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "24dad151-1bd2-5211-af04-a1b98500f757",
+      "colour_key": "deep-cherry-tilt-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "bb8ba690-8040-5316-bedc-1add50c6f64f",
+      "colour_key": "deep-cherry-tilt-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "dbba3047-de29-54d8-b10e-25f16a82a5f8",
+      "colour_key": "green-tilt-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "b12edd8f-1eab-5e0a-a899-e100b7fca9ee",
+      "colour_key": "blue-tilt-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "691e1335-3f69-599b-aa71-6786b09562d0",
+      "colour_key": "red-tilt-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "b4f664f5-751e-5914-8b41-39e6924aa6c1",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "be755135-6ecc-5234-8f4e-1be0c6e432d4",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "f4926c28-3d3e-5d69-9e69-e12abba599df",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "006dacf9-a429-5318-b48e-f82576928f7f",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "1468d3bb-9cae-5bf7-90c8-b0a9099ed322",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "af1ad2ef-29d4-5dce-ab31-a8704643982f",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4002aa08-1490-5df3-947c-2ddc7aef34fb",
+      "colour_id": "7a7c1091-b914-57d5-9dee-5467374a5c2e",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    },
+    {
+      "generation": "pickup",
+      "execution_id": "4b4684e2-a5ca-580e-a655-b4b825c3ee4a",
+      "colour_id": "28eae931-abf2-516d-bdef-2fdfb8af56f6",
+      "colour_key": "turquoise-blue-tilts",
+      "evidence": "Saratov web catalogue 2026-12-31 · 35a52b22-fb6e-4836-bc1f-23981cc677cb"
+    }
+  ]
+}

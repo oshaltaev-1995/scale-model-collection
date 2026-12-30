@@ -1,0 +1,481 @@
+{
+  "item_id": "9cc721b6-4a92-4ed4-a1e8-959cd5a69fca",
+  "number": "",
+  "civilian_execution_id": "guide-civilian",
+  "description": {
+    "ru": "Через длинный ряд окон пассажирской «ГАЗели» хорошо видны сиденья. У «Комби» часть боковых окон уступает место глухим панелям. Здесь для сравнения собраны служебные микроавтобусы семейства. По одной фотографии борта часто трудно отличить ГАЗ-3221 от ГАЗ-32213. Точный индекс подскажут основание и коробка. Годы рядом с типом решётки показывают, когда такой передок появился в семействе.",
+    "en": "Rows of seats are visible through the long run of side windows. The crew van has solid panels towards the rear. This guide groups service minibuses in the family for comparison. A side view alone rarely distinguishes a GAZ-3221 from a GAZ-32213. Look for the precise designation on the box or base. The dates refer to the first appearance of each front across the family."
+  },
+  "generations": [
+    {
+      "key": "black",
+      "example_colour_id": null,
+      "period": "2002+",
+      "label": {
+        "ru": "Чёрная решётка",
+        "en": "Black grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, тёмная облицовка",
+        "en": "Rectangular headlamps and dark trim"
+      },
+      "text": {
+        "ru": "У белого микроавтобуса ФСБ России встречается и чёрная решётка. На голубой машине судебных приставов за передней дверью виден целый ряд окон. Если окна заканчиваются сразу за вторым рядом сидений, перед вами «Комби» с похожей надписью.",
+        "en": "The white FSB minibus can have a black grille. On the light blue bailiffs’ vehicle look for the full row of windows behind the cab. If the windows stop after the second row of seats, you have a crew van in similar markings."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    },
+    {
+      "key": "nose",
+      "example_colour_id": null,
+      "period": "≈2004+",
+      "label": {
+        "ru": "Хромированная решётка",
+        "en": "Chrome grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, блестящая облицовка",
+        "en": "Rectangular headlamps and bright trim"
+      },
+      "text": {
+        "ru": "Хром хорошо виден между прямоугольными фарами. Сравните белые машины ФСБ и полиции с памятным выпуском ко Дню космонавтики. На последнем рядом с дверью помещён портрет Гагарина, а на капоте написано «50 лет».",
+        "en": "Bright trim stands out between the rectangular headlights. Compare the white FSB and police vehicles with the Cosmonautics Day edition. It carries a portrait of Yuri Gagarin on the door and a 50th anniversary inscription on the bonnet."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    },
+    {
+      "key": "facelift",
+      "example_colour_id": null,
+      "period": "≈2006–2012",
+      "label": {
+        "ru": "Косые фары",
+        "en": "Swept-back headlamps"
+      },
+      "clue": {
+        "ru": "Наружные углы фар подняты к крыльям",
+        "en": "The outer corners of the lights sweep up towards the wings"
+      },
+      "text": {
+        "ru": "У поздних микроавтобусов внешние углы фар приподняты. Такая облицовка встречается и у серых машин ДПС, и у красных пожарных «ГАЗелей» с белой полосой и номером «01».",
+        "en": "Late minibuses have headlamps with upswept outer corners. This front end appears on grey traffic police vehicles and red fire service GAZelles with a white stripe and 01 markings."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "26fab3fc-d0af-5908-8d9f-ca36926358a8",
+      "generations": [
+        "nose"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "id": "6c2e9875-db87-52a8-9357-2d260024504c",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "black",
+        "nose",
+        "facelift"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": {
+        "ru": "У белого микроавтобуса прямоугольные фары. На более поздних машинах передняя облицовка и фары менялись.",
+        "en": "The white minibus has rectangular headlights. Later versions used different headlights and front trim."
+      },
+      "shades": [
+        {
+          "key": "minibus-white",
+          "hex": "#EEEFEA",
+          "generations": [
+            "black",
+            "nose",
+            "facelift"
+          ],
+          "name": {
+            "ru": "Белый · прямоугольные фары",
+            "en": "White · rectangular headlights"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "id": "82013246-ff3e-567b-b427-564bdc5ba59a",
+      "previous_id": "guide-fsb-black",
+      "generations": [
+        "black"
+      ],
+      "name": {
+        "ru": "ФСБ России, чёрная решётка",
+        "en": "FSB, black grille"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#FFFFFF",
+          "generations": [
+            "black"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "id": "e409b4cf-5ceb-52c1-860f-bac54e27551b",
+      "previous_id": "guide-bailiffs",
+      "generations": [
+        "black"
+      ],
+      "name": {
+        "ru": "Служба судебных приставов",
+        "en": "Bailiff service"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "light-blue",
+          "hex": "#86B3D5",
+          "generations": [
+            "black"
+          ],
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "id": "aec37fc0-2cef-5ed5-8ebe-4166eafb1b98",
+      "previous_id": "guide-space",
+      "generations": [
+        "nose"
+      ],
+      "name": {
+        "ru": "День космонавтики, 50 лет",
+        "en": "Cosmonautics Day, 50th anniversary"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white-anniversary",
+          "hex": "#F4F2E9",
+          "generations": [
+            "nose"
+          ],
+          "name": {
+            "ru": "Белый с портретом Гагарина",
+            "en": "White with a portrait of Gagarin"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "id": "75790397-95b9-5b83-8a07-709c0e1174f3",
+      "previous_id": "guide-police",
+      "generations": [
+        "nose"
+      ],
+      "name": {
+        "ru": "Полиция, дежурная часть",
+        "en": "Police duty unit"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white-service",
+          "hex": "#F4F2E9",
+          "generations": [
+            "nose"
+          ],
+          "name": {
+            "ru": "Белый с синей полосой",
+            "en": "White with a blue stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "id": "8cc596c7-9b43-573f-be41-75be046030a3",
+      "previous_id": "guide-dps",
+      "generations": [
+        "facelift"
+      ],
+      "name": {
+        "ru": "ДПС, милиция",
+        "en": "Militia, traffic patrol"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "grey-service",
+          "hex": "#B6B6AA",
+          "generations": [
+            "facelift"
+          ],
+          "name": {
+            "ru": "Серый с синей полосой",
+            "en": "Grey with a blue stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "id": "63e3a669-f0ed-542b-b8f0-43a64e3042db",
+      "previous_id": "guide-fire",
+      "generations": [
+        "facelift"
+      ],
+      "name": {
+        "ru": "Пожарная «01»",
+        "en": "Fire service 01"
+      },
+      "note": {
+        "ru": "У пожарной машины с надписью «01» остеклён весь пассажирский салон, а на капоте проходят две белые полосы.",
+        "en": "The fire bus marked 01 has full passenger glazing and two white stripes on its bonnet."
+      },
+      "shades": [
+        {
+          "key": "red-white",
+          "hex": "#C82A2D",
+          "generations": [
+            "facelift"
+          ],
+          "name": {
+            "ru": "Красный с белой полосой",
+            "en": "Red with a white stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "id": "76b83d0e-07d3-5305-b20f-e03c8bdfd29b",
+      "previous_id": "guide-rescue",
+      "generations": [],
+      "name": {
+        "ru": "МЧС, оперативная группа",
+        "en": "Emergency response unit"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white-emergency",
+          "hex": "#F4F2E9",
+          "generations": [],
+          "name": {
+            "ru": "Белый с синими и оранжевыми полосами",
+            "en": "White with blue and orange stripes"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "id": "f3e7c2cc-3c9b-5a59-8840-f3033a7caa6b",
+      "previous_id": "guide-tax",
+      "generations": [],
+      "name": {
+        "ru": "Налоговая полиция",
+        "en": "Tax police"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white-service",
+          "hex": "#F4F2E9",
+          "generations": [],
+          "name": {
+            "ru": "Белый с синей полосой",
+            "en": "White with a blue stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "id": "b5ee95c4-cb08-55c9-a296-82a4a0ea364c",
+      "generations": [
+        "nose"
+      ],
+      "name": {
+        "ru": "Прокуратура России",
+        "en": "Prosecutor’s Office of Russia"
+      },
+      "note": {
+        "ru": "На синем металлике хорошо видны две красные полосы на капоте. Ещё одна проходит под окнами. На ней белыми буквами написано «Прокуратура России». Сразу за сине-белой балкой на крыше виден прямоугольный люк.",
+        "en": "Two red stripes run down the metallic blue bonnet. A third, below the windows, bears the words ПРОКУРАТУРА РОССИИ in white. A rectangular hatch sits just behind the blue and white light bar."
+      },
+      "shades": [
+        {
+          "key": "prosecutor-blue",
+          "hex": "#2460AA",
+          "generations": [
+            "nose"
+          ],
+          "name": {
+            "ru": "Синий металлик",
+            "en": "Metallic blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "nose",
+      "execution_id": "26fab3fc-d0af-5908-8d9f-ca36926358a8",
+      "colour_id": "1a6388cc-1063-5d50-b9b9-4cf42bdbbacd",
+      "colour_key": "documented-colour",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "black",
+      "execution_id": "82013246-ff3e-567b-b427-564bdc5ba59a",
+      "colour_id": "eec606e6-471f-546e-b3f3-2c7dc390d230",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "black",
+      "execution_id": "e409b4cf-5ceb-52c1-860f-bac54e27551b",
+      "colour_id": "7e7d2824-0fa0-5c09-b258-6f44650b7f6d",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "aec37fc0-2cef-5ed5-8ebe-4166eafb1b98",
+      "colour_id": "f40ba4ea-78c3-505b-8acc-b3ffa3a41776",
+      "colour_key": "white-anniversary",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "75790397-95b9-5b83-8a07-709c0e1174f3",
+      "colour_id": "207af8b2-6771-5ba7-9f02-9506380713bd",
+      "colour_key": "white-service",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "8cc596c7-9b43-573f-be41-75be046030a3",
+      "colour_id": "d2284cae-9267-5ba5-8fda-f8f35885b684",
+      "colour_key": "grey-service",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "63e3a669-f0ed-542b-b8f0-43a64e3042db",
+      "colour_id": "4dea5f1f-1438-53a7-9cd8-fd688d1606de",
+      "colour_key": "red-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "black",
+      "execution_id": "6c2e9875-db87-52a8-9357-2d260024504c",
+      "colour_id": "88d93039-80a7-557c-85c7-c180e170b2f8",
+      "colour_key": "minibus-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "6c2e9875-db87-52a8-9357-2d260024504c",
+      "colour_id": "88d93039-80a7-557c-85c7-c180e170b2f8",
+      "colour_key": "minibus-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "6c2e9875-db87-52a8-9357-2d260024504c",
+      "colour_id": "88d93039-80a7-557c-85c7-c180e170b2f8",
+      "colour_key": "minibus-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "6c2e9875-db87-52a8-9357-2d260024504c",
+      "colour_id": "d54a1647-c9b8-589b-9420-a6154fc033d2",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "6c2e9875-db87-52a8-9357-2d260024504c",
+      "colour_id": "c4b9c4d7-0999-5de3-b25d-6fef697de656",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "6c2e9875-db87-52a8-9357-2d260024504c",
+      "colour_id": "17bd25e7-55a8-514b-bf8b-ee87ff0bdf74",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "6c2e9875-db87-52a8-9357-2d260024504c",
+      "colour_id": "fafac75d-cb72-5e50-a08b-de184adb60b1",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "6c2e9875-db87-52a8-9357-2d260024504c",
+      "colour_id": "a104ce5b-48fc-527d-9b07-35407b17fe9d",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "facelift",
+      "execution_id": "6c2e9875-db87-52a8-9357-2d260024504c",
+      "colour_id": "4dd92a1c-2541-5c5d-aa47-a85f516bac6b",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "b5ee95c4-cb08-55c9-a296-82a4a0ea364c",
+      "colour_id": "d5ce72bb-9d76-5d96-8df1-d82eb6fa659c",
+      "colour_key": "prosecutor-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 9cc721b6-4a92-4ed4-a1e8-959cd5a69fca"
+    }
+  ]
+}

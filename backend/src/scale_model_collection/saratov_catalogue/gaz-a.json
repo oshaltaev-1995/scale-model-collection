@@ -1,0 +1,233 @@
+{
+  "item_id": "7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad",
+  "number": "",
+  "civilian_execution_id": "0e4bc3b6-674b-5943-89a1-3dee6ee29670",
+  "description": {
+    "ru": "ГАЗ-А изображает автомобиль довоенных лет, но свою миниатюрную историю он начал лишь в конце восьмидесятых. Взгляните на крылья снизу. Их материал и блеск мелких деталей подсказывают, к какой части этой истории относится машинка.",
+    "en": "The pre-war car became a Saratov miniature only in the late eighties. Examine the wings from below. Material and plating help place the model in time."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": null,
+      "period": "≈1988–1991",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Металлическое днище и передние крылья",
+        "en": "Metal base and front wings"
+      },
+      "text": {
+        "ru": "У первых фаэтонов ГАЗ-А и днище, и передние крылья отливали из металла. Материал хорошо виден с внутренней стороны крыльев над колёсами. На ранних машинах много мелких хромированных деталей.",
+        "en": "Early GAZ-A phaetons have cast metal bases and front wings. The material is visible inside the wheel arches. These cars have numerous small chrome fittings."
+      }
+    },
+    {
+      "key": "transition",
+      "example_colour_id": null,
+      "period": "1992–1995",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Переход на пластмассу около 1993 года",
+        "en": "The switch to plastic around 1993"
+      },
+      "text": {
+        "ru": "На рубеже 1992 и 1993 годов особенно полезно заглянуть под машинку. Примерно с 1993 года и днище, и передние крылья стали делать из пластмассы. Сверьте обе детали, прежде чем датировать экземпляр по коробке. У выпусков 1994–1995 годов менялась ещё и форма тента.",
+        "en": "For a car from 1992 or 1993 the underside is especially useful. Around 1993 the factory switched both the base and the front wings to plastic. Check both parts before dating a car by its box. The shape of the folding top also varied in 1994–95."
+      }
+    },
+    {
+      "key": "middle",
+      "example_colour_id": null,
+      "period": "≈1996–2004",
+      "label": {
+        "ru": "Упрощённая отделка",
+        "en": "Simpler trim"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На части машин пропало блестящее покрытие. В этот период встречается и пожарное исполнение. Проверяйте крепления оборудования к кузову.",
+        "en": "Some cars lost bright plating. Fire versions also appear. Check equipment mountings."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈2004–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Возвращение декора",
+        "en": "Trim returns"
+      },
+      "text": {
+        "ru": "Часть декоративных деталей вернулась. У поздней машины найдите имя изготовителя на самой модели или коробке. Встречается обозначение New Tantal.",
+        "en": "Some trim returned. Look for the maker on the car or box, including New Tantal."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "0e4bc3b6-674b-5943-89a1-3dee6ee29670",
+      "generations": [
+        "initial",
+        "transition",
+        "middle",
+        "reissue"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "extra27-red",
+          "hex": "#BE4B47",
+          "generations": [
+            "initial"
+          ],
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    },
+    {
+      "id": "80ca2d00-48fd-5d5b-b559-507b1c033077",
+      "previous_id": "guide-fire",
+      "generations": [
+        "middle"
+      ],
+      "name": {
+        "ru": "Пожарное",
+        "en": "Fire service"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "tank-red",
+          "hex": "#BC251C",
+          "generations": [
+            "middle"
+          ],
+          "name": {
+            "ru": "Красный с чёрной лестницей",
+            "en": "Red tank and black ladder"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    },
+    {
+      "id": "dfb39592-f738-58f2-ba3b-14599be7ad73",
+      "previous_id": "guide-folded",
+      "generations": [
+        "transition"
+      ],
+      "name": {
+        "ru": "Со сложенным тентом",
+        "en": "With folded soft top"
+      },
+      "note": {
+        "ru": "У этого фаэтона за спинкой заднего сиденья виден сложенный тент. Происхождение открытой версии обсуждается. Похожие модели дорабатывали и в мастерских.",
+        "en": "The folded top rests behind the rear bench. The origin of this open version is debated. Similar conversions were also made by workshops."
+      },
+      "shades": [
+        {
+          "key": "open-black",
+          "hex": "#202123",
+          "generations": [
+            "transition"
+          ],
+          "name": {
+            "ru": "Чёрный со сложенным верхом",
+            "en": "Black with folded roof"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "initial",
+      "execution_id": "0e4bc3b6-674b-5943-89a1-3dee6ee29670",
+      "colour_id": "4ff7eb18-2add-50cf-a15a-8e677b0c43ce",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "0e4bc3b6-674b-5943-89a1-3dee6ee29670",
+      "colour_id": "0b3971ff-2858-5b01-b963-9a885945b69a",
+      "colour_key": "extra27-red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "0e4bc3b6-674b-5943-89a1-3dee6ee29670",
+      "colour_id": "fa21c637-d676-54e9-b8a6-4a67744c23cd",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "0e4bc3b6-674b-5943-89a1-3dee6ee29670",
+      "colour_id": "ee62642e-594d-5a51-9c2c-884d662378dc",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "0e4bc3b6-674b-5943-89a1-3dee6ee29670",
+      "colour_id": "4a84edee-6ed4-538a-ba01-c2442c431900",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "0e4bc3b6-674b-5943-89a1-3dee6ee29670",
+      "colour_id": "a9e14a81-a029-511a-8a56-9291c3f7ad7a",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "0e4bc3b6-674b-5943-89a1-3dee6ee29670",
+      "colour_id": "a596abc5-a911-5a68-bc4e-f942a2d6ae9e",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    },
+    {
+      "generation": "middle",
+      "execution_id": "80ca2d00-48fd-5d5b-b559-507b1c033077",
+      "colour_id": "6563f868-8535-59b0-a096-4db7855f2cd4",
+      "colour_key": "tank-red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    },
+    {
+      "generation": "transition",
+      "execution_id": "dfb39592-f738-58f2-ba3b-14599be7ad73",
+      "colour_id": "880a0787-0223-5835-a9ff-a5ee9e1e61da",
+      "colour_key": "open-black",
+      "evidence": "Saratov web catalogue 2026-12-31 · 7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+    }
+  ]
+}

@@ -390,6 +390,16 @@
         </section>
       </div>
 
+      @if (
+        record.id === 'bda9fc22-47f8-46c2-b592-976b3276321a' ||
+        record.id === '3a597ae5-7e35-457c-b7c8-d28bab814b80'
+      ) {
+        <app-niva-set
+          id="skif"
+          [paintId]="selectedColourId()"
+          [isCar]="record.id === 'bda9fc22-47f8-46c2-b592-976b3276321a'"
+        />
+      }
       @if (release.exchangeEnabled && capabilities.messagingExchangeEnabled()) {
         <section class="exchange-section ui-surface" aria-labelledby="catalogue-exchange-title">
           <div class="section-heading">

@@ -14,6 +14,8 @@ services:
     pull_policy: never
     command: ["uv", "run", "python", "scripts/run_behind_proxy.py"]
     environment:
+      SMC_SARATOV_CATALOGUE_ENABLED: ${SMC_SARATOV_CATALOGUE_ENABLED:-false}
+      SMC_CATALOGUE_RENDITIONS_SHA256: ${SMC_CATALOGUE_RENDITIONS_SHA256:-}
       SMC_TRUSTED_PROXY_IP: ${SMC_TRUSTED_PROXY_IP:?Set one exact private edge peer IP}
     restart: *restart
     init: true

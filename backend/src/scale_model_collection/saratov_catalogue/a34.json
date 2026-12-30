@@ -1,0 +1,479 @@
+{
+  "item_id": "cef586aa-4564-41b8-8b01-53b0b5be0c35",
+  "number": "A34",
+  "civilian_execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+  "description": {
+    "ru": "На ранних УАЗ-469 дверные ручки короткие. Такие ручки встречались и позже, поэтому при датировке важны также материал рамы и форма буксирного крюка.\n\nО выпуске миниатюры писали уже летом 1983 года. Хорошо известны серийные машины 1984–1985 годов.",
+    "en": "Early UAZ-469s have short door handles. The factory also used them later, so the frame material and the shape of the tow hook help date the model.\n\nThe press mentioned the miniature as early as summer 1983. Production examples from 1984–85 are well documented."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": null,
+      "period": "1984–1985",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Короткие ручки и металлическая рама",
+        "en": "Short handles and metal frame"
+      },
+      "text": {
+        "ru": "У ранних УАЗов с короткими ручками рама металлическая. Концы осей бывают плоскими, но для датировки надёжнее сверить маркировку рамы.",
+        "en": "Early UAZ models with short handles have a metal frame. The axle ends can be flat, but the frame markings give a better indication of age."
+      }
+    },
+    {
+      "key": "soviet",
+      "example_colour_id": null,
+      "period": "≈1986–1991",
+      "label": {
+        "ru": "Поздние советские",
+        "en": "Later Soviet releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Ручки удлинились примерно тогда, когда появились пластмассовые рамы. Одни детали ещё лежали в запасе, другие уже поступали на сборку. Смешанные сочетания вполне возможны.\n\nВ 1980-х на Ульяновском автозаводе миниатюры красили теми же эмалями, что и настоящие УАЗы. Помимо привычного хаки встречался бежевый цвет.",
+        "en": "Long handles appeared around the change to plastic frames. Stocks overlapped and mixed combinations are possible.\n\nIn the 1980s the Ulyanovsk plant used its full-size vehicle enamels on miniatures too. Examples are known in beige as well as khaki."
+      }
+    },
+    {
+      "key": "transition",
+      "example_colour_id": null,
+      "period": "≈1991–1994",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Удлинённый крюк",
+        "en": "Longer hook"
+      },
+      "text": {
+        "ru": "Около 1991 года крюк стал длиннее. Металлические рамы на время вернулись. С 1992 года на части машин можно прочесть российскую маркировку.\n\nВ 1991–1992 годах среди УАЗов ульяновской сборки уже встречалась «Белая ночь». Несмотря на название, кузов у неё светло-серый. У голубой эмали тоже было своё название — «перванж». Краску кузова и цвет тента лучше записывать отдельно. Даже в одной партии тенты могли различаться.",
+        "en": "A longer hook appeared around 1991 and metal frames briefly returned. Russian markings occur from 1992.\n\nBy 1991–92 UAZ models assembled in Ulyanovsk included White Night, a pale grey rather than pure white. The pale blue enamel was known as pervanzh. Record the body and soft top colours separately. Tops could differ even within a batch."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈1994–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Пластмассовая рама и запаска",
+        "en": "Plastic frame and spare"
+      },
+      "text": {
+        "ru": "У позднего УАЗа сравните запаску, рисунок решётки и диски. Примерно с середины девяностых блестящих деталей становится меньше. На служебных машинах проверьте ещё и эмблемы.\n\nПримерно с середины 1990-х у моделей ульяновской сборки встречается вишнёвая окраска. Среди служебных УАЗов интересен таможенный вариант с тёмными дверями и капотом, белыми крыльями и синим маячком. На передней двери в белом кольце одна над другой стоят надписи «CLO» и «ТАМОЖНЯ».",
+        "en": "Compare the spare, grille and wheels. Bright trim declined around the mid-nineties. Check service insignia separately.\n\nCherry-coloured UAZs assembled in Ulyanovsk are known from around the mid-1990s. One customs version combines dark doors and bonnet with white wings and a blue beacon. The front door has a white ring enclosing CLO above ТАМОЖНЯ."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "generations": [
+        "early",
+        "soviet",
+        "transition",
+        "reissue"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "khaki",
+          "hex": "#8C8B67",
+          "generations": [],
+          "name": {
+            "ru": "Хаки",
+            "en": "Khaki"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        },
+        {
+          "key": "extra27-wine",
+          "hex": "#7D3132",
+          "generations": [],
+          "name": {
+            "ru": "Бордовый с серым тентом",
+            "en": "Burgundy with grey top"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        },
+        {
+          "key": "extra27-azure",
+          "hex": "#377DB6",
+          "generations": [],
+          "name": {
+            "ru": "Синий с серым тентом",
+            "en": "Blue with grey top"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        },
+        {
+          "key": "extra27-mint",
+          "hex": "#79C6A7",
+          "generations": [],
+          "name": {
+            "ru": "Мятный",
+            "en": "Mint green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        },
+        {
+          "key": "extra27-sand",
+          "hex": "#CF936F",
+          "generations": [],
+          "name": {
+            "ru": "Песочно-розовый",
+            "en": "Desert pink"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        },
+        {
+          "key": "extra27-gold",
+          "hex": "#E3A81A",
+          "generations": [
+            "soviet"
+          ],
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        },
+        {
+          "key": "extra27-green",
+          "hex": "#31916A",
+          "generations": [],
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        },
+        {
+          "key": "extra27-red",
+          "hex": "#BC4240",
+          "generations": [
+            "soviet"
+          ],
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        },
+        {
+          "key": "extra27-orange",
+          "hex": "#D57832",
+          "generations": [],
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "id": "b948366a-6f61-591c-962e-17c03b6c9c79",
+      "previous_id": "guide-army",
+      "generations": [
+        "early",
+        "soviet",
+        "transition",
+        "reissue"
+      ],
+      "name": {
+        "ru": "Военное",
+        "en": "Military"
+      },
+      "note": {
+        "ru": "У военных УАЗов встречаются хаки и оливковый. Отдельно известны поздние машины в камуфляже. Точные годы выпуска каждой окраски пока неизвестны.",
+        "en": "Military UAZ models are known in khaki and olive, with camouflage on some later releases. The dates of the individual finishes remain uncertain."
+      },
+      "shades": [
+        {
+          "key": "khaki",
+          "hex": "#6A5F29",
+          "generations": [],
+          "name": {
+            "ru": "Хаки",
+            "en": "Khaki"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        },
+        {
+          "key": "olive",
+          "hex": "#777B4C",
+          "generations": [],
+          "name": {
+            "ru": "Оливковый",
+            "en": "Olive"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "id": "1c1bddb8-e4ea-59a5-ac42-063398f56b1f",
+      "previous_id": "guide-patrol",
+      "generations": [
+        "reissue"
+      ],
+      "name": {
+        "ru": "ГАИ",
+        "en": "Traffic police"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "patrol-02",
+          "hex": "#273F91",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Сине-белый · «02»",
+            "en": "Blue and white · 02"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "id": "bb8a1129-3173-5dc1-8457-8240d87540ca",
+      "previous_id": "guide-fire",
+      "generations": [
+        "reissue"
+      ],
+      "name": {
+        "ru": "Пожарное",
+        "en": "Fire service"
+      },
+      "note": {
+        "ru": "Расположение и детали рисунка на иллюстрации условны.",
+        "en": "The illustration approximates the design and placement of the markings."
+      },
+      "shades": [
+        {
+          "key": "red-white",
+          "hex": "#C82A2D",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Красно-белый",
+            "en": "Red and white"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "id": "b9feb814-ab62-5ce9-af49-ea3468a5fcc2",
+      "generations": [],
+      "name": {
+        "ru": "Спортивный № 3",
+        "en": "Sport No. 3"
+      },
+      "note": {
+        "ru": "Открытый кузов с каркасом. Две синие полосы на капоте, три дополнительные фары и красный номер 3 над рамкой стекла и на двери.",
+        "en": "Open body with a roll cage, twin blue stripes, three spotlights and a red No. 3 above the windscreen and on the door."
+      },
+      "shades": [
+        {
+          "key": "cream",
+          "hex": "#DAD4C3",
+          "generations": [],
+          "name": {
+            "ru": "Светло-бежевый",
+            "en": "Light beige"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "id": "09a957ae-16ad-58b9-9aad-0c2ec1cfc009",
+      "generations": [],
+      "name": {
+        "ru": "Ралли № 2 · с тентом",
+        "en": "Rally No. 2 · soft top"
+      },
+      "note": {
+        "ru": "На чёрном тенте две зелёные полосы и белая двойка. На капоте под надписью «Ралли» красная полоса.",
+        "en": "Black soft top with a white No. 2 between two green stripes. Red bar beneath white bonnet lettering."
+      },
+      "shades": [
+        {
+          "key": "blue",
+          "hex": "#184883",
+          "generations": [],
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "id": "730c70d5-5fa6-56d8-9997-087b12afadd3",
+      "generations": [],
+      "name": {
+        "ru": "Спортивный № 2 · открытый",
+        "en": "Sport No. 2 · open top"
+      },
+      "note": {
+        "ru": "Красная двойка на двери. У открытой машины светлый кузов, каркас и чёрные колёса.",
+        "en": "Red No. 2 on the door. Light open body, roll cage and black wheels."
+      },
+      "shades": [
+        {
+          "key": "cream",
+          "hex": "#DCD7C6",
+          "generations": [],
+          "name": {
+            "ru": "Светло-бежевый",
+            "en": "Light beige"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "id": "4041bb0c-63b7-5b11-938d-fe1ed2c61941",
+      "generations": [
+        "transition",
+        "reissue"
+      ],
+      "name": {
+        "ru": "Таможня · CLO",
+        "en": "Customs · CLO"
+      },
+      "note": {
+        "ru": "На чёрном капоте две белые полосы. На передней двери внутри белого кольца — «CLO» и «ТАМОЖНЯ». На сером тенте установлен синий маячок. Известен экземпляр 1990-х годов, его точная дата выпуска не установлена.",
+        "en": "Two white stripes run down the black bonnet. CLO and ТАМОЖНЯ appear in a white ring on the front door. The grey top carries a blue beacon. The model is attributed to the 1990s, but its exact year is unknown."
+      },
+      "shades": [
+        {
+          "key": "customs-clo",
+          "hex": "#303033",
+          "generations": [
+            "transition",
+            "reissue"
+          ],
+          "name": {
+            "ru": "Чёрно-белый с серым тентом",
+            "en": "Black and white · grey top"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "soviet",
+      "execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "colour_id": "bd92eabd-4295-5a0e-89a4-22cd69bd95e7",
+      "colour_key": "beige",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "soviet",
+      "execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "colour_id": "88e44885-d523-5b0a-ad0f-3327e9772122",
+      "colour_key": "extra27-gold",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "soviet",
+      "execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "colour_id": "e550d955-0787-564a-a619-39140d9daf0b",
+      "colour_key": "extra27-red",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "soviet",
+      "execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "colour_id": "82eb941d-1353-536d-8791-63de2b8497ff",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "soviet",
+      "execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "colour_id": "5e368db7-a4ae-50b8-b286-a91800f23b2b",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "soviet",
+      "execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "colour_id": "b43840a3-6398-53c4-beb3-a0e5923e8b48",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "soviet",
+      "execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "colour_id": "86c88870-c74d-5e75-9dc4-be92baafe944",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "soviet",
+      "execution_id": "d8899a1f-1881-5ed2-9924-6ed2b8a14618",
+      "colour_id": "c316de3d-752b-5821-b2a1-6cc2bd0990f8",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "bb8a1129-3173-5dc1-8457-8240d87540ca",
+      "colour_id": "035037ba-6934-5f6b-8efd-b7be3811768d",
+      "colour_key": "red-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "1c1bddb8-e4ea-59a5-ac42-063398f56b1f",
+      "colour_id": "26267cd7-b2ff-5d2a-b384-7beef96aaf77",
+      "colour_key": "patrol-02",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "transition",
+      "execution_id": "4041bb0c-63b7-5b11-938d-fe1ed2c61941",
+      "colour_id": "ed9c4b20-014f-5bd9-a3f5-6d27c6e49309",
+      "colour_key": "customs-clo",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4041bb0c-63b7-5b11-938d-fe1ed2c61941",
+      "colour_id": "ed9c4b20-014f-5bd9-a3f5-6d27c6e49309",
+      "colour_key": "customs-clo",
+      "evidence": "Saratov web catalogue 2026-12-31 · cef586aa-4564-41b8-8b01-53b0b5be0c35"
+    }
+  ]
+}

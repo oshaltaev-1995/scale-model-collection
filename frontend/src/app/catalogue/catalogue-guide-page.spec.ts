@@ -7,6 +7,7 @@ import { vi } from 'vitest';
 import { AuthService } from '../core/auth.service';
 import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import { CatalogueService } from '../core/catalogue.service';
+import { notesFor } from './catalogue-guide-notes';
 import { CatalogueGuidePage } from './catalogue-guide-page';
 import { Packaging, packagingFor } from './catalogue-packaging-data';
 import { saratovPackagingIds } from './catalogue-packaging-series';
@@ -121,7 +122,10 @@ describe('CatalogueGuidePage', () => {
     const views = () =>
       Array.from(chapter.querySelectorAll('img'), (el) => el.getAttribute('src')?.split('/').pop());
     const prior = views();
-    expect(prior).toHaveLength(19);
+    expect(prior).toHaveLength(20);
+    const blister = prior.indexOf('elers-window.webp');
+    expect(blister).toBeGreaterThan(0);
+    expect(prior[blister + 1]).toBe('elers-art.webp');
     expect(prior.slice(0, 6)).toEqual([
       'early-408-art.webp',
       'early-408-window.webp',
@@ -140,7 +144,10 @@ describe('CatalogueGuidePage', () => {
   });
 
   it('uses the 412 markings and shares later artwork in English', () => {
-    const { root, click } = render({ locale: 'en', id: '3aed2932-abcf-4024-9c92-7ea9457eac96' });
+    const { root, click, fixture } = render({
+      locale: 'en',
+      id: '3aed2932-abcf-4024-9c92-7ea9457eac96',
+    });
     const chapter = root.querySelector('#packaging')!;
     expect(chapter.querySelector('h2')?.textContent).toBe('Packaging variants');
     expect(chapter.querySelector('.options')).toBeNull();
@@ -153,14 +160,36 @@ describe('CatalogueGuidePage', () => {
       'early-412-window.webp',
     );
     expect(chapter.querySelectorAll('.pair:not(.single) .view.active:last-child')).toHaveLength(1);
-    expect(
-      chapter.querySelector('.pair.single .view.active img[src$="elers-window.webp"]'),
-    ).toBeTruthy();
+    const blister = chapter.querySelector('img[src$="elers-window.webp"]')!.closest('section')!;
+    expect(blister.querySelector('.view.active img')?.getAttribute('src')).toContain(
+      'elers-window',
+    );
+    blister.querySelector<HTMLButtonElement>('.switch button:last-child')!.click();
+    // The early box must keep its own selected face when the blister turns.
+    fixture.detectChanges();
+    expect(blister.querySelector('.view.active img')?.getAttribute('src')).toContain('elers-art');
+    expect(chapter.querySelector('.view.active img')?.getAttribute('src')).toContain(
+      'early-412-window',
+    );
   });
 
   it('covers both languages for every additional Saratov guide with the same illustrations', () => {
     const ids = Object.values(saratovPackagingIds);
-    expect(new Set(ids).size).toBe(59);
+    expect(new Set(ids).size).toBe(61);
+    expect(ids).toContain(saratovPackagingIds.izh24);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const ru of [true, false]) {
+      const large = packagingFor(saratovPackagingIds.v2108_24, ru)!.editions;
+      expect(large).toHaveLength(1);
+      expect(large[0].windowFirst).toBe(true);
+      expect(large[0].variants[0]).toMatchObject({
+        art: 'assets/saratov/packaging/sputnik-24-art.webp',
+        window: 'assets/saratov/packaging/sputnik-24-window.webp',
+      });
+      expect(JSON.stringify(packagingFor(saratovPackagingIds.v2108, ru))).not.toContain(
+        'sputnik-24',
+      );
+    }
     for (const id of ids) {
       const ru = packagingFor(id, true)!;
       const en = packagingFor(id, false)!;
@@ -178,6 +207,18 @@ describe('CatalogueGuidePage', () => {
       });
     }
     expect(packagingFor(undefined, true)).toBeNull();
+  });
+
+  it('separates the 31029 project from series production and counts modified bodies', () => {
+    for (const russian of [true, false]) {
+      const notes = notesFor(saratovPackagingIds.a38, russian).filter((n) =>
+        n.text.includes('31029'),
+      );
+      expect(notes).toHaveLength(1);
+      expect(notes[0].text).toMatch(/50 кузовов|50 bodies/);
+      expect(notes[0].text).toMatch(/китов|kits/);
+      expect(notes[0].text).not.toMatch(/30.*40|https?:|Юрченко|Yurchenko/i);
+    }
   });
 
   it('keeps the correct punch mark when changing the 433 carton', () => {
@@ -253,8 +294,16 @@ describe('CatalogueGuidePage', () => {
         const boxes = editions.flatMap((e) => e.variants);
         const blister = boxes.filter((v) => v.window.endsWith('elers-window.webp'));
         const shared = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a8', 'a9', 'a11'].includes(key);
-        expect(blister).toHaveLength(shared ? 1 : 0);
-        if (shared) expect(blister[0].art).toBe('');
+        const withBlister = shared || key === 'a19';
+        expect(blister).toHaveLength(withBlister ? 1 : 0);
+        if (key === 'a19') {
+          expect(editions[0].period).toContain('1981');
+          expect(editions[0].text).toContain(ru ? 'комплектность' : 'original');
+        }
+        if (withBlister) {
+          expect(blister[0].art).toBe('assets/saratov/packaging/elers-art.webp');
+          expect(editions.find((e) => e.variants.includes(blister[0]))?.windowFirst).toBe(true);
+        }
         const anniversary = boxes.find((v) => v.art.endsWith('jubilee-art.webp'));
         expect(Boolean(anniversary)).toBe(shared || key === 'a10');
         if (anniversary) expect(anniversary.window).toContain('jubilee-window');
@@ -305,8 +354,26 @@ describe('CatalogueGuidePage', () => {
         'silver-2110-window.webp',
         'dealer-2110-window.webp',
       ]);
-      expect(editions[2].variants.every((v) => !v.art && v.label)).toBe(true);
+      expect(editions[2].variants.every((v) => !!v.label)).toBe(true);
+      expect(editions[2].variants.map((v) => v.art)).toEqual([
+        '',
+        'assets/saratov/packaging/dealer-2110-art.webp',
+      ]);
     }
+  });
+
+  it('keeps the window visible when switching between the two silver 2110 cartons', () => {
+    const { root, click } = render({ id: saratovPackagingIds.v2110 });
+    const row = '#packaging section:nth-of-type(3)';
+    const active = () => root.querySelector(row + ' .view.active img')?.getAttribute('src');
+    expect(active()).toContain('silver-2110-window');
+    click(row + ' .options button:last-child');
+    expect(active()).toContain('dealer-2110-window');
+    click(row + ' .switch button:last-child');
+    expect(active()).toContain('dealer-2110-art');
+    click(row + ' .options button:first-child');
+    expect(active()).toContain('silver-2110-window');
+    expect(root.querySelector(row + ' .switch')).toBeNull();
   });
 
   it('pairs dated Skif cartons and preserves the exact scope of the extra views', () => {

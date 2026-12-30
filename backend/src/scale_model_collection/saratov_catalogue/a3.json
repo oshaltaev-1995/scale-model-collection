@@ -1,0 +1,1480 @@
+{
+  "item_id": "0898b923-0941-49cf-95fe-582f4a3aac1e",
+  "number": "A3",
+  "civilian_execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+  "description": {
+    "ru": "У двух саратовских универсалов, 426-го и 427-го, совпадают и линия крыши, и форма боковых окон. Даже фары у них могут быть совершенно одинаковыми. Чаще всего на заводе ставили решётку с прямоугольными фарами, но на обоих универсалах встречаются и две круглые фары, и четыре.\n\nУ артикульного выпуска встречаются точёные колёса и днище с ценой 3 рубля 50 копеек. Позже на днище появился индекс А3. Две маленькие петли над задним стеклом можно увидеть по обе стороны этой границы.\n\nПервые образцы 426-го относят к 1973 году. Примерно год спустя в Саратове начался серийный выпуск. На ранней машине узнать модель проще всего сзади. Рядом с названием марки на двери багажника отлиты три цифры — 426.\n\nНа А1–А6, А8 и А19 в пределах одного выпуска могли ставить разные решётки. По наблюдениям коллекционера, в этой группе примерно 75 % машин с прямоугольными фарами, 15 % с двумя круглыми и 10 % с четырьмя круглыми. В отдельных партиях соотношение менялось.",
+    "en": "The Saratov 426 and 427 estates share a roofline and side windows. Even their headlights can be identical. Rectangular headlights were the most common, but either estate can have a grille with two or four round lamps.\n\nArticle-code examples can have turned wheels and a base marked 3 roubles 50 kopecks. The A3 marking followed. Two small hinges above the rear window can be seen on either side of the change.\n\nThe first examples of the 426 date to around 1973. Series production began in Saratov about a year later. On early cars, the clearest clue is at the back. The digits 426 are cast into the tailgate beside the make.\n\nA1–A6, A8 and A19 models from the same production run can have different grilles. A collector estimates that across this group about 75% have rectangular headlights, 15% have two round lights and 10% have four round lights. The mix varied by batch."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": "38d71fe0-dc42-5e13-8b01-6c555c6fbcf0",
+      "example_execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "period": "≈1974–1975/76",
+      "label": {
+        "ru": "Артикульные",
+        "en": "Article-code models"
+      },
+      "clue": {
+        "ru": "Точёные диски, две петли над задним стеклом, артикул с ценой на днище",
+        "en": "Turned wheels, twin hinges above the rear window, article code and price on the base"
+      },
+      "text": {
+        "ru": "На крыше первых универсалов, прямо над задним стеклом, выступают две маленькие петли. У некоторых машин этого времени ещё стоят точёные колёса. На днище вместо привычного А3 можно прочитать артикул и цену — 3 рубля 50 копеек.\n\nНа рубеже двух выпусков петли над задним стеклом ещё сохранялись. Чтобы отличить артикульную машину от ранней номерной, сравнивают колёсные диски и маркировку днища. В общей коробке на шесть моделей кузов определяли по отверстию возле номера.",
+        "en": "Two small hinges stand proud of the roof just above the rear window on the first estates. Some still have turned wheels. In place of the familiar A3, the base can carry an article code and the price of 3 roubles 50 kopecks.\n\nThe hinges above the rear window survived into the numbered period. Check the wheel discs and base inscription together to distinguish an article-code example. On the shared six-model carton a punch mark next to the model number identifies the body."
+      },
+      "factory": {
+        "ru": "«Тантал», Саратов",
+        "en": "Tantal, Saratov"
+      }
+    },
+    {
+      "key": "early",
+      "example_colour_id": "2f30f3e2-fbcd-5782-821d-1e5ed0e6807c",
+      "example_execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "period": "1975/76–1982/83",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Цифры 426 и скосы задних фонарей",
+        "en": "426 badge and bevelled rear lights"
+      },
+      "text": {
+        "ru": "У 426-го 1975–1977 годов нередко встречается чёрное металлическое днище. Параллельно в этот период на универсалы ставили и серебристые днища из того же металла.\n\nВ 1976 году появились универсалы «Аэрофлот» и «Ралли-сервис». На первых машинах надписи наносили декалями. Под косым светом вокруг букв виден край прозрачной плёнки. Примерно с 1977 года надписи стали печатать прямо на кузове.\n\nТогда же с задней двери убрали литые цифры 426, оставив только название марки латиницей. У задних фонарей исчезли скосы сверху и снизу. Капот успели изменить раньше, поэтому у универсалов с капотом второго типа встречаются оба варианта двери. До конца семидесятых на днище рядом с А3 ещё не было надписи MADE IN USSR.",
+        "en": "Black and silver metal bases were fitted side by side to 426 estates in 1975–77. Black was a common finish.\n\nAeroflot and Rally Service estates appeared in 1976. On the first cars, oblique light reveals a fine edge of clear transfer film around the lettering. Around 1977 the factory began printing the markings directly on the body.\n\nThe raised 426 disappeared from the tailgate around the same time, leaving the make in Latin lettering. The tail lights lost their top and bottom bevels. The bonnet had changed earlier, so either tailgate can occur with the second bonnet style. In the late 1970s the base still read A3 without MADE IN USSR."
+      },
+      "production_note": {
+        "ru": "В эти годы серийный выпуск постепенно передавали с «Тантала» в Саратове на «Радон» в Марксе. Уточнить завод поможет штамп на родной коробке.",
+        "en": "Series production gradually moved from Tantal in Saratov to Radon in Marks. Check the factory stamp on the original box."
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": null,
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "А3 и MADE IN USSR",
+        "en": "A3 with MADE IN USSR"
+      },
+      "text": {
+        "ru": "На рубеже 1982 и 1983 годов рядом с А3 появилась надпись MADE IN USSR. К середине восьмидесятых у «Аэрофлота» привычным стало сочетание голубого кузова и синей надписи. Эта окраска пережила номерную серию.\n\nУ машин с круглыми фарами в эти годы менялся рисунок стёкол. На ранних фарах под косым светом видна мелкая сеточка. Постепенно её убрали и с двухфарной, и с четырёхфарной решётки. При этом у обеих ещё долго сохранялся тёплый, чуть желтоватый блеск гальванического покрытия.\n\nК московскому фестивалю 1985 года выпускали два варианта тампопечати. У «Кати» девочка в кокошнике и русская надпись помещены на капоте. У более редкой «Ромашки» на капоте цветок с голубем, а на дверях надпись «XII · MOSCOW · 1985». Серийность смешанных рисунков не установлена. Декали на таких моделях коллекционеры считают поздней переделкой.",
+        "en": "Around the turn of 1983, MADE IN USSR joined A3 on the base. By the mid-eighties blue lettering on a light blue body was a familiar sight on Aeroflot estates. That combination outlasted the numbered series.\n\nThe round headlight lenses changed during these years. Light from the side picks out a fine mesh pattern on early lenses. Both the two-lamp and four-lamp grilles gradually lost this detail, while the plating kept its warm, slightly yellow tint.\n\nTwo pad prints marked the 1985 Moscow festival. The “Katya” design has a girl in a kokoshnik and Russian lettering on the bonnet. The rarer “Daisy” has a flower and dove on the bonnet and “XII · MOSCOW · 1985” across the doors. Series production of mixed designs is unconfirmed. Collectors consider transfers on these models later additions."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": null,
+      "period": "1986–1987",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Номер уходит с формы",
+        "en": "The mould loses its number"
+      },
+      "text": {
+        "ru": "В 1986–1987 годах с днища убрали А3, а надпись MADE IN USSR сохранили. Переход хорошо виден на машинах, у которых номера уже нет, но эмблема АЗЛК в центре решётки ещё выделена красным, а на бамперах стоят широкие клыки.",
+        "en": "In 1986–87 the A3 index disappeared from the base while MADE IN USSR remained. Some estates without the number still have a dab of red on the central AZLK badge and broad bumper overriders."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "plain",
+      "example_colour_id": null,
+      "period": "1987–1996/97",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Отделка передка и юбилейная печать",
+        "en": "Front trim and anniversary printing"
+      },
+      "text": {
+        "ru": "К концу восьмидесятых у 426-го изменилась самая распространённая решётка. Прямоугольные фары стали меньше, а углубления в них — мельче. На старой решётке посередине проходила толстая горизонтальная перемычка. На новой она исчезла, и тонкие полосы решётки стали заметнее. У машин с круглыми фарами к этому времени стёкла обычно уже гладкие.\n\nПримерно с 1987 года эмблему АЗЛК в центре решётки перестали подкрашивать красным. Тогда же изменились оба бампера. Хорошо видна разница в форме клыков — вертикальных выступов на бампере. Прежние широкие клыки уступили место узким, похожим на вытянутый ромб.\n\nК 400-летию Саратова вышли синие универсалы с юбилейным рисунком на капоте. В начале девяностых встречались и машины с пластмассовой багажной сеткой на крыше. Под кузовом ещё оставалось металлическое днище, которое теперь часто красили в серый цвет или оставляли без покрытия.\n\nУ неномерных машин рядом со старой гальваникой встречается более светлая, серебристая отделка. К середине девяностых разница между партиями стала особенно заметной. У одних машин решётка и бамперы по-прежнему блестели, у других их красили серебрянкой, а иногда пластик и вовсе оставляли без покрытия.",
+        "en": "By the late eighties the rectangular headlights on the 426 had grown smaller. A thick horizontal bar had divided the earlier grille down the middle. It disappeared, leaving the finer bars more prominent. Cars with round lamps usually had smooth lenses by then.\n\nAround 1987 the AZLK badge in the centre of the grille lost its red paint. Both bumpers changed too. Their broad upright guards, known as overriders, gave way to slimmer, elongated diamond shapes.\n\nBlue estates carried a bonnet design for Saratov’s 400th anniversary. By the early nineties some cars had a plastic roof rack. The base was still metal, now often painted grey or left bare.\n\nUnnumbered estates can have a paler silver finish as well as the older warm plating. By the mid-nineties the contrast between batches was particularly striking. Some grilles and bumpers were still plated, others were painted silver and some were left in plain plastic."
+      },
+      "production_note": {
+        "ru": "В Марксе в 1996 году на смену «Радону» пришёл «Агат». Уточнить выпуск помогут дата и название предприятия на родной коробке.",
+        "en": "Agat took over from Radon in Marks in 1996. Check the date and maker on the original box."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈1997–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Материал дна и пластик салона",
+        "en": "Base material and interior plastic"
+      },
+      "text": {
+        "ru": "У первых новоделов ещё можно встретить тяжёлое металлическое днище. На рубеже тысячелетий завод перешёл на пластиковые днища. Их крепили винтом с плоской головкой без хромового покрытия.\n\nК этому времени решётка и бамперы снова заблестели. Рядом с советским универсалом заметна разница в оттенке. У старой машины хром чуть желтоватый, у поздней покрытие светлее и тоньше. За большими окнами позднего 426-го обычно виден чёрный салон.",
+        "en": "Early reissues can still have a heavy metal base. Around the turn of the millennium a plastic base took its place, held by an unplated screw with a flat head.\n\nPlated grilles and bumpers returned around the same time. Set the estate beside a Soviet example and the slightly warm tint of the older chrome stands out. The new coating is paler and thinner. The large windows of a late 426 usually reveal a black interior."
+      },
+      "production_note": {
+        "ru": "На коробках универсалов встречаются логотипы «Агат» и «Инкотекс». В 2006 году «Агат» стал «Агатом-М». С 2007 года в Марксе работал «Моссар» из группы «Инкотекс». Сверьте дату на родной коробке.",
+        "en": "The estates came in boxes bearing Agat and later Incotex logos. In Marks, Agat became Agat-M in 2006. From 2007 the plant was Mossar, part of the Incotex group. Check the date on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "99ace0fd-8f61-5d9c-baef-723a0a3e960c",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain",
+        "reissue"
+      ],
+      "name": null,
+      "note": {
+        "ru": "Примерно с 1977 года. Рисунок наносили прямо на кузов.",
+        "en": "From about 1977. The lettering was printed directly on the body."
+      },
+      "shades": [
+        {
+          "key": "ochre",
+          "hex": "#BB9149",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Охра, красная тамповка",
+            "en": "Ochre with red printing"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "blue",
+          "hex": "#335790",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Синий, белая тамповка",
+            "en": "Blue with white printing"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "694a9228-b926-542e-98f3-d3e7c94448dc",
+      "generations": [
+        "late"
+      ],
+      "name": null,
+      "note": {
+        "ru": "На капоте — девочка в кокошнике и надпись «XII · МОСКВА · 1985».",
+        "en": "The bonnet bears a girl in a kokoshnik and the inscription “XII · МОСКВА · 1985”."
+      },
+      "shades": [
+        {
+          "key": "light-green",
+          "hex": "#A5BD89",
+          "generations": [
+            "late"
+          ],
+          "name": {
+            "ru": "Светло-зелёный",
+            "en": "Light green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "green",
+          "hex": "#436750",
+          "generations": [
+            "late"
+          ],
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "eabd931c-7fb6-595d-b3a4-c61d2b9cb892",
+      "generations": [
+        "early"
+      ],
+      "name": null,
+      "note": {
+        "ru": "Тампопечать, 1978–1980 годы. В 1980 году продавались и сухие переводные картинки с Мишкой. При сравнении с заводской тампопечатью обратите внимание на размер рисунка, его цвет и положение на кузове.",
+        "en": "Pad print, 1978–80. Dry transfers with the Olympic bear were also sold separately in 1980. Compare the size, colour and placement of the motif with a factory print."
+      },
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "7305da3b-2f2c-5fbc-99ee-0cc566406a88",
+      "generations": [
+        "early"
+      ],
+      "name": null,
+      "note": {
+        "ru": "Тампопечать, 1978–1980 годы.",
+        "en": "Pad print, 1978–80."
+      },
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#F7F7F4",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "ivory",
+          "hex": "#F2E8CF",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Слоновая кость",
+            "en": "Ivory"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "plain"
+      ],
+      "name": null,
+      "note": {
+        "ru": "Примерно с 1977 года до начала 1990-х. Для российских выпусков даты пока не уточнены.",
+        "en": "From about 1977 to the early 1990s. Russian production dates are still uncertain."
+      },
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#F7F7F4",
+          "generations": [
+            "early",
+            "late",
+            "post",
+            "plain"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "cream",
+          "hex": "#F2E0BE",
+          "generations": [
+            "early",
+            "late",
+            "post",
+            "plain"
+          ],
+          "name": {
+            "ru": "Кремовый",
+            "en": "Cream"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "ochre",
+          "hex": "#BB9149",
+          "generations": [
+            "early",
+            "late",
+            "post",
+            "plain"
+          ],
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "f631c112-1b27-5935-9c52-521cb323d11b",
+      "generations": [
+        "plain"
+      ],
+      "name": null,
+      "note": {
+        "ru": "К юбилею Саратова на капоте печатали венок с числом 400, а на передних дверях — городской герб.",
+        "en": "The anniversary design paired a wreath around the number 400 on the bonnet with the city arms on the front doors."
+      },
+      "shades": [
+        {
+          "key": "light-blue",
+          "hex": "#86B3D5",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Голубой · синий венок, красный герб",
+            "en": "Light blue · blue wreath, red arms"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "green",
+          "hex": "#527F58",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Зелёный · белые эмблемы",
+            "en": "Green · white emblems"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "red",
+          "hex": "#AB3B38",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Красный · белые эмблемы",
+            "en": "Red · white emblems"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "beige",
+          "hex": "#C6B18B",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Кофейно-бежевый · синий венок, красный герб",
+            "en": "Coffee beige · blue wreath, red arms"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "generations": [
+        "initial",
+        "early",
+        "late",
+        "post",
+        "plain",
+        "reissue"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "light-blue",
+          "hex": "#86B3D5",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "yellow",
+          "hex": "#E5C554",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "burgundy",
+          "hex": "#672F3C",
+          "generations": [],
+          "name": {
+            "ru": "Бордовый",
+            "en": "Burgundy"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "f9282e13-059f-52a8-8258-36446d945a42",
+      "previous_id": "guide-rally-decal",
+      "generations": [
+        "early"
+      ],
+      "name": {
+        "ru": "Ралли-сервис, декаль",
+        "en": "Rally service, transfer"
+      },
+      "note": {
+        "ru": "Примерно со второй половины 1976 года до 1977-го.",
+        "en": "From roughly the second half of 1976 into 1977."
+      },
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#F7F7F4",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "light-blue",
+          "hex": "#88AFC4",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "cream",
+          "hex": "#F2E0BE",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Кремовый",
+            "en": "Cream"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "ochre",
+          "hex": "#BB9149",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "gray",
+          "hex": "#898C90",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Серый",
+            "en": "Grey"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "d72bbf1b-9e05-5fbf-8888-814a80f77512",
+      "previous_id": "guide-emblem",
+      "generations": [
+        "late"
+      ],
+      "name": {
+        "ru": "ВФМС-1985, «Ромашка»",
+        "en": "1985 festival, “Daisy”"
+      },
+      "note": {
+        "ru": "На капоте — контурный цветок с голубем, на дверях — «XII · MOSCOW · 1985» в одну строку.",
+        "en": "A flower outline with a dove sits on the bonnet. “XII · MOSCOW · 1985” runs across the doors in one line."
+      },
+      "shades": [
+        {
+          "key": "light-blue",
+          "hex": "#86B3D5",
+          "generations": [
+            "late"
+          ],
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "4de939e0-9ba1-5390-8da8-6ded2aa1ea7e",
+      "previous_id": "guide-october",
+      "generations": [
+        "plain"
+      ],
+      "name": {
+        "ru": "70 лет Октября",
+        "en": "October 70th anniversary"
+      },
+      "note": {
+        "ru": "Юбилейный выпуск 1987 года.",
+        "en": "Anniversary issue, 1987."
+      },
+      "shades": [
+        {
+          "key": "light-blue",
+          "hex": "#88AFC4",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "yellow-brown",
+          "hex": "#B5813B",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Жёлто-коричневый",
+            "en": "Yellow-brown"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "light-green",
+          "hex": "#A5BD89",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Светло-зелёный",
+            "en": "Light green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "b7777d63-cea6-58a7-a922-cb337ea1420c",
+      "previous_id": "guide-aeroflot-decal",
+      "generations": [
+        "early"
+      ],
+      "name": {
+        "ru": "Аэрофлот, декаль",
+        "en": "Aeroflot, transfer"
+      },
+      "note": {
+        "ru": "Около 1976–1977 годов. По краю надписи бывает видна прозрачная плёнка. На охристом 427-м со вторым типом капота и чёрным днищем надпись «Аэрофлот» синяя. Крылатые эмблемы на капоте и задних крыльях красные, в задней части крыши — две красные полосы. Для 426-го рисунок восстановлен по 427-му.",
+        "en": "Around 1976–77. Look for a clear film around the lettering. On the ochre 427 with the second bonnet type and a black base, the Aeroflot lettering is blue. Red winged emblems appear on the bonnet and rear wings, with two red stripes towards the back of the roof. The 426 illustration uses the 427 as a reference."
+      },
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#F7F7F4",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Белый, красная декаль",
+            "en": "White with a red decal"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "blue",
+          "hex": "#335790",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Синий, белая декаль",
+            "en": "Blue with a white decal"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "aeroflot-ochre-426",
+          "hex": "#E9A337",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Охра с синей надписью",
+            "en": "Ochre with blue lettering"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "780ac789-8f75-5808-8a50-1346c09b63d4",
+      "previous_id": "guide-medical-print",
+      "generations": [
+        "early"
+      ],
+      "name": {
+        "ru": "Медпомощь, тампопечать",
+        "en": "Medical service, pad print"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#FFFFFF",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "e430c8bc-985c-52c8-9693-7ce6726a66f3",
+      "previous_id": "guide-rack",
+      "generations": [
+        "plain"
+      ],
+      "name": {
+        "ru": "С багажной сеткой",
+        "en": "Roof basket"
+      },
+      "note": {
+        "ru": "С багажной сеткой встречается бежевый универсал. Остальные оттенки подобраны по гражданским машинам этого периода.",
+        "en": "A beige estate is known with a roof basket. Other shades are drawn from civilian cars of this period."
+      },
+      "shades": [
+        {
+          "key": "beige",
+          "hex": "#C6B18B",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Бежевый",
+            "en": "Beige"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "blue",
+          "hex": "#356A9F",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "ochre",
+          "hex": "#B88B38",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Охра",
+            "en": "Ochre"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "c02570d2-37a0-5961-a5c2-7fbc4a0cd688",
+      "previous_id": "guide-autoexport",
+      "generations": [
+        "early"
+      ],
+      "name": {
+        "ru": "Автоэкспорт",
+        "en": "Avtoexport"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#FFFFFF",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "fd8fc02e-acea-51d9-be1a-ddd9dcb41103",
+      "previous_id": "guide-aeroflot",
+      "generations": [],
+      "name": {
+        "ru": "Аэрофлот, тип печати не уточнён",
+        "en": "Aeroflot, marking method unknown"
+      },
+      "note": {
+        "ru": "У светлого универсала с синими надписями на крыше видны две пары полос. Год выпуска и способ нанесения рисунка пока неизвестны.",
+        "en": "The pale estate with blue lettering carries two pairs of roof stripes. Its release year and marking method remain unknown."
+      },
+      "shades": [
+        {
+          "key": "pale-blue-print",
+          "hex": "#EBECEA",
+          "generations": [],
+          "name": {
+            "ru": "Светлый с синими надписями",
+            "en": "Pale body with blue lettering"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "ae54de00-dc12-5a36-a777-748cd4fa468e",
+      "previous_id": "guide-taxi-print",
+      "generations": [],
+      "name": {
+        "ru": "Такси, тамповка",
+        "en": "Taxi, pad print"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#F7F7F4",
+          "generations": [],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "pale-yellow",
+          "hex": "#F1DF97",
+          "generations": [],
+          "name": {
+            "ru": "Светло-жёлтый",
+            "en": "Pale yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "199ab74e-0a1f-5359-9613-0621802e9e9d",
+      "previous_id": "guide-saratov-rack",
+      "generations": [
+        "plain"
+      ],
+      "name": {
+        "ru": "400 лет Саратову, с багажной сеткой",
+        "en": "Saratov 400th anniversary, roof basket"
+      },
+      "note": {
+        "ru": "К юбилею Саратова на капоте печатали венок с числом 400, а на передних дверях — городской герб.",
+        "en": "The anniversary design paired a wreath around the number 400 on the bonnet with the city arms on the front doors."
+      },
+      "shades": [
+        {
+          "key": "blue",
+          "hex": "#305195",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Синий · белые эмблемы",
+            "en": "Blue · white emblems"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "light-blue",
+          "hex": "#86B3D5",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Голубой · синий венок, красный герб",
+            "en": "Light blue · blue wreath, red arms"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "green",
+          "hex": "#527F58",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Зелёный · белые эмблемы",
+            "en": "Green · white emblems"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "red",
+          "hex": "#AB3B38",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Красный · белые эмблемы",
+            "en": "Red · white emblems"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        },
+        {
+          "key": "beige",
+          "hex": "#C6B18B",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Кофейно-бежевый · синий венок, красный герб",
+            "en": "Coffee beige · blue wreath, red arms"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "id": "d5706e4b-b27d-5864-8aab-567d9a8791b2",
+      "generations": [],
+      "name": {
+        "ru": "Ралли № 43 · Россия",
+        "en": "Rally No. 43 · Russia"
+      },
+      "note": {
+        "ru": "На днище читается индекс 426. На капоте две надписи Rally Service, на заднем крыле «Россия». Спереди четыре круглые фары.",
+        "en": "The base reads 426. Four round headlamps, two Rally Service prints on the bonnet and Russia lettering on the rear quarter."
+      },
+      "shades": [
+        {
+          "key": "white-43",
+          "hex": "#FAFAF9",
+          "generations": [],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "99ace0fd-8f61-5d9c-baef-723a0a3e960c",
+      "colour_id": "7fde5f28-6042-5232-93f1-54159b4620da",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "late",
+      "execution_id": "99ace0fd-8f61-5d9c-baef-723a0a3e960c",
+      "colour_id": "7fde5f28-6042-5232-93f1-54159b4620da",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "post",
+      "execution_id": "99ace0fd-8f61-5d9c-baef-723a0a3e960c",
+      "colour_id": "7fde5f28-6042-5232-93f1-54159b4620da",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "99ace0fd-8f61-5d9c-baef-723a0a3e960c",
+      "colour_id": "7fde5f28-6042-5232-93f1-54159b4620da",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "99ace0fd-8f61-5d9c-baef-723a0a3e960c",
+      "colour_id": "7fde5f28-6042-5232-93f1-54159b4620da",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "99ace0fd-8f61-5d9c-baef-723a0a3e960c",
+      "colour_id": "c0301696-a292-5ba0-b926-d71a218681b8",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "99ace0fd-8f61-5d9c-baef-723a0a3e960c",
+      "colour_id": "8d9d3b58-6274-534c-a838-86722ccbb3df",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "late",
+      "execution_id": "694a9228-b926-542e-98f3-d3e7c94448dc",
+      "colour_id": "63ae67da-b62b-5416-aee3-5f81273ca46f",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "late",
+      "execution_id": "694a9228-b926-542e-98f3-d3e7c94448dc",
+      "colour_id": "b43d35d7-5619-506d-8e84-49fb1ca9ac08",
+      "colour_key": "light-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "late",
+      "execution_id": "694a9228-b926-542e-98f3-d3e7c94448dc",
+      "colour_id": "9b4d7d85-7e8a-5a98-854d-97ea103762d9",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "eabd931c-7fb6-595d-b3a4-c61d2b9cb892",
+      "colour_id": "4036f0e0-0021-5142-8866-d08da6c06d00",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "eabd931c-7fb6-595d-b3a4-c61d2b9cb892",
+      "colour_id": "fc854bd5-717c-5a27-a2d4-4747dcada39a",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "7305da3b-2f2c-5fbc-99ee-0cc566406a88",
+      "colour_id": "8a50aa45-bcb9-550e-bc6f-c037ebdfd35a",
+      "colour_key": "gray-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "7305da3b-2f2c-5fbc-99ee-0cc566406a88",
+      "colour_id": "6732d854-d6b4-5c6c-981b-b49b2e750b5d",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "7305da3b-2f2c-5fbc-99ee-0cc566406a88",
+      "colour_id": "2cf23195-5738-5105-868b-2625684a658a",
+      "colour_key": "ivory",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "df1696d0-3afb-541d-9c52-203097f3b8c6",
+      "colour_key": "ivory",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "23059fdc-593e-5e3c-9e67-19a6c3c878b5",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "late",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "23059fdc-593e-5e3c-9e67-19a6c3c878b5",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "post",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "23059fdc-593e-5e3c-9e67-19a6c3c878b5",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "23059fdc-593e-5e3c-9e67-19a6c3c878b5",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "c918b583-5453-5fc8-8aef-916b7bd59b77",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "late",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "c918b583-5453-5fc8-8aef-916b7bd59b77",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "post",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "c918b583-5453-5fc8-8aef-916b7bd59b77",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "c918b583-5453-5fc8-8aef-916b7bd59b77",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "458d76c5-a26a-5f5b-83ce-d054e83c312c",
+      "colour_key": "cream",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "late",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "458d76c5-a26a-5f5b-83ce-d054e83c312c",
+      "colour_key": "cream",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "post",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "458d76c5-a26a-5f5b-83ce-d054e83c312c",
+      "colour_key": "cream",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "458d76c5-a26a-5f5b-83ce-d054e83c312c",
+      "colour_key": "cream",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "f27e5f46-7ba3-51a2-b9b7-6c4468eeb913",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "late",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "f27e5f46-7ba3-51a2-b9b7-6c4468eeb913",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "post",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "f27e5f46-7ba3-51a2-b9b7-6c4468eeb913",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "97d32cf0-cd3a-5606-a1c5-010ee2d7d1f7",
+      "colour_id": "f27e5f46-7ba3-51a2-b9b7-6c4468eeb913",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "f631c112-1b27-5935-9c52-521cb323d11b",
+      "colour_id": "ee334ca2-0a7f-500a-a600-4cbbd5842bdb",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "f631c112-1b27-5935-9c52-521cb323d11b",
+      "colour_id": "66f4a6cd-c2bc-5617-8e27-6f147ee8d4eb",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "f631c112-1b27-5935-9c52-521cb323d11b",
+      "colour_id": "18631c5d-c603-5979-a61e-26537ae96c2c",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "f631c112-1b27-5935-9c52-521cb323d11b",
+      "colour_id": "ede65e81-3bb7-5843-90b6-93898273fcf7",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "f631c112-1b27-5935-9c52-521cb323d11b",
+      "colour_id": "7be1fa13-e72f-5b93-a07c-70c168e949ab",
+      "colour_key": "beige",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "2f30f3e2-fbcd-5782-821d-1e5ed0e6807c",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "2f30f3e2-fbcd-5782-821d-1e5ed0e6807c",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "c7d2af1b-fa94-5a47-a4b3-59b38a6b1f32",
+      "colour_key": "brick-red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "561a9da4-5843-5724-9b9b-b00341a6c304",
+      "colour_key": "ivory",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "07c1598e-6fe1-5169-9092-df71d95b085b",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "07c1598e-6fe1-5169-9092-df71d95b085b",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "628ab898-7797-5fde-be30-14643ae7cdac",
+      "colour_key": "pistachio",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "66e8578a-2f14-5016-9d01-8def494d61cb",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "9852dadb-246c-512d-b4f5-5c0137c09f53",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "65291a8d-584e-53f1-affe-3e7eb0fc19bc",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "38d71fe0-dc42-5e13-8b01-6c555c6fbcf0",
+      "colour_key": "nose-initial",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "4ee44798-1609-5278-acf2-21d5efa46b25",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "ff11041f-d71d-55d3-b2e5-0e809b5eba00",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "9824c0a3-72d2-5c5e-9b6b-a158caf6cf05",
+      "colour_key": "bottle-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "4017a3ea-d30a-55ae-a9df-0ae8c1018660",
+      "colour_key": "apelsin",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "ed11674e-121c-53f8-87a5-e231eaf06141",
+      "colour_id": "67e5bf09-8dcc-5bc6-9c43-8870d7f06c35",
+      "colour_key": "corrida",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "f9282e13-059f-52a8-8258-36446d945a42",
+      "colour_id": "1154b962-a482-505f-8d03-1686c229b538",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "f9282e13-059f-52a8-8258-36446d945a42",
+      "colour_id": "b4e12612-7333-50f5-ae03-756a366c519f",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "f9282e13-059f-52a8-8258-36446d945a42",
+      "colour_id": "39780d0a-e04b-5c59-ac76-1c9b1cac32b3",
+      "colour_key": "cream",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "f9282e13-059f-52a8-8258-36446d945a42",
+      "colour_id": "8167afb4-1b1c-58ea-9553-69938b76ad18",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "f9282e13-059f-52a8-8258-36446d945a42",
+      "colour_id": "81961df1-7b30-5df5-8c3c-d368eb5a1ef1",
+      "colour_key": "gray",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "late",
+      "execution_id": "d72bbf1b-9e05-5fbf-8888-814a80f77512",
+      "colour_id": "6eaf1330-f072-55ef-b1d3-c96d5db66e40",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "4de939e0-9ba1-5390-8da8-6ded2aa1ea7e",
+      "colour_id": "00f9a71a-1c61-5d92-b749-98ecd4875326",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "4de939e0-9ba1-5390-8da8-6ded2aa1ea7e",
+      "colour_id": "81e41483-424a-57d8-8210-e6143a8efe17",
+      "colour_key": "yellow-brown",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "4de939e0-9ba1-5390-8da8-6ded2aa1ea7e",
+      "colour_id": "1c32aea5-cd91-50c1-bedf-fec6705db9c1",
+      "colour_key": "light-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "b7777d63-cea6-58a7-a922-cb337ea1420c",
+      "colour_id": "325682a1-6544-51ce-8ebc-be4c09306696",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "b7777d63-cea6-58a7-a922-cb337ea1420c",
+      "colour_id": "affe2f7a-0e4c-598b-b32a-096020638668",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "b7777d63-cea6-58a7-a922-cb337ea1420c",
+      "colour_id": "b7a26975-5a0f-50b3-8c34-981591c271b4",
+      "colour_key": "aeroflot-ochre-426",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "780ac789-8f75-5808-8a50-1346c09b63d4",
+      "colour_id": "72e5f8e1-710f-5716-a1fc-d8f533551d70",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e430c8bc-985c-52c8-9693-7ce6726a66f3",
+      "colour_id": "c84358b9-065b-551d-82c8-1bb7c6186ca7",
+      "colour_key": "beige",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e430c8bc-985c-52c8-9693-7ce6726a66f3",
+      "colour_id": "dad18596-9116-587f-b8dc-4031fa9177bd",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "e430c8bc-985c-52c8-9693-7ce6726a66f3",
+      "colour_id": "37282052-16da-5332-9e43-89a9843fa6c5",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "early",
+      "execution_id": "c02570d2-37a0-5961-a5c2-7fbc4a0cd688",
+      "colour_id": "bf718fd3-75bf-5d63-8bdc-4230f9fb73ab",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "199ab74e-0a1f-5359-9613-0621802e9e9d",
+      "colour_id": "f6b8dfa3-200a-57c4-b12a-5969d8c9e5be",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "199ab74e-0a1f-5359-9613-0621802e9e9d",
+      "colour_id": "487620ca-10b8-5434-8863-88d14bda5ba9",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "199ab74e-0a1f-5359-9613-0621802e9e9d",
+      "colour_id": "3db2b74e-ed00-5849-ac63-a6975b169913",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "199ab74e-0a1f-5359-9613-0621802e9e9d",
+      "colour_id": "744ae3ba-de35-5731-9d5c-19c3353ceddd",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "199ab74e-0a1f-5359-9613-0621802e9e9d",
+      "colour_id": "dbe5f905-fe01-5639-98a0-b509b253615b",
+      "colour_key": "beige",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0898b923-0941-49cf-95fe-582f4a3aac1e"
+    }
+  ],
+  "related_kits": [
+    {
+      "id": "1bcd2bd8-b3aa-44df-aa90-52dde20bbcb1",
+      "period": {
+        "ru": "Годы выпуска не установлены",
+        "en": "Production dates unknown"
+      },
+      "title": {
+        "ru": "Москвич-426 с лодкой на крыше и двухосным прицепом-дачей",
+        "en": "Moskvich-426 with roof-mounted boat and tandem-axle caravan"
+      },
+      "label": {
+        "ru": "Досуг",
+        "en": "Dosug"
+      },
+      "text": {
+        "ru": "Лодка на багажнике и двухосный прицеп-дача.",
+        "en": "Roof rack with boat and a tandem-axle caravan."
+      }
+    }
+  ]
+}

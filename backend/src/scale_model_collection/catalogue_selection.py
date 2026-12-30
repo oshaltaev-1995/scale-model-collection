@@ -102,14 +102,18 @@ async def resolve_choice(
         execution_id = saved.execution_id = option.id
     if key and execution_id and (not option or key not in option.generations):
         raise InvalidChoice
-    # The guide can use a civilian photo as an example even before a colour is selected.
+    # A generation may illustrate a service vehicle with no civilian release.
+    # An example identifies the artwork, never a choice of execution or colour.
+    example_execution = (
+        str(stage.example_execution_id) if stage and stage.example_execution_id else civilian
+    )
     example = (
         stage.example_colour_id
-        if stage and not colour_id and (not execution_id or execution_id == civilian)
+        if stage and not colour_id and (not execution_id or execution_id == example_execution)
         else None
     )
     row = None
-    lookup = execution_id or (civilian if example and choice.media_id else None)
+    lookup = execution_id or (example_execution if example and choice.media_id else None)
     if lookup and not lookup.startswith("guide-"):
         row = await _published_execution(session, item.id, lookup)
     if execution_id:

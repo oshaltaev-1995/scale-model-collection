@@ -1,0 +1,189 @@
+{
+  "item_id": "f41ada15-7af8-454f-a6d9-445ae3b0ce2a",
+  "number": "A25",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Патрульный РАФ унаследовал часть деталей пассажирского. На первых машинках можно встретить его индекс А18. Начните с полосы на борту и переднего бампера. Дальше стоит посмотреть, чем покрыто основание.",
+    "en": "The patrol RAF inherited passenger van parts, sometimes even the A18 mark. Start with the side stripe and front bumper, then examine the base finish."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": "8d743b08-10ac-594b-bebc-cb0bdc49db33",
+      "example_execution_id": "75e3ec15-f643-5d52-b82b-846837e50a24",
+      "period": "≈1983",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Декаль и хромированный бампер",
+        "en": "Decals and a chrome bumper"
+      },
+      "text": {
+        "ru": "На первых декальных А25 в 1983 году ставили хромированные передние бамперы из запаса, оставшегося от гражданских РАФов с 1981 года. По наблюдениям коллекционера, в первые один-два месяца встречались белые днища с индексом А18. Посмотрите на край полосы у двери и проверьте маркировку снизу.",
+        "en": "In 1983 the first decal-decorated A25s used chrome front bumpers left over from civilian minibuses in 1981. A collector has observed white A18 bases on examples from roughly the first month or two. Check the edge of the stripe at the door and the marking underneath."
+      },
+      "example_caption": {
+        "ru": "Патрульная, декали · Жёлтый",
+        "en": "Patrol, decals · Yellow"
+      }
+    },
+    {
+      "key": "transition",
+      "example_colour_id": "4a1529c0-c073-52a2-b117-dde47228ecb2",
+      "example_execution_id": "7027a1e3-24e9-5f9d-bff3-35043b2cd51f",
+      "period": "1983–1984",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Смена покрытий",
+        "en": "Changing finishes"
+      },
+      "text": {
+        "ru": "Бампер стал чёрным, основание получило хромированное покрытие, а надписи начали печатать. Эти перемены шли не одновременно. На машинах 1983–1984 годов осмотрите край полосы у двери. У переводной картинки иногда видна прозрачная плёнка, при тампопечати краска ложится прямо на кузов.",
+        "en": "Black bumpers, plated bases and printed markings arrived in separate steps. On 1983–84 examples inspect the edge of the stripe at the door. A decal may show a clear film at the edge, while pad printing applies the paint directly to the body."
+      },
+      "example_caption": {
+        "ru": "Патрульный РАФ, позднее оформление · Жёлтый с тёмно-синей полосой",
+        "en": "Patrol RAF, late livery · Yellow with navy stripe"
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": "4a1529c0-c073-52a2-b117-dde47228ecb2",
+      "example_execution_id": "7027a1e3-24e9-5f9d-bff3-35043b2cd51f",
+      "period": "1984–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Тампопечать и А25",
+        "en": "Pad print and A25"
+      },
+      "text": {
+        "ru": "На днище патрульного микроавтобуса рядом с индексом А25 появилась надпись MADE IN USSR.",
+        "en": "The patrol minibus gained the MADE IN USSR marking alongside A25 on the base."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      },
+      "example_caption": {
+        "ru": "Патрульный РАФ, позднее оформление · Жёлтый с тёмно-синей полосой",
+        "en": "Patrol RAF, late livery · Yellow with navy stripe"
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": "4a1529c0-c073-52a2-b117-dde47228ecb2",
+      "example_execution_id": "7027a1e3-24e9-5f9d-bff3-35043b2cd51f",
+      "period": "1986/87–1988",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Металлический низ без А25",
+        "en": "Metal base without A25"
+      },
+      "text": {
+        "ru": "У первых безномерных машин под покрытием ещё металл. Посмотрите на кромку у колеса и сравните крепление оси с номерной версией.",
+        "en": "The first unnumbered vans still have metal under the finish. Inspect a wheel opening and compare axle fixings."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      },
+      "example_caption": {
+        "ru": "Патрульный РАФ, позднее оформление · Жёлтый с тёмно-синей полосой",
+        "en": "Patrol RAF, late livery · Yellow with navy stripe"
+      }
+    },
+    {
+      "key": "plain",
+      "example_colour_id": "4a1529c0-c073-52a2-b117-dde47228ecb2",
+      "example_execution_id": "7027a1e3-24e9-5f9d-bff3-35043b2cd51f",
+      "period": "1988–2012",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Пластмассовое основание",
+        "en": "Plastic base"
+      },
+      "text": {
+        "ru": "Дальше основание стало пластмассовым. Чтобы отделить позднесоветскую патрульную машину от российской, прочтите надписи на бортах и сравните колёса.",
+        "en": "Plastic followed. Distinguish Soviet and Russian patrol vans by reading the side markings and comparing wheels."
+      },
+      "production_note": {
+        "ru": "В 1996 году в Марксе на смену «Радону» пришёл «Агат», в 2006-м появился «Агат-М», а в 2007-м — «Моссар» из группы «Инкотекс». Сверьте дату и штамп на родной коробке.",
+        "en": "In Marks, Agat succeeded Radon in 1996, followed by Agat-M in 2006 and Mossar, part of the Incotex group, in 2007. Check the date and stamp on the original box."
+      },
+      "example_caption": {
+        "ru": "Патрульный РАФ, позднее оформление · Жёлтый с тёмно-синей полосой",
+        "en": "Patrol RAF, late livery · Yellow with navy stripe"
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "75e3ec15-f643-5d52-b82b-846837e50a24",
+      "generations": [
+        "early",
+        "transition"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · f41ada15-7af8-454f-a6d9-445ae3b0ce2a"
+    },
+    {
+      "id": "7027a1e3-24e9-5f9d-bff3-35043b2cd51f",
+      "generations": [
+        "transition",
+        "late",
+        "post",
+        "plain"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · f41ada15-7af8-454f-a6d9-445ae3b0ce2a"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "75e3ec15-f643-5d52-b82b-846837e50a24",
+      "colour_id": "8d743b08-10ac-594b-bebc-cb0bdc49db33",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · f41ada15-7af8-454f-a6d9-445ae3b0ce2a"
+    },
+    {
+      "generation": "post",
+      "execution_id": "7027a1e3-24e9-5f9d-bff3-35043b2cd51f",
+      "colour_id": "4a1529c0-c073-52a2-b117-dde47228ecb2",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · f41ada15-7af8-454f-a6d9-445ae3b0ce2a"
+    },
+    {
+      "generation": "late",
+      "execution_id": "7027a1e3-24e9-5f9d-bff3-35043b2cd51f",
+      "colour_id": "4a1529c0-c073-52a2-b117-dde47228ecb2",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · f41ada15-7af8-454f-a6d9-445ae3b0ce2a"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "7027a1e3-24e9-5f9d-bff3-35043b2cd51f",
+      "colour_id": "4a1529c0-c073-52a2-b117-dde47228ecb2",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · f41ada15-7af8-454f-a6d9-445ae3b0ce2a"
+    }
+  ]
+}

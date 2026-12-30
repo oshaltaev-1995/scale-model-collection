@@ -69,6 +69,7 @@ from scale_model_collection.catalogue_presentation_groups import (
     saratov_label,
 )
 from scale_model_collection.catalogue_provenance import provenance_projection
+from scale_model_collection.catalogue_renditions import CatalogueZoomKeys
 from scale_model_collection.catalogue_search import (
     catalogue_search_predicate,
     marque_spellings,
@@ -801,7 +802,7 @@ async def primary_image_projections(
     locale: str = "en",
     skip_unavailable: bool = False,
 ) -> dict[UUID, CataloguePrimaryImageResponse]:
-    zoom_keys: dict[UUID, str] = {}
+    zoom_keys = CatalogueZoomKeys(storage)
     primary_rows = await approved_primary_rows(
         session,
         [item.id for item, _maker in item_rows],

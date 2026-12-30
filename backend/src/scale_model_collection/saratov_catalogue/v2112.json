@@ -1,0 +1,267 @@
+{
+  "item_id": "2d9578ce-ec5f-441a-8920-baadc2fd9bfb",
+  "number": "",
+  "civilian_execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+  "description": {
+    "ru": "У Lada 112 пятая дверь поднимается вместе с задним стеклом. На миниатюре проследите линию проёма от крыши к фонарям. Так даже без надписи можно отличить силуэт хетчбэка от седана 2110.\n\nК 2007 году уже встречалось и пожарное исполнение. Помимо надписей на кузове, у таких машин важны рисунок колёс и вкладыш из заводской коробки.",
+    "en": "On the full-size Lada 112 the tailgate includes the rear glass. Follow the outline from roof to lamps on the miniature to distinguish it from the 2110 saloon.\n\nA fire-service version was around by 2007. Its wheel design and the original box insert help date the car alongside the body markings."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": null,
+      "period": "≈2002–2004",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Прозрачный бокс",
+        "en": "Clear display case"
+      },
+      "text": {
+        "ru": "Раннюю пятидверную модель можно встретить в отдельном прозрачном боксе. На подставке иногда сохраняются название предприятия и штамп, по которым удаётся уточнить дату выпуска. На голубой машине можно рассмотреть крепление пятой двери. Она поднимается вместе с красной полосой фонарей, а полка остаётся в салоне.",
+        "en": "An early five-door version is known in an individual clear case. The maker’s name and a date stamp on the plinth can help identify the release. On a blue example, the strip of red lights lifts with the tailgate while the parcel shelf stays in the car."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈2004–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Позднее оформление",
+        "en": "Later presentation"
+      },
+      "text": {
+        "ru": "В поздней линейке встречается серебристая упаковка. Часть обозначений на самих моделях исчезла, поэтому сверяйте форму задней двери с названием на вкладыше.",
+        "en": "Silver packaging occurs in the later range. Some markings disappeared, so match the hatch to the insert."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "initial",
+        "reissue"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": {
+        "ru": "Сиреневая машина встречается в каталогах 2011 года. Графитовый и малиновый металлики пока не удалось привязать к конкретному выпуску.",
+        "en": "A lilac car appears in 2011 catalogues. Graphite and raspberry metallic finishes have yet to be dated."
+      },
+      "shades": [
+        {
+          "key": "lilac",
+          "hex": "#AFA0C2",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Сиреневый",
+            "en": "Lilac"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+        },
+        {
+          "key": "graphite-metallic",
+          "hex": "#85888A",
+          "generations": [],
+          "name": {
+            "ru": "Графитовый металлик",
+            "en": "Graphite metallic"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+        },
+        {
+          "key": "raspberry-metallic",
+          "hex": "#AA4665",
+          "generations": [],
+          "name": {
+            "ru": "Малиновый металлик",
+            "en": "Raspberry metallic"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+        },
+        {
+          "key": "emerald-metallic",
+          "hex": "#138776",
+          "generations": [],
+          "name": {
+            "ru": "Изумрудный металлик",
+            "en": "Emerald metallic"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+        },
+        {
+          "key": "ice-blue-metallic",
+          "hex": "#8DA7C1",
+          "generations": [],
+          "name": {
+            "ru": "Голубой металлик",
+            "en": "Light blue metallic"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+        },
+        {
+          "key": "silver",
+          "hex": "#BBBDBF",
+          "generations": [],
+          "name": {
+            "ru": "Серебристый",
+            "en": "Silver"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    },
+    {
+      "id": "d79d4683-235a-5def-bd87-251534531045",
+      "previous_id": "guide-fire",
+      "generations": [],
+      "name": {
+        "ru": "Пожарная охрана · 01",
+        "en": "Fire service · 01"
+      },
+      "note": {
+        "ru": "На борту белая полоса и надпись «Пожарная охрана». Номер 01 повторяется на капоте. На крыше один синий маячок.",
+        "en": "White side stripe with fire service lettering. The number 01 is repeated on the bonnet. Single blue beacon."
+      },
+      "shades": [
+        {
+          "key": "fire-red",
+          "hex": "#B63133",
+          "generations": [],
+          "name": {
+            "ru": "Красный с белым",
+            "en": "Red and white"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    },
+    {
+      "id": "55a20b5d-3868-51e4-8f7a-fc575e80a537",
+      "previous_id": "guide-rally-15",
+      "generations": [],
+      "name": {
+        "ru": "Ралли «ЛУКОЙЛ» № 15",
+        "en": "LUKOIL rally No. 15"
+      },
+      "note": {
+        "ru": "У пятидверного хетчбэка белые пороги, пятиспицевые диски и заднее антикрыло. Номер 15 стоит на передней двери.",
+        "en": "This five-door hatchback has white sills, five-spoke wheels and a rear wing. The front door carries No. 15."
+      },
+      "shades": [
+        {
+          "key": "white-red-15",
+          "hex": "#F5F5F0",
+          "generations": [],
+          "name": {
+            "ru": "Белый с красным",
+            "en": "White and red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    },
+    {
+      "id": "0fa006c1-c74e-53fc-8d26-d9d495a8676d",
+      "generations": [],
+      "name": {
+        "ru": "Ралли LADA № 20",
+        "en": "LADA rally No. 20"
+      },
+      "note": {
+        "ru": "Хетчбэк с чёрными порогами, пятиспицевыми дисками и задним антикрылом. На передней двери виден номер 20.",
+        "en": "A hatchback with black sills, five-spoke wheels and rear wing. No. 20 on the front door."
+      },
+      "shades": [
+        {
+          "key": "white-blue-20",
+          "hex": "#F5F5F0",
+          "generations": [],
+          "name": {
+            "ru": "Белый с синим",
+            "en": "White and blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "reissue",
+      "execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "colour_id": "2a3248c0-ab51-5fb7-b680-0e2ccba4ea86",
+      "colour_key": "lilac",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "colour_id": "d9db7a63-75fa-5ef2-b524-ac6504cb6cea",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "colour_id": "3bea2504-a811-5b44-a0c9-9cccbb110635",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "colour_id": "0a4d6be1-c3dd-57d5-b432-11fa03cbf469",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "colour_id": "2922de57-fd08-5fe1-8c18-649f6a649b94",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "colour_id": "007311d8-9dd0-5a18-af2f-a0558d074d8b",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "colour_id": "52c12860-e406-50b3-b16e-16418ebe165a",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4c89c5f9-8b9c-57a1-a454-b00f2ea95b32",
+      "colour_id": "6ea01b98-f8ed-5528-8cdc-867c11515cd2",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+    }
+  ]
+}

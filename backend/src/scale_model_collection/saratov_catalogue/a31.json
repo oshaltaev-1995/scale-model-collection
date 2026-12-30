@@ -1,0 +1,204 @@
+{
+  "item_id": "c547338c-e9aa-46a8-a7e4-4756af4518ab",
+  "number": "A31",
+  "civilian_execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+  "description": {
+    "ru": "Короткий правительственный ЗИЛ менялся даже там, где обычно ничего не ищут. Посмотрите на крышу, затем поднимите капот. Сочетание антенны, петель и надписи на днище важнее одного лишь А31.",
+    "en": "Inspect the short government ZIL from the roof down. The antenna, bonnet hinges and underside together tell more than A31 alone."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": "6ee48900-16c2-522a-8c2c-49792f00d18a",
+      "example_execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "period": "≈1982–1983",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Механизм капота",
+        "en": "Bonnet mechanism"
+      },
+      "text": {
+        "ru": "У первой серии сравните петли и номер основания. Описан опытный капот, открывавшийся в другую сторону. Данных о продаже таких машин пока нет.",
+        "en": "Check the hinges and base number. A reverse-opening experimental bonnet is reported without evidence of retail sales."
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": "6ee48900-16c2-522a-8c2c-49792f00d18a",
+      "example_execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "period": "1983–1987",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Антенна и А31",
+        "en": "Antenna and A31"
+      },
+      "text": {
+        "ru": "У номерного ЗИЛ-117 на кузове установлена антенна, а на днище вместе с индексом А31 отлита надпись MADE IN USSR.\n\nШтатный цвет кузова номерного ЗИЛ-117 — чёрный.",
+        "en": "The numbered ZIL-117 has an aerial and a base marked both A31 and MADE IN USSR.\n\nBlack was the standard body colour for numbered ZIL-117s."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": null,
+      "period": "≈1988–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Без антенны и номера",
+        "en": "No antenna or number"
+      },
+      "text": {
+        "ru": "К концу восьмидесятых крыша лишилась антенны, а основание номера. Проверьте место посадки антенны, чтобы исключить обычную поломку.\n\nСерые кузова коллекционеры отмечают примерно с 1990–1991 годов. Такие машины относятся к концу постномерного периода.",
+        "en": "The antenna and number disappeared. Inspect the mounting point to rule out simple breakage.\n\nCollectors report grey bodies around 1990–91, towards the end of this period."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": null,
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Около 1992 года вновь встречались номерные основания под кузовом без антенны. Дальше менялись пластик салона и качество покрытия бамперов.\n\nВ начале 1990-х изредка встречаются и синие ЗИЛы. Точный год появления этого цвета пока не установлен.",
+        "en": "Around 1992 some antenna-free cars again had numbered bases. Cabin plastics and bumper plating changed later.\n\nOccasional blue ZILs are known from the early 1990s. The first year of this finish is uncertain."
+      },
+      "production_note": {
+        "ru": "В 1996 году в Марксе на смену «Радону» пришёл «Агат», в 2006-м появился «Агат-М», а в 2007-м — «Моссар» из группы «Инкотекс». Сверьте дату и штамп на родной коробке.",
+        "en": "In Marks, Agat succeeded Radon in 1996, followed by Agat-M in 2006 and Mossar, part of the Incotex group, in 2007. Check the date and stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "russia"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "black",
+          "hex": "#222222",
+          "generations": [
+            "early",
+            "late",
+            "post",
+            "russia"
+          ],
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+    },
+    {
+      "id": "b6245166-d8de-5480-a893-9b73b50fc66c",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "Свадебное",
+        "en": "Wedding"
+      },
+      "note": {
+        "ru": "На крыше два кольца, на капоте поздравление и две узкие цветные полоски.",
+        "en": "Two rings sit on the roof, with a greeting and two fine stripes on the bonnet."
+      },
+      "shades": [
+        {
+          "key": "wedding-117",
+          "hex": "#F6F5EE",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Белый с кольцами",
+            "en": "White with rings"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "post",
+      "execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "colour_id": "1973a5bd-c05a-54db-9e11-e89f4a756134",
+      "colour_key": "gray",
+      "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+    },
+    {
+      "generation": "early",
+      "execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "colour_id": "6ee48900-16c2-522a-8c2c-49792f00d18a",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+    },
+    {
+      "generation": "late",
+      "execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "colour_id": "6ee48900-16c2-522a-8c2c-49792f00d18a",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+    },
+    {
+      "generation": "post",
+      "execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "colour_id": "6ee48900-16c2-522a-8c2c-49792f00d18a",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "colour_id": "6ee48900-16c2-522a-8c2c-49792f00d18a",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "3059b2dd-4fe9-572a-9b73-d9fc5e81ee08",
+      "colour_id": "d758fcbf-f48e-5cb6-94b2-b6cea972150e",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "b6245166-d8de-5480-a893-9b73b50fc66c",
+      "colour_id": "aebd7bb2-7dca-5442-b0c8-fabb34f0850d",
+      "colour_key": "wedding-117",
+      "evidence": "Saratov web catalogue 2026-12-31 · c547338c-e9aa-46a8-a7e4-4756af4518ab"
+    }
+  ]
+}

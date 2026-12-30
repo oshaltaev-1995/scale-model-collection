@@ -1,0 +1,456 @@
+{
+  "item_id": "a349bb9a-6491-406f-b91e-a7ffb6778fd2",
+  "number": "A8",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Основой патрульной модели с индексом А8 был «Москвич-412». Известны и ошибочно выпущенные 408-е с индексом А8. Увидев на патрульной машинке днище «Москвич-408» с номером А1, учтите, что его переставили с другой модели. Заводского выпуска ГАИ под номером А1 не было.\n\nПоверните патрульный «Москвич» багажником к себе. Три буквы «ГАИ» выдают историю выпуска лучше, чем привычное сочетание жёлтого и синего. Сначала их переводили на кузов с подложки, потом стали печатать прямо на краске.\n\nГраницы между вариантами условны. У машинок с одинаковым рисунком могут различаться винт, крепление капота и маячок. Поэтому первые выпуски удобнее сравнивать в порядке смены деталей.\n\nНа А1–А6, А8 и А19 в пределах одного выпуска могли ставить разные решётки. По наблюдениям коллекционера, в этой группе примерно 75 % машин с прямоугольными фарами, 15 % с двумя круглыми и 10 % с четырьмя круглыми. В отдельных партиях соотношение менялось.",
+    "en": "The A8 patrol car was based on the Moskvich-412. Some Moskvich-408s also left the factory with the A8 index by mistake. If a patrol car has a Moskvich-408 base marked A1, the base came from another model. The factory never issued an A1 patrol car.\n\nTurn the patrol car around. The three letters on the boot tell more than the familiar yellow and blue. Transfers came first, followed by direct printing.\n\nIdentical graphics can accompany different screws, bonnet fittings and beacons. The earliest versions are best arranged by the order of these changes.\n\nA1–A6, A8 and A19 models from the same production run can have different grilles. A collector estimates that across this group about 75% have rectangular headlights, 15% have two round lights and 10% have four round lights. The mix varied by batch."
+  },
+  "generations": [
+    {
+      "key": "stripe",
+      "example_colour_id": null,
+      "period": "№ 1",
+      "label": {
+        "ru": "Крашеная полоса",
+        "en": "Painted stripe"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Боковую полосу наносили краской, а герб и тонкие буквы на багажнике переводили отдельно. Овала вокруг букв ещё нет. Встречаются два ранних типа капота.",
+        "en": "The stripe was painted. The crest and slim letters were transfers, with no oval around the letters. Two early bonnet types occur."
+      }
+    },
+    {
+      "key": "oval",
+      "example_colour_id": null,
+      "period": "№ 2",
+      "label": {
+        "ru": "Декаль с овалом",
+        "en": "Oval transfer"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Теперь и полоса переводная. На багажнике у букв появилась овальная рамка. При боковом освещении иногда виден прозрачный край плёнки.",
+        "en": "The stripe became a transfer too. An oval surrounds the lettering. Side lighting may reveal a transparent film edge."
+      }
+    },
+    {
+      "key": "bold",
+      "example_colour_id": null,
+      "period": "№ 3",
+      "label": {
+        "ru": "Жирный шрифт",
+        "en": "Bold lettering"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "С переходом к тампопечати буквы «ГАИ» на крышке багажника стали толще. Овальная рамка вокруг них исчезла. У ранних машин с такой печатью винт ещё встречается в середине днища.",
+        "en": "The first pad-printed ГАИ letters on the boot lid are bolder, and the oval around them disappeared. Early cars with this lettering can still have the screw near the centre of the base."
+      }
+    },
+    {
+      "key": "screw",
+      "example_colour_id": null,
+      "period": "№ 4",
+      "label": {
+        "ru": "Печатный овал",
+        "en": "Printed oval"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Рамка вернулась, теперь её печатали вместе с буквами. На этой стадии винт смещён к передней оси, а капот уже третьего типа. В семействе винт начали переносить ещё весной 1977 года.",
+        "en": "The frame returned as part of the print. Look for a screw near the front axle and the third bonnet type. The family began moving the screw in spring 1977."
+      }
+    },
+    {
+      "key": "drop",
+      "example_colour_id": null,
+      "period": "№ 5a",
+      "label": {
+        "ru": "Номерные с «каплей»",
+        "en": "Numbered with teardrop beacon"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Рисунок на крышке багажника остался прежним, а капот уже последнего типа. На днище ещё читается А8. На крыше встречается каплевидный маячок.",
+        "en": "The boot lettering remained unchanged as the final bonnet style came into use. A8 is still visible on the base. The roof beacon can be teardrop-shaped."
+      }
+    },
+    {
+      "key": "cup",
+      "example_colour_id": null,
+      "period": "№ 5b",
+      "label": {
+        "ru": "Номерные со «стаканом»",
+        "en": "Numbered with cylindrical beacon"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Вместо каплевидного маячка на крыше появился цилиндрический. За прямые стенки его прозвали «стаканом».",
+        "en": "A cylindrical beacon replaced the teardrop light on the roof. Its straight sides earned it the nickname “стакан”, or tumbler."
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": null,
+      "period": "№ 6",
+      "label": {
+        "ru": "Без номера А8",
+        "en": "Without A8"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Поздние патрульные машины выпускали на базе «Москвича-412». Даже когда с днища исчез номер А8, их по-прежнему можно было узнать по надписям на кузове и маячку на крыше. Самый распространённый цвет у машин без номера А8 — жёлтый. Встречаются и белые, серые и оранжевые экземпляры.\n\nКак и у гражданского седана, у патрульного «Москвича» встречаются три решётки. Чаще ставили прямоугольные фары, но бывают и две или четыре круглые. У поздних машин круглые стёкла гладкие, а между прямоугольными фарами уже нет толстой поперечной полосы. Поэтому для определения выпуска так важны ещё и маячок с рисунком на кузове.",
+        "en": "Later patrol cars were based on the Moskvich-412. Even after the A8 number disappeared from the base, the body markings and roof beacon made these cars easy to recognise. Yellow was the most common colour on cars without the A8 number. White, grey and orange examples also exist.\n\nThe patrol car shared the civilian saloon’s three grilles. Rectangular lamps were most common, but pairs or sets of four round lamps also occur. Later round lenses are smooth and later rectangular lamps lack the heavy bar between them. The beacon and body markings help narrow down the release."
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": null,
+      "period": "№ 7",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "В 1990-е годы патрульные «Москвичи-412» по-прежнему выпускали в привычной жёлтой окраске. Встречаются и белые, серые и оранжевые машины. На дверях сохранился герб СССР, а на крыше — синий цилиндрический маячок, который коллекционеры называют «стаканом». Оба признака знакомы по постномерным «Москвичам», поэтому по одному лишь гербу отличить российский выпуск от советского нельзя.",
+        "en": "In the 1990s the Moskvich-412 patrol car still came in its familiar yellow, as well as white, grey and orange. The Soviet emblem on the doors and the blue cylindrical roof beacon, known to collectors as the “cup”, carried over from the post-numbered cars. The emblem alone therefore cannot distinguish a Russian release from a Soviet one."
+      },
+      "production_note": {
+        "ru": "В 1996 году в Марксе на смену «Радону» пришёл «Агат», в 2006-м появился «Агат-М», а в 2007-м — «Моссар» из группы «Инкотекс». Сверьте дату и штамп на родной коробке.",
+        "en": "In Marks, Agat succeeded Radon in 1996, followed by Agat-M in 2006 and Mossar, part of the Incotex group, in 2007. Check the date and stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "44bfc72b-1f0b-557e-82f6-17a78def4833",
+      "generations": [
+        "cup"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "id": "6d4e1ac7-bb44-5380-b1e0-516e9c47236f",
+      "generations": [
+        "stripe"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "id": "6023bfd9-450c-5852-90ba-d084e9a10dea",
+      "generations": [
+        "oval"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "id": "003487ba-de1f-54ca-8b2b-0462da4efff9",
+      "generations": [
+        "bold"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "id": "f9cfdf86-696c-5606-85f5-2f44efd7edc8",
+      "generations": [
+        "screw"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "id": "7416c499-c2f1-5481-8b88-ceed142f8a18",
+      "previous_id": "guide-drop",
+      "generations": [
+        "drop"
+      ],
+      "name": {
+        "ru": "ГАИ с каплевидным маячком",
+        "en": "Traffic police, teardrop beacon"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "yellow-stripe",
+          "hex": "#E8BB25",
+          "generations": [
+            "drop"
+          ],
+          "name": {
+            "ru": "Жёлтый с тёмной полосой",
+            "en": "Yellow with dark stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "id": "6ccfd70e-f5f3-5357-ae40-62d002d726ed",
+      "previous_id": "guide-unnumbered",
+      "generations": [
+        "post"
+      ],
+      "name": {
+        "ru": "ГАИ без номера А8",
+        "en": "Traffic police without A8"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "yellow",
+          "hex": "#E5C554",
+          "generations": [
+            "post"
+          ],
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+        },
+        {
+          "key": "white",
+          "hex": "#FFFFFF",
+          "generations": [
+            "post"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+        },
+        {
+          "key": "gray",
+          "hex": "#85888A",
+          "generations": [
+            "post"
+          ],
+          "name": {
+            "ru": "Серый",
+            "en": "Grey"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+        },
+        {
+          "key": "orange",
+          "hex": "#D58B43",
+          "generations": [
+            "post"
+          ],
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "id": "28ef5f90-6141-5c7c-bd0c-a5a7a2d69d11",
+      "previous_id": "guide-police",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "Милиция",
+        "en": "Police"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#FFFFFF",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+        },
+        {
+          "key": "gray",
+          "hex": "#85888A",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Серый",
+            "en": "Grey"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+        },
+        {
+          "key": "yellow",
+          "hex": "#E5C554",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+        },
+        {
+          "key": "orange",
+          "hex": "#D58B43",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "cup",
+      "execution_id": "44bfc72b-1f0b-557e-82f6-17a78def4833",
+      "colour_id": "202bd5da-80e4-5843-8e46-75eb5317a992",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "stripe",
+      "execution_id": "6d4e1ac7-bb44-5380-b1e0-516e9c47236f",
+      "colour_id": "6529fede-4984-53b3-83ee-e1030402efab",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "oval",
+      "execution_id": "6023bfd9-450c-5852-90ba-d084e9a10dea",
+      "colour_id": "78cf7de5-aa63-5f4e-a1a5-2e1273eb53a2",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "bold",
+      "execution_id": "003487ba-de1f-54ca-8b2b-0462da4efff9",
+      "colour_id": "36557746-2d93-5330-a973-9ca91cc94f60",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "drop",
+      "execution_id": "7416c499-c2f1-5481-8b88-ceed142f8a18",
+      "colour_id": "094393f4-426e-5eed-9dd5-2ad0e9ba4b6a",
+      "colour_key": "yellow-stripe",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "post",
+      "execution_id": "6ccfd70e-f5f3-5357-ae40-62d002d726ed",
+      "colour_id": "0246a8e0-0100-5d89-81c9-c550ca38d3fc",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "post",
+      "execution_id": "6ccfd70e-f5f3-5357-ae40-62d002d726ed",
+      "colour_id": "5a0bee68-10ad-55fc-acb9-4c102c4bc0cb",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "post",
+      "execution_id": "6ccfd70e-f5f3-5357-ae40-62d002d726ed",
+      "colour_id": "3d394564-255c-5a84-a4f4-a4d1c64ddea1",
+      "colour_key": "gray",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "post",
+      "execution_id": "6ccfd70e-f5f3-5357-ae40-62d002d726ed",
+      "colour_id": "fd768a17-d50b-54d8-9356-97faf0cc412f",
+      "colour_key": "orange",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "screw",
+      "execution_id": "f9cfdf86-696c-5606-85f5-2f44efd7edc8",
+      "colour_id": "befa03a3-db62-5cd1-be39-026a30748368",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "28ef5f90-6141-5c7c-bd0c-a5a7a2d69d11",
+      "colour_id": "aca5773c-5ddd-50ac-9780-0a6e4d01ba23",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "28ef5f90-6141-5c7c-bd0c-a5a7a2d69d11",
+      "colour_id": "4509c800-a3a8-57f5-b1a5-1686d97e0bc6",
+      "colour_key": "gray",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "28ef5f90-6141-5c7c-bd0c-a5a7a2d69d11",
+      "colour_id": "20504289-6718-51a2-8f19-ecc354737090",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "28ef5f90-6141-5c7c-bd0c-a5a7a2d69d11",
+      "colour_id": "3364dd35-8a92-5b3f-a22e-4cd293554c92",
+      "colour_key": "orange",
+      "evidence": "Saratov web catalogue 2026-12-31 · a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+    }
+  ]
+}

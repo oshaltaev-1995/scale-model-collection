@@ -116,6 +116,7 @@ export interface CatalogueGeneration {
 }
 
 export interface CatalogueGuide {
+  related_kits?: { id: string; label: string; period: string; text: string; title: string }[];
   civilian_execution_id: string | null;
   options?: {
     id: string;

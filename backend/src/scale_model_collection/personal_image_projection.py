@@ -19,6 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.catalogue_executions import public_selected_colours
 from scale_model_collection.catalogue_media import approved_primary_rows
+from scale_model_collection.catalogue_renditions import CatalogueZoomKeys
 from scale_model_collection.catalogue_selection import saved_selection
 from scale_model_collection.config import Settings
 from scale_model_collection.media_frame import PhotoFrame
@@ -186,7 +187,7 @@ async def owner_image_projections(
         if linked_catalogue_ids
         else set()
     )
-    zoom_keys: dict[UUID, str] = {}
+    zoom_keys = CatalogueZoomKeys(storage)
     catalogue_rows = await approved_primary_rows(
         session,
         list(set(base_by_copy.values()) - deleted_catalogue_ids),

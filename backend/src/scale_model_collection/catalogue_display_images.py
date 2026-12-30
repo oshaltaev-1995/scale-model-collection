@@ -2,6 +2,7 @@
 
 from uuid import UUID
 
+from scale_model_collection.catalogue_renditions import CatalogueZoomKeys, cached_derivative
 from scale_model_collection.media_processing import ILLUSTRATION_BOUNDS
 from scale_model_collection.models import CatalogueMedia, CatalogueMediaDerivative
 from scale_model_collection.storage import ObjectStorage, StorageError
@@ -16,8 +17,12 @@ def display_derivative(
     """Keep the original kind for technical reads and non-generated photos.
 
     The display caller opts into paired reads by supplying a request-local map.
-    Never look up or infer a second storage key outside the reviewed manifest.
+    Cached derivatives require an exact match to the currently authorized manifest.
     """
+    if isinstance(zoom_keys, CatalogueZoomKeys) and zoom_keys.renditions:
+        cached = cached_derivative(media, derivatives, kind, zoom_keys)
+        if cached is not None:
+            return cached
     available = {row.kind: row for row in derivatives}
     if (
         zoom_keys is None

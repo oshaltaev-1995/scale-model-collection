@@ -1,0 +1,219 @@
+{
+  "item_id": "d7d1a245-f469-5180-9363-71c88176d0ef",
+  "number": "",
+  "civilian_execution_id": "bb32f2e9-9a93-5a7f-9759-5efc00f9d3e2",
+  "description": {
+    "ru": "Увеличенную «восьмёрку» легко принять на фото за знакомую модель 1:43. На ней сохранились короткие передние крылья и крошечные выступы вместо зеркал. У одного из экземпляров длина с бамперами составила 172 мм, а колёсная база — 103 мм.\n\nНа сборочном чертеже СГ4.050.053 СБ указан масштаб 1:24. Подписи датированы апрелем 1990 года. Когда изготовили первую партию и сколько машин выпустили, пока неизвестно.\n\nУ ВАЗ-2108 по одной длинной боковой двери. Рисунок пятидверной машины на коробке сам по себе не подтверждает выпуск ВАЗ-2109 в этом масштабе.\n\nНа светлом кузове выделяются голубые капот, боковые двери и дверь багажника. На капоте и дверях белая надпись «ГАИ», на крыше один тёмно-синий маячок. Известен пластиковый экземпляр. Для определения завода осмотрите днище.",
+    "en": "Look for short front wings and tiny mirror stubs. The larger VAZ-2108 closely resembles the 1:43 miniature. One example measured 172 mm over the bumpers with a 103 mm wheelbase.\n\nAssembly drawing СГ4.050.053 СБ identifies the model as 1:24. The signatures date to April 1990. The first production date and total output remain unknown.\n\nThe 2108 has one long door per side. The five-door car pictured on the box alone does not establish that a 1:24 VAZ-2109 was produced.\n\nA pale body with a blue bonnet, doors and rear hatch. White Cyrillic ГАИ lettering appears on the bonnet and doors. A single dark blue beacon sits on the roof. A plastic example is documented. Check the base for its maker."
+  },
+  "generations": [
+    {
+      "key": "sample",
+      "example_colour_id": "05793a20-2bbf-592e-ae4d-8c9b01c4d804",
+      "example_execution_id": "bb32f2e9-9a93-5a7f-9759-5efc00f9d3e2",
+      "period": "Начало 1990-х",
+      "period_en": "Early 1990s",
+      "label": {
+        "ru": "Саратовский выпуск",
+        "en": "Saratov production"
+      },
+      "clue": {
+        "ru": "Металлический кузов",
+        "en": "Metal body"
+      },
+      "text": {
+        "ru": "У металлической модели открываются капот, боковые двери и дверь багажника. Бамперы, салон и днище пластмассовые. На заднем крыле заметен шов от края окна к фонарю. Встречаются чёрные и серебристые диски.",
+        "en": "The metal miniature has an opening bonnet, side doors and hatch. Its bumpers, interior and base are plastic. A casting seam runs from the rear side glass towards the tail light. Examples have black or silver wheels."
+      },
+      "factory": {
+        "ru": "ПО «Тантал»",
+        "en": "Tantal Production Association"
+      },
+      "production_note": {
+        "ru": "Коллекционер датирует свой металлический экземпляр 1993 годом. На коробке при этом напечатано Made in USSR. Датировать модель по одной этой надписи рискованно.",
+        "en": "One collector dates his metal example to 1993, although its box reads Made in USSR. The inscription alone cannot date the model."
+      },
+      "example_caption": {
+        "ru": "Серо-зелёный металлик",
+        "en": "Grey-green metallic"
+      }
+    },
+    {
+      "key": "syzran",
+      "example_colour_id": null,
+      "suppress_cover": true,
+      "period": "В продаже в начале 2000-х",
+      "period_en": "On sale in the early 2000s",
+      "label": {
+        "ru": "Сызранский выпуск",
+        "en": "Syzran production"
+      },
+      "clue": {
+        "ru": "Знак на днище",
+        "en": "Mark on the base"
+      },
+      "text": {
+        "ru": "По свидетельствам коллекционеров, оснастку «Тантала» передали в Сызрань. У местных машин кузов из окрашенной в массе пластмассы. Ищите заводской знак на днище перед задней подвеской. Присмотритесь к петлям третьей двери, спинкам передних сидений и полке багажника. Эти детали помогают сравнить два выпуска.",
+        "en": "Collectors report that Tantal tooling went to Syzran. These bodies were moulded in coloured plastic. Look for a factory mark on the base just ahead of the rear suspension. Compare the hatch hinges, front seat backs and parcel shelf."
+      },
+      "production_note": {
+        "ru": "Известны поздние сборки из деталей разных выпусков. У отдельных машин днище заменено современной копией. Проверяйте и материал кузова, и маркировку.",
+        "en": "Later assemblies can combine parts from different runs. Some have reproduction bases. Check both the body material and the mark."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "bb32f2e9-9a93-5a7f-9759-5efc00f9d3e2",
+      "generations": [
+        "sample"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "silver",
+          "hex": "#B7BEAF",
+          "generations": [
+            "sample"
+          ],
+          "name": {
+            "ru": "Серо-зелёный металлик",
+            "en": "Grey-green metallic"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+        },
+        {
+          "key": "blue",
+          "hex": "#408DCC",
+          "generations": [
+            "sample"
+          ],
+          "name": {
+            "ru": "Голубой",
+            "en": "Sky blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+        },
+        {
+          "key": "red",
+          "hex": "#D94C40",
+          "generations": [
+            "sample"
+          ],
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+        },
+        {
+          "key": "green",
+          "hex": "#21443B",
+          "generations": [
+            "sample"
+          ],
+          "name": {
+            "ru": "Тёмно-зелёный",
+            "en": "Dark green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+        },
+        {
+          "key": "white",
+          "hex": "#F4F1E6",
+          "generations": [
+            "sample"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+        },
+        {
+          "key": "black",
+          "hex": "#272529",
+          "generations": [
+            "sample"
+          ],
+          "name": {
+            "ru": "Чёрный",
+            "en": "Black"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+    },
+    {
+      "id": "666c28a5-c2d2-55fc-be80-3295485725ed",
+      "generations": [],
+      "name": {
+        "ru": "ГАИ",
+        "en": "GAI traffic police"
+      },
+      "note": {
+        "ru": "Предприятие и год выпуска не установлены.",
+        "en": "Factory and date unconfirmed."
+      },
+      "shades": [
+        {
+          "key": "gai",
+          "hex": "#EEEAD8",
+          "generations": [],
+          "name": {
+            "ru": "Слоновая кость с голубым",
+            "en": "Ivory and blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "sample",
+      "execution_id": "bb32f2e9-9a93-5a7f-9759-5efc00f9d3e2",
+      "colour_id": "05793a20-2bbf-592e-ae4d-8c9b01c4d804",
+      "colour_key": "silver",
+      "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+    },
+    {
+      "generation": "sample",
+      "execution_id": "bb32f2e9-9a93-5a7f-9759-5efc00f9d3e2",
+      "colour_id": "05d323ea-39c3-5c9e-bc7d-5e7fefc47e9d",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+    },
+    {
+      "generation": "sample",
+      "execution_id": "bb32f2e9-9a93-5a7f-9759-5efc00f9d3e2",
+      "colour_id": "03191fc2-a23c-5cb8-a038-439de8c5534f",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+    },
+    {
+      "generation": "sample",
+      "execution_id": "bb32f2e9-9a93-5a7f-9759-5efc00f9d3e2",
+      "colour_id": "4cd4be9b-ba59-52e9-b032-cf55e79d65c4",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+    },
+    {
+      "generation": "sample",
+      "execution_id": "bb32f2e9-9a93-5a7f-9759-5efc00f9d3e2",
+      "colour_id": "8c7a57dd-bc88-57d1-aafe-79721456184d",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+    },
+    {
+      "generation": "sample",
+      "execution_id": "bb32f2e9-9a93-5a7f-9759-5efc00f9d3e2",
+      "colour_id": "895eeca8-5755-561f-9b73-35405a0dd8ac",
+      "colour_key": "black",
+      "evidence": "Saratov web catalogue 2026-12-31 · d7d1a245-f469-5180-9363-71c88176d0ef"
+    }
+  ]
+}

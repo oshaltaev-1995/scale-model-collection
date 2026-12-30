@@ -99,6 +99,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     log_json: bool | None = None
     saratov_guide_preview: bool = False
+    saratov_catalogue_enabled: bool = False
     private_web_release: bool = False
     messaging_exchange_enabled: bool = False
     community_network_enabled: bool = False
@@ -164,6 +165,7 @@ class Settings(BaseSettings):
     s3_manage_bucket: bool = False
     s3_upload_grant_seconds: int = Field(default=300, ge=30, le=900)
     s3_read_grant_seconds: int = Field(default=60, ge=15, le=300)
+    catalogue_renditions_sha256: str = Field(default="", pattern=r"^([0-9a-f]{64})?$")
     media_upload_expiry_hours: int = Field(default=24, ge=1, le=168)
     media_max_input_bytes: int = Field(default=20 * 1024 * 1024, ge=1)
     media_max_pixels: int = Field(default=50_000_000, ge=1)
@@ -295,6 +297,7 @@ class Settings(BaseSettings):
 
     @field_validator(
         "private_web_release",
+        "saratov_catalogue_enabled",
         "messaging_exchange_enabled",
         "community_network_enabled",
         "closed_alpha_enforced",

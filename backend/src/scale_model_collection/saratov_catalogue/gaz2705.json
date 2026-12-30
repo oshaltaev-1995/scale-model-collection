@@ -1,0 +1,196 @@
+{
+  "item_id": "78076223-b06a-4464-bb43-9a223c9a3f93",
+  "number": "",
+  "civilian_execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+  "description": {
+    "ru": "Саратовский ГАЗ-2705 появился в 2004 году. У грузового фургона за кабиной глухие боковины, а у «Комби» на том же месте пассажирские окна. Даже под крупной почтовой эмблемой хорошо виден рельеф сплошной панели.",
+    "en": "The Saratov GAZ-2705 appeared in 2004. The van has solid sides behind the cab where the Kombi has passenger windows. The panel outline remains visible even beneath the large postal emblem."
+  },
+  "generations": [
+    {
+      "key": "nose",
+      "example_colour_id": null,
+      "period": "2004+",
+      "label": {
+        "ru": "Чёрная решётка",
+        "en": "Black grille"
+      },
+      "clue": {
+        "ru": "Прямоугольные фары, тёмная облицовка",
+        "en": "Rectangular headlamps and dark trim"
+      },
+      "text": {
+        "ru": "У гражданского и почтового фургонов вместо боковых окон отлиты глухие панели. Почтовую машину легко узнать по гербу, а фургон прокуратуры — по малиновой полосе вдоль борта.",
+        "en": "Both civilian and postal vans have solid panels in place of side windows. The postal van carries a coat of arms. A crimson stripe runs along the side of the prosecutor’s office van."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "52530cb1-5324-5824-a57b-e0ba85427505",
+      "generations": [
+        "nose"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "nose"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "blue",
+          "hex": "#305195",
+          "generations": [
+            "nose"
+          ],
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+        },
+        {
+          "key": "burgundy",
+          "hex": "#672F3C",
+          "generations": [],
+          "name": {
+            "ru": "Бордовый",
+            "en": "Burgundy"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "id": "fec16199-86d6-5a83-b37d-1fe58e4dc490",
+      "previous_id": "guide-post",
+      "generations": [
+        "nose"
+      ],
+      "name": {
+        "ru": "Почта России",
+        "en": "Russian Post"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "blue",
+          "hex": "#305195",
+          "generations": [
+            "nose"
+          ],
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "id": "58a81203-7ee3-5935-b70a-b43b48b1e040",
+      "previous_id": "guide-gas",
+      "generations": [],
+      "name": {
+        "ru": "Аварийная газовая служба",
+        "en": "Gas emergency service"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "orange-red",
+          "hex": "#EF8A27",
+          "generations": [],
+          "name": {
+            "ru": "Оранжевый с красной полосой",
+            "en": "Orange with a red stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "nose",
+      "execution_id": "52530cb1-5324-5824-a57b-e0ba85427505",
+      "colour_id": "7d321392-e1ad-576c-8374-44399c71a9ab",
+      "colour_key": "documented-colour",
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+      "colour_id": "735e1279-c4ce-5328-8876-53d77aa12b6f",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+      "colour_id": "7d520c85-da35-5d47-a591-0a3db33bf415",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+      "colour_id": "44b595b4-c863-516b-a0f1-44a8d59970e6",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+      "colour_id": "d61691fd-7663-585b-ac15-836f5793d44f",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+      "colour_id": "3d698693-8a18-5d78-9421-b2ff6d9009ae",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+      "colour_id": "0e69bb4f-7eec-5213-8fd9-607865ce921b",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "22fd62cc-7538-59a0-a2af-a35ab294d93e",
+      "colour_id": "77664659-faae-5fbb-acd8-52db1839ca94",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    },
+    {
+      "generation": "nose",
+      "execution_id": "fec16199-86d6-5a83-b37d-1fe58e4dc490",
+      "colour_id": "88479362-8112-5ae0-a258-fc948392c3c6",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 78076223-b06a-4464-bb43-9a223c9a3f93"
+    }
+  ]
+}

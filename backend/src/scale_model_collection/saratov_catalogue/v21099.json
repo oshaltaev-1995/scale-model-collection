@@ -1,0 +1,210 @@
+{
+  "item_id": "0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2",
+  "number": "",
+  "civilian_execution_id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+  "description": {
+    "ru": "У седана семейства «Самара» появился отдельный багажник. Если поставить его рядом с пятидверной 2109, видно, как изменилась и нижняя часть машины за задней осью. С этой пары деталей удобно начинать сравнение.",
+    "en": "The Samara saloon gained a separate boot. Set it next to the five-door 2109 to see how the underside changed behind the rear axle too."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": null,
+      "period": "≈1995–1997",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Отдельная крышка багажника",
+        "en": "Separate boot lid"
+      },
+      "text": {
+        "ru": "Осмотрите стык багажника с задними крыльями и переверните модель. Самое раннее написание индекса на основании пока уточняется. Известны седаны с металлическим и пластиковым кузовом. Металлическую модель можно встретить в общей синей коробке с изображениями ВАЗ-2105 и ВАЗ-2107.",
+        "en": "Compare the boot joints with the rear wings and check underneath. The earliest form of the model designation remains uncertain. Both metal and plastic bodies are known. A metal-bodied saloon can turn up in a shared blue carton picturing the VAZ-2105 and 2107."
+      }
+    },
+    {
+      "key": "middle",
+      "example_colour_id": null,
+      "period": "≈1998–2001",
+      "label": {
+        "ru": "Новые рисунки",
+        "en": "New graphics"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "В конце девяностых разнообразнее стали колёса и оформление дверей. Сравнивая две машины с надписями, проверьте также мелкий шрифт и расположение эмблем. К 1999 году коллекционеры относят синий седан с пластиковым кузовом. У него открывается капот, а на подиуме стоит овальная табличка «ВАЗ-21099».",
+        "en": "Wheel and door designs multiplied. Compare the small lettering and emblem positions on decorated cars. Collectors date a blue plastic-bodied saloon to 1999. It has an opening bonnet and an oval ВАЗ-21099 plaque on its plinth."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈2002–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Поздняя отделка",
+        "en": "Later trim"
+      },
+      "text": {
+        "ru": "В поздних партиях мелкие детали упрощались. При осмотре полезно заглянуть за кромку кузова и определить материал самой оболочки отдельно от днища.",
+        "en": "Small details grew simpler. Inspect the inner body edge to identify the shell material separately from the base."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+      "previous_id": "guide-civilian",
+      "generations": [
+        "initial",
+        "middle",
+        "reissue"
+      ],
+      "name": {
+        "ru": "Гражданское",
+        "en": "Civilian"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "red",
+          "hex": "#AB3B38",
+          "generations": [
+            "initial"
+          ],
+          "name": {
+            "ru": "Красный",
+            "en": "Red"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    },
+    {
+      "id": "3ad7d9f6-5e83-5b89-ba73-a97683be471a",
+      "previous_id": "guide-plastic",
+      "generations": [
+        "middle"
+      ],
+      "name": {
+        "ru": "Пластиковый кузов",
+        "en": "Plastic body"
+      },
+      "note": {
+        "ru": "У синего седана чёрные оконные рамки и ручки дверей. На иллюстрации цвет показан по фотографии похожей модели. Материал кузова по снимку определить нельзя.",
+        "en": "The blue saloon has black window surrounds and door handles. The shade follows a similar example. Its body material cannot be established from the photograph."
+      },
+      "shades": [
+        {
+          "key": "blue-plastic",
+          "hex": "#285184",
+          "generations": [
+            "middle"
+          ],
+          "name": {
+            "ru": "Синий",
+            "en": "Blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    },
+    {
+      "id": "57a05792-6459-5483-858f-dacba455f54d",
+      "generations": [],
+      "name": {
+        "ru": "Ралли № 2",
+        "en": "Rally No. 2"
+      },
+      "note": {
+        "ru": "Седан с синей двойкой и зелёной надписью на капоте. На крышке багажника виден жёлтый круг.",
+        "en": "Saloon with a blue No. 2, green bonnet lettering and a yellow circle on the boot lid."
+      },
+      "shades": [
+        {
+          "key": "silver",
+          "hex": "#B9BCC1",
+          "generations": [],
+          "name": {
+            "ru": "Серебристый",
+            "en": "Silver"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "initial",
+      "execution_id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+      "colour_id": "31c8e1cf-bdfd-5ae2-9b55-88a271e57064",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+      "colour_id": "c173fe2d-7e19-5e09-970b-a84103341ee9",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+      "colour_id": "e571de37-16d2-57d4-b81e-d512e1de0928",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+      "colour_id": "46b49566-215a-5cfe-a8f6-9a67572b8418",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+      "colour_id": "0fd1f8ba-0764-5763-8276-092cbe65223f",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+      "colour_id": "83eddae4-df49-5a02-bff1-ddba2389d9e4",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "780ab154-65e3-54e2-bf72-cbc876191c6d",
+      "colour_id": "a6a09a90-bb99-530f-a93f-ab254ca78e5b",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    },
+    {
+      "generation": "middle",
+      "execution_id": "3ad7d9f6-5e83-5b89-ba73-a97683be471a",
+      "colour_id": "f9b9d5ad-3859-51ce-b017-d636e5dcae8f",
+      "colour_key": "blue-plastic",
+      "evidence": "Saratov web catalogue 2026-12-31 · 0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+    }
+  ]
+}

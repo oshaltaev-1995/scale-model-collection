@@ -1,0 +1,402 @@
+{
+  "item_id": "b0297de1-2219-49c3-a95e-ba1206d7bf24",
+  "number": "A40",
+  "civilian_execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+  "description": {
+    "ru": "«Семёрку» легко найти по решётке радиатора, а вот коробку она порой делила с «пятёркой». Прочтите артикул и загляните под кузов. У гражданской 2107 встречается 275Д, на номерном основании — А40.\n\nСравните крышу двух патрульных машин. На одной стоят два отдельных синих маячка, на другой — общая двухцветная балка. Точная дата первого варианта остаётся открытой.\n\nКоллекционеры сообщают о копиях ВАЗ-2107 с пластиковым кузовом. Проверяйте материал самого кузова. Пластмассовые детали салона и днища для этого не показатель. Такие копии в перечень саратовских выпусков A40 не входят. Сборку в Китае и продажу именно этих копий в заводской упаковке «Агата» пока подтвердить не удалось.",
+    "en": "The grille identifies a 2107, though its box could be shared with the 2105. Look for article 275Д on a civilian car and A40 on a numbered base.\n\nCompare the roofs of the patrol cars. One has two separate blue beacons, the other a single two-colour light bar. The first version still needs a date.\n\nCollectors report plastic-bodied VAZ-2107 copies. Check the body itself. Plastic interior and base parts alone are inconclusive. The copies are excluded from the Saratov A40 listings. Assembly in China and original retail packaging by Agat remain unverified."
+  },
+  "generations": [
+    {
+      "key": "numbered",
+      "example_colour_id": null,
+      "period": "1984–1988",
+      "label": {
+        "ru": "Номерные",
+        "en": "Numbered"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "Выпуск начался в 1984 году. Номер сохранялся почти до конца 1988-го. Осмотрите решётку и край бампера, затем сравните их с формой основания.",
+        "en": "Production began in 1984. The number lasted until nearly the end of 1988. Compare grille and bumper lip with the base."
+      }
+    },
+    {
+      "key": "plain",
+      "example_colour_id": null,
+      "period": "≈1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Возвращение длинной кромки",
+        "en": "Long lip returns"
+      },
+      "text": {
+        "ru": "Около 1988 года нижнюю кромку бампера укоротили. К началу девяностых длинная кромка вернулась. На таких бамперах ещё встречается тёплый блеск ранней гальваники, даже когда на днище уже нет хромированных деталей.",
+        "en": "The lower bumper lip became shorter around 1988. The long lip returned in the early 1990s. These bumpers can still have the warm sheen of the earlier plating even on cars without bright parts on the base."
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": null,
+      "period": "1992–1999",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У поздних «семёрок» менялись оттенок пластика и блеск покрытия. Багажник на крыше похож на тот, что ставили на ВАЗ-2105.",
+        "en": "Later 2107s vary in the shade of their plastic and the sheen of the trim. The roof rack resembles the one fitted to the 2105."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈2000–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Колёса и металлик",
+        "en": "Wheels and metallic paint"
+      },
+      "text": {
+        "ru": "В двухтысячные годы у «семёрки» снова короткая кромка бампера, а на днище вернулись блестящие детали. Светлый хром на них хорошо виден у зелёной машины 2012 года с окраской металлик.",
+        "en": "In the 2000s the short bumper lip returned along with plated fittings on the base. The lighter chrome is especially clear on a metallic green example from 2012."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "generations": [
+        "numbered",
+        "plain",
+        "russia",
+        "reissue"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "metallic-green",
+          "hex": "#497956",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Зелёный металлик",
+            "en": "Metallic green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        },
+        {
+          "key": "gray",
+          "hex": "#949793",
+          "generations": [],
+          "name": {
+            "ru": "Серый",
+            "en": "Grey"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        },
+        {
+          "key": "green",
+          "hex": "#527F58",
+          "generations": [
+            "numbered"
+          ],
+          "name": {
+            "ru": "Зелёный",
+            "en": "Green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        },
+        {
+          "key": "light-blue",
+          "hex": "#88AFC4",
+          "generations": [
+            "numbered"
+          ],
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        },
+        {
+          "key": "white",
+          "hex": "#FAF9F7",
+          "generations": [
+            "numbered"
+          ],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        },
+        {
+          "key": "turquoise",
+          "hex": "#76DED1",
+          "generations": [
+            "numbered"
+          ],
+          "name": {
+            "ru": "Бирюзовый",
+            "en": "Turquoise"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        },
+        {
+          "key": "coral",
+          "hex": "#CE7766",
+          "generations": [
+            "plain"
+          ],
+          "name": {
+            "ru": "Коралловый",
+            "en": "Coral"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "id": "4fc8c1ea-32b8-5b16-a225-394453be9483",
+      "previous_id": "guide-patrol",
+      "generations": [
+        "reissue"
+      ],
+      "name": {
+        "ru": "ГАИ с флагом России",
+        "en": "Traffic police with Russian flag"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white-stripe",
+          "hex": "#E8EDF2",
+          "generations": [
+            "reissue"
+          ],
+          "name": {
+            "ru": "Белый с синими панелями",
+            "en": "White with blue panels"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "id": "3e8f155c-9215-51c1-81af-52c0aca3520c",
+      "previous_id": "guide-twin",
+      "generations": [],
+      "name": {
+        "ru": "ГАИ с двумя синими маячками",
+        "en": "Traffic police, two blue beacons"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "white",
+          "hex": "#FFFFFF",
+          "generations": [],
+          "name": {
+            "ru": "Белый",
+            "en": "White"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "id": "64cfd240-675b-52b0-8a45-fc2698a96cd8",
+      "generations": [],
+      "name": {
+        "ru": "Ралли-спорт № 43",
+        "en": "Rally Sport No. 43"
+      },
+      "note": {
+        "ru": "Синяя плашка номера и синий глобус на белых дверях. У вишнёвой версии двери чёрные, плашка и глобус белые.",
+        "en": "Blue number panel and globe on white doors. On the cherry version these are white on black doors."
+      },
+      "shades": [
+        {
+          "key": "black-white",
+          "hex": "#222222",
+          "generations": [],
+          "name": {
+            "ru": "Чёрно-белый",
+            "en": "Black and white"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        },
+        {
+          "key": "cherry-black",
+          "hex": "#9E313A",
+          "generations": [],
+          "name": {
+            "ru": "Вишнёвый с чёрным",
+            "en": "Cherry and black"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "id": "829cc7fb-14c0-5e7c-87b6-b1452da73197",
+      "generations": [],
+      "name": {
+        "ru": "Милиция · герб СССР",
+        "en": "Militia · USSR emblem"
+      },
+      "note": {
+        "ru": "На передней двери синие буквы и красный герб СССР. На крыше один синий маячок. Советская символика сама по себе не датирует выпуск модели.",
+        "en": "Blue lettering and a red USSR emblem on the front door. One blue beacon. The emblem does not date the miniature."
+      },
+      "shades": [
+        {
+          "key": "yellow-ussr",
+          "hex": "#E8BD28",
+          "generations": [],
+          "name": {
+            "ru": "Жёлтый",
+            "en": "Yellow"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "id": "73ac7026-1edc-59b8-a638-115fb23fba0e",
+      "generations": [],
+      "name": {
+        "ru": "С багажником",
+        "en": "With roof rack"
+      },
+      "note": {
+        "ru": "Чёрная корзина на крыше, блестящая высокая решётка и чёрные рамки дверей.",
+        "en": "Black basket rack, tall bright grille and black window frames."
+      },
+      "shades": [
+        {
+          "key": "blue-metallic",
+          "hex": "#2789AE",
+          "generations": [],
+          "name": {
+            "ru": "Синий металлик",
+            "en": "Metallic blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "numbered",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "3d9724b8-4680-5e6a-b44e-5fe93fe1a190",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "639c114d-0e33-5dfd-9c85-d3bc4d11c9d6",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "e62956f3-0e5f-5e02-a3e3-f51c460b5bd5",
+      "colour_key": "metallic-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "02b41127-9589-5acf-ac39-169a856d24da",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "1990682b-1cd2-55e1-bd70-1c3bda0dc4e7",
+      "colour_key": "turquoise",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "plain",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "a62db86e-15a3-58b6-9921-392d3c237b74",
+      "colour_key": "coral",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "80cd5bc5-4eed-5474-81d0-5d52a0f9458a",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "511399c1-13f9-53cd-804e-5c71b0321054",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "eb0db806-7856-5552-8ff5-fed49d253a92",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "c955c0c6-52b6-59bd-a31d-193159bd08f8",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "numbered",
+      "execution_id": "977d0ec6-5f46-51e5-b346-8bbde6f25470",
+      "colour_id": "b2cec2eb-7385-5683-9d88-aae84fd258aa",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "4fc8c1ea-32b8-5b16-a225-394453be9483",
+      "colour_id": "68fd3f65-2845-5708-9325-b30fbeb75234",
+      "colour_key": "white-stripe",
+      "evidence": "Saratov web catalogue 2026-12-31 · b0297de1-2219-49c3-a95e-ba1206d7bf24"
+    }
+  ]
+}

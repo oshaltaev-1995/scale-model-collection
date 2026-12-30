@@ -1,0 +1,73 @@
+{
+  "item_id": "fea677a9-ba02-4b3e-85f1-e602ba100650",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "В 2002 году вместе с первым саратовским микроавтобусом появился инкассаторский «Бастион». В основе ДИСА-2952-01 лежит ГАЗ-2705. Знакомые очертания кабины переходят в бронированный кузов с небольшими окнами. Эту модель легче всего узнать сбоку, даже если на ней не сохранились надписи.",
+    "en": "The Bastion cash-in-transit vehicle appeared in 2002 alongside the first Saratov minibus. Based on the GAZ-2705, the DISA-2952-01 combines the familiar cab with an armoured body and small windows. Its profile is distinctive even if the lettering is gone."
+  },
+  "generations": [
+    {
+      "key": "armour",
+      "example_colour_id": null,
+      "period": "2002+",
+      "label": {
+        "ru": "Бронированный кузов",
+        "en": "Armoured body"
+      },
+      "clue": {
+        "ru": "Узкие окна и особая форма дверей",
+        "en": "Small windows and distinctive doors"
+      },
+      "text": {
+        "ru": "Бронированную «ГАЗель» отличают форма оконных проёмов, задние двери и выступ крыши над ветровым стеклом. Определить модификацию помогает полное обозначение ДИСА на упаковке или днище.",
+        "en": "The armoured GAZelle has distinctive window openings, rear doors and a roof that projects above the windscreen. The full DISA designation on the box or base helps identify the variant."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "f9861a73-2fef-54aa-b55d-37a431f7da16",
+      "previous_id": "guide-armour",
+      "generations": [
+        "armour"
+      ],
+      "name": {
+        "ru": "Бронированное",
+        "en": "Armoured"
+      },
+      "note": {
+        "ru": "По левому борту проходит зелёная полоса. За водительской дверью маленькое квадратное окно, на капоте две зелёные полосы.",
+        "en": "A green stripe runs along the left side, with a small square window behind the driver’s door. Two green stripes run down the bonnet."
+      },
+      "shades": [
+        {
+          "key": "extra27-cashvan",
+          "hex": "#FBECAF",
+          "generations": [
+            "armour"
+          ],
+          "name": {
+            "ru": "Светло-кремовый с зелёными полосами",
+            "en": "Pale cream with green stripes"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · fea677a9-ba02-4b3e-85f1-e602ba100650"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · fea677a9-ba02-4b3e-85f1-e602ba100650"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "armour",
+      "execution_id": "f9861a73-2fef-54aa-b55d-37a431f7da16",
+      "colour_id": "e252341d-b80f-5ab7-b591-eedf99de3cd0",
+      "colour_key": "extra27-cashvan",
+      "evidence": "Saratov web catalogue 2026-12-31 · fea677a9-ba02-4b3e-85f1-e602ba100650"
+    }
+  ]
+}

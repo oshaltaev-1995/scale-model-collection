@@ -1,0 +1,49 @@
+{
+  "item_id": "fd6617e1-2012-4e9d-a2b0-25427d09a306",
+  "number": "",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "Полевую кухню проще узнать сверху. По сторонам видны две большие крышки котлов, а между ними дымовая труба. Вид сбоку пригодится для проверки дышла и колёс.",
+    "en": "The field kitchen is easiest to recognise from above. Two large kettle lids flank the chimney. A side view shows the drawbar and wheels."
+  },
+  "generations": [
+    {
+      "key": "kitchen",
+      "example_colour_id": null,
+      "period": "",
+      "label": {
+        "ru": "Двухкотловая кухня",
+        "en": "Two-kettle kitchen"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "У миниатюры цвета хаки короткая дымовая труба, открытое дышло и белые колёсные диски. На настоящей кухне труба могла быть заметно выше.",
+        "en": "The khaki miniature has a short chimney, an exposed drawbar and white wheel rims. The full-size field kitchen could have a much taller chimney."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "01d6017b-1b34-55c2-9d0e-1e37d07bcaf0",
+      "generations": [
+        "kitchen"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [],
+      "evidence": "Saratov web catalogue 2026-12-31 · fd6617e1-2012-4e9d-a2b0-25427d09a306"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "kitchen",
+      "execution_id": "01d6017b-1b34-55c2-9d0e-1e37d07bcaf0",
+      "colour_id": "8bb42c6b-8862-51ce-9398-6e5d5f8087c5",
+      "colour_key": "khaki",
+      "evidence": "Saratov web catalogue 2026-12-31 · fd6617e1-2012-4e9d-a2b0-25427d09a306"
+    }
+  ]
+}

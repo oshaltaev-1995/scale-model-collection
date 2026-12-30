@@ -1,0 +1,272 @@
+{
+  "item_id": "ba387050-31a8-4cfc-8cfa-e0f47f8bb36f",
+  "number": "",
+  "civilian_execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+  "description": {
+    "ru": "На ранней «восьмёрке» можно узнать колёса от старших «Жигулей». Посмотрите на рисунок дисков и узкую резину, затем на стык переднего крыла и облицовки. Эти детали лучше всего показывают, как у семейства «Самара» появилась собственная оснастка.",
+    "en": "Early cars borrowed wheels from older Zhigulis. Compare the narrow tyres and rim pattern, then the joint between wing and nose, as the Samara family acquired its own tooling."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": null,
+      "period": "≈1989–1991",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Короткое крыло",
+        "en": "Short wing"
+      },
+      "text": {
+        "ru": "У первых машин короткое крыло и колёса семейства 2105 и 2107. Встречаются чёрные и коричневые основания с отлитыми заодно бамперами. Даже советская надпись на коричневой детали не даёт точного года.",
+        "en": "Short wings accompany 2105 and 2107 wheels. Black and brown bases have integral bumpers. A Soviet mark on brown plastic alone cannot give a year."
+      }
+    },
+    {
+      "key": "transition",
+      "example_colour_id": null,
+      "period": "1992–1994",
+      "label": {
+        "ru": "Переходные",
+        "en": "Transitional releases"
+      },
+      "clue": {
+        "ru": "Собственные диски «Самары»",
+        "en": "Samara wheel design"
+      },
+      "text": {
+        "ru": "Примерно в 1993 году на «Самарах» появляются собственные диски. Сравните их рисунок с надписью на днище. Старые колёса ещё могли попасть на новый кузов.",
+        "en": "Distinctive Samara rims appeared around 1993. Compare them with the base lettering as older wheels could still be fitted."
+      }
+    },
+    {
+      "key": "middle",
+      "example_colour_id": null,
+      "period": "≈1995–1997",
+      "label": {
+        "ru": "Обновление оснастки",
+        "en": "Revised tooling"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "В середине девяностых менялись колёса и рисунки на кузове. Форму передних крыльев хорошо видно в месте стыка с облицовкой. Серийный выпуск миниатюры с длинным крылом пока не подтверждён.",
+        "en": "Wheels and body graphics changed in the mid-1990s. The joint with the front panel shows the shape of the wings. Series production of the long-wing miniature remains unconfirmed."
+      }
+    },
+    {
+      "key": "reissue",
+      "example_colour_id": null,
+      "period": "≈1998–2012",
+      "label": {
+        "ru": "Новоделы",
+        "en": "Later production"
+      },
+      "clue": {
+        "ru": "Поздний хетчбэк",
+        "en": "Later hatchback"
+      },
+      "text": {
+        "ru": "На поздней трёхдверной машине проверьте рисунок шин, форму крыла и крепление прицепного устройства. Если встретится пикап или кабриолет, начните с осмотра задней части и маркировки. Чтобы установить происхождение открытого кузова, пригодится заводская упаковка.",
+        "en": "On a late three-door car check the tyre tread, wing shape and tow hitch mounting. For a pickup or convertible, inspect the rear bodywork and markings first. Original packaging would help establish the origin of the open body."
+      },
+      "production_note": {
+        "ru": "В Марксе в эти годы работали «Агат», с 2006 года «Агат-М», с 2007-го — «Моссар» из группы «Инкотекс». Для уточнения сверьте дату и штамп на родной коробке.",
+        "en": "The Marks plant operated as Agat, then Agat-M in 2006 and Mossar, part of the Incotex group, from 2007. Check the date and factory stamp on the original box."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "generations": [
+        "initial",
+        "transition",
+        "middle",
+        "reissue"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "turquoise",
+          "hex": "#5D9D9C",
+          "generations": [
+            "initial"
+          ],
+          "name": {
+            "ru": "Бирюзовый",
+            "en": "Turquoise"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+        },
+        {
+          "key": "light-blue",
+          "hex": "#86B3D5",
+          "generations": [
+            "initial"
+          ],
+          "name": {
+            "ru": "Голубой",
+            "en": "Light blue"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    },
+    {
+      "id": "c3ce13f6-82a6-543a-9f3e-076e651ea57c",
+      "generations": [],
+      "name": {
+        "ru": "Ралли № 2",
+        "en": "Rally No. 2"
+      },
+      "note": {
+        "ru": "Трёхдверный хетчбэк. На капоте белая надпись «Ралли», на крыше зелёная плашка.",
+        "en": "Three-door hatchback, white rally lettering on the bonnet and a green roof panel."
+      },
+      "shades": [
+        {
+          "key": "grey",
+          "hex": "#718995",
+          "generations": [],
+          "name": {
+            "ru": "Серо-голубой",
+            "en": "Blue grey"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "6f48289a-96de-539e-bc12-5ef3ff5a3dee",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "bdfeea30-5e1a-51f7-a0ff-9d40d95ac032",
+      "colour_key": "turquoise",
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "82297e8b-3bec-54dc-9065-527f1a859a27",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "5104c605-9437-569a-8b5d-785403d868f7",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "5674acb7-efc7-5ba8-b465-5cb00dc39733",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "71008845-ffe8-5753-889c-ac82cbe18999",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "e4af9557-a6c9-5f60-884a-cc36d6ed82e9",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "01e38778-42c3-5503-9c8f-fa28d40a637a",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "ea4760b1-0d3f-518c-a6a2-aa293b2e9c96",
+      "colour_id": "db725094-5560-5087-b8a3-67999bd51d73",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+    }
+  ],
+  "related_kits": [
+    {
+      "id": "940304db-8cc0-4d34-8ffc-cd08f6663219",
+      "period": {
+        "ru": "С 1992 года",
+        "en": "Introduced in 1992"
+      },
+      "title": {
+        "ru": "ВАЗ-2108 с лодкой и прицепом «Скиф»",
+        "en": "VAZ-2108 with roof boat and Skif camping trailer"
+      },
+      "label": {
+        "ru": "Компаньон",
+        "en": "Companion"
+      },
+      "text": {
+        "ru": "Лодка закреплена на крыше, к фаркопу прицеплен низкий одноосный «Скиф».",
+        "en": "Boat on the roof rack and a low, single-axle Skif trailer on the tow hitch."
+      }
+    },
+    {
+      "id": "06c3ddf5-f34f-49fa-bdfe-41e36942f074",
+      "period": {
+        "ru": "С 1994 года",
+        "en": "Introduced in 1994"
+      },
+      "title": {
+        "ru": "ВАЗ-2108 с лодкой и прицепом-дачей",
+        "en": "VAZ-2108 with roof boat and caravan trailer"
+      },
+      "label": {
+        "ru": "Компаньон",
+        "en": "Companion"
+      },
+      "text": {
+        "ru": "Вместо «Скифа» в набор вошла двухосная дача. Лодка и багажник остались.",
+        "en": "The tandem-axle caravan replaced the Skif. The boat and roof rack stayed."
+      }
+    },
+    {
+      "id": "0713e7a5-7996-4cf9-a6b4-8a536a72b64b",
+      "period": {
+        "ru": "Годы выпуска не установлены",
+        "en": "Production dates unknown"
+      },
+      "title": {
+        "ru": "ВАЗ-2108 с лодкой на крыше и двухосным прицепом-дачей",
+        "en": "VAZ-2108 with roof-mounted boat and tandem-axle caravan"
+      },
+      "label": {
+        "ru": "Досуг",
+        "en": "Dosug"
+      },
+      "text": {
+        "ru": "Лодка на багажнике и двухосный прицеп-дача.",
+        "en": "Roof rack with boat and a tandem-axle caravan."
+      }
+    }
+  ]
+}

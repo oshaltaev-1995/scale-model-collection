@@ -1,0 +1,748 @@
+{
+  "item_id": "8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+  "number": "A18",
+  "civilian_execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+  "description": {
+    "ru": "У первого пассажирского РАФа есть крошечная примета на пороге. Поставьте микроавтобус боком к свету и найдите точку или короткую линию. Теперь сравните передний бампер с днищем. Со временем блеск словно перешёл с одной детали на другую.\n\nУ обычного микроавтобуса и версии с полосой различались и артикулы. На вкладыше гражданской машины ищите 133Д, у полосатой встречается 134Д.",
+    "en": "Light the sill from the side to find a dot or a line. Compare bumper and base. Over time the shiny finish seemed to move from one to the other.\n\nThe plain passenger van used article 133Д. A striped version can carry 134Д."
+  },
+  "generations": [
+    {
+      "key": "initial",
+      "example_colour_id": "2534c279-8285-58cc-ad34-451d7356da7e",
+      "example_execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "period": "≈1979–1980",
+      "label": {
+        "ru": "Ранние выпуски",
+        "en": "First releases"
+      },
+      "clue": {
+        "ru": "Белое дно и блестящий бампер",
+        "en": "White base and bright bumper"
+      },
+      "text": {
+        "ru": "У первых микроавтобусов низ красили белым, а бампер хромировали. На пороге машины 1980 года можно увидеть точку. Позднее на её месте появилась черта.\n\nУже на части РАФов 1980 года под хромированным колпаком встречается капроновый диск.",
+        "en": "The first vans have white-painted bases and plated bumpers. A dot on a 1980 sill later became a line.\n\nSome 1980 RAF minibuses already have nylon wheel discs under the chrome hubcaps."
+      },
+      "example_caption": {
+        "ru": "Стандартное · Красный",
+        "en": "Standard · Red"
+      }
+    },
+    {
+      "key": "early",
+      "example_colour_id": "5eb7baef-7c2c-5906-b939-4168e37a6451",
+      "example_execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "period": "1981–1982",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Чёрный передний бампер",
+        "en": "Black front bumper"
+      },
+      "text": {
+        "ru": "Теперь спереди виден чёрный пластик, а снизу блестит металлическое основание. У полосатого РАФа присмотритесь к краю декали.\n\nУ РАФов 1980–1982 годов под хромированным колпаком часто встречается капроновый диск. Такие диски ставили не на все модели.",
+        "en": "Black plastic appeared up front and plated metal underneath. On striped vans inspect the edge of the transfer.\n\nMany RAF minibuses from 1980–1982 have nylon wheel discs under the chrome hubcaps. This feature varies between examples."
+      },
+      "example_caption": {
+        "ru": "Стандартное · Зелёный",
+        "en": "Standard · Green"
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": "38522751-56ae-53ae-9ddb-d4ca8e08a963",
+      "example_execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "А18 со страной выпуска",
+        "en": "A18 with country mark"
+      },
+      "text": {
+        "ru": "Рядом с индексом ищите MADE IN USSR. Сравните остекление и бампер с ранним вариантом. Служебные РАФы в это время получали собственные индексы.\n\nУ гражданского А18 в 1983 году передний бампер уже чёрный. Хромированные бамперы, оставшиеся от пассажирских РАФов с 1981 года, встречаются на первых декальных А25 и медицинских РАФах.",
+        "en": "Look for MADE IN USSR beside A18. Compare glazing and bumper. Several service vans now had their own numbers.\n\nBy 1983 the civilian A18 had a black front bumper. Chrome bumpers left over from passenger models in 1981 can be found on the first decal-decorated patrol and ambulance minibuses."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      },
+      "example_caption": {
+        "ru": "Стандартное · Бордовый",
+        "en": "Standard · Burgundy"
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": "5eb7baef-7c2c-5906-b939-4168e37a6451",
+      "example_execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "period": "1986–1988",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Металл без номера",
+        "en": "Unnumbered metal base"
+      },
+      "text": {
+        "ru": "Индекс исчезает, но металлическая деталь остаётся. Убедитесь, что блестит само покрытие основания, и проверьте крепления осей.",
+        "en": "The index disappears while the metal base remains. Inspect the finish and axle attachments."
+      },
+      "production_note": {
+        "ru": "Основные партии саратовских моделей в это время выпускал «Радон» в Марксе. В Саратове на «Тантале» продолжали собирать опытные партии.",
+        "en": "At the time, Radon in Marks handled most series production for the Saratov line. Tantal continued to assemble pilot batches in Saratov."
+      },
+      "example_caption": {
+        "ru": "Стандартное · Зелёный",
+        "en": "Standard · Green"
+      }
+    },
+    {
+      "key": "plain",
+      "example_colour_id": "5eb7baef-7c2c-5906-b939-4168e37a6451",
+      "example_execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "period": "1988–1991",
+      "label": {
+        "ru": "Неномерные",
+        "en": "Unnumbered"
+      },
+      "clue": {
+        "ru": "Переход на пластик",
+        "en": "Change to plastic"
+      },
+      "text": {
+        "ru": "Если низ пластмассовый, перед вами уже следующая конструкция. Старый рисунок на бортах мог сохраниться после замены материала.",
+        "en": "Plastic underneath identifies the revised construction. Older side artwork could survive the material change."
+      },
+      "example_caption": {
+        "ru": "Стандартное · Зелёный",
+        "en": "Standard · Green"
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": "5eb7baef-7c2c-5906-b939-4168e37a6451",
+      "example_execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские выпуски",
+        "en": "Russian releases"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "В поздних партиях менялись колёса и отделка салона. Сверяйте рисунок дисков с пластиком кузовных деталей и названием предприятия на упаковке.\n\nУ пожарного РАФа на белой двери по обе стороны от «01» расходятся красные дуги. На крыше два прожектора и синий маячок, передний бампер белый.",
+        "en": "Wheel patterns and interior finishes varied. Compare these with the body fittings and maker on the box.\n\nFire service RAF. Red arcs flank 01 on each white door. The roof carries two lamps and a blue beacon. The front bumper is white."
+      },
+      "production_note": {
+        "ru": "В 1996 году в Марксе на смену «Радону» пришёл «Агат», в 2006-м появился «Агат-М», а в 2007-м — «Моссар» из группы «Инкотекс». Сверьте дату и штамп на родной коробке.",
+        "en": "In Marks, Agat succeeded Radon in 1996, followed by Agat-M in 2006 and Mossar, part of the Incotex group, in 2007. Check the date and stamp on the original box."
+      },
+      "example_caption": {
+        "ru": "Стандартное · Зелёный",
+        "en": "Standard · Green"
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "generations": [
+        "initial",
+        "early",
+        "late",
+        "post",
+        "plain",
+        "russia"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "dark-grass",
+          "hex": "#3D592E",
+          "generations": [],
+          "name": {
+            "ru": "Тёмно-травянистый",
+            "en": "Dark grass green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        },
+        {
+          "key": "mint-green",
+          "hex": "#89B29B",
+          "generations": [],
+          "name": {
+            "ru": "Мятно-зелёный",
+            "en": "Mint green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        },
+        {
+          "key": "swamp",
+          "hex": "#676C47",
+          "generations": [],
+          "name": {
+            "ru": "Болотный",
+            "en": "Swamp green"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        },
+        {
+          "key": "scarlet",
+          "hex": "#D24938",
+          "generations": [],
+          "name": {
+            "ru": "Алый",
+            "en": "Scarlet"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "22019c66-1600-5376-aa70-0e821d012f4a",
+      "previous_id": "guide-stripe",
+      "generations": [
+        "initial",
+        "early"
+      ],
+      "name": {
+        "ru": "С декальной полосой",
+        "en": "Transfer stripe"
+      },
+      "note": {
+        "ru": "Белая полоса огибает кузов под окнами и проходит над решёткой. На каталожной фотографии РАФ зелёный. Жёлтый вариант показан по описанию коллекционера.",
+        "en": "The white band wraps around the body below the windows and across the nose above the grille. The period catalogue shows the green RAF. The yellow version follows a collector’s description."
+      },
+      "shades": [
+        {
+          "key": "stripe-green",
+          "hex": "#009B79",
+          "generations": [
+            "initial",
+            "early"
+          ],
+          "name": {
+            "ru": "Зелёный с белой полосой",
+            "en": "Green with white stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        },
+        {
+          "key": "stripe-yellow",
+          "hex": "#E7BF48",
+          "generations": [
+            "initial",
+            "early"
+          ],
+          "name": {
+            "ru": "Жёлтый с белой полосой",
+            "en": "Yellow with white stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "909178ce-de01-563d-8884-c5a962c0e3de",
+      "previous_id": "guide-bread",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "«Хлеб»",
+        "en": "Bread delivery"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "cream",
+          "hex": "#EDDDB7",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Кремовый",
+            "en": "Cream"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "1fd1f96a-b281-527b-9e45-33b93445acc7",
+      "previous_id": "guide-route",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "Маршрутное такси",
+        "en": "Minibus taxi"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "route-blue",
+          "hex": "#217AC2",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Синий с белыми шашечками",
+            "en": "Blue with white taxi markings"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "54b93d6e-b4a7-560d-95bc-ea0bc8fe22d4",
+      "previous_id": "guide-command",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "Военная комендатура",
+        "en": "Military commandant’s office"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "command-raf",
+          "hex": "#164432",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Тёмно-зелёный с красной полосой",
+            "en": "Dark green with a red stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "46716650-7534-5b05-8d3b-e6f0487fd913",
+      "previous_id": "guide-export",
+      "generations": [
+        "post"
+      ],
+      "name": {
+        "ru": "Экспортное исполнение",
+        "en": "Export finish"
+      },
+      "note": null,
+      "shades": [
+        {
+          "key": "orange",
+          "hex": "#D58B43",
+          "generations": [
+            "post"
+          ],
+          "name": {
+            "ru": "Оранжевый",
+            "en": "Orange"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "3cace297-0e00-5d4b-9f86-ac8a475461a7",
+      "previous_id": "guide-aeroflot-transfer",
+      "generations": [
+        "initial",
+        "early",
+        "late"
+      ],
+      "name": {
+        "ru": "«Аэрофлот» с декалью",
+        "en": "Aeroflot with transfers"
+      },
+      "note": {
+        "ru": "У номерного РАФа белая эмблема на передней двери и белая надпись под окнами. Точный год выпуска этого варианта неизвестен.",
+        "en": "The numbered RAF has a white emblem on the front door and white lettering below the windows. The precise year is unknown."
+      },
+      "shades": [
+        {
+          "key": "blue-aeroflot",
+          "hex": "#215E96",
+          "generations": [
+            "initial",
+            "early",
+            "late"
+          ],
+          "name": {
+            "ru": "Синий с белой декалью",
+            "en": "Blue with white transfers"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "8926cc54-6675-5759-a935-f2aecb11a21b",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "Пожарная служба",
+        "en": "Fire service"
+      },
+      "note": {
+        "ru": "На белой двери по обе стороны от «01» расходятся красные дуги. На крыше два прожектора и синий маячок, передний бампер белый.",
+        "en": "Red arcs flank 01 on each white door. The roof carries two lamps and a blue beacon. The front bumper is white."
+      },
+      "shades": [
+        {
+          "key": "fire-01",
+          "hex": "#C73C2D",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Красный с белым · 01",
+            "en": "Red and white · 01"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "e123b5a0-7a59-5aeb-8631-40092ef682cd",
+      "generations": [
+        "russia"
+      ],
+      "name": {
+        "ru": "«Аэрофлот», поздний выпуск",
+        "en": "Aeroflot, later issue"
+      },
+      "note": {
+        "ru": "У белой и голубой машин синяя эмблема стоит перед надписью «Аэрофлот» и повторяется над решёткой. На оранжевом РАФе надпись крупнее, а крылатая эмблема помещена под ней.",
+        "en": "The white and light blue models carry a blue emblem before the Aeroflot lettering and another above the grille. On the orange van the lettering is larger, with the winged emblem below it."
+      },
+      "shades": [
+        {
+          "key": "raf-agat-white",
+          "hex": "#F6F6F1",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Белый с синей надписью",
+            "en": "White with blue lettering"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        },
+        {
+          "key": "raf-agat-sky",
+          "hex": "#43ABDF",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Голубой с синей надписью",
+            "en": "Light blue with blue lettering"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        },
+        {
+          "key": "raf-agat-orange",
+          "hex": "#F8871C",
+          "generations": [
+            "russia"
+          ],
+          "name": {
+            "ru": "Оранжевый с тёмной надписью",
+            "en": "Orange with dark lettering"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "7e600f6e-a106-54f0-8d36-f9fd637f89df",
+      "generations": [],
+      "name": {
+        "ru": "Маршрутное такси · надпись прописью",
+        "en": "Minibus taxi · cursive lettering"
+      },
+      "note": {
+        "ru": "На белой полосе слово «Маршрутное» выведено прописью, а «ТАКСИ» набрано прямыми буквами. На колёсах белые диски с хромированными колпаками. По этому оформлению нельзя определить, есть ли на днище индекс А18.",
+        "en": "On the white band, Маршрутное is in cursive and ТАКСИ in upright capitals. The wheel centres are white with chrome caps. The lettering alone cannot establish whether the base carries the A18 index."
+      },
+      "shades": [
+        {
+          "key": "route-grey-script",
+          "hex": "#B8BBBD",
+          "generations": [],
+          "name": {
+            "ru": "Серый с белой полосой",
+            "en": "Grey with a white band"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "0987f6fe-728f-5d6e-95c0-d96edb3f2302",
+      "generations": [],
+      "name": {
+        "ru": "Госохотинспекция",
+        "en": "State Hunting Inspectorate"
+      },
+      "note": {
+        "ru": "На белом РАФе три прожектора стоят в ряд над ветровым стеклом. За ними виден синий маячок на широком блестящем основании. Эмблема на двери и надпись над задним колесом зелёные.",
+        "en": "Three spotlights sit in a row above the windscreen, with a blue beacon on a broad polished base behind them. The emblem on the door and the lettering above the rear wheel are green."
+      },
+      "shades": [
+        {
+          "key": "hunt-goi",
+          "hex": "#F5F3EF",
+          "generations": [],
+          "name": {
+            "ru": "Белый с зелёной эмблемой",
+            "en": "White with a green emblem"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "id": "8ff67b28-4bc9-55b0-ad72-ddc3f71b5a47",
+      "generations": [],
+      "name": {
+        "ru": "«Аэрофлот» с табло",
+        "en": "Aeroflot with roof sign"
+      },
+      "note": {
+        "ru": "У оранжевой машины с табло по бортам и над решёткой идёт бордовая полоса. Перед табло стоят два прожектора и синий маячок. На самом табло сверху виден маленький красный огонь.",
+        "en": "A burgundy stripe runs along the sides and across the nose. Two spotlights and a blue beacon sit ahead of the Aeroflot sign, with a small red light on top of the sign."
+      },
+      "shades": [
+        {
+          "key": "aero-roof",
+          "hex": "#F68221",
+          "generations": [],
+          "name": {
+            "ru": "Оранжевый с бордовой полосой",
+            "en": "Orange with a burgundy stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "early",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "3c6f3c17-f78e-5905-84d3-66dbb98ea7ab",
+      "colour_key": "bottle-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "late",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "38522751-56ae-53ae-9ddb-d4ca8e08a963",
+      "colour_key": "burgundy",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "5eb7baef-7c2c-5906-b939-4168e37a6451",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "late",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "5eb7baef-7c2c-5906-b939-4168e37a6451",
+      "colour_key": "green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "f04dae87-0212-5f3a-87f1-a856311c2363",
+      "colour_key": "light-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "2534c279-8285-58cc-ad34-451d7356da7e",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "2534c279-8285-58cc-ad34-451d7356da7e",
+      "colour_key": "red",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "26c79acd-ef4e-54d0-a50a-2857146adb4a",
+      "colour_key": "standard-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "a1ef09cf-9087-5764-8461-d5b593bc04b0",
+      "colour_key": "blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "c8dcada8-1cf3-596d-9b06-e7e8279a4f6a",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "2c3d06b9-71a7-5e21-875a-6ba0a8c55e0a",
+      "colour_key": "white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "1ecb15c7-1e23-5871-9615-0c33b9bb1392",
+      "colour_id": "9a9db05b-02cc-5ea4-acec-248f6c5cb8c8",
+      "colour_key": "ochre",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "909178ce-de01-563d-8884-c5a962c0e3de",
+      "colour_id": "cca745af-b26b-50bb-878f-7d4b998b9751",
+      "colour_key": "cream",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "post",
+      "execution_id": "46716650-7534-5b05-8d3b-e6f0487fd913",
+      "colour_id": "c950e5b5-e2a4-54d5-bc17-84a7055925e2",
+      "colour_key": "orange",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "8926cc54-6675-5759-a935-f2aecb11a21b",
+      "colour_id": "efba5f62-207c-5268-b69b-aed9e289225d",
+      "colour_key": "fire-01",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "e123b5a0-7a59-5aeb-8631-40092ef682cd",
+      "colour_id": "caf5835a-85f2-56fd-a0fc-6428496831af",
+      "colour_key": "raf-agat-white",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "e123b5a0-7a59-5aeb-8631-40092ef682cd",
+      "colour_id": "aae1df05-7be3-5bd3-81c8-25e703f76d18",
+      "colour_key": "raf-agat-sky",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "e123b5a0-7a59-5aeb-8631-40092ef682cd",
+      "colour_id": "b65fb933-982c-5966-b6e4-4ddfba79adcf",
+      "colour_key": "raf-agat-orange",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "3cace297-0e00-5d4b-9f86-ac8a475461a7",
+      "colour_id": "04fb744c-066b-571c-b359-21c0314e2d2f",
+      "colour_key": "blue-aeroflot",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "3cace297-0e00-5d4b-9f86-ac8a475461a7",
+      "colour_id": "04fb744c-066b-571c-b359-21c0314e2d2f",
+      "colour_key": "blue-aeroflot",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "late",
+      "execution_id": "3cace297-0e00-5d4b-9f86-ac8a475461a7",
+      "colour_id": "04fb744c-066b-571c-b359-21c0314e2d2f",
+      "colour_key": "blue-aeroflot",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "22019c66-1600-5376-aa70-0e821d012f4a",
+      "colour_id": "daac3ef3-8ffb-5f76-af77-598993669caf",
+      "colour_key": "stripe-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "22019c66-1600-5376-aa70-0e821d012f4a",
+      "colour_id": "daac3ef3-8ffb-5f76-af77-598993669caf",
+      "colour_key": "stripe-green",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "initial",
+      "execution_id": "22019c66-1600-5376-aa70-0e821d012f4a",
+      "colour_id": "0dac5dc7-b6ed-53af-a3e8-cf7666129379",
+      "colour_key": "stripe-yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "early",
+      "execution_id": "22019c66-1600-5376-aa70-0e821d012f4a",
+      "colour_id": "0dac5dc7-b6ed-53af-a3e8-cf7666129379",
+      "colour_key": "stripe-yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "1fd1f96a-b281-527b-9e45-33b93445acc7",
+      "colour_id": "a39254c6-b685-58e1-88f9-704abf841ad5",
+      "colour_key": "route-blue",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "54b93d6e-b4a7-560d-95bc-ea0bc8fe22d4",
+      "colour_id": "c58efe3b-47ef-5e5f-bd4c-a16cd8562cd4",
+      "colour_key": "command-raf",
+      "evidence": "Saratov web catalogue 2026-12-31 · 8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+    }
+  ]
+}

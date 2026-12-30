@@ -1,0 +1,156 @@
+{
+  "item_id": "fd4d4632-062c-4d33-b85f-172013d6d452",
+  "number": "A26",
+  "civilian_execution_id": null,
+  "description": {
+    "ru": "А26 знаком коллекционерам по патрульной «Волге». Однако у самой ранней «Волги» под кузовом могло остаться А14, а надпись А26 встречалась даже на медицинском РАФе. Начните с формы машины и служебного оборудования.",
+    "en": "A26 belongs to the patrol Volga. Early examples can carry A14 and some RAF ambulances even bear A26. Start with the body and service equipment."
+  },
+  "generations": [
+    {
+      "key": "early",
+      "example_colour_id": null,
+      "period": "≈1981–1982/83",
+      "label": {
+        "ru": "Ранние номерные",
+        "en": "Early numbered"
+      },
+      "clue": {
+        "ru": "Маячок-капля и А14",
+        "en": "Teardrop light and A14"
+      },
+      "text": {
+        "ru": "Ранние машины долго сохраняли основание седана. Ищите каплевидный сигнал и дно без MADE IN USSR. Точный момент перехода на А26 пока неизвестен.\n\nНа протяжении всего выпуска саратовских «Волг» встречались салоны из капрона.\n\nУ «Волг» 1980–1982 годов под хромированным колпаком часто встречается капроновый диск. Такие диски ставили не на все модели.",
+        "en": "Early cars retained the saloon base. Look for a teardrop and no English country mark. The exact change to A26 is uncertain.\n\nNylon interiors can be found throughout the production run of Saratov Volgas.\n\nMany Volgas from 1980–1982 have nylon wheel discs under the chrome hubcaps. This feature varies between examples."
+      }
+    },
+    {
+      "key": "late",
+      "example_colour_id": null,
+      "period": "1983–1986/87",
+      "label": {
+        "ru": "Поздние номерные",
+        "en": "Late numbered"
+      },
+      "clue": {
+        "ru": "Две надписи на днище",
+        "en": "Bilingual base"
+      },
+      "text": {
+        "ru": "Название страны теперь читается на двух языках. Сравните форму фонаря и крепление дверей. Эти детали помогают разобраться в переходных партиях.",
+        "en": "The base now names the country in two languages. Compare the beacon and door pivots on intermediate batches."
+      }
+    },
+    {
+      "key": "post",
+      "example_colour_id": null,
+      "period": "1986/87–1991",
+      "label": {
+        "ru": "Постномерные",
+        "en": "After the number was removed"
+      },
+      "clue": {
+        "ru": "Пол багажника",
+        "en": "Boot floor"
+      },
+      "text": {
+        "ru": "Откройте багажник. Вместо запаски появляется пол, а дверные оси постепенно переходят на внутренние опоры. Индекс в это время исчезает. Смену маячка на патрульной «Волге» относят примерно к 1986–1987 годам. Для проверки посмотрите, как его основание прилегает к крыше, и сопоставьте с креплением дверей этой же машины.\n\nДля поздних машин характерен цилиндрический маячок — «стакан». У ранней «капли» верх плавно закруглён.",
+        "en": "Open the boot. A floor replaces the spare, door pivots move to interior supports and the index disappears. Collectors place the patrol Volga’s beacon change around 1986–87. Examine how its base sits on the roof and compare the door mountings on the same car.\n\nLater models typically carry a cylindrical beacon. The earlier teardrop beacon has a rounded top."
+      }
+    },
+    {
+      "key": "russia",
+      "example_colour_id": null,
+      "period": "1992–2012",
+      "label": {
+        "ru": "Российские службы",
+        "en": "Russian services"
+      },
+      "clue": {
+        "ru": "",
+        "en": ""
+      },
+      "text": {
+        "ru": "На поздних машинах изменились надписи, колёса и отделка. Читайте текст на дверях целиком. Одной знакомой полосы мало для определения службы.",
+        "en": "Later cars have new legends, wheels and trim. Read the doors in full to identify the service."
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "generations": [
+        "early",
+        "late",
+        "post",
+        "russia"
+      ],
+      "name": null,
+      "note": null,
+      "shades": [
+        {
+          "key": "gray-stripe",
+          "hex": "#AAAFAE",
+          "generations": [
+            "post"
+          ],
+          "name": {
+            "ru": "Серый с синей полосой",
+            "en": "Grey with blue stripe"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · fd4d4632-062c-4d33-b85f-172013d6d452"
+        },
+        {
+          "key": "canary",
+          "hex": "#EED95A",
+          "generations": [
+            "early"
+          ],
+          "name": {
+            "ru": "Канареечный",
+            "en": "Canary"
+          },
+          "evidence": "Saratov web catalogue 2026-12-31 · fd4d4632-062c-4d33-b85f-172013d6d452"
+        }
+      ],
+      "evidence": "Saratov web catalogue 2026-12-31 · fd4d4632-062c-4d33-b85f-172013d6d452"
+    }
+  ],
+  "bindings": [
+    {
+      "generation": "post",
+      "execution_id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "colour_id": "dd630690-8a42-5f21-bf2d-cc6d6ac59b42",
+      "colour_key": "orange",
+      "evidence": "Saratov web catalogue 2026-12-31 · fd4d4632-062c-4d33-b85f-172013d6d452"
+    },
+    {
+      "generation": "russia",
+      "execution_id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "colour_id": "dd630690-8a42-5f21-bf2d-cc6d6ac59b42",
+      "colour_key": "orange",
+      "evidence": "Saratov web catalogue 2026-12-31 · fd4d4632-062c-4d33-b85f-172013d6d452"
+    },
+    {
+      "generation": "post",
+      "execution_id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "colour_id": "a83b2b27-826d-5a8f-828e-a7f36fb86ec1",
+      "colour_key": "yellow",
+      "evidence": "Saratov web catalogue 2026-12-31 · fd4d4632-062c-4d33-b85f-172013d6d452"
+    },
+    {
+      "generation": "post",
+      "execution_id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "colour_id": "4d0ddcbb-306b-53a6-9a11-385e036de5a0",
+      "colour_key": "gray-stripe",
+      "evidence": "Saratov web catalogue 2026-12-31 · fd4d4632-062c-4d33-b85f-172013d6d452"
+    },
+    {
+      "generation": "early",
+      "execution_id": "b4c9f733-3de9-5f66-bded-d97769370aff",
+      "colour_id": "029973b0-4ab6-5c20-b090-1136c050ca8f",
+      "colour_key": "canary",
+      "evidence": "Saratov web catalogue 2026-12-31 · fd4d4632-062c-4d33-b85f-172013d6d452"
+    }
+  ]
+}

@@ -23,6 +23,7 @@ from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSessionTransaction
 from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
+from tests.integration.community_members import publish_profile
 from tests.legacy_import_fixture import router as historical_imports
 
 from scale_model_collection import portable_restore as portable_restore_module
@@ -2697,13 +2698,15 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
     )
     assert selected.status_code == 200, selected.text
     app = client._transport.app  # type: ignore[attr-defined]
+    public_item = (
+        f"/api/v1/public-profiles/portable-showcase/items/{restored_photo.collection_item_id}"
+    )
+    published = await client.get(public_item)
+    assert published.status_code == 200, published.text
+    photo_url = published.json()["selected_photo"]["url"]
     async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as guest:
-        item = await guest.get(
-            f"/api/v1/public-profiles/portable-showcase/items/{restored_photo.collection_item_id}"
-        )
-        assert item.status_code == 200, item.text
-        photo = await guest.get(item.json()["selected_photo"]["url"])
-        assert photo.status_code == 200 and photo.headers["content-type"] == "image/webp"
+        for path in (public_item, photo_url):
+            assert (await guest.get(path)).status_code == 401
 
     roundtrip_export = await client.post(
         "/api/v1/exports",
@@ -2755,9 +2758,34 @@ async def test_portable_v13_restore_round_trip_photos_duplicates_and_tenant_isol
         }
 
     async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as other:
-        await _register_login(other, database, settings, "restore-other@example.com")
+        reader_headers = await _register_login(
+            other, database, settings, "restore-other@example.com"
+        )
         assert (await other.get(f"/api/v1/restores/{restore_id}")).status_code == 404
         assert (await other.get(f"/api/v1/collections/{restored_source.id}")).status_code == 404
+        for path in (public_item, photo_url):
+            denied = await other.get(path)
+            assert denied.status_code == 403
+            assert denied.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
+
+        await publish_profile(other, reader_headers)
+        item = await other.get(public_item)
+        assert item.status_code == 200, item.text
+        assert item.json()["selected_photo"]["url"] == photo_url
+        photo = await other.get(photo_url)
+        assert photo.status_code == 200 and photo.headers["content-type"] == "image/webp"
+        assert (await other.get(selections)).status_code == 404
+
+        # Revoking visibility must also retire an already issued public photo URL.
+        current = (await client.get(item_path)).json()
+        hidden = await client.put(
+            item_path,
+            headers=headers,
+            json={"visibility": "private", "expected_updated_at": current["updated_at"]},
+        )
+        assert hidden.status_code == 200, hidden.text
+        for path in (public_item, photo_url):
+            assert (await other.get(path)).status_code == 404
 
 
 @pytest.mark.integration

@@ -11,6 +11,7 @@ from tests.integration.test_catalogue_media import _approve_candidate, _submit
 from tests.integration.test_catalogue_selective_append import published_media_bundle
 from tests.integration.test_p2_3a_migration import _alembic
 from tests.integration.test_private_media import MemoryStorage
+from tests.schema_head import EXPECTED_RELEASE_SCHEMA_HEAD
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_media_append import (
@@ -137,7 +138,7 @@ async def prepare(context, *, keep_source=False):
             preserved_public_media_by_item=preserved,
             root_review_sha256="c" * 64,
             storage=source_storage,
-            target_revision="20261223_0089",
+            target_revision=EXPECTED_RELEASE_SCHEMA_HEAD,
         )
     if keep_source:
         return bundle, assets, owner, target_id, old_id, preserved, source_storage
@@ -580,7 +581,7 @@ async def test_source_export_requires_frozen_reviews_old_images_and_one_snapshot
                 preserved_public_media_by_item=preserved,
                 root_review_sha256=bundle.root_review_sha256,
                 storage=storage,
-                target_revision="20261223_0089",
+                target_revision=EXPECTED_RELEASE_SCHEMA_HEAD,
             )
 
 

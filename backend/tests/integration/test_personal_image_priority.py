@@ -1033,7 +1033,10 @@ async def test_garage_sections_keep_each_copy_private_and_restore_its_history(
     assert await ids("trash", other) == []
     trash = (await owner.get("/api/v1/search/shelf", params={"section": "trash"})).json()
     card = trash["items"][0]
-    assert card["recovery"]["purge_after"] == deleted.json()["purge_after"]
+    # PostgreSQL may express this same instant in the connection's local time zone.
+    shelf_deadline = datetime.fromisoformat(card["recovery"]["purge_after"])
+    removal_deadline = datetime.fromisoformat(deleted.json()["purge_after"])
+    assert shelf_deadline.tzinfo is not None and shelf_deadline == removal_deadline
     assert card["display_image"]["media_id"] == photo
     command = restore_payload(card["recovery"])
     restore_url = f"/api/v1/items/{former['id']}/restore"

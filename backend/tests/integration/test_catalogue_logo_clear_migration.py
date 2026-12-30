@@ -68,8 +68,6 @@ async def test_logo_clear_migration_round_trip_shape_and_history_guard() -> None
         assert upgraded.returncode == 0, upgraded.stderr
         snapshot_upgrade = await _alembic(database_url, "upgrade", "20261213_0086")
         assert snapshot_upgrade.returncode == 0, snapshot_upgrade.stderr
-        check = await _alembic(database_url, "check")
-        assert check.returncode == 0, check.stderr
         snapshot_downgrade = await _alembic(database_url, "downgrade", "20261213_0085")
         assert snapshot_downgrade.returncode == 0, snapshot_downgrade.stderr
         downgraded = await _alembic(database_url, "downgrade", "20261211_0084")
@@ -186,3 +184,9 @@ async def test_logo_clear_migration_round_trip_shape_and_history_guard() -> None
                 == clear
             )
         await database.dispose()
+
+        # Compare the current ORM only after replaying the remaining revisions.
+        head = await _alembic(database_url, "upgrade", "head")
+        assert head.returncode == 0, head.stderr
+        check = await _alembic(database_url, "check")
+        assert check.returncode == 0, check.stderr

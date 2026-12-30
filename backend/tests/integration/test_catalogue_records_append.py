@@ -13,6 +13,7 @@ from tests.integration.test_catalogue_logos import _intent, _payload
 from tests.integration.test_catalogue_media import _approve_candidate, _authenticate, _submit
 from tests.integration.test_p2_3a_migration import _alembic
 from tests.integration.test_private_media import MemoryStorage
+from tests.schema_head import EXPECTED_RELEASE_SCHEMA_HEAD
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_ingestion import (
@@ -412,7 +413,7 @@ async def prepare(context, *, keep_source=False, logos=False):
             root_review_sha256="a" * 64,
             approved_record_scope_sha256=reviewed_record_scope_sha256(scope),
             storage=storage,
-            target_revision="20261223_0089",
+            target_revision=EXPECTED_RELEASE_SCHEMA_HEAD,
         )
     if keep_source:
         return bundle, assets, owner, old_ids, storage, reviewer, review_headers

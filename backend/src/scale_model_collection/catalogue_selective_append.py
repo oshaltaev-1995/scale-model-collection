@@ -34,9 +34,16 @@ from scale_model_collection.catalogue_media import review_fingerprint
 from scale_model_collection.models import CatalogueMedia
 from scale_model_collection.storage import S3ObjectStorage, StorageNotFound, StorageVersionMismatch
 
-# 0087 only adds a nullable field to private collection items, outside this closure.
-# A bundle must still name the exact revisions of its source and target.
-AppendSourceRevision = Literal["20261213_0086", "20261221_0087", "20261222_0088", "20261223_0089"]
+# 0099 retains the 0089 Catalogue and audit schema. Private photo framing is
+# outside the export and still covered by complete protected-row fingerprints.
+# Source and target must each name an exact reviewed revision.
+AppendSourceRevision = Literal[
+    "20261213_0086",
+    "20261221_0087",
+    "20261222_0088",
+    "20261223_0089",
+    "20261230_0099",
+]
 AppendTargetRevision = Literal["20261117_0080", AppendSourceRevision]
 APPEND_SOURCE_REVISIONS = get_args(AppendSourceRevision)
 

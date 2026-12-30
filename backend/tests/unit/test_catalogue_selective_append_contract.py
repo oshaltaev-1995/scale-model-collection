@@ -219,6 +219,24 @@ def test_scope_and_private_actor_fail_closed(bad):
         SelectiveAppendBundle.model_validate(value)
 
 
+@pytest.mark.parametrize("field", ["source_revision", "target_revision"])
+def test_append_accepts_only_reviewed_schema_revisions(field: str) -> None:
+    value = bundle_payload()
+    for revision in (
+        "20261213_0086",
+        "20261221_0087",
+        "20261222_0088",
+        "20261223_0089",
+        "20261230_0099",
+    ):
+        value[field] = revision
+        assert getattr(SelectiveAppendBundle.model_validate(value), field) == revision
+    for revision in ("20261230_0098", "head"):
+        value[field] = revision
+        with pytest.raises(ValidationError):
+            SelectiveAppendBundle.model_validate(value)
+
+
 def test_exact_full_sku_and_known_default_projection_only():
     value = bundle_payload()
     model = SelectiveAppendBundle.model_validate(value)

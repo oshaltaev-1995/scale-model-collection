@@ -6,6 +6,7 @@ from uuid import UUID
 import pytest
 from httpx import AsyncClient
 from sqlalchemy import func, select
+from tests.integration.community_members import publish_profile
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_public_collection_views import (
     _create_item,
@@ -226,34 +227,30 @@ async def test_missing_or_inactive_public_profile_creates_no_activity_and_share_
     )
     collection = (await client.get("/api/v1/collections")).json()[0]
     collection_path = f"/api/v1/privacy/collections/{collection['id']}"
-    await _set_visibility(client, headers, collection_path, "public")
-    async with database.sessions() as session:
-        assert await session.scalar(select(func.count()).select_from(SocialActivity)) == 0
+    share_path = f"/api/v1/share-links/collections/{collection['id']}"
 
-    profile = await client.post(
-        "/api/v1/public-profile",
-        headers=headers,
-        json={
-            "handle": "inactive-activity-actor",
-            "display_name": "Inactive actor",
-            "interests": [],
-            "links": [],
-            "publication_consent": {
-                "version": "2026-10-17",
-                "confirmed": True,
-                "fields": ["handle", "display_name"],
-            },
-        },
-    )
-    assert profile.status_code == 201
-    await _set_visibility(client, headers, collection_path, "private")
+    async def assert_publication_blocked() -> None:
+        current = (await client.get(collection_path)).json()
+        assert current["visibility"] == "private"
+        publish = await client.put(
+            collection_path,
+            headers=headers,
+            json={"visibility": "public", "expected_updated_at": current["updated_at"]},
+        )
+        share = await client.post(share_path, headers=headers, json={})
+        for result in (publish, share):
+            assert result.status_code == 403
+            assert result.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
+        assert (await client.get(collection_path)).json() == current
+        async with database.sessions() as session:
+            assert await session.scalar(select(func.count()).select_from(SocialActivity)) == 0
+
+    await assert_publication_blocked()
+    await publish_profile(client, headers)
     await _profile_active(client, headers, active=False)
-    await _set_visibility(client, headers, collection_path, "public")
-    share = await client.post(
-        f"/api/v1/share-links/collections/{collection['id']}",
-        headers=headers,
-        json={},
-    )
+    await assert_publication_blocked()
+    await _profile_active(client, headers, active=True)
+    share = await client.post(share_path, headers=headers, json={})
     assert share.status_code == 201, share.text
     async with database.sessions() as session:
         assert await session.scalar(select(func.count()).select_from(SocialActivity)) == 0

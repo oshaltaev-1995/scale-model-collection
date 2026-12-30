@@ -7,6 +7,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 from tests.integration.test_catalogue_media import _authenticate, _catalogue_item
 from tests.integration.test_p2_3a_migration import _alembic
+from tests.schema_head import EXPECTED_RELEASE_SCHEMA_HEAD
 from tests.unit.test_catalogue_selective_append_contract import bundle_payload
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
@@ -35,7 +36,7 @@ async def prepared(context):
         scale = await CatalogueMutationService(s).resolve_or_create_scale(43)
         scale_id = str(scale.id)
     payload = bundle_payload()
-    payload["target_revision"] = "20261223_0089"
+    payload["target_revision"] = EXPECTED_RELEASE_SCHEMA_HEAD
     payload["rows"]["catalogue_manufacturers"][0].update(
         navigation_label_ru=None, navigation_label_en=None
     )
@@ -92,6 +93,10 @@ async def test_append_nonempty_target_preserves_ids_personal_data_and_is_receipt
     payload, owner, unrelated = await prepared(catalogue_media_context)
     bundle = SelectiveAppendBundle.model_validate(payload)
     before = await protected(db, unrelated)
+    # A supported historical target is still invalid against the current database.
+    stale = SelectiveAppendBundle.model_validate({**payload, "target_revision": "20261223_0089"})
+    with pytest.raises(SelectiveAppendError, match="APPEND_TARGET_SCHEMA_CHANGED"):
+        await plan(db, stale, owner)
     proposed = await plan(db, bundle, owner)
     async with db.sessions.begin() as s:
         await apply_append(s, bundle, owner_id=owner, expected_plan_sha256=proposed.plan_sha256)
@@ -437,7 +442,7 @@ async def published_media_bundle(context, *, with_brand=False, keep_source=False
             expected_media_sha256_by_item={item_id: exact_media.content_sha256.hex()},
             expected_logo_sha256=exact_logo.content_sha256.hex(),
             storage=storage,
-            target_revision="20261223_0089",
+            target_revision=EXPECTED_RELEASE_SCHEMA_HEAD,
         )
     if keep_source:
         return bundle, owner, unrelated, assets

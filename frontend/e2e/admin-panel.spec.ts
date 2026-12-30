@@ -17,6 +17,29 @@ for (const locale of [
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(`${locale.origin}/admin`);
       await expect(page.getByRole('heading', { name: locale.heading })).toBeVisible();
+      const prefix = new URL(locale.origin).pathname;
+      const links = page.locator('.management-actions');
+      for (const path of [
+        '/catalogue/manage?kind=manufacturers&create=1&return=%2Fadmin',
+        '/catalogue/manage?kind=series&create=1&return=%2Fadmin',
+        '/catalogue/manage/items/new?return=%2Fadmin',
+        '/admin/catalogue-groupings',
+        '/admin/catalogue-archive',
+      ]) {
+        await expect(links.locator(`a[href="${prefix}${path}"]`)).toBeVisible();
+      }
+      const accounts = page.locator('.community-actions');
+      await expect(accounts.locator(`a[href="${prefix}/admin/audit"]`)).toBeVisible();
+      await expect(accounts.locator('a')).toHaveCount(2);
+      await expect(
+        page.locator(
+          'a[href$="/catalogue/media-review"], a[href$="/moderation"], a[href$="/admin/invitations"]',
+        ),
+      ).toHaveCount(0);
+      await expectNoOverflow(page);
+      await accounts.locator(`a[href="${prefix}/admin/users"]`).click();
+      await expect(page).toHaveURL(locale.origin + '/admin/users');
+      await expect(page.locator('.management-back')).toHaveAttribute('href', prefix + '/admin');
       const primary = page.locator('.user-card.owner');
       const ownerSummary = primary.locator('summary');
       await expect(ownerSummary).toContainText('owner@example.com');
@@ -39,19 +62,6 @@ for (const locale of [
       await expect(participant.locator('input[name=site-admin]')).toBeVisible();
       await expect(participant.locator('input[type=checkbox]')).toHaveCount(2);
       await expect(participant).not.toContainText(/moderator|модератор|ревьюер/i);
-      const prefix = new URL(locale.origin).pathname;
-      const links = page.locator('.management-actions');
-      for (const path of [
-        '/catalogue',
-        '/catalogue/manage?kind=manufacturers&create=1',
-        '/catalogue/manage?kind=series&create=1',
-        '/catalogue/manage/items/new',
-        '/admin/catalogue-archive',
-        '/catalogue/review',
-      ]) {
-        await expect(links.locator(`a[href="${prefix}${path}"]`)).toBeVisible();
-      }
-      await expect(page.locator('a[href$="/catalogue/media-review"]')).toHaveCount(0);
       await expectNoOverflow(page);
 
       await page.setViewportSize({ width: 1440, height: 900 });
@@ -79,9 +89,12 @@ for (const { role, destination } of [
         const path = new URL(request.url()).pathname;
         if (path.startsWith('/api/v1/admin/')) adminRequests.push(path);
       });
-      await page.goto(`${englishOrigin}/admin`);
-      await expect(page).toHaveURL(`${englishOrigin}${destination}`);
-      await expect(page.getByRole('heading', { name: 'Management' })).toHaveCount(0);
+      for (const suffix of ['/admin', '/admin/users', '/admin/audit']) {
+        await page.goto(englishOrigin + suffix);
+        await expect(page).toHaveURL(`${englishOrigin}${destination}`);
+        await expect(page.getByRole('heading', { name: 'Management' })).toHaveCount(0);
+        await expect(page.locator('.user-card')).toHaveCount(0);
+      }
       expect(adminRequests).toEqual([]);
     },
   );
@@ -111,10 +124,17 @@ test(
       const path = new URL(request.url()).pathname;
       if (/^\/api\/v1\/(admin|catalogue\/(review|authoring))\//.test(path)) reads.push(path);
     });
-    for (const suffix of ['/admin', '/catalogue/review', '/catalogue/manage/items/new']) {
+    for (const suffix of [
+      '/admin',
+      '/admin/users',
+      '/admin/audit',
+      '/catalogue/review',
+      '/catalogue/manage/items/new',
+    ]) {
       await page.goto(englishOrigin + suffix);
       await expect(page).toHaveURL(englishOrigin + '/');
       await expect(page.locator('a[href$="/admin"]')).toHaveCount(0);
+      await page.getByRole('button', { name: 'Language', exact: true }).click();
       await expect(page.getByRole('link', { name: 'RU', exact: true })).toHaveAttribute(
         'href',
         '/ru/',
@@ -145,7 +165,10 @@ async function mockAdmin(page: Page, owner: boolean): Promise<void> {
       }),
     ),
   );
-  await page.route('**/api/v1/runtime/capabilities', (route) =>
+  await page.route('**/api/v1/legal/configuration', (route) =>
+    route.fulfill(json({ registration_invite_only: false, closed_alpha_enforced: true })),
+  );
+  await page.route('**/api/v1/runtime-capabilities', (route) =>
     route.fulfill(json({ community_network_enabled: false, messaging_exchange_enabled: false })),
   );
   await page.route('**/api/v1/notifications/unread-count', (route) =>

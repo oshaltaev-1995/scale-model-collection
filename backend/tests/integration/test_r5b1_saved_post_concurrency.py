@@ -6,7 +6,7 @@ from collections.abc import Awaitable, Callable
 import pytest
 from httpx import AsyncClient, Response
 from sqlalchemy import func, select
-from tests.integration.test_collections_items import _register_verify_login
+from tests.integration.community_members import sign_in_member
 from tests.integration.test_feed import _logout
 from tests.integration.test_public_collection_views import _profile_and_default_collection
 
@@ -46,7 +46,7 @@ async def test_typed_remove_and_source_unsave_share_user_first_serialization(
     assert post.status_code == 201, post.text
     post_id = post.json()["id"]
     await _logout(client, owner_headers)
-    viewer_headers = await _register_verify_login(
+    viewer_headers = await sign_in_member(
         client,
         database,
         settings,

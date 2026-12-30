@@ -475,7 +475,7 @@ async def test_verification_login_session_csrf_logout_and_tenant_boundary(
         },
         json={
             "email": "after-logout@example.com",
-            "password": "correct horse battery staple",
+            "password": "a secure password for tests",
             "preferred_locale": "en",
             "terms_version": "2026-11-17",
             "accept_terms": True,
@@ -800,7 +800,7 @@ async def test_logout_all_revokes_other_sessions_and_idle_expiry_is_recorded(
             },
             json={
                 "email": "after-logout-all@example.com",
-                "password": "correct horse battery staple",
+                "password": "a secure password for tests",
                 "preferred_locale": "en",
                 "terms_version": "2026-11-17",
                 "accept_terms": True,

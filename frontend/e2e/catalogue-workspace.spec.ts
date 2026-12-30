@@ -128,6 +128,9 @@ async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<vo
       }),
     ),
   );
+  await page.route('**/api/v1/catalogue/collection-counts', (route) =>
+    route.fulfill(json({ groups: { 'saratov-lineage': 1 }, manufacturers: {}, series: {} })),
+  );
   await page.route('**/api/v1/catalogue/manufacturers**', (route) =>
     route.fulfill(
       json({
@@ -476,6 +479,9 @@ test(
     await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Manufacturers' })).toBeVisible();
     await expect(page.locator('app-catalogue-card')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Saratov line/ })).toContainText(
+      'In my collection: 1 model',
+    );
     await page.getByRole('button', { name: 'Search catalogue' }).click();
     const headerSearch = page.getByRole('dialog', { name: 'Search' });
     await headerSearch.getByLabel('Search Catalogue').fill('Москвич');
@@ -545,7 +551,10 @@ test(
     const istCard = page.getByRole('link', { name: /IST Models/ });
     await expect(istCard).toContainText('Coming soon');
     await expect(istCard).not.toContainText('0 records');
-    await expect(istCard).not.toContainText('prepared for future verified records');
+    await expect(istCard.locator('.catalogue-description')).toBeHidden();
+    await expect(istCard).not.toContainText('prepared for future verified records', {
+      useInnerText: true,
+    });
 
     const overviewCards = page.locator('.catalogue-overview-grid > li > a');
     const desktopBoxes = await overviewCards.evaluateAll((cards) =>

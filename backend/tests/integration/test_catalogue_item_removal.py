@@ -250,11 +250,22 @@ async def test_remove_published_model_retains_existing_links_shared_bytes_and_hi
         json={"expected_lock_version": updated_version, "display_name_en": "Wrong edit"},
     )
     assert denied_update.status_code == 409
-    timeline = await reviewer.get(f"/api/v1/catalogue/review/items/{old_id}/timeline")
+    timeline_url = f"/api/v1/catalogue/review/items/{old_id}/timeline"
+    review_url = f"/api/v1/catalogue/review/illustrations/items/{old_id}"
+    # A legacy reviewer flag no longer grants access to the private history.
+    for path in (timeline_url, review_url):
+        denied = await reviewer.get(path)
+        assert denied.status_code == 403
+        assert denied.json()["detail"]["code"] == "CATALOGUE_REVIEW_FORBIDDEN"
+    async with database.sessions.begin() as session:
+        reviewer_account = await session.get(User, reviewer_id)
+        assert reviewer_account is not None and not reviewer_account.is_owner_admin
+        reviewer_account.is_site_admin = True
+    timeline = await reviewer.get(timeline_url)
     assert timeline.status_code == 200, timeline.text
     assert timeline.json()["item"]["editorial_state"] == "deleted"
     assert [row["event_type"] for row in timeline.json()["items"]].count("record.deleted") == 1
-    review = await reviewer.get(f"/api/v1/catalogue/review/illustrations/items/{old_id}")
+    review = await reviewer.get(review_url)
     assert review.status_code == 200, review.text
     assert review.json()["editorial_state"] == "deleted"
 

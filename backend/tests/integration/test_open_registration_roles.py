@@ -3,6 +3,7 @@
 import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
+from tests.integration.community_members import publish_profile
 from tests.integration.test_closed_alpha_access import ORIGIN, _invite
 from tests.integration.test_closed_alpha_access import alpha_context as alpha_context
 from tests.integration.test_collections_items import _headers, _register_verify_login
@@ -30,6 +31,13 @@ async def test_open_signup_preserves_existing_social_access_decisions(
     assert identity["closed_alpha_participant"] is not legacy
     settings.registration_invite_only = settings.closed_alpha_enforced = True
 
+    async def join_community(auth_headers: dict[str, str]) -> None:
+        for path in ("/api/v1/follows", "/api/v1/direct-conversations"):
+            blocked = await member.get(path)
+            assert blocked.status_code == 403
+            assert blocked.json()["detail"]["code"] == "COMMUNITY_PROFILE_REQUIRED"
+        await publish_profile(member, auth_headers)
+
     async with AsyncClient(
         transport=ASGITransport(app=create_app(settings=settings, database=database)),
         base_url=ORIGIN,
@@ -44,6 +52,7 @@ async def test_open_signup_preserves_existing_social_access_decisions(
 
         endpoint = f"/api/v1/admin/users/{identity['id']}/roles"
         if not legacy:
+            await join_community(headers)
             assert (await member.get("/api/v1/follows")).status_code == 200
             revoke = await admin.patch(
                 endpoint, headers=admin_headers, json={"closed_alpha_participant": False}
@@ -81,6 +90,8 @@ async def test_open_signup_preserves_existing_social_access_decisions(
             endpoint, headers=admin_headers, json={"closed_alpha_participant": True}
         )
         assert grant.status_code == 200
+        if legacy:
+            await join_community(await _headers(member))
         assert (await member.get("/api/v1/follows")).status_code == 200
         assert (await member.get("/api/v1/direct-conversations")).status_code == 200
         assert (await member.get("/api/v1/admin/users")).status_code == 403

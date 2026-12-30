@@ -12,6 +12,7 @@ from tests.integration.test_catalogue_records_append import row as source_row
 from tests.integration.test_catalogue_records_append import source_batch
 from tests.integration.test_p2_3a_migration import _alembic
 from tests.integration.test_private_media import MemoryStorage
+from tests.schema_head import EXPECTED_RELEASE_SCHEMA_HEAD
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_ingestion import (
@@ -275,8 +276,8 @@ async def prepare(context, *, keep_source=False):
                 )
         scope = ReviewedMediaScope(
             schema_version="technopark-bauer-media-append-v1",
-            source_revision="20261223_0089",
-            target_revision="20261223_0089",
+            source_revision=EXPECTED_RELEASE_SCHEMA_HEAD,
+            target_revision=EXPECTED_RELEASE_SCHEMA_HEAD,
             records_root_review_sha256="a" * 64,
             records_scope_sha256="b" * 64,
             root_review_sha256="c" * 64,

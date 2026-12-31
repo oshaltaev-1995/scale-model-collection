@@ -719,13 +719,22 @@ test(
   async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await mockCatalogue(page);
-    await page.goto(`${englishOrigin}/catalogue`);
+    await page.goto(`${englishOrigin}/catalogue/items/${canonicalId}`);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await capture(page, 'catalogue-browse-mobile-light.png');
-    await page.getByRole('button', { name: 'Open navigation' }).click();
     const drawer = page.getByRole('dialog', { name: 'Navigate' });
-    await drawer.getByRole('button', { name: 'Catalogue', exact: true }).click();
-    await drawer.getByRole('link', { name: /Saratov line/ }).click();
+    const grid = page.locator('.catalogue-overview-grid');
+    // Both entering the grid and selecting Catalogue again must close the drawer.
+    for (let visit = 0; visit < 2; visit++) {
+      await page.getByRole('button', { name: 'Open navigation' }).tap();
+      await drawer.getByRole('link', { name: 'Catalogue', exact: true }).tap();
+      await expect(drawer).toBeHidden();
+      await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
+      await expect(grid).toBeVisible();
+      await expect(page.getByRole('dialog', { name: 'Search' })).toBeHidden();
+      await expect(page.locator('app-catalogue-mega-menu')).toHaveCount(0);
+    }
+    await capture(page, 'catalogue-browse-mobile-light.png');
+    await grid.getByRole('link', { name: /Saratov line/ }).tap();
     await expect(page.getByRole('heading', { level: 1, name: 'Saratov line' })).toBeVisible();
     await expect(page.getByRole('img', { name: 'No Catalogue image yet' })).toBeVisible();
     await expectPlaceholderBrandAsset(page);

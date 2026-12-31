@@ -236,13 +236,17 @@ describe('CataloguePage', () => {
   });
 
   it('opens the preserved search panel and focuses its field from header navigation', async () => {
+    const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
+    const scroll = vi.fn();
+    Object.defineProperty(input, 'scrollIntoView', { configurable: true, value: scroll });
     queryParams.next(convertToParamMap({ focusSearch: 'true' }));
     fixture.detectChanges();
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('app-catalogue-filter-toolbar details').open).toBe(
       true,
     );
-    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#catalogue-query'));
+    expect(document.activeElement).toBe(input);
+    expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'center', behavior: 'auto' });
   });
 
   it('waits for reference data before focusing a legacy search link without mixing in manufacturer cards', async () => {
@@ -354,11 +358,7 @@ describe('CataloguePage', () => {
     vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     const root = fixture.nativeElement as HTMLElement;
     const heading = root.querySelector<HTMLHeadingElement>('#catalogue-makers-title')!;
-    const scroll = vi.fn(() => {
-      expect(root.querySelector('.catalogue-overview-grid strong')?.textContent).toBe(
-        'Additional maker 10',
-      );
-    });
+    const scroll = vi.fn(() => root.querySelector('.catalogue-overview-grid strong')?.textContent);
     Object.defineProperty(heading, 'scrollIntoView', { configurable: true, value: scroll });
     const focus = vi.spyOn(heading, 'focus');
     root.querySelector<HTMLButtonElement>('.catalogue-overview button[aria-label="Next"]')!.click();
@@ -370,6 +370,8 @@ describe('CataloguePage', () => {
     expect(document.activeElement).toBe(heading);
     expect(focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true });
     expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: 'start', behavior: 'auto' });
+    // Page one has three groups, three named makers and additional makers 0–8.
+    expect(scroll).toHaveReturnedWith('Additional maker 9');
     queryParams.next(convertToParamMap({}));
     fixture.detectChanges();
     await fixture.whenStable();

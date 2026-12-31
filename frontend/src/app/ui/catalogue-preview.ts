@@ -17,6 +17,7 @@ export function catalogueViewerUrl(image: PreviewImage): string {
 @Directive({
   selector: '[appCataloguePreview]',
   host: {
+    '[class.catalogue-illustration]': 'illustration()',
     '[style.-webkit-touch-callout]': "illustration() ? 'none' : null",
     '(contextmenu)': 'onPreviewAction($event)',
     '(dragstart)': 'onPreviewAction($event)',

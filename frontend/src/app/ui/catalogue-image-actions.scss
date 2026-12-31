@@ -107,6 +107,21 @@
   .zoom-label {
     display: none;
   }
+
+  @media (width <= 767px), (height <= 480px) {
+    :host(.catalogue-illustration) .zoom-affordance {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+
+      svg {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+      }
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

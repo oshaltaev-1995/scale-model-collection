@@ -1345,6 +1345,8 @@ describe('CatalogueDetailPage', () => {
       const preview = root.querySelector<HTMLImageElement>('.detail-image-frame img')!;
       const trigger = root.querySelector<HTMLButtonElement>('.detail-image-zoom')!;
       expect(preview.getAttribute('src')).toBe(image.url);
+      const actions = trigger.closest('app-catalogue-image-actions')!;
+      expect(actions.classList.contains('catalogue-illustration')).toBe(illustration);
       for (const element of [preview, trigger]) {
         for (const type of ['contextmenu', 'dragstart']) {
           const event = new Event(type, { bubbles: true, cancelable: true });

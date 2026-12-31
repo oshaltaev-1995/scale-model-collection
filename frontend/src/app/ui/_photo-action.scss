@@ -1,0 +1,28 @@
+// Keep the corner controls aligned, including on landscape phones.
+@mixin phone {
+  @media (hover: none), (pointer: coarse), (any-pointer: coarse) {
+    @media (width <= 767px), (height <= 480px) {
+      @content;
+    }
+  }
+}
+
+@mixin unframed {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #192431;
+
+  svg {
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+// Keep the glyph visible over dark personal photos without covering the image.
+$outline: drop-shadow(0 0 0.75px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);

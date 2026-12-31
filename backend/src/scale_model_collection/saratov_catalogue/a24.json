@@ -134,7 +134,10 @@
         {
           "key": "white-red",
           "hex": "#FFFFFF",
-          "generations": [],
+          "generations": [
+            "late",
+            "post"
+          ],
           "name": {
             "ru": "Белый с красными полосами",
             "en": "White with red stripes"
@@ -171,6 +174,20 @@
       "colour_id": "62c3065a-2909-51cd-948a-bc23c03e3a61",
       "colour_key": "amber",
       "evidence": "Saratov web catalogue 2026-12-31 · 8e131fde-2401-4a1d-9f90-365809992471"
+    },
+    {
+      "generation": "post",
+      "execution_id": "b1d39202-1a28-5d5f-b0c1-75e804eb10dd",
+      "colour_id": "6cab983b-687a-58d4-9530-e27e01e48b78",
+      "colour_key": "white-red",
+      "evidence": "White/red 03, cylindrical beacon, USSR base with A24 slot blank · https://odnajdy.ru/product/masshtabnaya-model-volga-368601/"
+    },
+    {
+      "generation": "late",
+      "execution_id": "b1d39202-1a28-5d5f-b0c1-75e804eb10dd",
+      "colour_id": "6cab983b-687a-58d4-9530-e27e01e48b78",
+      "colour_key": "white-red",
+      "evidence": "A24 as listed, white/red 03, cylindrical beacon, door pin holes and MADE IN USSR. Index partly covered in photo · https://modellux.kiev.ua/products/gaz-2402-volga-a24-skoraya-meditsinskaya-pomosch-tantalradon-143"
     }
   ]
 }

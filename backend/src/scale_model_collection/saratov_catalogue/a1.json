@@ -744,7 +744,8 @@
           "key": "white",
           "hex": "#FFFFFF",
           "generations": [
-            "early"
+            "early",
+            "late"
           ],
           "name": {
             "ru": "Белый",
@@ -1674,6 +1675,13 @@
       "colour_id": "cab43fdb-156d-562f-a75e-1ca2589825ca",
       "colour_key": "beige",
       "evidence": "Saratov web catalogue 2026-12-31 · b5cab3c2-412e-460e-accf-e8378aa629f2"
+    },
+    {
+      "generation": "late",
+      "execution_id": "974a6a56-4e1f-5535-b74a-1d319ffb1810",
+      "colour_id": "a969e5ea-3203-57df-8005-6613ee865c5c",
+      "colour_key": "white",
+      "evidence": "White body, printed door markings, A1 and MADE IN USSR on the base · https://autohobbi.com/catalog/modeli_rossii_i_sssr/modeli_proizvodstva_sssr/agat_tantal_radon_g_saratov_sssr_143/moskvich_408_azlk_a1_medpomoshch_03_meditsinskiy_tsvet_nomernaya_sdelano_v_sssr_agat_tantal_radon_1_/"
     }
   ]
 }

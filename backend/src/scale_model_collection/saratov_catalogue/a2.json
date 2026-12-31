@@ -416,7 +416,10 @@
           "key": "white",
           "hex": "#F7F7F4",
           "generations": [
-            "early"
+            "early",
+            "late",
+            "post",
+            "plain"
           ],
           "name": {
             "ru": "Белый",
@@ -427,7 +430,12 @@
         {
           "key": "light-green",
           "hex": "#A5BD89",
-          "generations": [],
+          "generations": [
+            "early",
+            "late",
+            "post",
+            "plain"
+          ],
           "name": {
             "ru": "Светло-зелёный",
             "en": "Light green"
@@ -437,7 +445,12 @@
         {
           "key": "green",
           "hex": "#436750",
-          "generations": [],
+          "generations": [
+            "early",
+            "late",
+            "post",
+            "plain"
+          ],
           "name": {
             "ru": "Зелёный",
             "en": "Green"
@@ -1314,6 +1327,125 @@
       "colour_id": "5faaca39-93dc-5372-bd3d-2d6895918c6b",
       "colour_key": "beige",
       "evidence": "Saratov web catalogue 2026-12-31 · 3aed2932-abcf-4024-9c92-7ea9457eac96"
+    },
+    {
+      "generation": "early",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "032b9e03-6bf0-58d5-ab1c-aab734c81b90",
+      "colour_key": "light-blue",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "post",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "032b9e03-6bf0-58d5-ab1c-aab734c81b90",
+      "colour_key": "light-blue",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "early",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "7e2d1c86-c8fd-5473-a44f-c0ffcf251905",
+      "colour_key": "light-gray",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "late",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "7e2d1c86-c8fd-5473-a44f-c0ffcf251905",
+      "colour_key": "light-gray",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "post",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "7e2d1c86-c8fd-5473-a44f-c0ffcf251905",
+      "colour_key": "light-gray",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "late",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "462d7d8d-7dd6-5d50-894f-0350873bb2b2",
+      "colour_key": "white",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "post",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "462d7d8d-7dd6-5d50-894f-0350873bb2b2",
+      "colour_key": "white",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "plain",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "462d7d8d-7dd6-5d50-894f-0350873bb2b2",
+      "colour_key": "white",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "early",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "14e919a8-ea66-58bb-a360-ec2a8cb04271",
+      "colour_key": "light-green",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "late",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "14e919a8-ea66-58bb-a360-ec2a8cb04271",
+      "colour_key": "light-green",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "post",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "14e919a8-ea66-58bb-a360-ec2a8cb04271",
+      "colour_key": "light-green",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "plain",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "14e919a8-ea66-58bb-a360-ec2a8cb04271",
+      "colour_key": "light-green",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "early",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "1470b36d-f74d-53e1-8831-0cf3555c33f0",
+      "colour_key": "green",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "late",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "1470b36d-f74d-53e1-8831-0cf3555c33f0",
+      "colour_key": "green",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "post",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "1470b36d-f74d-53e1-8831-0cf3555c33f0",
+      "colour_key": "green",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "plain",
+      "execution_id": "7ecd9758-99b8-5eb2-88e2-7b61f6940627",
+      "colour_id": "1470b36d-f74d-53e1-8831-0cf3555c33f0",
+      "colour_key": "green",
+      "evidence": "Catalogue owner · 2026-12-31 · A2 taxi pad print only, shared five-colour palette for 1976–1996. No reissue attribution."
+    },
+    {
+      "generation": "reissue",
+      "execution_id": "ebe81ce7-6266-548d-bbaf-faccda73da14",
+      "colour_id": "7ef2ef3c-6361-5ef6-a734-8f26b6c41ac4",
+      "colour_key": "white",
+      "evidence": "White 412, blue/red medical print, no A2 on black base, INCOTEX box stamped July 2011 · https://modellux.kiev.ua/products/moskvich-412-medpomosch-iyul-2011g-agat-143"
     }
   ]
 }

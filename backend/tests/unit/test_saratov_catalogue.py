@@ -47,7 +47,7 @@ def test_public_generations_and_explicit_colours(settings: Settings) -> None:
     public = _catalogue()
     assert sum(len(g.generations) for g in public.values()) == 236
     assert sum(len(g.options) for g in public.values()) == 311
-    assert sum(len(g.bindings) for g in public.values()) == 1054
+    assert sum(len(g.bindings) for g in public.values()) == 1075
     assert sum(len(g.related_kits) for g in public.values()) == 17
     for item_id, guide in public.items():
         stages = {s.key for s in guide.generations}
@@ -57,6 +57,8 @@ def test_public_generations_and_explicit_colours(settings: Settings) -> None:
         for stage in guide.generations:
             if stage.example_colour_id:
                 assert stage.example_execution_id in options
+        identities = {(b.execution_id, b.colour_id, b.generation) for b in guide.bindings}
+        assert len(identities) == len(guide.bindings)
         for binding in guide.bindings:
             assert binding.generation in stages
             assert binding.generation in options[binding.execution_id].generations
@@ -107,3 +109,70 @@ async def test_service_vehicle_example_is_not_a_paint_choice(
         await resolve_choice(
             session, enabled, model, choice.model_copy(update={"media_id": uuid4()})
         )
+
+
+async def test_a2_taxi_colour_matches_existing_collection_artwork(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    enabled = settings.model_copy(update={"saratov_catalogue_enabled": True})
+    guide = next(g for g in _catalogue().values() if g.number == "A2")
+    taxi = UUID("7ecd9758-99b8-5eb2-88e2-7b61f6940627")
+    periods = {"early", "late", "post", "plain"}
+    palette = {b.colour_key: b.colour_id for b in guide.bindings if b.execution_id == taxi}
+    assert set(palette) == {"light-blue", "light-gray", "white", "light-green", "green"}
+    assert len(set(palette.values())) == 5
+    for name, colour_id in palette.items():
+        assert set(colour_generations(enabled, guide.item_id, taxi, colour_id, name)) == periods
+    option = next(o for o in guide.options if o.id == str(taxi))
+    for shade in option.shades:
+        assert set(shade.generations) == periods
+
+    item = CatalogueItem(id=guide.item_id)
+    media = CatalogueMedia(id=uuid4())
+    green = CatalogueColourVariant(
+        id=UUID("1470b36d-f74d-53e1-8831-0cf3555c33f0"),
+        execution_id=taxi,
+        colour_key="green",
+        name_ru="Зелёный",
+        name_en="Green",
+    )
+    published = AsyncMock(
+        return_value=ExecutionProjection(
+            execution=CatalogueVariant(id=taxi),
+            colours=[ColourProjection(colour=green, media=media)],
+        )
+    )
+    monkeypatch.setattr(
+        "scale_model_collection.catalogue_selection._published_execution", published
+    )
+    choice = CatalogueChoice(execution_id=str(taxi), colour_id=str(green.id), media_id=media.id)
+    for stage in [None, *sorted(periods)]:
+        for colour_ref in (str(green.id), "guide-green"):
+            saved, _ = await resolve_choice(
+                AsyncMock(),
+                enabled,
+                item,
+                choice.model_copy(update={"generation_key": stage, "colour_id": colour_ref}),
+            )
+            assert saved.generation_key == stage
+            assert saved.colour_id == str(green.id) and saved.execution_id == str(taxi)
+            assert saved.image_colour_id == green.id and saved.media_id == media.id
+    for stage in ("transition", "reissue"):
+        with pytest.raises(InvalidChoice):
+            await resolve_choice(
+                AsyncMock(), enabled, item, choice.model_copy(update={"generation_key": stage})
+            )
+
+
+@pytest.mark.parametrize(
+    ("number", "colour", "stages"),
+    [
+        ("A1", "a969e5ea-3203-57df-8005-6613ee865c5c", {"early", "late"}),
+        ("A14", "a5d8bc96-0751-532e-a0c6-9f38c9dae1b3", {"post"}),
+        ("A24", "6cab983b-687a-58d4-9530-e27e01e48b78", {"late", "post"}),
+        ("A2", "7ef2ef3c-6361-5ef6-a734-8f26b6c41ac4", {"early", "reissue"}),
+    ],
+)
+def test_service_livery_periods(number: str, colour: str, stages: set[str]) -> None:
+    guide = next(g for g in _catalogue().values() if g.number == number)
+    assert {b.generation for b in guide.bindings if b.colour_id == UUID(colour)} == stages

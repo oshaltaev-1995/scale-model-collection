@@ -6,6 +6,7 @@ import asyncio
 import hashlib
 import importlib
 import os
+from collections.abc import Callable
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
 from io import BytesIO
@@ -15,7 +16,8 @@ from uuid import UUID, uuid4
 import pytest
 from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
-from sqlalchemy import func, select, text
+from sqlalchemy import event, func, select, text
+from sqlalchemy.engine import ExceptionContext
 from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
 from tests.integration.test_private_media import MemoryStorage, NullEmail
 from tests.integration.test_r7_foundation import _actor, _owner_and_item, _transition
@@ -27,6 +29,7 @@ from scale_model_collection.catalogue_media_review import (
     public_rows_from_cohort_publications,
 )
 from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.database import Database
 from scale_model_collection.jobs import Worker
 from scale_model_collection.models import (
     BackgroundJob,
@@ -134,9 +137,9 @@ def _jpeg(colour: str = "#a65a44") -> bytes:
 
 
 async def _r7c_graph(
-    database,  # type: ignore[no-untyped-def]
+    database: Database,
     api: ModuleType,
-    storage: ObjectStorage,
+    storage: ObjectStorage | MemoryStorage,
     *,
     body: bytes | None = None,
     rights_disposition: str = "allowed",
@@ -158,11 +161,11 @@ async def _r7c_graph(
         async with database.sessions.begin() as session:
             mutations = CatalogueMutationService(session)
             manufacturer = await mutations.create_manufacturer(f"R7 maker {uuid4()}")
-            item = await mutations.create_item(
+            created_item = await mutations.create_item(
                 manufacturer_id=manufacturer.id,
                 name=f"R7 synthetic item {uuid4()}",
             )
-            item_id = item.id
+            item_id = created_item.id
     else:
         item_id = catalogue_item_id
     async with database.sessions() as session:
@@ -1163,19 +1166,67 @@ async def test_r7c_success_replay_converges_without_product_effects(
 
 @pytest.mark.integration
 async def test_r7c_changed_request_and_concurrent_identical_calls(
-    r7_database,
+    r7_database: Database,
     r7c_api: ModuleType,
-    r7c_settings: Settings,  # type: ignore[no-untyped-def]
+    r7c_settings: Settings,
 ) -> None:
     storage = MemoryStorage()
     graph = await _r7c_graph(r7_database, r7c_api, storage)
     service = r7c_api.R7CandidateRegistrationService(r7_database.sessions, storage, r7c_settings)
+    # A successful retry must not hide a deadlock between the two writers.
+    database_errors: list[str] = []
+
+    @event.listens_for(r7_database.engine.sync_engine, "handle_error")
+    def observe_error(context: ExceptionContext) -> None:
+        database_errors.append(str(context.original_exception))
+
     first, second = await asyncio.gather(
         service.register(graph.command), service.register(graph.command)
     )
     assert first == second
+    assert not database_errors
+    async with r7_database.sessions() as session:
+        stages = await session.scalars(
+            select(R7CandidateRegistrationStageEvent.event_type).where(
+                R7CandidateRegistrationStageEvent.candidate_registration_id == first.registration_id
+            )
+        )
+        assert sorted(stages) == [
+            "copy_verified",
+            "media_committed",
+            "prepared",
+            "registered",
+            "source_deleted",
+        ]
+        assert await session.scalar(select(func.count()).select_from(CatalogueMedia)) == 1
+        assert await session.scalar(select(func.count()).select_from(BackgroundJob)) == 1
     with pytest.raises(r7c_api.R7CandidateRegistrationError, match="idempotency_conflict"):
         await service.register(replace(graph.command, output_byte_size=len(graph.body) + 1))
+
+
+@pytest.mark.integration
+async def test_r7c_distinct_stages_cannot_share_a_primary_key(
+    r7_database: Database,
+    r7c_api: ModuleType,
+    r7c_settings: Settings,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    storage = MemoryStorage()
+    graph = await _r7c_graph(r7_database, r7c_api, storage)
+    service = r7c_api.R7CandidateRegistrationService(r7_database.sessions, storage, r7c_settings)
+    stable_uuid: Callable[[str], UUID] = r7c_api._stable_uuid
+    stage_id = uuid4()
+
+    def collide_stage_ids(label: str) -> UUID:
+        return stage_id if label.startswith("stage:") else stable_uuid(label)
+
+    monkeypatch.setattr(r7c_api, "_stable_uuid", collide_stage_ids)
+    with pytest.raises(r7c_api.R7CandidateRegistrationError, match="registration_stage_conflict"):
+        await service.register(graph.command)
+    async with r7_database.sessions() as session:
+        stage = await session.get(R7CandidateRegistrationStageEvent, stage_id)
+        assert stage is not None and stage.event_type == "prepared"
+        assert await session.scalar(select(func.count()).select_from(CatalogueMedia)) == 0
 
 
 @pytest.mark.integration

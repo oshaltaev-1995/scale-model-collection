@@ -697,6 +697,16 @@ class R7CandidateRegistrationService:
                 historical_replay=historical_replay,
             )
 
+    @staticmethod
+    async def _lock_parent_job(session: AsyncSession, job_id: UUID) -> R7MediaRecoveryJob:
+        # Always lock job before operation, including standalone stage inserts whose
+        # foreign keys would otherwise lock the operation first. Cleanup may replay
+        # after a terminal job, so only fresh mutations require RUNNING.
+        job = await session.get(R7MediaRecoveryJob, job_id, with_for_update=True)
+        if job is None:
+            raise R7CandidateRegistrationError("registration_parent_state_invalid")
+        return job
+
     async def _lock_fresh_mutation_boundary(
         self,
         session: AsyncSession,
@@ -710,10 +720,9 @@ class R7CandidateRegistrationService:
         """
 
         command, plan = validated.command, validated.plan
-        job = await session.get(R7MediaRecoveryJob, command.job_id, with_for_update=True)
+        job = await self._lock_parent_job(session, command.job_id)
         if (
-            job is None
-            or job.catalogue_item_id != command.catalogue_item_id
+            job.catalogue_item_id != command.catalogue_item_id
             or job.authorized_owner_user_id != plan.owner_id
             or job.authorization_reference != plan.authorization_reference
             or job.expected_item_facts_fingerprint != command.expected_item_facts_fingerprint
@@ -1364,6 +1373,7 @@ class R7CandidateRegistrationService:
         )
 
         async def transition(session: AsyncSession) -> None:
+            await self._lock_parent_job(session, plan.job_id)
             row = await session.scalar(
                 select(R7CandidateRegistrationOperation)
                 .where(R7CandidateRegistrationOperation.id == plan.registration_id)
@@ -1434,6 +1444,7 @@ class R7CandidateRegistrationService:
         processing_job_id: UUID | None = None,
     ) -> None:
         async def operation(session: AsyncSession) -> None:
+            await self._lock_parent_job(session, plan.job_id)
             await self._record_stage_in_session(
                 session,
                 plan,
@@ -1488,11 +1499,17 @@ class R7CandidateRegistrationService:
                 created_by_actor_id=plan.actor_id,
                 audit_correlation_id=correlation_id,
             )
-            .on_conflict_do_nothing(index_elements=["candidate_registration_id", "event_type"])
+            # Concurrent replays can conflict on either the deterministic primary
+            # key or the registration/stage pair. Only an exact replay succeeds.
+            .on_conflict_do_nothing()
         )
         row = await session.get(R7CandidateRegistrationStageEvent, event_id)
         if (
             row is None
+            or row.schema_version != 1
+            or row.candidate_registration_id != plan.registration_id
+            or row.job_id != plan.job_id
+            or row.event_type != event_type
             or row.event_fingerprint != fingerprint
             or row.outcome_code != outcome_code
             or row.catalogue_media_id != catalogue_media_id

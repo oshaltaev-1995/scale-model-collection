@@ -93,6 +93,10 @@ test(
       }
     });
     await page.context().addCookies([{ name: 'smc-locale', value: 'en', url: gateway }]);
+    // Keep the bootstrap response consistent with the authenticated identity fixture.
+    await page.route('**/api/v1/auth/csrf', (route) =>
+      route.fulfill({ json: { code: 'AUTH_CSRF_READY' } }),
+    );
     await page.route('**/api/v1/auth/me', (route) =>
       route.fulfill({
         status: 200,
@@ -174,6 +178,27 @@ test(
     await expect(page).toHaveURL(`${russianOrigin}/`);
     await expect(page).toHaveTitle('OMA VERSTAS — Каталог масштабных моделей автомобилей');
     expect(scriptErrors).toEqual([]);
+  },
+);
+
+test(
+  'a confirmed guest keeps the selected language without requesting a private identity',
+  { tag: '@web-release' },
+  async ({ page }) => {
+    const gateway = new URL(englishOrigin).origin;
+    const profileRequests: string[] = [];
+    await page.context().addCookies([{ name: 'smc-locale', value: 'ru', url: gateway }]);
+    await page.route('**/api/v1/auth/csrf', (route) =>
+      route.fulfill({ json: { code: 'AUTH_CSRF_READY' }, headers: { 'X-OMA-Guest': '1' } }),
+    );
+    page.on('request', (request) => {
+      if (request.url() === `${gateway}/api/v1/auth/me`) profileRequests.push(request.url());
+    });
+    await page.goto(gateway);
+    await expect(page).toHaveURL(`${russianOrigin}/`);
+    await expect(page).toHaveTitle('OMA VERSTAS — Каталог масштабных моделей автомобилей');
+    await expect(page.locator('.mila-footer')).toBeVisible();
+    expect(profileRequests).toEqual([]);
   },
 );
 

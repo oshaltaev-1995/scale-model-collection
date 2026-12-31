@@ -36,6 +36,7 @@ from scale_model_collection.models import (
     MediaDerivative,
     User,
 )
+from scale_model_collection.shelf_query import query_shelf
 from scale_model_collection.storage import ReadGrant
 
 ORIGIN = "http://testserver"
@@ -1197,3 +1198,62 @@ async def test_large_shelf_after_import_does_not_repeat_or_lose_copies(
     ledger = (await owner.get(f"{path}/history")).json()
     assert len(ledger) == len({row["id"] for row in ledger}) == 2500
     assert (await other.get(f"{path}/history")).json() == []
+
+
+@pytest.mark.integration
+async def test_single_page_shelf_counts_match_full_grouping_in_one_select(
+    r3b_catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, other, database, _, _ = r3b_catalogue_media_context
+    headers, _, owner_id, _ = await _authenticate(r3b_catalogue_media_context)
+    cid, _ = await _create_physical_item(owner, headers, name="No maker", catalogue_item_id=None)
+    async with database.sessions.begin() as session:
+        for i, maker in enumerate(("alpha", "Beta", "beta", "Гамма")):
+            session.add(
+                CollectionItem(
+                    owner_user_id=owner_id,
+                    collection_id=UUID(cid),
+                    name=f"Model {i}",
+                    model_manufacturer=maker,
+                )
+            )
+
+    calls = 0
+
+    def count_query(*_args: object) -> None:
+        nonlocal calls
+        calls += 1
+
+    engine = database.engine.sync_engine
+    async with database.sessions.begin() as session:
+        event.listen(engine, "before_cursor_execute", count_query)
+        try:
+            rows, total, counts = await query_shelf(
+                session,
+                owner_id,
+                section="collection",
+                locale="ru",
+                page=1,
+                page_size=5,
+                q="",
+                manufacturer="",
+                sort="catalogue",
+                include_manufacturers=True,
+            )
+        finally:
+            event.remove(engine, "before_cursor_execute", count_query)
+    assert calls == 1
+    assert total == len(rows) == 5
+    assert counts is not None and counts[""] == 1 and sorted(counts.values()) == [1, 1, 1, 2]
+
+    path = "/api/v1/search/shelf"
+    params = {"include_manufacturers": True, "page_size": 4}
+    for page, size in ((1, 4), (2, 1), (3, 0)):
+        result = (
+            await owner.get(path, params={**params, "page": page}, headers={"x-oma-locale": "ru"})
+        ).json()
+        assert result["total"] == 5 and len(result["items"]) == size
+        assert result["manufacturer_counts"] == counts
+        assert result["manufacturers"] == [maker for maker in counts if maker]
+    empty = (await other.get(path, params=params)).json()
+    assert empty["total"] == 0 and empty["manufacturer_counts"] == {}

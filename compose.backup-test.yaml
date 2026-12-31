@@ -175,6 +175,9 @@ services:
       - restore_access_key
       - restore_secret_key
     volumes:
+      # The isolated drill may reuse a pinned maintenance image from an earlier release.
+      # Run the verified checkout's restore implementation even in that case.
+      - ./infra/backup/backup_tool.py:/opt/omaverstas/backup_tool.py:ro
       - backup-work:/work
       - backup-state:/state
     depends_on:

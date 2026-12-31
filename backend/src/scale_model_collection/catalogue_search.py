@@ -156,10 +156,16 @@ def vehicle_text_predicate(
     pattern = _marque_pattern(normalized, postgres=True)
     if pattern is not None:
         return lambda column: _normalized_expression(column).regexp_match(pattern)
+    # Normalization only changes case, dashes and whitespace. It cannot
+    # create or join digit runs. A literal number fragment therefore needs
+    # neither a regexp nor a case conversion on each of the searchable fields.
+    if catalogue and term.isascii() and term.isdecimal():
+        return lambda column: func.strpos(cast(column, String), term) > 0
     escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
     def contains(column: Any) -> ColumnElement[bool]:
-        field = _normalized_expression(column) if catalogue else column
+        # Only multi-word terms need SQL punctuation/whitespace folding.
+        field = _normalized_expression(column) if catalogue and " " in term else column
         return field.ilike(f"%{escaped}%", escape="\\")
 
     return contains

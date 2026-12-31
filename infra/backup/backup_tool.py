@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections import Counter
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
@@ -331,6 +332,10 @@ def _remove_abandoned_plaintext(work_root: Path) -> None:
                 shutil.rmtree(candidate)
 
 
+def _blob_name(key: str) -> str:
+    return hashlib.sha256(key.encode()).hexdigest() + ".blob"
+
+
 def create_backup() -> dict[str, Any]:
     started = time.monotonic()
     now = datetime.now(UTC)
@@ -389,7 +394,7 @@ def create_backup() -> dict[str, Any]:
         _run(["pg_restore", "--list", str(dump)])
         objects: list[dict[str, Any]] = []
         for logical_class, key in rows:
-            relative = f"objects/{hashlib.sha256(key.encode()).hexdigest()}.blob"
+            relative = f"objects/{_blob_name(key)}"
             destination = stage / relative
             try:
                 byte_size, checksum, content_type = _download_object(
@@ -536,14 +541,47 @@ def _verify_files(root: Path, manifest: dict[str, Any]) -> None:
     if dump.stat().st_size != int(database["byte_size"]) or _sha256(dump) != database["sha256"]:
         raise BackupError("database dump checksum mismatch")
     _run(["pg_restore", "--list", str(dump)])
+    if (root / "objects").is_symlink():
+        raise BackupError("backup object directory must not be a symbolic link")
     for item in manifest["objects"]:
         if not isinstance(item, dict) or not isinstance(item.get("content_type"), str):
             raise BackupError("backup object metadata is invalid")
-        path = root / str(item["path"])
-        if not path.is_file():
+        key = item.get("object_key")
+        if not isinstance(key, str) or item.get("path") != f"objects/{_blob_name(key)}":
+            raise BackupError("backup object path is invalid")
+        path = root / item["path"]
+        if path.is_symlink() or not path.is_file():
             raise BackupError("required backup object is missing")
         if path.stat().st_size != int(item["byte_size"]) or _sha256(path) != item["sha256"]:
             raise BackupError("backup object checksum mismatch")
+
+
+def _upload_verified_blobs(
+    root: Path, objects: list[dict[str, Any]], target: Any, bucket: str
+) -> None:
+    """Release each temporary plaintext blob after its last successful transfer."""
+    if not objects:
+        return
+    remaining = Counter(item["object_key"] for item in objects)
+    # Pin the scratch directory. Never use a manifest path as an unlink argument.
+    directory = os.open(root / "objects", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        for item in objects:
+            key = item["object_key"]
+            name = _blob_name(key)
+            fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=directory)
+            with os.fdopen(fd, "rb") as source:
+                target.upload_fileobj(
+                    source,
+                    bucket,
+                    key,
+                    ExtraArgs={"ContentType": item["content_type"]},
+                )
+            remaining[key] -= 1
+            if not remaining[key]:
+                os.unlink(name, dir_fd=directory)
+    finally:
+        os.close(directory)
 
 
 def restore_backup(snapshot: str) -> dict[str, Any]:
@@ -570,6 +608,8 @@ def restore_backup(snapshot: str) -> dict[str, Any]:
         if len(candidates) != 1:
             raise BackupError("restored backup does not contain exactly one manifest")
         root = candidates[0].parent
+        if not root.resolve().is_relative_to(restore_root.resolve()):
+            raise BackupError("restored backup is outside the temporary directory")
         manifest = _read_manifest(root)
         _verify_files(root, manifest)
         expected_revision = _required("SMC_EXPECTED_ALEMBIC_REVISION")
@@ -609,14 +649,7 @@ def restore_backup(snapshot: str) -> dict[str, Any]:
         finally:
             pgpass.unlink(missing_ok=True)
         db_done = time.monotonic()
-        for item in manifest["objects"]:
-            with (root / item["path"]).open("rb") as source:
-                target.upload_fileobj(
-                    source,
-                    bucket,
-                    item["object_key"],
-                    ExtraArgs={"ContentType": item["content_type"]},
-                )
+        _upload_verified_blobs(root, manifest["objects"], target, bucket)
         media_done = time.monotonic()
         with _db_connection(restore=True) as connection:
             revision = str(_one(connection.execute("SELECT version_num FROM alembic_version"))[0])

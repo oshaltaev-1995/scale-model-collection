@@ -46,5 +46,7 @@ def test_launcher_limits_uvicorn_trust_and_disables_raw_access_log(
     with pytest.raises(RuntimeError, match="captured"):
         main()
     assert observed[observed.index("--forwarded-allow-ips") + 1] == "172.29.77.2"
+    assert observed.count("--workers") == 1
+    assert observed[observed.index("--workers") + 1] == "2"
     assert "--no-access-log" in observed
     assert "--proxy-headers" in observed

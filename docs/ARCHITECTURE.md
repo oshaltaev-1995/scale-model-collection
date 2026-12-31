@@ -578,7 +578,9 @@ and exclude secrets and unnecessary private content.
 Monitor errors, latency, capacity, database, queue age/dead jobs, media/email failures, disk, TLS, and backup freshness. Approved recovery baseline is daily encrypted off-server PostgreSQL backup, automated result verification, object-storage protection/versioning where supported, isolated restore at least monthly, internal RPO ≤24h and RTO ≤8h. These are not public SLA promises.
 
 P7.2 measurements approve one dedicated 4-vCPU/8-GB/80-GB application host for proxy, static
-frontend, one backend process, one sequential worker and initially colocated PostgreSQL. External
+frontend, initially one backend process, one sequential worker and colocated PostgreSQL.
+The December 2026 web rollout runs two API processes behind the edge, with independent
+connection pools and the same single background worker (see DEPLOYMENT section 14). External
 private S3, 30–40% normal memory headroom and off-host backup bound that decision; image processing
 sets worker concurrency one. Provider ordering remains a recommendation until provisioned. S3,
 backup and email providers, sending domain, reverse-proxy implementation, brand and domain remain

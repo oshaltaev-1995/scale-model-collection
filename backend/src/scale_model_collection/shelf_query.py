@@ -1,5 +1,6 @@
 """Owner-scoped garage projection. Resolve shelf labels before filtering and paging."""
 
+from collections import Counter
 from dataclasses import dataclass
 from typing import Any, Literal
 from uuid import UUID
@@ -218,9 +219,40 @@ async def query_shelf(
             matches = vehicle_text_predicate(word)
             terms.append(matches(values))
 
+    order: list[Any] = [func.lower(r.manufacturer).nulls_last()]
+    if sort == "article":
+        # Owner-entered article numbers can exceed a 32-bit catalogue integer.
+        order.extend(
+            [
+                func.lower(func.regexp_replace(r.number, r"[0-9].*$", "")).nulls_last(),
+                cast(func.substring(r.number, r"([0-9]+)"), Numeric).nulls_last(),
+                func.lower(r.number),
+            ]
+        )
+    elif sort == "catalogue":
+        order.append(copy.deleted_at.desc() if section == "trash" else r.display_order.nulls_last())
+    unfiltered_first = (
+        page == 1 and not terms and not missing_manufacturer and not manufacturer.strip()
+    )
+    cards = query.where(selected, *terms).order_by(*order, func.lower(copy.name), copy.id)
+    # When all copies fit the first page, the cards themselves give us every
+    # maker count. Rank labels in PostgreSQL so the picker follows the same
+    # collation as the grouped query, independently of the card sort order.
+    if include_manufacturers and unfiltered_first:
+        cards = cards.add_columns(func.dense_rank().over(order_by=r.manufacturer))
+    result = await session.execute(
+        cards.offset((page - 1) * page_size).limit(page_size + 1 if unfiltered_first else page_size)
+    )
+    records = result.all()
+    items = [ShelfRow(*row[:7]) for row in records[:page_size]]
+    if unfiltered_first and len(records) <= page_size:
+        counts = None
+        if include_manufacturers:
+            counts = dict(Counter(row[1] or "" for row in sorted(records, key=lambda row: row[-1])))
+        return items, len(items), counts
+
     # Count matches on the entire section, keeping zero-count choices visible.
     # Use the same SQL predicate for the selected count and the paged cards.
-    counts = None
     if include_manufacturers:
         count = func.count().filter(*terms) if terms else func.count()
         groups = await session.execute(
@@ -234,24 +266,12 @@ async def query_shelf(
             counts[label or ""] = amount
             if matches_maker:
                 total += amount
-    query = query.where(selected, *terms)
-    if not include_manufacturers:
-        total = int(await session.scalar(select(func.count()).select_from(query.subquery())) or 0)
-    order: list[Any] = [func.lower(r.manufacturer).nulls_last()]
-    if sort == "article":
-        # Owner-entered article numbers can exceed a 32-bit catalogue integer.
-        order.extend(
-            [
-                func.lower(func.regexp_replace(r.number, r"[0-9].*$", "")).nulls_last(),
-                cast(func.substring(r.number, r"([0-9]+)"), Numeric).nulls_last(),
-                func.lower(r.number),
-            ]
+    else:
+        counts = None
+        total = int(
+            await session.scalar(
+                select(func.count()).select_from(query.where(selected, *terms).subquery())
+            )
+            or 0
         )
-    elif sort == "catalogue":
-        order.append(copy.deleted_at.desc() if section == "trash" else r.display_order.nulls_last())
-    result = await session.execute(
-        query.order_by(*order, func.lower(copy.name), copy.id)
-        .offset((page - 1) * page_size)
-        .limit(page_size)
-    )
-    return [ShelfRow(*row) for row in result.tuples()], total, counts
+    return items, total, counts

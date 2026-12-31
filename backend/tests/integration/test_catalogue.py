@@ -426,10 +426,29 @@ async def test_owned_copies_are_exact_bounded_and_never_include_another_viewer(
                     catalogue_item_id=ids["issue"],
                     name="Foreign private copy",
                 ),
+                CollectionItem(
+                    owner_user_id=foreign.id,
+                    collection_id=foreign_collection,
+                    catalogue_item_id=ids["article"],
+                    name="Only in foreign collection",
+                ),
             ]
         )
         await session.flush()
         expected = {str(row.id) for row in own_rows}
+    for ownership, expected_total in (("owned", 2), ("missing", 1), ("missing_from_collection", 1)):
+        for page in (1, 3):
+            result = await client.get(
+                "/api/v1/catalogue/items",
+                params={"ownership": ownership, "page_size": 1, "page": page, "q": "1"},
+            )
+            assert result.status_code == 200
+            assert result.json()["total"] == expected_total
+            if page == 3:
+                assert result.json()["items"] == []
+            elif ownership != "owned":
+                assert result.json()["items"][0]["id"] == str(ids["article"])
+                assert result.json()["items"][0]["owned"] is False
     first = await client.get(url)
     second = await client.get(url, params={"page": 2})
     assert first.status_code == second.status_code == 200
@@ -1801,3 +1820,65 @@ async def test_marque_boundaries_apply_before_pagination_and_to_aliases(
         response = await client.get("/api/v1/catalogue/items", params={"q": term})
         assert response.status_code == 200
         assert response.json()["total"] == expected, term
+
+
+@pytest.mark.integration
+async def test_catalogue_search_preserves_totals_for_empty_pages_and_literal_fragments(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, _ = catalogue_context
+    async with database.sessions.begin() as session:
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("Workshop")
+        other = await service.create_manufacturer("Elsewhere")
+        first = await service.create_item(
+            manufacturer_id=maker.id, name="Синий", article_number="4152"
+        )
+        second = await service.create_item(
+            manufacturer_id=maker.id, name="Красный", article_number="12"
+        )
+        await service.add_alias(second.id, "Edition—415")
+        await service.add_alias(second.id, "Code 415")
+        await service.create_item(manufacturer_id=other.id, name="Edition 415")
+        draft = await service.create_item(manufacturer_id=maker.id, name="Draft 415")
+        draft.editorial_state = "draft"
+        ordered = [str(second.id), str(first.id)]
+
+    route = "/api/v1/catalogue/items"
+    for locale in ("en", "ru"):
+        headers = {"x-oma-locale": locale}
+        for page, expected in enumerate(([ordered[0]], [ordered[1]], []), start=1):
+            response = await client.get(
+                route,
+                headers=headers,
+                params={
+                    "q": "４１５",
+                    "manufacturer_id": str(maker.id),
+                    "page": page,
+                    "page_size": 1,
+                    "sort": "article",
+                },
+            )
+            assert response.status_code == 200
+            assert response.json()["total"] == 2
+            assert [row["id"] for row in response.json()["items"]] == expected
+
+    for term, expected_total in (
+        ("Edition 415", 2),
+        ("eDiTi", 2),
+        ("КРАСН", 1),
+        ("41%", 0),
+        ("_15", 0),
+        ("414", 0),
+    ):
+        result = await client.get(route, params={"q": term})
+        assert result.status_code == 200
+        assert result.json()["total"] == expected_total, term
+
+    for page in [1, 2, 3]:
+        makers = await client.get(
+            "/api/v1/catalogue/manufacturers", params={"page_size": 1, "page": page}
+        )
+        assert makers.status_code == 200
+        assert makers.json()["total"] == 2
+        assert [row["item_count"] for row in makers.json()["items"]] == [[1], [2], []][page - 1]

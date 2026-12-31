@@ -39,6 +39,10 @@ def main() -> None:
             "0.0.0.0",  # noqa: S104 - private container interface, never a published backend port
             "--port",
             "8000",
+            # Two independent pools, at most 10 connections each on this host.
+            # The background image worker remains a separate, single process.
+            "--workers",
+            "2",
             "--proxy-headers",
             "--forwarded-allow-ips",
             peer,

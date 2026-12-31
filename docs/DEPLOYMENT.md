@@ -330,6 +330,21 @@ process, one separate worker with heavy-job concurrency one, and initially coloc
 Normal operation must retain 30–40% RAM headroom. Use a 50-connection PostgreSQL cap/budget, 10-GB
 temporary-work area, 1.25-GB worker budget and 512-MB backend budget as implementation inputs.
 
+The December 2026 web rollout increases Uvicorn processes to two in the behind-proxy
+launcher only. Each process can hold 5 pooled and 5 overflow connections. With one
+sequential media worker (3 pooled and 2 overflow), this budgets 25 of the 50
+PostgreSQL connections. Keep the remaining capacity for migrations, backups, health
+checks and maintenance. Check both API children, pool timeouts, worker queue age and
+memory after rollout. To roll back, restore the previous image and launcher together.
+No database migration is needed for this change.
+
+During the isolated full restore, the tool checks all restored plaintext files before
+uploading them. Each temporary blob is released after its final successful transfer
+to the scratch bucket. All restored objects are read back and checked. Use the
+verified release version of `infra/backup/backup_tool.py` in the drill container.
+Budget for the full payload, the largest object, database expansion, storage overhead
+and temporary files. Continue to budget for two full copies on older tool versions.
+
 Hetzner CAX21 Helsinki is the primary candidate and UpCloud Helsinki 4-CPU/8-GB is the fallback;
 confirm price/availability at implementation time. No provider resource exists yet. A 2-vCPU/4-GB
 host is only the constrained minimum and the already-shared reference server is not selected.

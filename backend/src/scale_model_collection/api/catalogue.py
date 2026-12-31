@@ -983,6 +983,7 @@ async def list_catalogue_items(
             predicates.append(~owned_exists)
         elif ownership == "missing_from_collection":
             predicates.append(~_in_main_collection(auth.user.id))
+    historical_snapshot = None
     execution_matches: dict[UUID, list[MatchedExecution]] = {}
     if q and (term := q.strip()):
         try:
@@ -1034,20 +1035,6 @@ async def list_catalogue_items(
             # namespace, never partial raw or displayed fields (A1 ≠ A10).
             generic_match = and_(generic_match, CatalogueItem.id.notin_(historical_snapshot.items))
         predicates.append(or_(generic_match, CatalogueItem.id.in_(historical_ids)))
-    total = int(
-        (
-            await session.scalar(
-                select(func.count())
-                .select_from(CatalogueItem)
-                .join(
-                    CatalogueManufacturer,
-                    CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
-                )
-                .where(*predicates)
-            )
-        )
-        or 0
-    )
     statement, _brand, _series, _scale = _item_statement()
     order_by = _catalogue_order(
         sort_key=sort,
@@ -1057,14 +1044,32 @@ async def list_catalogue_items(
         series=_series,
         locale=locale,
     )
-    rows = (
+    # Each join above is many-to-one. Count the same filtered rows before
+    # LIMIT, avoiding a second full search for every non-empty page.
+    page_rows = (
         await session.execute(
-            statement.where(*predicates)
+            statement.add_columns(func.count().over())
+            .where(*predicates)
             .order_by(*order_by)
             .offset((page - 1) * page_size)
             .limit(page_size)
         )
     ).all()
+    total = int(page_rows[0][-1]) if page_rows else 0
+    if not page_rows and page > 1:
+        # A page past the end carries no window value but still needs a total.
+        total = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueItem)
+                .join(
+                    CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id
+                )
+                .where(*predicates)
+            )
+            or 0
+        )
+    rows = [row[:-1] for row in page_rows]
     primary_images = await primary_image_projections(
         session,
         storage,
@@ -1078,7 +1083,9 @@ async def list_catalogue_items(
         if auth is not None
         else (set(), {})
     )
-    historical = await public_saratov_facts(session, {row[0].id for row in rows})
+    historical = historical_snapshot or await public_saratov_facts(
+        session, {row[0].id for row in rows}
+    )
     return CatalogueItemPage(
         items=[
             _item_response(
@@ -1302,7 +1309,7 @@ async def list_catalogue_manufacturers(
     manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
 ) -> CatalogueManufacturerPage:
     locale = _viewer_locale(request, auth)
-    visibility = await _public_manufacturer_predicate(session)
+    visibility: ColumnElement[bool]
     ordering: tuple[Any, ...] = (
         CatalogueManufacturer.display_order,
         CatalogueManufacturer.normalized_name,
@@ -1363,33 +1370,27 @@ async def list_catalogue_manufacturers(
             .scalar_subquery()
         )
         ordering = (ordinal, CatalogueManufacturer.id)
-    total = int(
-        (
-            await session.scalar(
-                select(func.count())
-                .select_from(CatalogueManufacturer)
-                .where(
-                    CatalogueManufacturer.editorial_state == "published",
-                    visibility,
-                )
-            )
+    else:
+        visibility = await _public_manufacturer_predicate(session)
+    visible = (CatalogueManufacturer.editorial_state == "published", visibility)
+    maker_page = (
+        await session.execute(
+            select(CatalogueManufacturer, func.count().over())
+            .where(*visible)
+            .order_by(*ordering)
+            .offset((page - 1) * page_size)
+            .limit(page_size)
         )
-        or 0
-    )
-    rows = list(
-        (
-            await session.execute(
-                select(CatalogueManufacturer)
-                .where(
-                    CatalogueManufacturer.editorial_state == "published",
-                    visibility,
-                )
-                .order_by(*ordering)
-                .offset((page - 1) * page_size)
-                .limit(page_size)
+    ).all()
+    total = int(maker_page[0][1]) if maker_page else 0
+    if not maker_page and page > 1:
+        total = int(
+            await session.scalar(
+                select(func.count()).select_from(CatalogueManufacturer).where(*visible)
             )
-        ).scalars()
-    )
+            or 0
+        )
+    rows = [row[0] for row in maker_page]
     logos = await active_logo_projection(
         session,
         [("manufacturer", str(row.id)) for row in rows],
@@ -1400,26 +1401,37 @@ async def list_catalogue_manufacturers(
     assigned_ids = (
         set().union(*(pairs.get(maker_id, set()) for maker_id in row_ids)) if row_ids else set()
     )
-    visible_items = (
-        await session.execute(
-            select(CatalogueItem.id, CatalogueItem.manufacturer_id)
-            .join(CatalogueManufacturer)
-            .where(
-                or_(CatalogueItem.manufacturer_id.in_(row_ids), CatalogueItem.id.in_(assigned_ids)),
-                CatalogueItem.editorial_state == "published",
-                CatalogueItem.merged_into_id.is_(None),
-                CatalogueManufacturer.editorial_state == "published",
-            )
-        )
-    ).all()
-    visible_ids = {item_id for item_id, _ in visible_items}
+    # Aggregate the primary makers in SQL. Only reviewed production
+    # assignments need individual IDs to avoid counting a primary maker twice.
+    public_item = (
+        CatalogueItem.editorial_state == "published",
+        CatalogueItem.merged_into_id.is_(None),
+        CatalogueManufacturer.editorial_state == "published",
+    )
     item_counts = {
-        maker_id: len(
-            {item_id for item_id, primary in visible_items if primary == maker_id}
-            | (pairs.get(maker_id, set()) & visible_ids)
+        maker_id: int(count)
+        for maker_id, count in await session.execute(
+            select(CatalogueItem.manufacturer_id, func.count())
+            .join(CatalogueManufacturer)
+            .where(*public_item, CatalogueItem.manufacturer_id.in_(row_ids))
+            .group_by(CatalogueItem.manufacturer_id)
         )
-        for maker_id in row_ids
     }
+    if assigned_ids:
+        primary_makers = {
+            item_id: maker_id
+            for item_id, maker_id in await session.execute(
+                select(CatalogueItem.id, CatalogueItem.manufacturer_id)
+                .join(CatalogueManufacturer)
+                .where(*public_item, CatalogueItem.id.in_(assigned_ids))
+            )
+        }
+        for maker_id in row_ids:
+            item_counts[maker_id] = item_counts.get(maker_id, 0) + sum(
+                1
+                for item_id in pairs.get(maker_id, set())
+                if item_id in primary_makers and primary_makers[item_id] != maker_id
+            )
     series_counts = {
         manufacturer_id: int(count)
         for manufacturer_id, count in (
@@ -1502,64 +1514,32 @@ async def list_catalogue_manufacturer_groups(
     for key in group_keys:
         navigation_group = navigation_groups.get(key)
         landing_manufacturer_id, landing_description = landing_manufacturers.get(key, (None, None))
-        count = int(
-            (
-                await session.scalar(
-                    select(func.count(func.distinct(CatalogueItem.id)))
-                    .select_from(CatalogueItem)
-                    .join(
-                        CatalogueManufacturer,
-                        CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
-                    )
-                    .where(
-                        CatalogueItem.merged_into_id.is_(None),
-                        CatalogueItem.editorial_state == "published",
-                        CatalogueManufacturer.editorial_state == "published",
-                        await _manufacturer_group_predicate(session, key),
-                    )
-                )
-            )
-            or 0
+        # Excluding an unpublished or navigation-only series must not
+        # remove its items or manufacturers from the other two totals.
+        group_predicates = (
+            CatalogueItem.merged_into_id.is_(None),
+            CatalogueItem.editorial_state == "published",
+            CatalogueManufacturer.editorial_state == "published",
+            await _manufacturer_group_predicate(session, key),
         )
-        series_count = int(
-            (
-                await session.scalar(
-                    select(func.count(func.distinct(CatalogueSeries.id)))
-                    .join(CatalogueItem, CatalogueItem.series_id == CatalogueSeries.id)
-                    .join(
-                        CatalogueManufacturer,
-                        CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
-                    )
-                    .where(
+        count, series_count, manufacturer_count = (
+            await session.execute(
+                select(
+                    func.count(CatalogueItem.id),
+                    func.count(func.distinct(CatalogueSeries.id)).filter(
                         CatalogueSeries.editorial_state == "published",
                         CatalogueSeries.is_navigation_container.is_(False),
-                        CatalogueItem.editorial_state == "published",
-                        CatalogueItem.merged_into_id.is_(None),
-                        CatalogueManufacturer.editorial_state == "published",
-                        await _manufacturer_group_predicate(session, key),
-                    )
+                    ),
+                    func.count(func.distinct(CatalogueItem.manufacturer_id)),
                 )
-            )
-            or 0
-        )
-        manufacturer_count = int(
-            (
-                await session.scalar(
-                    select(func.count(func.distinct(CatalogueItem.manufacturer_id)))
-                    .join(
-                        CatalogueManufacturer,
-                        CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
-                    )
-                    .where(
-                        CatalogueItem.editorial_state == "published",
-                        CatalogueItem.merged_into_id.is_(None),
-                        CatalogueManufacturer.editorial_state == "published",
-                        await _manufacturer_group_predicate(session, key),
-                    )
+                .select_from(CatalogueItem)
+                .join(
+                    CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id
                 )
+                .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+                .where(*group_predicates)
             )
-            or 0
-        )
+        ).one()
         if navigation_group is not None:
             member_ids = set(
                 (
@@ -1578,12 +1558,7 @@ async def list_catalogue_manufacturer_groups(
                 await session.execute(
                     select(CatalogueItem.id, CatalogueItem.manufacturer_id)
                     .join(CatalogueManufacturer)
-                    .where(
-                        CatalogueItem.editorial_state == "published",
-                        CatalogueItem.merged_into_id.is_(None),
-                        CatalogueManufacturer.editorial_state == "published",
-                        await _manufacturer_group_predicate(session, key),
-                    )
+                    .where(*group_predicates)
                 )
             ).all()
             visible_ids = {item_id for item_id, _ in visible_rows}

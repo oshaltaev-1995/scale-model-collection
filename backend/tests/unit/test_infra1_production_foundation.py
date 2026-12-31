@@ -32,6 +32,9 @@ def test_current_production_compose_graph_is_fail_closed_and_private() -> None:
 
     assert result["status"] == "pass"
     assert result["feature_enabled"] is False
+    services = configuration["services"]
+    assert services["backend"]["environment"]["SMC_DB_POOL_TIMEOUT_SECONDS"] == "10"
+    assert "SMC_DB_POOL_TIMEOUT_SECONDS" not in services["worker"]["environment"]
     assert result["public_bindings_when_activated"] == [
         "edge:443->8443/tcp",
         "edge:80->8080/tcp",

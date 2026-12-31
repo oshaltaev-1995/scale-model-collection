@@ -2,6 +2,7 @@
 
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any, Literal
 from uuid import UUID
 
@@ -9,9 +10,10 @@ from sqlalchemy import Numeric, and_, case, cast, func, or_, select, true, union
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
-from sqlalchemy.sql.selectable import Subquery
+from sqlalchemy.sql.selectable import Select, Subquery
 
 from scale_model_collection.catalogue_presentation_groups import (
+    public_saratov_item_ids,
     saratov_copy_predicate,
     saratov_label,
 )
@@ -52,21 +54,18 @@ def _maker_aliases() -> Subquery:
             for label in (maker.name, maker.display_name_ru, maker.display_name_en)
         )
     ).subquery()
-    unique = (
-        select(names.c.name)
+    return (
+        # HAVING guarantees all aggregate entries refer to the same maker.
+        select(names.c.name, func.array_agg(names.c.id)[1].label("id"))
         .group_by(names.c.name)
         .having(func.count(names.c.id.distinct()) == 1)
         .subquery()
     )
-    return (
-        select(names.c.name, names.c.id)
-        .join(unique, unique.c.name == names.c.name)
-        .distinct()
-        .subquery()
-    )
 
 
-def section_rows(owner: UUID, section: ShelfView | None, locale: str) -> Subquery:
+@lru_cache(maxsize=2)
+def _section_projection(locale: str) -> Select[Any]:
+    """Reuse only the immutable SQL expression tree, never owner values or query results."""
     copy, ref, maker = CollectionItem, CatalogueItem, CatalogueManufacturer
     aliases = _maker_aliases()
     raw = func.nullif(func.btrim(copy.model_manufacturer), "")
@@ -101,12 +100,23 @@ def section_rows(owner: UUID, section: ShelfView | None, locale: str) -> Subquer
             raw == maker.display_name_en,
         ),
     )
-    base = (
+    return (
         select(
             copy,
             public.c.id.label("catalogue_id"),
             public.c.catalogue_titles,
-            saratov_copy_predicate().label("saratov"),
+            # PostgreSQL hashes this small, uncorrelated membership set once.
+            # Only matching links and manual entries need the full label check.
+            case(
+                (
+                    or_(
+                        copy.catalogue_item_id.is_(None),
+                        copy.catalogue_item_id.in_(public_saratov_item_ids()),
+                    ),
+                    saratov_copy_predicate(),
+                ),
+                else_=False,
+            ).label("saratov"),
             case(
                 (use_maker, func.coalesce(func.nullif(func.btrim(display), ""), maker.name)),
                 else_=raw,
@@ -130,11 +140,15 @@ def section_rows(owner: UUID, section: ShelfView | None, locale: str) -> Subquer
             aliases, and_(copy.catalogue_item_id.is_(None), aliases.c.name == func.lower(raw))
         )
         .outerjoin(maker, maker.id == func.coalesce(public.c.manufacturer_id, aliases.c.id))
-        .where(
-            copy.owner_user_id == owner,
-            Collection.owner_user_id == owner,
-            Collection.archived_at.is_(None),
-        )
+    )
+
+
+def section_rows(owner: UUID, section: ShelfView | None, locale: str) -> Subquery:
+    copy = CollectionItem
+    base = _section_projection(locale).where(
+        copy.owner_user_id == owner,
+        Collection.owner_user_id == owner,
+        Collection.archived_at.is_(None),
     )
     if section is None:
         base = base.where(copy.deleted_at.is_(None))
@@ -149,7 +163,9 @@ def section_rows(owner: UUID, section: ShelfView | None, locale: str) -> Subquer
             copy.lifecycle_status == LifecycleStatus.OWNED,
             copy.holding_role == ("duplicate" if section == "duplicates" else "collection"),
         )
-    rows = base.subquery()
+    # Keep PostgreSQL from flattening this projection and repeating the
+    # correlated Saratov checks for the card, window and partition label.
+    rows = base.offset(0).subquery()
     # Match the grouping seen on the shelf, including across page boundaries.
     # Only the display label is normalized. The owner's original text is untouched.
     label = case((rows.c.saratov, saratov_label(locale)), else_=rows.c.maker)

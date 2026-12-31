@@ -86,6 +86,12 @@ with 0600 host fixtures. See [P7.9](PLATFORM_P7_9_PRODUCTION_SECRETS.md).
 | PostgreSQL superuser-reserved slots | — | — | 3 |
 | PostgreSQL ceiling | — | — | **50** |
 
+The December 2026 web release uses two 10-connection API pools. With the same
+worker, migration, operator and reserved slots, the margin becomes 15 connections.
+Its production Compose overlay allows ten seconds for API pool checkout during
+bursts. The five-second default remains in effect for the background worker and
+environments without that override.
+
 The backend and worker default separately to these values; settings can be overridden within
 validated small bounds (`SMC_DB_POOL_SIZE` 1–10, `SMC_DB_MAX_OVERFLOW` 0–10,
 `SMC_DB_POOL_TIMEOUT_SECONDS` 1–30). Any extra process multiplies the pool budget and needs

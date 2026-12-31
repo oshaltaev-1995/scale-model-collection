@@ -333,7 +333,9 @@ temporary-work area, 1.25-GB worker budget and 512-MB backend budget as implemen
 The December 2026 web rollout increases Uvicorn processes to two in the behind-proxy
 launcher only. Each process can hold 5 pooled and 5 overflow connections. With one
 sequential media worker (3 pooled and 2 overflow), this budgets 25 of the 50
-PostgreSQL connections. Keep the remaining capacity for migrations, backups, health
+PostgreSQL connections. Only the production web API may wait up to ten seconds for
+a connection during a burst. This change does not add database slots, alter SQL
+timeouts or affect the sequential worker. Keep the remaining capacity for backups, health
 checks and maintenance. Check both API children, pool timeouts, worker queue age and
 memory after rollout. To roll back, restore the previous image and launcher together.
 No database migration is needed for this change.

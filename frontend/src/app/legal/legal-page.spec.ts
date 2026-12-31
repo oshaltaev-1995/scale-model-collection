@@ -162,6 +162,11 @@ for (const locale of ['en', 'ru']) {
             'General provisions',
           );
         }
+        if (document === 'privacy') {
+          const heading = root.querySelector('article > h2:first-child');
+          expect(heading?.textContent?.trim()).toBe('Data controller');
+          expect(heading?.nextElementSibling?.textContent).toContain('10-26-011557');
+        }
         if (version)
           expect(root.querySelector('.legal-hero .eyebrow')?.textContent).toContain(version);
         expect(root.querySelectorAll('.legal-document h2').length).toBeGreaterThan(0);

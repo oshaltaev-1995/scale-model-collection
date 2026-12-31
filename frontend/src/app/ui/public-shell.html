@@ -471,9 +471,6 @@
     }
   </nav>
   <div class="footer-bottom">
-    <p class="design-credit" i18n="@@milaDesignCredit">
-      © 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.
-    </p>
     <nav class="footer-legal" aria-label="Legal and privacy" i18n-aria-label="@@milaFooterLegal">
       <a routerLink="/terms" i18n="@@milaFooterTerms">Terms of Use</a>
       <a routerLink="/privacy-policy" i18n="@@milaFooterPrivacy">Privacy Policy</a>
@@ -488,6 +485,9 @@
         </button>
       }
     </nav>
+    <p class="design-credit" i18n="@@milaDesignCredit">
+      © 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.
+    </p>
   </div>
 </footer>
 @if (analytics.visible() && !overlayOpen() && !reportOpen()) {

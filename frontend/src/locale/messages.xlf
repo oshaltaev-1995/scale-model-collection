@@ -17452,6 +17452,13 @@
           <context context-type="linenumber">61,62</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="privacyPolicyOperatorHeading" datatype="html">
+        <source>Data controller</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-page.html</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="privacyPolicyAuthority" datatype="html">
         <source> The Russian text is authoritative. The personal-data operator is the individual Shaltaev Oleg Alekseevich. The operator is listed in the register of personal data operators under registration number <x id="INTERPOLATION" equiv-text="{{ registryNumber }}"/> pursuant to Order No. 249 of 11 November 2026. </source>
         <context-group purpose="location">

@@ -101,9 +101,10 @@
   margin-top: clamp(6px, 1.5vw - 10px, 12px);
   padding-top: clamp(8px, 1vw, 13px);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  text-align: center;
+  gap: 6px;
 }
 
 .design-credit {
@@ -126,11 +127,6 @@
     align-items: flex-start;
     justify-self: end;
     gap: 2px;
-  }
-  .footer-bottom {
-    flex-direction: column-reverse;
-    text-align: center;
-    gap: 6px;
   }
 }
 

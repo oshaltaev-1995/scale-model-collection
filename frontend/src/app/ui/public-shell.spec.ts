@@ -689,6 +689,8 @@ describe('PublicShell catalogue navigation', () => {
       expect(info.querySelector('a[href="/contacts"]')?.textContent).toContain('Contacts');
       expect(info.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(2);
       const legal = footer.querySelector('.footer-bottom .footer-legal')!;
+      expect(legal.nextElementSibling).toBe(footer.querySelector('.design-credit'));
+      expect(legal.nextElementSibling?.textContent).toContain('Oleg Shaltaev and Mila Shaltaeva');
       expect(legal.querySelector('a[href="/terms"]')?.textContent).toContain('Terms of Use');
       expect(legal.querySelector('a[href="/privacy-policy"]')?.textContent).toContain(
         'Privacy Policy',

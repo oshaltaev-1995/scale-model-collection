@@ -169,8 +169,8 @@ const raf = chapter(
   ['1980-е годы', '1980s'],
   ['Полосатая коробка RAF', 'The striped RAF box'],
   [
-    'На жёлтых торцах издалека видны три белые буквы RAF на чёрном поле. Разноцветные полосы переходят с торца на длинные стороны. На обороте между двумя надписями RAF помещена фотография микроавтобуса. В этой узкой коробке уже нет глубокого ложемента ранних выпусков.',
-    'Bold white RAF lettering stands out on black panels at the ends. Stripes wrap around the yellow carton. A minibus photograph sits between two RAF signs on the back. This narrower box dispenses with the deep tray used on early releases.',
+    'На жёлтых торцах издалека видны три белые буквы RAF на чёрном поле. Разноцветные полосы переходят с торца на длинные стороны. На обороте слева помещена фотография жёлто-белого микроавтобуса, справа — крупная надпись RAF и обозначение масштаба 1:43. В этой узкой коробке уже нет глубокого ложемента ранних выпусков.',
+    'Bold white RAF lettering stands out on black panels at the ends. Stripes wrap around the yellow carton. On the back, a photograph of a yellow and white minibus appears on the left, with the RAF logo and 1:43 scale on the right. This narrower box dispenses with the deep tray used on early releases.',
   ],
   box('raf'),
 );

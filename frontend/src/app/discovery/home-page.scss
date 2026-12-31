@@ -17,11 +17,9 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  // On the 900 × 600 photo, the cars span 15.5% of its width with 10.5% below the wheels.
-  --support-space: max(104px, 10.5vw);
-
+  // The roofs are 234 px above the bottom of the 900 × 600 photograph.
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 15.5vw minmax(var(--support-space), auto);
+  grid-template-rows: auto 26vw;
   place-items: center;
   background: var(--discovery-secondary);
   color: var(--discovery-primary);
@@ -30,8 +28,7 @@
 .hero-cars {
   position: absolute;
   z-index: -1;
-  // Reserve the bottom of the photograph for the support link on narrow screens.
-  inset: 0 0 calc(var(--support-space) - 10.5vw);
+  inset: 0;
   overflow: hidden;
 }
 
@@ -84,6 +81,10 @@ h1 {
 .hero-tagline {
   width: 100%;
   margin: 0;
+}
+
+.hero-tagline,
+.hero-support {
   font-size: 28px;
   line-height: 1.4;
 }
@@ -102,22 +103,19 @@ h1 {
 
 .hero-support {
   display: inline-flex;
-  grid-row: 3;
   min-height: 48px;
-  max-width: calc(100% - 48px);
+  max-width: 100%;
   align-items: center;
   justify-content: center;
   gap: 12px;
   border: 1px solid rgb(0 0 0 / 12%);
   border-radius: 999px;
-  padding: 10px 24px;
+  padding: 7px 22px 7px 24px;
   background: var(--discovery-accent);
   box-shadow: 0 3px 4px rgb(0 0 0 / 22%);
   color: var(--discovery-primary);
-  font-size: 24px;
-  line-height: 1.15;
   text-decoration: none;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .hero-support:hover {
@@ -332,16 +330,26 @@ button:focus-visible {
   }
 }
 
-@media (width <= 600px) {
-  .hero-cars::after {
-    background: linear-gradient(
-      var(--discovery-secondary),
-      rgb(36 52 71 / 80%) 34%,
-      rgb(36 52 71 / 13%) 62% 84%,
-      var(--discovery-secondary)
-    );
+@media (width <= 690px), (width <= 1000px) and (height <= 480px) {
+  .discovery-hero {
+    grid-template-rows: auto;
   }
 
+  .hero-cars {
+    top: 0;
+    aspect-ratio: auto;
+  }
+
+  .hero-cars::after {
+    background: rgb(25 36 49 / 68%);
+  }
+
+  .hero-description {
+    color: var(--discovery-primary);
+  }
+}
+
+@media (width <= 600px) {
   .hero-copy {
     width: min(calc(100% - 40px), 390px);
     gap: clamp(16px, 5.2vw, 20px);
@@ -352,9 +360,13 @@ button:focus-visible {
     line-height: 1.1;
   }
 
-  .hero-tagline {
+  .hero-tagline,
+  .hero-support {
     font-size: clamp(20px, 5.75vw, 24px);
     line-height: 1.3;
+  }
+
+  .hero-tagline {
     max-width: 13em;
     text-wrap: balance;
   }
@@ -369,14 +381,8 @@ button:focus-visible {
   }
 
   .hero-support {
-    gap: 4px;
-    max-width: 100%;
-    padding-inline: 16px;
-    font-size: clamp(18px, 5.5vw, 28px);
-  }
-
-  .hero-support svg {
-    display: none;
+    gap: 8px;
+    padding-inline: 18px 16px;
   }
 
   .discovery-section {

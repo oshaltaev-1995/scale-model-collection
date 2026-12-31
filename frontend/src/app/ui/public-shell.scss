@@ -59,6 +59,7 @@ button:focus-visible {
   flex: 0 0 auto;
 }
 .project-logo {
+  position: relative;
   display: flex;
   align-items: center;
 }
@@ -70,12 +71,7 @@ img {
   width: 166px;
   height: 95px;
 }
-.project-logo,
-.footer-logo {
-  position: relative;
-}
-.project-logo::after,
-.footer-logo::after {
+.project-logo::after {
   position: absolute;
   inset: 0;
   background: var(--mila-accent);
@@ -85,12 +81,10 @@ img {
   pointer-events: none;
   content: '';
 }
-.project-logo:hover::after,
-.footer-logo:hover::after {
+.project-logo:hover::after {
   opacity: 1;
 }
-.project-logo:hover img,
-.footer-logo:hover img {
+.project-logo:hover img {
   opacity: 0;
 }
 .utility-navigation {
@@ -288,35 +282,6 @@ svg {
   max-height: 100dvh;
   overflow-y: auto;
   padding-bottom: 32px;
-}
-.mobile-catalogue-trigger,
-.mobile-search,
-.mobile-catalogue-back {
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  text-transform: inherit;
-  cursor: pointer;
-}
-.mobile-catalogue-trigger::after {
-  content: '›';
-  margin-inline-start: 16px;
-}
-.mobile-catalogue-back {
-  font-size: 16px;
-}
-.mobile-catalogue-back::before {
-  content: '←';
-  margin-inline-end: 10px;
-}
-.mobile-catalogue-trigger:hover,
-.mobile-search:hover,
-.mobile-catalogue-back:hover {
-  color: var(--mila-accent);
 }
 .mobile-navigation .languages {
   align-self: center;

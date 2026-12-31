@@ -335,18 +335,13 @@ summary:focus-visible {
   .catalogue-hero-copy {
     width: calc(100% - 52px);
   }
-  .catalogue-hero-cars {
-    height: 100%;
-  }
-  .catalogue-hero-cars img {
-    object-fit: contain;
-    object-position: center bottom;
+  .catalogue-header:not(.search-header) .catalogue-hero-cars {
+    opacity: 0.28;
   }
   .search-header {
     min-height: 240px;
   }
   .search-header .catalogue-hero-cars img {
-    object-fit: cover;
     object-position: center 76%;
   }
   .catalogue-header h1 {
@@ -356,7 +351,10 @@ summary:focus-visible {
     align-items: start;
   }
   .catalogue-intro {
+    color: #f5efe8;
     font-size: 16px;
+    text-align: center;
+    text-wrap: balance;
   }
   .catalogue-overview {
     padding: 32px 26px 48px;

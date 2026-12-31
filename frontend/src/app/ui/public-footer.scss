@@ -2,7 +2,7 @@
   display: grid;
   grid-template-areas: 'main brand info' '. support .' 'bottom bottom bottom';
   grid-template-columns: minmax(0, 1fr) clamp(175px, 20vw, 268px) minmax(0, 1fr);
-  gap: 10px clamp(6px, 1.2vw, 24px);
+  gap: 4px clamp(6px, 1.2vw, 24px);
   align-items: center;
   padding: clamp(18px, 1.7vw, 24px) clamp(17px, 3.6vw, 65px) clamp(15px, 1.4vw, 20px);
   background: var(--ov-forest-950);
@@ -39,9 +39,10 @@
   line-height: 1.28;
   font-weight: inherit;
   overflow-wrap: anywhere;
-  &:is(:hover, :focus-visible) {
-    color: #ef595c;
-  }
+}
+
+.mila-footer :is(a, button):is(:hover, :focus-visible, :active) {
+  color: var(--mila-accent);
 }
 
 .footer-main {
@@ -54,26 +55,29 @@
 .footer-logo {
   grid-area: brand;
   justify-self: center;
+  // Match the car and sun framing of the compact header.
   img {
-    width: clamp(140px, 14vw, 176px);
+    width: clamp(150px, 14vw, 182px);
     height: auto;
+    aspect-ratio: 20 / 7;
+    object-fit: cover;
+    object-position: center 25%;
   }
 }
 
 .support-button {
   grid-area: support;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  min-height: clamp(40px, 4vw, 50px);
-  border-radius: 100px;
-  text-transform: uppercase;
-  background: var(--mila-primary);
-  color: var(--ov-forest-950);
-  font: 400 clamp(13px, 1.47vw, 18px) / 1.15 var(--ov-font-editorial);
-  &:is(:hover, :focus-visible) {
-    background: var(--mila-accent);
-    color: var(--mila-primary);
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  app-support-icon {
+    width: 23px;
+    height: 23px;
   }
 }
 
@@ -140,31 +144,26 @@
   .mila-footer {
     grid-template-areas: 'brand' 'main' 'support' 'info' 'bottom';
     grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-    padding: 14px clamp(13px, 4.6vw, 24px) 17px;
+    gap: 2px;
+    padding: 24px clamp(13px, 4.6vw, 24px) 17px;
     font-size: 14px;
     text-align: center;
   }
   .footer-logo img {
-    width: 151px;
+    width: 158px;
+    aspect-ratio: 6 / 1;
+    object-position: center;
+  }
+  .mila-footer :is(.footer-main, .footer-information) {
+    flex-direction: column;
+    align-items: center;
+    justify-self: stretch;
+    gap: 2px;
   }
   .footer-main {
-    justify-content: center;
-    column-gap: clamp(22px, 8vw, 36px);
     font-size: clamp(18px, 5.25vw, 22px);
   }
-  .support-button {
-    justify-self: center;
-    width: min(235px, 92%);
-    min-height: 46px;
-    font-size: 16px;
-  }
-  .mila-footer .footer-information {
-    margin-top: 5px;
-    flex-direction: row;
-    justify-content: center;
-    justify-self: stretch;
-    column-gap: clamp(10px, 5vw, 28px);
+  .footer-information {
     font-size: inherit;
   }
   .footer-bottom {
@@ -199,8 +198,5 @@
 @media (width < 340px) {
   .mila-footer {
     font-size: 13px;
-    .footer-information {
-      column-gap: 10px;
-    }
   }
 }

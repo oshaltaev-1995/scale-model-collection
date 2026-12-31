@@ -530,9 +530,7 @@ describe('PublicShell catalogue navigation', () => {
     expect(drawer.querySelector('.languages')).toBeNull();
     expect(root.querySelectorAll('.mila-header .languages a')).toHaveLength(2);
     expect(drawer.querySelector('a[href="/support-project"]')).not.toBeNull();
-    await click('.mobile-catalogue-trigger');
-    expect(drawer.querySelector('.mobile-search')).not.toBeNull();
-    await click('.mobile-catalogue-back');
+    expect(drawer.querySelector('a[href="/catalogue"]')).not.toBeNull();
     expect(drawer.querySelector('a[href="/admin"]')).not.toBeNull();
     await click('.close-menu');
     await click('.user-zone > button');
@@ -584,22 +582,36 @@ describe('PublicShell catalogue navigation', () => {
     expect(root.querySelector('.mobile-navigation')).toBeNull();
   });
 
-  it('preserves the mobile drawer hierarchy, scroll lock and focus when returning to the main menu', async () => {
+  it.each(['/', '/catalogue', '/catalogue/search?q=Volga'])(
+    'opens the catalogue grid directly from the mobile menu on %s',
+    async (path) => {
+      await router.navigateByUrl(path);
+      fixture.detectChanges();
+      const previousOverflow = document.body.style.overflow;
+      root.querySelector<HTMLButtonElement>('.menu-toggle')!.click();
+      fixture.detectChanges();
+      const catalogue = root.querySelector<HTMLAnchorElement>(
+        '.mobile-navigation a[href="/catalogue"]',
+      )!;
+      catalogue.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(router.url).toBe('/catalogue');
+      expect(
+        root.querySelector('.mobile-navigation, #mila-catalogue-menu, app-catalogue-search-dialog'),
+      ).toBeNull();
+      expect(document.body.style.overflow).toBe(previousOverflow);
+      expect(menu).not.toHaveBeenCalled();
+    },
+  );
+
+  it('preserves the mobile scroll lock and restores focus on Escape', async () => {
     const previousOverflow = document.body.style.overflow;
     const trigger = root.querySelector<HTMLButtonElement>('.menu-toggle')!;
     trigger.focus();
     trigger.click();
     fixture.detectChanges();
     expect(document.body.style.overflow).toBe('hidden');
-    root.querySelector<HTMLButtonElement>('.mobile-catalogue-trigger')!.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-    expect(root.querySelector('#mila-catalogue-menu')).not.toBeNull();
-    expect(document.activeElement).toBe(root.querySelector('.mobile-catalogue-back'));
-    root.querySelector<HTMLButtonElement>('.mobile-catalogue-back')!.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-    expect(document.activeElement).toBe(root.querySelector('.mobile-catalogue-trigger'));
     root
       .querySelector<HTMLElement>('#mila-public-navigation')!
       .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
@@ -697,7 +709,13 @@ describe('PublicShell catalogue navigation', () => {
       );
       expect(legal.querySelector('svg')).toBeNull();
       expect(footer.querySelector('a[href="/community-guidelines"]')).toBeNull();
-      expect(footer.querySelector('a[href="/support-project"]')).not.toBeNull();
+      const brand = footer.querySelector('picture.footer-logo')!;
+      expect(brand.closest('a, button')).toBeNull();
+      expect(brand.querySelector('img')?.getAttribute('alt')).toBe('OMA VERSTAS');
+      expect(brand.querySelector('source')?.getAttribute('srcset')).toContain('wordmark-light');
+      const support = footer.querySelector('a[href="/support-project"]')!;
+      expect(support.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+      expect(support.textContent).toContain('Support us');
       const header = root.querySelector('.mila-header')!;
       expect(footer.querySelector('a[lang]')).toBeNull();
       expect(header.querySelectorAll('a[lang]')).toHaveLength(2);

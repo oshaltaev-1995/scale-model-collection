@@ -173,7 +173,7 @@ describe('App', () => {
     ).toBe('/login');
     expect(root.querySelector('app-theme-selector')).toBeNull();
     expect(root.querySelector('footer a[routerlink="/support-project"]')?.textContent).toContain(
-      'Support project',
+      'Support us',
     );
     expect(root.querySelector('.skip-link')?.textContent).toContain('Skip to main content');
   });
@@ -313,7 +313,7 @@ describe('App', () => {
     await fixture.whenStable();
     const dialog = fixture.nativeElement.querySelector('#mila-public-navigation') as HTMLElement;
     expect(menu.getAttribute('aria-controls')).toBe('mila-public-navigation');
-    expect(dialog.querySelector('.mobile-catalogue-trigger')).not.toBeNull();
+    expect(dialog.querySelector('a[href="/catalogue"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.mila-header')?.hasAttribute('inert')).toBe(true);
     expect(fixture.nativeElement.querySelector('.mila-content')?.hasAttribute('inert')).toBe(true);
     dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

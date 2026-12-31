@@ -31034,7 +31034,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="discoverySupport" datatype="html">
-        <source>Support project</source>
+        <source>Support us</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/discovery/home-page.html</context>
           <context context-type="linenumber">12,13</context>
@@ -31182,6 +31182,13 @@
           <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="milaFooterSupport" datatype="html">
+        <source>Support us</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">444</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="milaSupportProject" datatype="html">
         <source>Support project</source>
         <context-group purpose="location">
@@ -31308,9 +31315,6 @@
       </trans-unit>
       <trans-unit id="milaBrowseCatalogue" datatype="html">
         <source>Browse Catalogue</source>
-      </trans-unit>
-      <trans-unit id="milaBackToMenu" datatype="html">
-        <source>Back to menu</source>
       </trans-unit>
       <trans-unit id="milaSearchTitle" datatype="html">
         <source>Search</source>

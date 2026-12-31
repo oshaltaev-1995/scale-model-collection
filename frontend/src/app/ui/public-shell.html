@@ -52,7 +52,6 @@
     }
   </nav>
   <button
-    #menuToggle
     class="menu-toggle"
     type="button"
     (click)="openMobileMenu()"
@@ -278,17 +277,6 @@
     >
   }
 </ng-template>
-<ng-template #mobileSearch>
-  <button class="mobile-search" type="button" (click)="openSearch(true)" aria-haspopup="dialog">
-    @if (social()) {
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="10" cy="10" r="7" />
-        <path d="m15 15 7 7" />
-      </svg>
-    }
-    <span i18n="@@milaSearchCatalogue">Search catalogue</span>
-  </button>
-</ng-template>
 <ng-template #languageLinks>
   <div
     id="header-languages"
@@ -355,64 +343,37 @@
     >
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
     </button>
-    @if (mobileCatalogueOpen()) {
-      <button
-        type="button"
-        class="mobile-catalogue-back"
-        (click)="showMobileLinks()"
-        aria-label="Back to menu"
-        i18n-aria-label="@@milaBackToMenu"
-        i18n="@@milaBackToMenu"
-      >
-        Back to menu
-      </button>
-      <ng-container [ngTemplateOutlet]="mobileSearch" />
-      <app-catalogue-mega-menu (dismissed)="closeMobileMenu()" />
-    } @else {
-      <a routerLink="/" (click)="closeMobileMenu()" i18n="@@milaNavHome">Home</a>
-      <button
-        class="mobile-catalogue-trigger"
-        type="button"
-        (click)="showMobileCatalogue()"
-        aria-label="Catalogue"
-        i18n-aria-label="@@navCatalogueBrowse"
-        aria-controls="mila-catalogue-menu"
-        i18n="@@navCatalogueBrowse"
-      >
-        Catalogue
-      </button>
-      <a routerLink="/wishlist" (click)="closeMobileMenu()" i18n="@@navWishlist">Favourites</a>
-      <a routerLink="/collections" (click)="closeMobileMenu()" i18n="@@shelfTitle">My collection</a>
-      @if (social()) {
-        <a routerLink="/community" i18n="@@circleFeed">Feed</a>
-        @if (capabilities.messagingExchangeEnabled()) {
-          <a routerLink="/messages"
-            ><span i18n="@@circleMessages">Messages</span>
-            @if (messaging.unreadConversationCount(); as count) {
-              <b>{{ count }}</b>
-            }
-          </a>
-        }
+    <a routerLink="/" (click)="closeMobileMenu()" i18n="@@milaNavHome">Home</a>
+    <a routerLink="/catalogue" (click)="closeMobileMenu()" i18n="@@navCatalogueBrowse">Catalogue</a>
+    <a routerLink="/wishlist" (click)="closeMobileMenu()" i18n="@@navWishlist">Favourites</a>
+    <a routerLink="/collections" (click)="closeMobileMenu()" i18n="@@shelfTitle">My collection</a>
+    @if (social()) {
+      <a routerLink="/community" i18n="@@circleFeed">Feed</a>
+      @if (capabilities.messagingExchangeEnabled()) {
+        <a routerLink="/messages"
+          ><span i18n="@@circleMessages">Messages</span>
+          @if (messaging.unreadConversationCount(); as count) {
+            <b>{{ count }}</b>
+          }
+        </a>
       }
-      @if (canAdministerSite(auth.user())) {
-        <a routerLink="/admin" (click)="closeMobileMenu()" i18n="@@managementTitle">Management</a>
-      }
-      <div class="mobile-menu-footer">
-        <a routerLink="/support-project" (click)="closeMobileMenu()" i18n="@@milaSupportProject"
-          >Support project</a
-        >
-      </div>
     }
+    @if (canAdministerSite(auth.user())) {
+      <a routerLink="/admin" (click)="closeMobileMenu()" i18n="@@managementTitle">Management</a>
+    }
+    <div class="mobile-menu-footer">
+      <a routerLink="/support-project" (click)="closeMobileMenu()" i18n="@@milaSupportProject"
+        >Support project</a
+      >
+    </div>
   </nav>
 }
 @if (searchOpen()) {
   <app-catalogue-search-dialog
     [panelTop]="panelTop()"
-    [collectorsEnabled]="!searchFromMobileMenu && searchScope() !== 'catalogue'"
-    [initialScope]="
-      !searchFromMobileMenu && searchScope() === 'collectors' ? 'collectors' : 'models'
-    "
-    (dismissed)="dismissSearch()"
+    [collectorsEnabled]="searchScope() !== 'catalogue'"
+    [initialScope]="searchScope() === 'collectors' ? 'collectors' : 'models'"
+    (dismissed)="searchOpen.set(false)"
   />
 }
 <div
@@ -423,14 +384,16 @@
   <ng-content />
 </div>
 <footer class="mila-footer" [attr.inert]="overlayOpen() ? '' : null">
-  <a
-    class="footer-logo"
-    routerLink="/"
-    aria-label="OMA VERSTAS home"
-    i18n-aria-label="@@milaBrandHome"
-  >
-    <img src="brand/oma-verstas-primary-monochrome-light.svg" width="205" height="117" alt="" />
-  </a>
+  <picture class="footer-logo">
+    <source media="(max-width: 690px)" srcset="brand/oma-verstas-wordmark-light.svg" />
+    <img
+      src="brand/oma-verstas-primary-monochrome-light.svg"
+      width="180"
+      height="63"
+      alt="OMA VERSTAS"
+      i18n-alt="@@brandLogoAlt"
+    />
+  </picture>
   <nav class="footer-main" aria-label="Footer navigation" i18n-aria-label="@@milaFooterNavigation">
     <a routerLink="/" i18n="@@milaNavHome">Home</a>
     <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>
@@ -438,9 +401,10 @@
       <a routerLink="/apps" i18n="@@navApps">Apps</a>
     }
   </nav>
-  <a class="support-button" routerLink="/support-project" i18n="@@milaSupportProject"
-    >Support project</a
-  >
+  <a class="support-button" routerLink="/support-project">
+    <app-support-icon />
+    <span i18n="@@milaFooterSupport">Support us</span>
+  </a>
   <nav
     class="footer-information"
     aria-label="Information"

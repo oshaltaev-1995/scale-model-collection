@@ -13,6 +13,7 @@ import {
 } from '../core/catalogue.service';
 import { CatalogueDiscovery, DiscoveryService } from './discovery.service';
 import { LoopingCarousel } from '../ui/looping-carousel';
+import { SupportIcon } from '../ui/support-icon';
 
 type DiscoveryCatalogue =
   | { kind: 'manufacturer'; key: string; value: CatalogueManufacturer }
@@ -20,7 +21,7 @@ type DiscoveryCatalogue =
 
 @Component({
   selector: 'app-discovery-home-page',
-  imports: [RouterLink, CatalogueCard, LoopingCarousel],
+  imports: [RouterLink, CatalogueCard, LoopingCarousel, SupportIcon],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })

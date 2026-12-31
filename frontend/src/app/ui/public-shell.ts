@@ -20,6 +20,7 @@ import { headerSearchScope, ReleaseFeatures } from '../core/release-features';
 import { SiteAnalyticsService } from '../core/site-analytics.service';
 import { CookieNotice } from './cookie-notice';
 import { GarageIcon } from './garage-icon';
+import { SupportIcon } from './support-icon';
 import { NgTemplateOutlet } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -45,6 +46,7 @@ import { CatalogueMegaMenu } from './catalogue-mega-menu';
   imports: [
     CookieNotice,
     GarageIcon,
+    SupportIcon,
     RouterLink,
     RouterLinkActive,
     NgTemplateOutlet,
@@ -67,7 +69,6 @@ export class PublicShell implements OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly header = viewChild<ElementRef<HTMLElement>>('publicHeader');
-  private readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>('menuToggle');
   private readonly catalogueTrigger = viewChild<ElementRef<HTMLButtonElement>>('catalogueTrigger');
   private readonly catalogueZone = viewChild<ElementRef<HTMLElement>>('catalogueZone');
   private readonly cataloguePanel = viewChild<ElementRef<HTMLElement>>('cataloguePanel');
@@ -77,7 +78,6 @@ export class PublicShell implements OnDestroy {
   private closeTimer?: ReturnType<typeof setTimeout>;
   private hoverPreview = false;
   private mobilePreviousOverflow: string | null = null;
-  protected searchFromMobileMenu = false;
   protected readonly analytics = inject(SiteAnalyticsService);
 
   protected openCookieSettings(): void {
@@ -182,7 +182,6 @@ export class PublicShell implements OnDestroy {
   protected readonly searchOpen = signal(false);
   protected readonly reportOpen = signal(false);
   protected readonly catalogueOpen = signal(false);
-  protected readonly mobileCatalogueOpen = signal(false);
   protected readonly panelTop = signal(105);
   protected readonly overlayOpen = computed(() => this.menuOpen() || this.searchOpen());
   protected readonly localeLinks = computed(() => {
@@ -212,7 +211,6 @@ export class PublicShell implements OnDestroy {
         this.navigationId.set(event.id);
         this.reportOpen.set(false);
         this.closeMobileMenu();
-        this.searchFromMobileMenu = false;
         this.searchOpen.set(false);
         this.closeCatalogue();
       }
@@ -224,27 +222,16 @@ export class PublicShell implements OnDestroy {
     this.restoreMobileScroll();
   }
 
-  protected openSearch(fromMobileMenu = false): void {
+  protected openSearch(): void {
     this.closeCatalogue();
     this.closeMobileMenu();
     this.measureHeader();
-    this.searchFromMobileMenu = fromMobileMenu;
     this.searchOpen.set(true);
-  }
-
-  protected dismissSearch(): void {
-    this.searchOpen.set(false);
-    if (!this.searchFromMobileMenu) return;
-    this.searchFromMobileMenu = false;
-    afterNextRender(() => this.menuToggle()?.nativeElement.focus({ preventScroll: true }), {
-      injector: this.injector,
-    });
   }
 
   protected openMobileMenu(): void {
     this.closeCatalogue();
     this.searchOpen.set(false);
-    this.mobileCatalogueOpen.set(false);
     if (this.mobilePreviousOverflow === null)
       this.mobilePreviousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -253,23 +240,7 @@ export class PublicShell implements OnDestroy {
 
   protected closeMobileMenu(): void {
     this.menuOpen.set(false);
-    this.mobileCatalogueOpen.set(false);
     this.restoreMobileScroll();
-  }
-
-  protected showMobileCatalogue(): void {
-    this.mobileCatalogueOpen.set(true);
-    afterNextRender(() => this.host.querySelector<HTMLElement>('.mobile-catalogue-back')?.focus(), {
-      injector: this.injector,
-    });
-  }
-
-  protected showMobileLinks(): void {
-    const trigger = '.mobile-catalogue-trigger';
-    this.mobileCatalogueOpen.set(false);
-    afterNextRender(() => this.host.querySelector<HTMLElement>(trigger)?.focus(), {
-      injector: this.injector,
-    });
   }
 
   protected toggleCatalogue(event: MouseEvent): void {

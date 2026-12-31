@@ -75,7 +75,7 @@ describe('DiscoveryHomePage', () => {
     expect(root.querySelector('a[href^="/collections"], a[href^="/items"]')).toBeNull();
   });
 
-  it('keeps the original decorative photo behind one copy block and its support action', () => {
+  it('places the hand, support label and chevron immediately after the description', () => {
     const root = fixture.nativeElement as HTMLElement;
     const photo = root.querySelector<HTMLImageElement>('.hero-cars img');
     expect(photo?.getAttribute('src')).toBe('images/mila-home-hero.webp');
@@ -83,9 +83,10 @@ describe('DiscoveryHomePage', () => {
     expect(root.querySelector('.hero-cars')?.getAttribute('aria-hidden')).toBe('true');
     expect(root.querySelector('.hero-copy h1')).not.toBeNull();
     expect(root.querySelector('.hero-copy .hero-description')).not.toBeNull();
-    expect(root.querySelector('.hero-cars + .hero-support')?.getAttribute('href')).toBe(
-      '/support-project',
-    );
+    const support = root.querySelector('.hero-copy .hero-description + .hero-support');
+    expect(support?.getAttribute('href')).toBe('/support-project');
+    expect(support?.querySelector('app-support-icon + span')?.textContent).toBe('Support us');
+    expect(support?.querySelector('span + svg[aria-hidden="true"]')).not.toBeNull();
   });
 
   beforeEach(async () => {

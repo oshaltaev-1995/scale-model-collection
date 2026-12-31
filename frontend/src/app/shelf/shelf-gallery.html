@@ -31,7 +31,11 @@
       [alt]="active()?.alt || item()?.name || ''"
       (error)="refresh(active()?.id ?? 'catalogue')"
     />
-    <app-catalogue-image-actions [expanded]="viewer()" (zoomed)="viewer.set(true)" />
+    <app-catalogue-image-actions
+      class="collection-image"
+      [expanded]="viewer()"
+      (zoomed)="viewer.set(true)"
+    />
   } @else if (active(); as current) {
     <div class="fallback">
       @if (current.local && !error()) {

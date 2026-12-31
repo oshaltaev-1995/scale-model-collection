@@ -468,7 +468,9 @@
         {
           "key": "mint",
           "hex": "#A8D9CA",
-          "generations": [],
+          "generations": [
+            "late"
+          ],
           "name": {
             "ru": "Мятный",
             "en": "Mint"
@@ -1682,6 +1684,13 @@
       "colour_id": "a969e5ea-3203-57df-8005-6613ee865c5c",
       "colour_key": "white",
       "evidence": "White body, printed door markings, A1 and MADE IN USSR on the base · https://autohobbi.com/catalog/modeli_rossii_i_sssr/modeli_proizvodstva_sssr/agat_tantal_radon_g_saratov_sssr_143/moskvich_408_azlk_a1_medpomoshch_03_meditsinskiy_tsvet_nomernaya_sdelano_v_sssr_agat_tantal_radon_1_/"
+    },
+    {
+      "generation": "late",
+      "execution_id": "9408a364-2e43-5281-8322-1c54e04e5b32",
+      "colour_id": "d2a30cad-8fd0-5c07-89b9-0df397f75209",
+      "colour_key": "mint",
+      "evidence": "Mint taxi, 408 A1 and MADE IN USSR on the base, matching 1985 box stamp · https://www.vitber.com/en/lot/82302"
     }
   ]
 }

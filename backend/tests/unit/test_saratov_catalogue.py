@@ -47,7 +47,7 @@ def test_public_generations_and_explicit_colours(settings: Settings) -> None:
     public = _catalogue()
     assert sum(len(g.generations) for g in public.values()) == 236
     assert sum(len(g.options) for g in public.values()) == 311
-    assert sum(len(g.bindings) for g in public.values()) == 1075
+    assert sum(len(g.bindings) for g in public.values()) == 1076
     assert sum(len(g.related_kits) for g in public.values()) == 17
     for item_id, guide in public.items():
         stages = {s.key for s in guide.generations}
@@ -168,6 +168,7 @@ async def test_a2_taxi_colour_matches_existing_collection_artwork(
     ("number", "colour", "stages"),
     [
         ("A1", "a969e5ea-3203-57df-8005-6613ee865c5c", {"early", "late"}),
+        ("A1", "d2a30cad-8fd0-5c07-89b9-0df397f75209", {"late"}),
         ("A14", "a5d8bc96-0751-532e-a0c6-9f38c9dae1b3", {"post"}),
         ("A24", "6cab983b-687a-58d4-9530-e27e01e48b78", {"late", "post"}),
         ("A2", "7ef2ef3c-6361-5ef6-a734-8f26b6c41ac4", {"early", "reissue"}),

@@ -20,6 +20,7 @@ import tempfile
 import time
 from collections import Counter
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
@@ -114,8 +115,8 @@ def _secret(name: str) -> str:
 
 def _atomic_json(path: Path, value: dict[str, Any]) -> None:
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".partial")
-    descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    descriptor, name = tempfile.mkstemp(prefix=path.name + ".", suffix=".partial", dir=path.parent)
+    temporary = Path(name)
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8") as output:
             json.dump(value, output, sort_keys=True, separators=(",", ":"))
@@ -123,6 +124,11 @@ def _atomic_json(path: Path, value: dict[str, Any]) -> None:
             output.flush()
             os.fsync(output.fileno())
         temporary.replace(path)
+        directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
     except BaseException:
         temporary.unlink(missing_ok=True)
         raise
@@ -145,7 +151,12 @@ def _run(command: list[str], *, env: dict[str, str] | None = None) -> str:
         raise BackupError("backup command timeout must be positive")
     try:
         result = subprocess.run(
-            command, text=True, capture_output=True, env=env, check=False, timeout=timeout
+            command,
+            text=True,
+            capture_output=True,
+            env=env,
+            check=False,
+            timeout=timeout,
         )
     except subprocess.TimeoutExpired as exc:
         raise BackupError(f"{Path(command[0]).name} exceeded the operator timeout") from exc
@@ -266,7 +277,14 @@ def _snapshot_for_backup_id(environment: dict[str, str], backup_id: str) -> dict
     return matches[0]
 
 
-def _download_object(client: Any, bucket: str, key: str, destination: Path) -> tuple[int, str, str]:
+def _download_object(
+    client: Any,
+    bucket: str,
+    key: str,
+    destination: Path,
+    *,
+    expected: dict[str, Any] | None = None,
+) -> tuple[int, str, str]:
     destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     temporary = destination.with_suffix(".partial")
     last_error: BotoCoreError | ClientError | OSError | None = None
@@ -274,12 +292,23 @@ def _download_object(client: Any, bucket: str, key: str, destination: Path) -> t
         digest = hashlib.sha256()
         size = 0
         try:
-            response = client.get_object(Bucket=bucket, Key=key)
+            options = {"IfMatch": expected["etag"]} if expected else {}
+            response = client.get_object(Bucket=bucket, Key=key, **options)
             with temporary.open("xb") as output:
                 while block := response["Body"].read(1024 * 1024):
                     output.write(block)
                     digest.update(block)
                     size += len(block)
+            # HTTP Last-Modified has second precision, LIST preserves milliseconds.
+            # Both inventories still have to match at their full precision.
+            if expected and (
+                size != expected["size"]
+                or response.get("ETag") != expected["etag"]
+                or response["LastModified"].astimezone(UTC).replace(microsecond=0)
+                != datetime.fromisoformat(expected["modified"]).replace(microsecond=0)
+            ):
+                temporary.unlink(missing_ok=True)
+                raise BackupError("source changed during download")
             temporary.chmod(0o600)
             temporary.replace(destination)
             content_type = str(response.get("ContentType") or "application/octet-stream")
@@ -336,6 +365,322 @@ def _blob_name(key: str) -> str:
     return hashlib.sha256(key.encode()).hexdigest() + ".blob"
 
 
+def _inventory(client: Any, bucket: str) -> dict[str, dict[str, Any]]:
+    """An ETag is an opaque change token, never a substitute for our SHA-256."""
+    result: dict[str, dict[str, Any]] = {}
+    pages = client.get_paginator("list_objects_v2").paginate(Bucket=bucket)
+    complete = False
+    for page in pages:
+        if complete:
+            raise BackupError("unexpected page after end of source inventory")
+        complete = page.get("IsTruncated") is False
+        for item in page.get("Contents", []):
+            key, tag = item.get("Key"), item.get("ETag")
+            size, modified = item.get("Size"), item.get("LastModified")
+            if (
+                not isinstance(key, str)
+                or not key
+                or key in result
+                or not isinstance(tag, str)
+                or not tag.strip('"')
+                or not isinstance(size, int)
+                or size < 0
+                or not isinstance(modified, datetime)
+                or modified.tzinfo is None
+            ):
+                raise BackupError("invalid or duplicate source inventory entry")
+            result[key] = {
+                "etag": tag,
+                "size": size,
+                "modified": modified.astimezone(UTC).isoformat(),
+            }
+    if not complete:
+        raise BackupError("incomplete source inventory")
+    return result
+
+
+def _verified_parent(
+    env: dict[str, str], stage: Path, source: str
+) -> tuple[str | None, dict[str, dict[str, Any]], int]:
+    status_path = Path(_required("SMC_BACKUP_STATUS_FILE"))
+    if not status_path.exists():
+        return None, {}, 0
+    status = json.loads(status_path.read_text(encoding="utf-8"))
+    if "incremental" not in status:
+        return None, {}, 0
+    parent = _snapshot_for_backup_id(env, status["backup_id"])
+    if (
+        status.get("status") not in {"verified", "rotation_pending", "review_pending"}
+        or parent["id"] != status["snapshot_id"]
+        or "p7.13" not in parent["tags"]
+        or "oma-pending" in parent["tags"]
+        or parent.get("hostname") != "omaverstas-production"
+        or parent["paths"] != [str(stage)]
+    ):
+        raise BackupError("cannot identify the last verified snapshot")
+    raw = _run(["restic", "dump", parent["id"], str(stage / "manifest.json")], env=env)
+    if hashlib.sha256(raw.encode()).hexdigest() != status["incremental"]["manifest_sha256"]:
+        raise BackupError("parent manifest checksum mismatch")
+    manifest = json.loads(raw)
+    if (
+        manifest.get("format_version") != FORMAT_VERSION
+        or manifest.get("object_scope") != "full_bucket"
+        or manifest["backup_id"] != status["backup_id"]
+        or manifest.get("source_id") != source
+        or len(manifest["objects"]) != status["object_count"]
+    ):
+        raise BackupError("parent manifest is inconsistent")
+    entries: dict[str, dict[str, Any]] = {}
+    for item in manifest["objects"]:
+        key = item["object_key"]
+        if (
+            key in entries
+            or item["path"] != f"objects/{_blob_name(key)}"
+            or item["logical_class"] != "bucket_object"
+            or item["byte_size"] != item["source"]["size"]
+            or item["mtime"] not in (1600000000, 1600000001)
+            or len(item["sha256"]) != 64
+        ):
+            raise BackupError("invalid parent object metadata")
+        entries[key] = item
+    cycle = int(status["incremental"]["cycle"])
+    if cycle not in range(1, 31):
+        raise BackupError("invalid verification cycle")
+    return parent["id"], entries, cycle % 30
+
+
+def _stage_increment(
+    client: Any,
+    bucket: str,
+    stage: Path,
+    backup_id: str,
+    previous: dict[str, dict[str, Any]],
+    references: list[tuple[str, str]],
+) -> tuple[list[dict[str, Any]], set[str]]:
+    inventory = _inventory(client, bucket)
+    if (previous and not inventory) or any(key not in inventory for _, key in references):
+        raise BackupError("source inventory is empty or missing database references")
+    reused = {
+        key for key, token in inventory.items() if previous.get(key, {}).get("source") == token
+    }
+    needed = sum(token["size"] for key, token in inventory.items() if key not in reused)
+    if shutil.disk_usage(stage).free < needed + 1024**3 + 8192 * len(inventory):
+        raise BackupError("insufficient free scratch space for changed objects")
+    (stage / "objects").mkdir(mode=0o700)
+
+    def prepare(key: str) -> dict[str, Any]:
+        relative = f"objects/{_blob_name(key)}"
+        path = stage / relative
+        token = inventory[key]
+        old = previous.get(key)
+        if old is not None and key in reused:
+            # Sparse files supply only metadata. Require affirmative proof that
+            # restic reused every one and compare both trees before promotion.
+            with path.open("xb") as file:
+                file.truncate(old["byte_size"])
+            path.chmod(0o600)
+            entry = {**old, "backup_id": backup_id}
+        else:
+            size, digest, mime = _download_object(client, bucket, key, path, expected=token)
+            entry = {
+                "backup_id": backup_id,
+                "logical_class": "bucket_object",
+                "object_key": key,
+                "path": relative,
+                "byte_size": size,
+                "sha256": digest,
+                "content_type": mime,
+                "source": token,
+                "mtime": 1600000001 if old and old["mtime"] == 1600000000 else 1600000000,
+            }
+        os.utime(path, (entry["mtime"], entry["mtime"]))
+        return entry
+
+    objects: list[dict[str, Any]] = []
+    keys = sorted(inventory)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for i in range(0, len(keys), 1000):
+            objects.extend(pool.map(prepare, keys[i : i + 1000]))
+    # New keys after the initial inventory belong to the next backup.
+    final = _inventory(client, bucket)
+    if any(final.get(key) != token for key, token in inventory.items()):
+        raise BackupError("source changed or lost an object during backup")
+    return objects, {str(stage / "objects" / _blob_name(key)) for key in reused}
+
+
+def _verify_reuse(
+    output: str,
+    reused: set[str],
+    total: int,
+    parent: str | None,
+    snapshot: str,
+    env: dict[str, str],
+) -> None:
+    unchanged = set()
+    summary = {}
+    for line in output.splitlines():
+        event = json.loads(line)
+        if event.get("message_type") == "summary":
+            summary = event
+        elif event.get("action") == "unchanged" and not event["item"].endswith("/"):
+            unchanged.add(event["item"])
+    if (
+        summary.get("snapshot_id") != snapshot
+        or summary.get("total_files_processed") != total
+        or summary.get("files_unmodified") != len(reused)
+        or unchanged != reused
+    ):
+        raise BackupError("restic did not confirm the expected file inventory and reuse")
+    if parent is None:
+        if reused:
+            raise BackupError("cannot reuse files without a parent")
+        return
+    diff = _run(["restic", "diff", "--json", parent, snapshot], env=env)
+    stats = {}
+    for line in diff.splitlines():
+        event = json.loads(line)
+        if event.get("message_type") == "statistics":
+            stats = event
+        elif event.get("message_type") != "change" or event.get("path") in reused:
+            raise BackupError("restic changed a reused file")
+    if stats.get("source_snapshot") != parent or stats.get("target_snapshot") != snapshot:
+        raise BackupError("incomplete snapshot comparison")
+
+
+def _check_increment(
+    stage: Path,
+    manifest: dict[str, Any],
+    reused: set[str],
+    parent: str | None,
+    cycle: int,
+    env: dict[str, str],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    backup_id = manifest["backup_id"]
+    # Changed database and metadata must be read even on two runs within a second.
+    for name in ("database.dump", "manifest.json", "COMPLETE"):
+        os.utime(stage / name, (1600000000 + cycle, 1600000000 + cycle))
+    output = _run(
+        [
+            "restic",
+            "backup",
+            "--json",
+            "-vv",
+            "--host",
+            "omaverstas-production",
+            "--tag",
+            "oma-pending",
+            "--tag",
+            f"backup-id={backup_id}",
+            *(["--parent", parent, "--ignore-inode"] if parent else ["--force"]),
+            str(stage),
+        ],
+        env=env,
+    )
+    candidate = _snapshot_for_backup_id(env, backup_id)
+    snapshot = candidate["id"]
+    if candidate.get("paths") != [str(stage)] or (parent and candidate.get("parent") != parent):
+        raise BackupError("unexpected restic parent or backup path")
+    _verify_reuse(output, reused, len(manifest["objects"]) + 3, parent, snapshot, env)
+    changed = [item for item in manifest["objects"] if str(stage / item["path"]) not in reused]
+    check = "--read-data" if cycle == 0 else f"--read-data-subset={cycle}/29"
+    _run(["restic", "check", check], env=env)
+    # Restore the database, metadata and every changed payload. Include files
+    # avoid argv size limits on bulk uploads. The first run restores everything.
+    manifest_sha = _sha256(stage / "manifest.json")
+    filters = []
+    if reused:
+        selector = stage / "selected.txt"
+        with selector.open("x", encoding="utf-8") as handle:
+            for name in ("database.dump", "manifest.json", "COMPLETE"):
+                print(stage / name, file=handle)
+            for item in changed:
+                print(stage / item["path"], file=handle)
+        filters = ["--include-file", str(selector)]
+    shutil.rmtree(stage / "objects")
+    with tempfile.TemporaryDirectory(prefix="restore-", dir=stage.parent) as temp:
+        _run(
+            ["restic", "restore", snapshot, "--target", temp, "--verify", *filters],
+            env=env,
+        )
+        root = Path(temp) / stage.relative_to("/")
+        if _sha256(root / "manifest.json") != manifest_sha:
+            raise BackupError("snapshot manifest did not round-trip")
+        _verify_files(root, {**manifest, "objects": changed})
+    promoted = _promote(env, candidate, backup_id)
+    return promoted, {
+        "cycle": cycle + 1,
+        "manifest_sha256": manifest_sha,
+        "reused": len(reused),
+        "downloaded": len(changed),
+        "downloaded_bytes": sum(o["byte_size"] for o in changed),
+        "restored_objects": len(changed),
+        "repository_check": check,
+    }
+
+
+def _promote(env: dict[str, str], candidate: dict[str, Any], backup_id: str) -> dict[str, Any]:
+    if "oma-pending" not in candidate["tags"] or "p7.13" in candidate["tags"]:
+        raise BackupError("unexpected snapshot verification state")
+    snapshot = candidate["id"]
+    _run(
+        ["restic", "tag", "--add", "p7.13", "--remove", "oma-pending", snapshot],
+        env=env,
+    )
+    promoted = _snapshot_for_backup_id(env, backup_id)
+    if (
+        "p7.13" not in promoted["tags"]
+        or "oma-pending" in promoted["tags"]
+        or promoted["tree"] != candidate["tree"]
+    ):
+        raise BackupError("snapshot promotion did not retain the verified tree")
+    return promoted
+
+
+def _retain(env: dict[str, str], *, prune: bool) -> None:
+    _run(
+        [
+            "restic",
+            "forget",
+            "--host",
+            "omaverstas-production",
+            "--tag",
+            "p7.13",
+            "--group-by",
+            "host",
+            "--keep-daily",
+            "7",
+            "--keep-weekly",
+            "4",
+            "--keep-monthly",
+            "6",
+            *(["--prune"] if prune else []),
+        ],
+        env=env,
+    )
+
+
+def _publish_status(env: dict[str, str], status: dict[str, Any], *, prune: bool) -> None:
+    path = Path(_required("SMC_BACKUP_STATUS_FILE"))
+    if os.environ.get("SMC_BACKUP_DEFER_RETENTION") != "1":
+        # Record the checked parent before rotation can retire the previous one.
+        # The monitor must not go green until repository maintenance also succeeds.
+        _atomic_json(path, {**status, "status": "rotation_pending"})
+        _retain(env, prune=prune)
+        snapshots = _restic_snapshots(env)
+        if not any(item["id"] == status["snapshot_id"] for item in snapshots):
+            raise BackupError("rotation did not retain the current snapshot")
+        pending = sum(
+            1
+            for item in snapshots
+            if "oma-pending" in (item.get("tags") or [])
+            and item.get("hostname") == "omaverstas-production"
+        )
+        if pending:
+            _atomic_json(path, {**status, "status": "review_pending", "pending_count": pending})
+            raise BackupError("unverified snapshots require operator review")
+    _atomic_json(path, status)
+
+
 def create_backup() -> dict[str, Any]:
     started = time.monotonic()
     now = datetime.now(UTC)
@@ -343,15 +688,22 @@ def create_backup() -> dict[str, Any]:
     work_root = Path(_required("SMC_BACKUP_WORK_ROOT"))
     work_root.mkdir(mode=0o700, parents=True, exist_ok=True)
     _remove_abandoned_plaintext(work_root)
-    stage = Path(tempfile.mkdtemp(prefix=f"{backup_id}-", dir=work_root))
+    incremental = os.environ.get("SMC_BACKUP_INCREMENTAL") == "1"
+    if incremental:
+        if _object_scope() != "full_bucket" or not work_root.is_absolute():
+            raise BackupError("incremental backup requires full_bucket and an absolute work root")
+        stage = work_root / "20-objects-v1"
+        stage.mkdir(mode=0o700)
+    else:
+        stage = Path(tempfile.mkdtemp(prefix=f"{backup_id}-", dir=work_root))
     stage.chmod(0o700)
     dump = stage / "database.dump"
     manifest_path = stage / "manifest.json"
     password = _secret("SMC_DB_MIGRATION_PASSWORD_FILE")
     pg_env, pgpass = _pg_environment(password)
-    client, bucket = _s3()
-    object_scope = _object_scope()
     try:
+        client, bucket = _s3()
+        object_scope = _object_scope()
         with _db_connection() as connection:
             connection.execute("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
             snapshot = str(_one(connection.execute("SELECT pg_export_snapshot()"))[0])
@@ -382,7 +734,9 @@ def create_backup() -> dict[str, Any]:
                 env=pg_env,
             )
             connection.commit()
-        if object_scope == "full_bucket":
+        if incremental:
+            rows, source_keys = [], []
+        elif object_scope == "full_bucket":
             source_keys = _list_bucket_keys(client, bucket)
             rows = [("bucket_object", key) for key in source_keys]
         else:
@@ -416,7 +770,17 @@ def create_backup() -> dict[str, Any]:
                     "content_type": content_type,
                 }
             )
-        if object_scope == "full_bucket" and _list_bucket_keys(client, bucket) != source_keys:
+        restic_env = _restic_env()
+        if incremental:
+            source_id = hashlib.sha256(
+                json.dumps([_required("SMC_S3_ENDPOINT_URL"), bucket]).encode()
+            ).hexdigest()
+            _restic_init(restic_env)
+            parent, previous, cycle = _verified_parent(restic_env, stage, source_id)
+            objects, reused = _stage_increment(
+                client, bucket, stage, backup_id, previous, database_references
+            )
+        elif object_scope == "full_bucket" and _list_bucket_keys(client, bucket) != source_keys:
             raise BackupError("source bucket inventory changed while backup was running")
         manifest: dict[str, Any] = {
             "format_version": FORMAT_VERSION,
@@ -436,47 +800,36 @@ def create_backup() -> dict[str, Any]:
             "object_count": len(objects),
             "object_bytes": sum(int(item["byte_size"]) for item in objects),
         }
+        if incremental:
+            manifest["source_id"] = source_id
+            _reconcile_database_references(manifest, set(database_references))
         _atomic_json(manifest_path, manifest)
         (stage / "COMPLETE").write_text(backup_id + "\n", encoding="utf-8")
         (stage / "COMPLETE").chmod(0o600)
-        restic_env = _restic_env()
-        _restic_init(restic_env)
-        _run(
-            [
-                "restic",
-                "backup",
-                str(stage),
-                "--host",
-                "omaverstas-production",
-                "--tag",
-                "p7.13",
-                "--tag",
-                f"backup-id={backup_id}",
-            ],
-            env=restic_env,
-        )
-        restic_snapshot = _snapshot_for_backup_id(restic_env, backup_id)
-        _run(["restic", "check", "--read-data"], env=restic_env)
-        _run(
-            [
-                "restic",
-                "forget",
-                "--host",
-                "omaverstas-production",
-                "--tag",
-                "p7.13",
-                "--group-by",
-                "host",
-                "--keep-daily",
-                "7",
-                "--keep-weekly",
-                "4",
-                "--keep-monthly",
-                "6",
-                "--prune",
-            ],
-            env=restic_env,
-        )
+        details: dict[str, Any] = {}
+        if incremental:
+            restic_snapshot, details = _check_increment(
+                stage, manifest, reused, parent, cycle, restic_env
+            )
+        else:
+            _restic_init(restic_env)
+            _run(
+                [
+                    "restic",
+                    "backup",
+                    str(stage),
+                    "--host",
+                    "omaverstas-production",
+                    "--tag",
+                    "oma-pending",
+                    "--tag",
+                    f"backup-id={backup_id}",
+                ],
+                env=restic_env,
+            )
+            candidate = _snapshot_for_backup_id(restic_env, backup_id)
+            _run(["restic", "check", "--read-data"], env=restic_env)
+            restic_snapshot = _promote(restic_env, candidate, backup_id)
         status = {
             "status": "verified",
             "backup_id": backup_id,
@@ -490,7 +843,9 @@ def create_backup() -> dict[str, Any]:
             "object_count": len(objects),
             "object_bytes": manifest["object_bytes"],
         }
-        _atomic_json(Path(_required("SMC_BACKUP_STATUS_FILE")), status)
+        if incremental:
+            status["incremental"] = details
+        _publish_status(restic_env, status, prune=not incremental or details["cycle"] == 1)
         return status
     finally:
         pgpass.unlink(missing_ok=True)
@@ -541,9 +896,13 @@ def _verify_files(root: Path, manifest: dict[str, Any]) -> None:
     if dump.stat().st_size != int(database["byte_size"]) or _sha256(dump) != database["sha256"]:
         raise BackupError("database dump checksum mismatch")
     _run(["pg_restore", "--list", str(dump)])
+    _verify_blobs(root, manifest["objects"])
+
+
+def _verify_blobs(root: Path, objects: list[dict[str, Any]]) -> None:
     if (root / "objects").is_symlink():
         raise BackupError("backup object directory must not be a symbolic link")
-    for item in manifest["objects"]:
+    for item in objects:
         if not isinstance(item, dict) or not isinstance(item.get("content_type"), str):
             raise BackupError("backup object metadata is invalid")
         key = item.get("object_key")
@@ -584,6 +943,73 @@ def _upload_verified_blobs(
         os.close(directory)
 
 
+def _restore_groups(
+    items: list[dict[str, Any]], limit: int, prefix: str = ""
+) -> Iterator[tuple[str, list[dict[str, Any]]]]:
+    """Partition canonical SHA-256 filenames into non-overlapping restore filters."""
+    if not items:
+        return
+    if (
+        sum(int(item["byte_size"]) for item in items) <= limit
+        or len(items) == 1
+        or len(prefix) == 64
+    ):
+        yield prefix, items
+        return
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for item in items:
+        name = _blob_name(item["object_key"])
+        groups.setdefault(name[: len(prefix) + 1], []).append(item)
+    for partial, group in sorted(groups.items()):
+        yield from _restore_groups(group, limit, partial)
+
+
+def _latest_verified(environment: dict[str, str]) -> str:
+    candidates = [
+        item
+        for item in _restic_snapshots(environment)
+        if "p7.13" in (item.get("tags") or [])
+        and "oma-pending" not in item["tags"]
+        and item.get("hostname") == "omaverstas-production"
+    ]
+    if not candidates:
+        raise BackupError("no verified production snapshot is available")
+    latest = max(candidates, key=lambda item: datetime.fromisoformat(item["time"]))
+    return str(latest["id"])
+
+
+def _restore_media_batches(
+    environment: dict[str, str],
+    snapshot: str,
+    destination: Path,
+    root: Path,
+    objects: list[dict[str, Any]],
+    target: Any,
+    bucket: str,
+    limit: int,
+) -> None:
+    for prefix, batch in _restore_groups(objects, limit):
+        if shutil.disk_usage(destination).free < sum(o["byte_size"] for o in batch) + 8192 * len(
+            batch
+        ):
+            raise BackupError("insufficient free scratch space for a restore batch")
+        _run(
+            [
+                "restic",
+                "restore",
+                snapshot,
+                "--target",
+                str(destination),
+                "--verify",
+                "--include",
+                f"**/objects/{prefix}*.blob",
+            ],
+            env=environment,
+        )
+        _verify_blobs(root, batch)
+        _upload_verified_blobs(root, batch, target, bucket)
+
+
 def restore_backup(snapshot: str) -> dict[str, Any]:
     restore_database = _required("SMC_RESTORE_DB_NAME")
     restore_bucket = _required("SMC_RESTORE_S3_BUCKET")
@@ -600,8 +1026,21 @@ def restore_backup(snapshot: str) -> dict[str, Any]:
     try:
         restic_env = _restic_env()
         _run(["restic", "check", "--read-data"], env=restic_env)
+        if snapshot == "latest":
+            snapshot = _latest_verified(restic_env)
+        batch_bytes = int(os.environ.get("SMC_RESTORE_BATCH_BYTES", "0"))
+        if batch_bytes < 0:
+            raise BackupError("invalid restore batch limit")
         _run(
-            ["restic", "restore", snapshot, "--target", str(restore_root), "--verify"],
+            [
+                "restic",
+                "restore",
+                snapshot,
+                "--target",
+                str(restore_root),
+                "--verify",
+                *(["--exclude", "*.blob"] if batch_bytes else []),
+            ],
             env=restic_env,
         )
         candidates = list(restore_root.glob("**/manifest.json"))
@@ -611,7 +1050,7 @@ def restore_backup(snapshot: str) -> dict[str, Any]:
         if not root.resolve().is_relative_to(restore_root.resolve()):
             raise BackupError("restored backup is outside the temporary directory")
         manifest = _read_manifest(root)
-        _verify_files(root, manifest)
+        _verify_files(root, {**manifest, "objects": []} if batch_bytes else manifest)
         expected_revision = _required("SMC_EXPECTED_ALEMBIC_REVISION")
         if manifest["alembic_revision"] != expected_revision:
             raise BackupError("backup schema revision is unsupported")
@@ -649,7 +1088,19 @@ def restore_backup(snapshot: str) -> dict[str, Any]:
         finally:
             pgpass.unlink(missing_ok=True)
         db_done = time.monotonic()
-        _upload_verified_blobs(root, manifest["objects"], target, bucket)
+        if batch_bytes:
+            _restore_media_batches(
+                restic_env,
+                snapshot,
+                restore_root,
+                root,
+                manifest["objects"],
+                target,
+                bucket,
+                batch_bytes,
+            )
+        else:
+            _upload_verified_blobs(root, manifest["objects"], target, bucket)
         media_done = time.monotonic()
         with _db_connection(restore=True) as connection:
             revision = str(_one(connection.execute("SELECT version_num FROM alembic_version"))[0])
@@ -718,7 +1169,8 @@ def extract_set(path: Path) -> dict[str, Any]:
     if path.exists():
         shutil.rmtree(path)
     path.mkdir(mode=0o700, parents=True)
-    _run(["restic", "restore", "latest", "--target", str(path)], env=_restic_env())
+    env = _restic_env()
+    _run(["restic", "restore", _latest_verified(env), "--target", str(path), "--verify"], env=env)
     candidates = list(path.glob("**/manifest.json"))
     if len(candidates) != 1:
         raise BackupError("extracted backup does not contain exactly one manifest")
@@ -802,7 +1254,12 @@ def import_snapshot(
         _run(["restic", "check", "--read-data"], env=environment)
     except BackupError as exc:
         raise BackupError("destination repository read-data check failed") from exc
-    identity = (source.get("tree"), source.get("time"), source.get("hostname"), source.get("paths"))
+    identity = (
+        source.get("tree"),
+        source.get("time"),
+        source.get("hostname"),
+        source.get("paths"),
+    )
     matches = [
         item
         for item in _restic_snapshots(environment)
@@ -895,6 +1352,9 @@ def main() -> int:
         if arguments.command == "status" and isinstance(result, dict) and not result["within_rpo"]:
             return 2
         return 0
+    except (BotoCoreError, ClientError, KeyError, ValueError, OSError) as exc:
+        print(f"backup operation failed ({type(exc).__name__})", file=sys.stderr)
+        return 1
     except BackupError as exc:
         print(f"backup operation failed: {exc}", file=sys.stderr)
         return 1

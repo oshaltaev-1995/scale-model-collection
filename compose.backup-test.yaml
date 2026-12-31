@@ -153,6 +153,7 @@ services:
       SMC_BACKUP_WORK_ROOT: /work
       SMC_BACKUP_LOCK_FILE: /state/backup.lock
       SMC_BACKUP_STATUS_FILE: /state/latest.json
+      SMC_RESTORE_BATCH_BYTES: ${SMC_RESTORE_BATCH_BYTES:-2147483648}
       SMC_APPLICATION_COMMIT: ${SMC_APPLICATION_COMMIT:-offline-test-commit}
       SMC_RESTORE_CONFIRM: RESTORE:smc_p713_restore_test:p713-restore
       SMC_RESTORE_DB_HOST: restore-db

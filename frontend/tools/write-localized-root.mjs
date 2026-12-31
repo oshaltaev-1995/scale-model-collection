@@ -84,6 +84,27 @@ for (const locale of locales) {
       await mkdir(directory, { recursive: true });
       await writeFile(resolve(directory, 'index.html'), withPublicMetadata(index, locale, page));
     }
+    // Never serve the home canonical on a detail or private URL. Only the public
+    // route shell is processed with SSI, and nginx provides the validated path.
+    const shell = index
+      .replace(/<title>.*?<\/title>/su, '')
+      .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/su, '')
+      .replace(/\s*<!-- oma-social-metadata:start -->.*?<!-- oma-social-metadata:end -->/su, '');
+    const hidden = '<title>OMA VERSTAS</title><meta name="robots" content="noindex" />';
+    const include =
+      '<!--# block name="unavailable" -->' +
+      hidden +
+      '<!--# endblock -->' +
+      '<!--# include virtual="/api/v1/seo/head$seo_page" stub="unavailable" -->';
+    for (const [file, head] of [
+      ['seo.html', include],
+      ['private.html', hidden],
+    ]) {
+      await writeFile(
+        resolve(localizedOutput, locale, file),
+        shell.replace('</head>', head + '</head>'),
+      );
+    }
     // Angular generates ngsw.json before this metadata pass. Regenerate it so
     // the crawler-visible index remains a valid, cacheable offline shell.
     await execFileAsync(

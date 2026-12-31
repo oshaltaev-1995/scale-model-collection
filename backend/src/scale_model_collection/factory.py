@@ -103,6 +103,8 @@ from scale_model_collection.api.r7_review import router as r7_review_router
 from scale_model_collection.api.reactions import router as reactions_router
 from scale_model_collection.api.runtime_capabilities import router as runtime_capabilities_router
 from scale_model_collection.api.saved_content import router as saved_content_router
+from scale_model_collection.api.seo import SitemapCache
+from scale_model_collection.api.seo import router as seo_router
 from scale_model_collection.api.share_links import owner_router as share_links_owner_router
 from scale_model_collection.api.share_links import public_router as share_links_public_router
 from scale_model_collection.api.tags import router as tags_router
@@ -180,6 +182,7 @@ def create_app(
     app.state.settings = resolved_settings
     app.state.database = resolved_database
     app.state.storage = resolved_storage
+    app.state.sitemap = SitemapCache()
     # Decoding several 48 MP originals in parallel can exhaust an API worker.
     # This lazy, single-thread queue also bounds work if a caller disconnects.
     if not resolved_settings.private_web_release:
@@ -209,6 +212,7 @@ def create_app(
     app.include_router(account_router)
     app.include_router(account_settings_router)
     app.include_router(catalogue_router)
+    app.include_router(seo_router)
     app.include_router(catalogue_authoring_router)
     app.include_router(catalogue_group_authoring_router)
     app.include_router(catalogue_exports_router)

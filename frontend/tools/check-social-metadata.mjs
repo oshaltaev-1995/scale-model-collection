@@ -28,6 +28,18 @@ const previewPages = [
 ];
 for (const locale of ['en', 'ru']) {
   const files = await readdir(resolve(output, locale));
+  const dynamic = await readFile(resolve(output, locale, 'seo.html'), 'utf8');
+  const hidden = await readFile(resolve(output, locale, 'private.html'), 'utf8');
+  for (const html of [dynamic, hidden]) {
+    assert(!html.includes('rel="canonical"'), 'Route shells must not inherit the home canonical');
+    assert(!html.includes('hreflang='), 'Only landing pages may set static language alternates');
+    assert(
+      html.includes('name="robots" content="noindex"'),
+      'Missing private/unavailable fallback',
+    );
+  }
+  assert(dynamic.includes('virtual="/api/v1/seo/head$seo_page"'), 'Missing head include');
+  assert(!hidden.includes('<!--#'), 'Private URLs must never trigger SSI');
   for (const page of previewPages) {
     if (files.some((file) => file.startsWith(page + '-page-') && file.endsWith('.js'))) {
       throw new Error('Local-only page in release output: ' + page);

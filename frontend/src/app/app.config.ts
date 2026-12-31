@@ -1,5 +1,10 @@
 import { provideHttpClient, withInterceptors, withXsrfConfiguration } from '@angular/common/http';
-import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  isDevMode,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import {
   provideRouter,
   withHashLocation,
@@ -12,6 +17,7 @@ import { API_BASE_URL } from './core/api-base-url';
 import { appLocaleInterceptor } from './core/app-locale.interceptor';
 import { authSessionInterceptor } from './core/auth-session.interceptor';
 import { nativeRuntimeAvailable } from './core/native-runtime.service';
+import { startPageSeo } from './core/page-seo';
 import {
   OZON_SUPPORT_PROJECT_CHANNEL,
   SUPPORT_PROJECT_CHANNEL,
@@ -21,6 +27,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    provideAppInitializer(startPageSeo),
     provideHttpClient(
       withXsrfConfiguration({ cookieName: 'XSRF-TOKEN', headerName: 'X-XSRF-TOKEN' }),
       withInterceptors([appLocaleInterceptor, authSessionInterceptor]),

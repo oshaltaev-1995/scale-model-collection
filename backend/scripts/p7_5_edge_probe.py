@@ -31,12 +31,30 @@ async def app(scope: Scope, receive: Receive, send: Send) -> None:
         "body_bytes": request_body_size,
     }
     data = json.dumps(payload).encode()
+    mime = b"application/json"
+    if scope["path"].startswith("/api/v1/seo/"):
+        if (
+            any(headers.get(key) for key in ("cookie", "authorization", "referer"))
+            or scope["query_string"]
+        ):
+            status = 400
+        elif scope["path"] == "/api/v1/seo/sitemap.xml":
+            mime = b"application/xml"
+            data = (
+                b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                b"<url><loc>https://omaverstas.com/en/contacts</loc></url></urlset>"
+            )
+        elif scope["path"] in ("/api/v1/seo/head/en/contacts", "/api/v1/seo/head/ru/contacts"):
+            mime = b"text/html"
+            data = b"<title>Public contact page</title>"
+        else:
+            status = 404
     await send(
         {
             "type": "http.response.start",
             "status": status,
             "headers": [
-                (b"content-type", b"application/json"),
+                (b"content-type", mime),
                 (b"content-length", str(len(data)).encode()),
                 (b"x-request-id", b"00000000-0000-4000-8000-000000000001"),
                 (b"x-probe-method", method.encode()),

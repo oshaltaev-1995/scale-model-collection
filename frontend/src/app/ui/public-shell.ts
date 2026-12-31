@@ -17,6 +17,8 @@ import { NotificationService } from '../core/notification.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ProfileAccessService } from '../core/profile-onboarding.service';
 import { headerSearchScope, ReleaseFeatures } from '../core/release-features';
+import { SiteAnalyticsService } from '../core/site-analytics.service';
+import { CookieNotice } from './cookie-notice';
 import { GarageIcon } from './garage-icon';
 import { NgTemplateOutlet } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -41,6 +43,7 @@ import { CatalogueMegaMenu } from './catalogue-mega-menu';
 @Component({
   selector: 'app-public-shell',
   imports: [
+    CookieNotice,
     GarageIcon,
     RouterLink,
     RouterLinkActive,
@@ -75,6 +78,16 @@ export class PublicShell implements OnDestroy {
   private hoverPreview = false;
   private mobilePreviousOverflow: string | null = null;
   protected searchFromMobileMenu = false;
+  protected readonly analytics = inject(SiteAnalyticsService);
+
+  protected openCookieSettings(): void {
+    this.analytics.openSettings();
+    afterNextRender(
+      () => this.host.querySelector<HTMLElement>('#cookie-notice')?.focus({ preventScroll: true }),
+      { injector: this.injector },
+    );
+  }
+
   protected readonly auth = inject(AuthService);
   protected readonly release = inject(ReleaseFeatures);
   protected readonly access = inject(ProfileAccessService);

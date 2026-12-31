@@ -1,0 +1,34 @@
+<aside id="cookie-notice" tabindex="-1" aria-labelledby="cookie-heading">
+  <div>
+    <h2 id="cookie-heading" i18n="@@siteCookieTitle">Analytics cookies</h2>
+    <p>
+      <span i18n="@@siteCookieMessage"
+        >May we use Google Analytics to count visits to public pages? The site works without it. You
+        can change your choice in the footer.</span
+      >&ngsp;<a
+        routerLink="/privacy-policy"
+        fragment="analytics-cookies"
+        (click)="analytics.closeSettings()"
+        i18n="@@siteCookieDetails"
+        >Learn more</a
+      >
+    </p>
+    @if (analytics.pausedUntilReload()) {
+      <p class="status" i18n="@@siteCookiePaused">
+        Analytics is off. If you allow it again, it will resume when you reload the site.
+      </p>
+    } @else if (analytics.preference() === 'granted') {
+      <p class="status" i18n="@@siteCookieGranted">You have allowed analytics.</p>
+    } @else if (analytics.preference() === 'denied') {
+      <p class="status" i18n="@@siteCookieDenied">You have declined analytics.</p>
+    }
+  </div>
+  <div class="actions">
+    <button type="button" (click)="analytics.choose('denied')" i18n="@@siteCookieDecline">
+      Decline
+    </button>
+    <button type="button" (click)="analytics.choose('granted')" i18n="@@siteCookieAllow">
+      Allow
+    </button>
+  </div>
+</aside>

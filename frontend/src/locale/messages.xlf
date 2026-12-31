@@ -17523,7 +17523,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="privacyPolicySecurityBody" datatype="html">
-        <source> The service uses secure server-managed sessions, CSRF protection, access controls, private object storage, encrypted transport, audit records, backups and tested erasure recovery. Essential cookies hold the server-managed session and CSRF protection. This browser may use local storage for language, theme and onboarding choices; session storage for bounded return navigation; and IndexedDB with OPFS or an IndexedDB byte fallback for Local Collections and their photos that remain on this device. The service worker may cache application files for reliable loading, but not as a public store for personal collection data. No third-party advertising or analytics tracker is currently declared, so no cosmetic tracking-consent banner is used. </source>
+        <source> The service uses secure server-managed sessions, CSRF protection, access controls, private object storage, encrypted transport, audit records, backups and tested erasure recovery. Essential cookies hold the server-managed session and CSRF protection. This browser may use local storage for language, theme and onboarding choices; session storage for bounded return navigation; and IndexedDB with OPFS or an IndexedDB byte fallback for Local Collections and their photos that remain on this device. The service worker may cache application files for reliable loading, but not as a public store for personal collection data. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">104,109</context>
@@ -35241,6 +35241,72 @@
       </trans-unit>
       <trans-unit id="shelfZipDuplicateRisk" datatype="html">
         <source> This collection already has models. Restoring a backup may duplicate models and expenses. </source>
+      </trans-unit>
+      <trans-unit id="siteCookieTitle" datatype="html">
+        <source>Analytics cookies</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieMessage" datatype="html">
+        <source>May we use Google Analytics to count visits to public pages? The site works without it. You can change your choice in the footer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieDetails" datatype="html">
+        <source>Learn more</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieGranted" datatype="html">
+        <source>You have allowed analytics.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieDenied" datatype="html">
+        <source>You have declined analytics.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieDecline" datatype="html">
+        <source>Decline</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieAllow" datatype="html">
+        <source>Allow</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieSettings" datatype="html">
+        <source> Cookie settings </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookiePolicy" datatype="html">
+        <source> On omaverstas.com, Google Analytics 4 loads only if you allow it. Google receives a browser identifier, device and browser information, the language, the type of public page viewed and the previous public section. Google uses cookies starting with _ga to distinguish visits. Advertising features are disabled. We exclude private pages, searches you type and the contents of your collection. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieChoice" datatype="html">
+        <source> We store your choice in this browser. You can change it at any time under Cookie settings in the footer. Declining stops analytics and removes the analytics cookies. It does not affect the site or your collection reports. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookiePaused" datatype="html">
+        <source>Analytics is off. If you allow it again, it will resume when you reload the site.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
       </trans-unit>
     </body>
   </file>

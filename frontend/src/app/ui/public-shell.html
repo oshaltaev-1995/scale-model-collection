@@ -461,11 +461,24 @@
     }
     <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
     <a routerLink="/privacy-policy" i18n="@@privacyPolicyTitle">Personal Data Processing Policy</a>
+    @if (analytics.enabled) {
+      <button
+        type="button"
+        class="cookie-settings"
+        (click)="openCookieSettings()"
+        i18n="@@siteCookieSettings"
+      >
+        Cookie settings
+      </button>
+    }
   </nav>
   <p class="design-credit" i18n="@@milaDesignCredit">
     © 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.
   </p>
 </footer>
+@if (analytics.visible() && !overlayOpen() && !reportOpen()) {
+  <app-cookie-notice />
+}
 @if (reportOpen()) {
   <app-catalogue-report-dialog (dismiss)="reportOpen.set(false)" />
 }

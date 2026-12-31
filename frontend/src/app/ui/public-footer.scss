@@ -36,7 +36,7 @@
   align-items: flex-end;
   text-align: right;
 }
-.footer-information .report-error {
+.footer-information :is(.report-error, .cookie-settings) {
   border: 0;
   box-shadow: none;
   background: transparent;

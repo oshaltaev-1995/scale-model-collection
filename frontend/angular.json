@@ -50,6 +50,10 @@
             "production": {
               "fileReplacements": [
                 {
+                  "replace": "src/app/core/ga4-config.ts",
+                  "with": "src/app/core/ga4-config.production.ts"
+                },
+                {
                   "replace": "src/app/preview.routes.ts",
                   "with": "src/app/preview.routes.release.ts"
                 }

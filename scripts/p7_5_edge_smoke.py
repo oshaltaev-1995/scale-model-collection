@@ -130,12 +130,25 @@ def smoke(env: dict[str, str], cert: Path) -> None:
         status == 200 and b"Sitemap: https://omaverstas.com/sitemap.xml" in body,
         "robots.txt points crawlers to the public sitemap",
     )
-    status, headers, body = request("/sitemap.xml", env=env, cert=cert)
+    private_headers = [
+        "Cookie: language=ru",
+        "Referer: https://omaverstas.com/en/account",
+    ]
+    status, headers, body = request(
+        "/sitemap.xml?extra=omit", env=env, cert=cert, headers=private_headers
+    )
     check(
         status == 200 and "xml" in headers.get("content-type", "") and b"<urlset" in body,
         "public sitemap is reachable as XML",
     )
     for locale in ("en", "ru"):
+        status, _, body = request(
+            f"/{locale}/contacts?extra=omit", env=env, cert=cert, headers=private_headers
+        )
+        check(
+            status == 200 and b"<title>Public contact page</title>" in body,
+            f"{locale} public metadata appears before JavaScript without private request data",
+        )
         status, headers, _ = request(f"/{locale}/demo", env=env, cert=cert)
         check(
             status == 301 and headers.get("location") == f"https://omaverstas.com/{locale}/",
@@ -195,9 +208,31 @@ def smoke(env: dict[str, str], cert: Path) -> None:
     ):
         check(directive in content_security_policy, f"CSP contains {directive}")
     check("unsafe-eval" not in content_security_policy, "CSP forbids unsafe-eval")
+    directives = {
+        parts[0]: set(parts[1:])
+        for part in content_security_policy.split(";")
+        if (parts := part.split())
+    }
     check(
-        "https:" not in content_security_policy.replace("https://storage.yandexcloud.net", ""),
-        "CSP does not allow arbitrary HTTPS origins",
+        directives.get("script-src") == {"'self'", "https://www.googletagmanager.com"}
+        and directives.get("connect-src")
+        == {
+            "'self'",
+            "https://storage.yandexcloud.net",
+            "https://www.google-analytics.com",
+            "https://region1.google-analytics.com",
+        },
+        "Only the production tag, the two analytics collectors and storage are allowed",
+    )
+    check(
+        "*" not in content_security_policy
+        and all(
+            {origin for origin in values if origin.startswith("https:")}
+            == ({"https://storage.yandexcloud.net"} if key == "img-src" else set())
+            for key, values in directives.items()
+            if key not in {"script-src", "connect-src"}
+        ),
+        "CSP does not allow wildcards or unrelated HTTPS origins",
     )
     check(
         headers.get("permissions-policy")
@@ -258,6 +293,10 @@ def smoke(env: dict[str, str], cert: Path) -> None:
         "ShareLink SPA route remains available",
     )
 
+    check(
+        b'content="noindex"' in body and b'rel="canonical"' not in body,
+        "private SPA shell is excluded from search",
+    )
     status, headers, body = request("/api/v1/auth/me", env=env, cert=cert)
     probe = json.loads(body)
     check(

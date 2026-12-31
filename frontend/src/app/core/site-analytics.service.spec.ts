@@ -57,6 +57,7 @@ describe('public site analytics', () => {
       .forEach((node) => node.remove());
     document.documentElement.lang = original;
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
     localStorage.removeItem(preference);
     for (const key of [disable, 'gtag', 'dataLayer']) Reflect.deleteProperty(window, key);
   });
@@ -94,6 +95,40 @@ describe('public site analytics', () => {
   it('is off for a build without config', () => {
     expect(start('/catalogue', false, null).visible()).toBe(false);
     expect(localStorage.getItem(preference)).toBeNull();
+  });
+
+  function startWithLegacyWorker() {
+    const workers = Object.assign(new EventTarget(), {
+      controller: { scriptURL: location.origin + '/en/ngsw-worker.js' },
+    });
+    vi.stubGlobal('navigator', { serviceWorker: workers });
+    localStorage.setItem(preference, 'granted');
+    const analytics = start('/contacts');
+    expect(document.querySelector(selector)).toBeNull();
+    expect(commands()).toEqual([]);
+    return { analytics, activate: () => workers.dispatchEvent(new Event('controllerchange')) };
+  }
+
+  it('waits for the worker policy refresh on return visits and counts the page once', () => {
+    const { activate } = startWithLegacyWorker();
+    activate();
+    activate();
+    expect(views()).toHaveLength(1);
+    expect(views()[0]).toMatchObject({ page_location: location.origin + '/en/contacts' });
+  });
+
+  it('respects withdrawal before the worker takes control', () => {
+    const { analytics, activate } = startWithLegacyWorker();
+    analytics.choose('denied');
+    activate();
+    expect(commands()).toEqual([]);
+  });
+
+  it('skips the pending view when navigating to a private page during an update', () => {
+    const { activate } = startWithLegacyWorker();
+    navigate('/account');
+    activate();
+    expect(commands()).toEqual([]);
   });
 
   it('loads nothing until allowed and only counts completed page changes once', () => {

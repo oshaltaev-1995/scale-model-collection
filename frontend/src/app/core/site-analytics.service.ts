@@ -107,6 +107,7 @@ export class SiteAnalyticsService {
   private previous = '';
   private counted = false;
   private installed = false;
+  private waitingForWorker = false;
   private readonly disableKey = `ga-disable-${this.config?.measurementId}` as const;
 
   constructor() {
@@ -135,6 +136,18 @@ export class SiteAnalyticsService {
     };
     browser.addEventListener('storage', sync);
     browser.addEventListener('pageshow', restore);
+    // The unversioned worker can still block collect until its replacement takes control.
+    // Re-check the current page and consent then, without replaying earlier navigation.
+    const workers = browser.navigator.serviceWorker;
+    if (workers?.controller?.scriptURL.endsWith('/ngsw-worker.js')) {
+      this.waitingForWorker = true;
+      const resume = () => {
+        this.waitingForWorker = false;
+        this.measure();
+      };
+      workers.addEventListener('controllerchange', resume, { once: true });
+      destroy.onDestroy(() => workers.removeEventListener('controllerchange', resume));
+    }
     destroy.onDestroy(() => {
       browser.removeEventListener('storage', sync);
       browser.removeEventListener('pageshow', restore);
@@ -213,6 +226,7 @@ export class SiteAnalyticsService {
       !this.page ||
       !this.config ||
       !w ||
+      this.waitingForWorker ||
       this.consent() !== 'granted' ||
       this.pausedUntilReload()
     )

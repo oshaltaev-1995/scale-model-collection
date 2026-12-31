@@ -90,7 +90,7 @@ for (const locale of locales) {
       .replace(/<title>.*?<\/title>/su, '')
       .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/su, '')
       .replace(/\s*<!-- oma-social-metadata:start -->.*?<!-- oma-social-metadata:end -->/su, '');
-    const hidden = '<title>OMA VERSTAS</title><meta name="robots" content="noindex" />';
+    const hidden = `<title>${escapeAttribute(publicSiteMetadata[locale].site.title)}</title><meta name="robots" content="noindex" />`;
     const include =
       '<!--# block name="unavailable" -->' +
       hidden +

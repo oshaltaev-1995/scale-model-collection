@@ -32,7 +32,7 @@ function applyHead(
       'meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[hreflang]',
     )
     .forEach((tag) => tag.remove());
-  doc.title = page?.title || 'OMA VERSTAS';
+  doc.title = page?.title || metadata.publicSiteMetadata[lang].site.title;
   const meta = (key: string, content: string) => {
     const tag = doc.createElement('meta');
     tag.setAttribute(key.startsWith('og:') ? 'property' : 'name', key);

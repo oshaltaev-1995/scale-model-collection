@@ -77,6 +77,7 @@ describe('public page metadata', () => {
       '/catalogue/items/bad-id',
     ]) {
       go(url);
+      expect(doc.title).toBe('OMA VERSTAS — Scale Model Car Catalogue');
       expect(canonical()).toBeUndefined();
       expect(doc.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toContain(
         'noindex',

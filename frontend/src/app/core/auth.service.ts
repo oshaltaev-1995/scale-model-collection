@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, map, Observable, of, shareReplay, switchMap, tap } from 'rxjs';
+import { catchError, map, Observable, of, shareReplay, Subject, switchMap, tap } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 import { PRIVACY_POLICY_VERSION, TERMS_VERSION } from './legal-documents';
@@ -14,6 +14,8 @@ export interface AuthUser {
   status: string;
   default_collection_id: string;
   default_collection_name: string;
+  /** Older clients and native snapshots lack this field. Only explicit false permits measurement. */
+  analytics_excluded?: boolean;
   /** Older cached sessions can contain this inert field. */
   is_catalogue_reviewer?: boolean;
   is_owner_admin?: boolean;
@@ -24,6 +26,8 @@ export interface AuthUser {
 interface StatusResponse {
   code: string;
 }
+
+const signInPing = 'oma-verstas.signed-in';
 
 /** Transient router info. Reloads and ordinary links to /login never request sign-out. */
 export class SignOutNavigation {
@@ -51,27 +55,47 @@ export class AuthService {
   readonly initialized = signal(false);
   readonly initializationFailed = signal(false);
   private initialization: Observable<AuthUser | null> | null = null;
+  private revision = 0;
+  readonly signedInElsewhere = new Subject<void>();
   private sessionExpiryPending = false;
-  private readonly signOutChannel = this.listenForSignOut();
+  private readonly sessionChannel = this.listenForSessionChanges();
 
-  private listenForSignOut(): BroadcastChannel | null {
-    if (typeof window === 'undefined' || !window.BroadcastChannel) return null;
+  private listenForSessionChanges(): BroadcastChannel | null {
+    if (typeof window === 'undefined') return null;
+    const destroy = inject(DestroyRef);
     try {
       const channel = new window.BroadcastChannel('oma-verstas.sign-out');
       channel.onmessage = ({ data }) => {
+        if (data === 'signed-in') this.signedInElsewhere.next();
         if (data === 'signed-out' && this.user()) this.expireSession();
       };
-      inject(DestroyRef).onDestroy(() => channel.close());
+      destroy.onDestroy(() => channel.close());
       return channel;
     } catch {
-      // Some embedded browsers disable cross-tab communication.
+      // Older browsers can still receive a transient sign-in notification.
+      const receive = (event: StorageEvent) => {
+        if (event.key === signInPing && event.newValue === '1') this.signedInElsewhere.next();
+      };
+      window.addEventListener('storage', receive);
+      destroy.onDestroy(() => window.removeEventListener('storage', receive));
       return null;
     }
   }
 
+  private notifySignIn(): void {
+    if (this.sessionChannel) return this.sessionChannel.postMessage('signed-in');
+    try {
+      localStorage.setItem(signInPing, '1');
+      localStorage.removeItem(signInPing);
+    } catch {
+      // Storage and cross-tab communication may both be unavailable.
+    }
+  }
+
   private signedOut(): void {
+    this.revision++;
     this.user.set(null);
-    this.signOutChannel?.postMessage('signed-out');
+    this.sessionChannel?.postMessage('signed-out');
   }
 
   initialize(): void {
@@ -81,12 +105,13 @@ export class AuthService {
   ensureInitialized(): Observable<AuthUser | null> {
     if (this.initialized()) return of(this.user());
     if (this.initialization) return this.initialization;
+    const revision = ++this.revision;
     this.initialization = this.bootstrapCsrf().pipe(
       map(() => true),
       catchError(() => of(false)),
       switchMap((csrfAvailable) =>
         this.http.get<AuthUser>(`${this.apiBase}/auth/me`).pipe(
-          map((user) => ({ user, failed: !csrfAvailable })),
+          map((user) => ({ user, failed: !csrfAvailable || !user })),
           catchError((error: unknown) =>
             of({
               user: null,
@@ -95,12 +120,14 @@ export class AuthService {
           ),
         ),
       ),
-      tap((result) => {
+      map((result) => {
+        // A late guest probe must never replace a newer login or a retry.
+        if (revision !== this.revision) return this.user();
         this.user.set(result.user);
         this.initializationFailed.set(result.failed);
         this.initialized.set(true);
+        return result.user;
       }),
-      map((result) => result.user),
       shareReplay({ bufferSize: 1, refCount: false }),
     );
     return this.initialization;
@@ -118,16 +145,15 @@ export class AuthService {
   }
 
   loadCurrentUser(): void {
-    this.http
-      .get<AuthUser>(`${this.apiBase}/auth/me`)
-      .pipe(
-        catchError(() => of(null)),
-        tap((user) => {
-          this.user.set(user);
-          this.initialized.set(true);
-        }),
-      )
-      .subscribe();
+    this.retryInitialization().subscribe();
+  }
+
+  /** A restored document can have stale UI. Never replace the user under an open editor. */
+  mayMeasureCurrentSession(): Observable<boolean> {
+    return this.http.get<AuthUser>(`${this.apiBase}/auth/me`).pipe(
+      map((user) => user?.analytics_excluded === false),
+      catchError((error: unknown) => of(this.isExpectedGuest(error))),
+    );
   }
 
   register(input: {
@@ -159,9 +185,15 @@ export class AuthService {
   }
 
   login(email: string, password: string): Observable<AuthUser> {
-    return this.http
-      .post<AuthUser>(`${this.apiBase}/auth/login`, { email, password })
-      .pipe(tap((user) => this.user.set(user)));
+    return this.http.post<AuthUser>(`${this.apiBase}/auth/login`, { email, password }).pipe(
+      tap((user) => {
+        this.revision++;
+        this.user.set(user);
+        this.initializationFailed.set(false);
+        this.initialized.set(true);
+        this.notifySignIn();
+      }),
+    );
   }
 
   requestPasswordReset(email: string): Observable<StatusResponse> {

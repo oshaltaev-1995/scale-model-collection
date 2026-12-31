@@ -108,6 +108,7 @@ class UserResponse(BaseModel):
     is_owner_admin: bool
     is_site_admin: bool
     closed_alpha_participant: bool
+    analytics_excluded: bool
 
 
 class CollectionResponse(BaseModel):
@@ -405,6 +406,7 @@ async def login(
         is_owner_admin=user.is_owner_admin,
         is_site_admin=user.is_site_admin,
         closed_alpha_participant=user.closed_alpha_participant,
+        analytics_excluded=user.id in settings.analytics_excluded_user_ids,
     )
 
 
@@ -456,7 +458,7 @@ async def logout_all(
 
 
 @router.get("/me", response_model=UserResponse)
-async def current_user(auth: CurrentAuth, session: DBSession) -> UserResponse:
+async def current_user(request: Request, auth: CurrentAuth, session: DBSession) -> UserResponse:
     collection = (
         await session.execute(
             select(Collection).where(
@@ -476,6 +478,7 @@ async def current_user(auth: CurrentAuth, session: DBSession) -> UserResponse:
         is_owner_admin=auth.user.is_owner_admin,
         is_site_admin=auth.user.is_site_admin,
         closed_alpha_participant=auth.user.closed_alpha_participant,
+        analytics_excluded=auth.user.id in request.app.state.settings.analytics_excluded_user_ids,
     )
 
 

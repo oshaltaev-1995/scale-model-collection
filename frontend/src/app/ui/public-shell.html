@@ -446,35 +446,49 @@
     aria-label="Information"
     i18n-aria-label="@@milaInformationNavigation"
   >
-    <a routerLink="/contacts" i18n="@@milaContacts">Contacts</a>
+    <a routerLink="/contacts">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2.3" y="4.7" width="19.4" height="14.6" rx="2.5" />
+        <path d="m3.3 6.3 7.3 5.5a2.3 2.3 0 0 0 2.8 0l7.3-5.5" />
+      </svg>
+      <span i18n="@@milaContacts">Contacts</span>
+    </a>
     <button
       type="button"
       class="report-error"
       aria-haspopup="dialog"
       (click)="reportOpen.set(true)"
-      i18n="@@reportError"
     >
-      Report an error
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M7 11a5 5 0 1 1 10 0v5a5 5 0 0 1-10 0zM7 11h10M12 14v7M9.3 6.5 7.6 3.4m7.1 3.1 1.7-3.1M7 11H5a2 2 0 0 1-2-2V8m4 7H2m5.4 3H5a2 2 0 0 0-2 2v.6M17 11h2a2 2 0 0 0 2-2V8m-4 7h5m-5.4 3H19a2 2 0 0 1 2 2v.6"
+        />
+      </svg>
+      <span i18n="@@reportError">Report an error</span>
     </button>
     @if (social()) {
       <a routerLink="/community-guidelines" i18n="@@circleRules">Community guidelines</a>
     }
-    <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
-    <a routerLink="/privacy-policy" i18n="@@privacyPolicyTitle">Personal Data Processing Policy</a>
-    @if (analytics.enabled) {
-      <button
-        type="button"
-        class="cookie-settings"
-        (click)="openCookieSettings()"
-        i18n="@@siteCookieSettings"
-      >
-        Cookie settings
-      </button>
-    }
   </nav>
-  <p class="design-credit" i18n="@@milaDesignCredit">
-    © 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.
-  </p>
+  <div class="footer-bottom">
+    <p class="design-credit" i18n="@@milaDesignCredit">
+      © 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.
+    </p>
+    <nav class="footer-legal" aria-label="Legal and privacy" i18n-aria-label="@@milaFooterLegal">
+      <a routerLink="/terms" i18n="@@milaFooterTerms">Terms of Use</a>
+      <a routerLink="/privacy-policy" i18n="@@milaFooterPrivacy">Privacy Policy</a>
+      @if (analytics.enabled) {
+        <button
+          type="button"
+          class="cookie-settings"
+          (click)="openCookieSettings()"
+          i18n="@@siteCookieSettings"
+        >
+          Cookie settings
+        </button>
+      }
+    </nav>
+  </div>
 </footer>
 @if (analytics.visible() && !overlayOpen() && !reportOpen()) {
   <app-cookie-notice />

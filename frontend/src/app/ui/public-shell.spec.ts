@@ -13,6 +13,7 @@ import { NotificationService } from '../core/notification.service';
 import { ProfileAccessService } from '../core/profile-onboarding.service';
 import { ReleaseFeatures } from '../core/release-features';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
+import { SiteAnalyticsService } from '../core/site-analytics.service';
 import { CatalogueNavigationService } from './catalogue-navigation.service';
 import { PublicShell } from './public-shell';
 
@@ -23,6 +24,8 @@ describe('PublicShell catalogue navigation', () => {
   let fixture: ComponentFixture<PublicShell>;
   let root: HTMLElement;
   let router: Router;
+  const analyticsEnabled = signal(false);
+  const openCookies = vi.fn();
   const menu = vi.fn();
   const series = vi.fn();
   const communityEnabled = signal(false);
@@ -39,6 +42,8 @@ describe('PublicShell catalogue navigation', () => {
     menu.mockReset().mockReturnValue(of({ manufacturers: [], groups: [] }));
     series.mockReset().mockReturnValue(of([]));
     viewer.set(null);
+    analyticsEnabled.set(false);
+    openCookies.mockClear();
     communityEnabled.set(false);
     active.set(true);
     postponed.set(false);
@@ -53,6 +58,16 @@ describe('PublicShell catalogue navigation', () => {
       providers: [
         provideRouter([{ path: '**', component: NavigationTestPage }]),
         { provide: AuthService, useValue: { user: viewer } },
+        {
+          provide: SiteAnalyticsService,
+          useValue: {
+            get enabled() {
+              return analyticsEnabled();
+            },
+            visible: () => false,
+            openSettings: openCookies,
+          },
+        },
         {
           provide: ProfileAccessService,
           useValue: { active, postponed, dismissReminder: () => postponed.set(false) },
@@ -103,6 +118,17 @@ describe('PublicShell catalogue navigation', () => {
     expect(links.map((link) => link.getAttribute('href'))).toEqual(['/', '/catalogue']);
     expect(root.querySelectorAll('a[href="/apps"]')).toHaveLength(0);
     expect(root.querySelector('.footer-information a')?.textContent?.trim()).toBe('Contacts');
+  });
+
+  it('only offers cookie settings alongside the legal links when analytics is enabled', () => {
+    expect(root.querySelector('.cookie-settings')).toBeNull();
+    analyticsEnabled.set(true);
+    fixture.detectChanges();
+    const settings = root.querySelector<HTMLButtonElement>('.footer-legal .cookie-settings')!;
+    expect(settings.textContent?.trim()).toBe('Cookie settings');
+    expect(settings.querySelector('svg')).toBeNull();
+    settings.click();
+    expect(openCookies).toHaveBeenCalledOnce();
   });
 
   it('offers guest reports next to Contacts and closes the dialog on navigation', async () => {
@@ -659,11 +685,15 @@ describe('PublicShell catalogue navigation', () => {
       fixture.detectChanges();
       root = fixture.nativeElement;
       const footer = root.querySelector('.mila-footer')!;
-      expect(footer.querySelector('a[href="/contacts"]')?.textContent).toContain('Contacts');
-      expect(footer.querySelector('a[href="/terms"]')?.textContent).toContain('Terms of Use');
-      expect(footer.querySelector('a[href="/privacy-policy"]')?.textContent).toContain(
-        'Personal Data Processing Policy',
+      const info = footer.querySelector('.footer-information')!;
+      expect(info.querySelector('a[href="/contacts"]')?.textContent).toContain('Contacts');
+      expect(info.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(2);
+      const legal = footer.querySelector('.footer-bottom .footer-legal')!;
+      expect(legal.querySelector('a[href="/terms"]')?.textContent).toContain('Terms of Use');
+      expect(legal.querySelector('a[href="/privacy-policy"]')?.textContent).toContain(
+        'Privacy Policy',
       );
+      expect(legal.querySelector('svg')).toBeNull();
       expect(footer.querySelector('a[href="/community-guidelines"]')).toBeNull();
       expect(footer.querySelector('a[href="/support-project"]')).not.toBeNull();
       const header = root.querySelector('.mila-header')!;

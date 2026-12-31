@@ -1,8 +1,19 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, DestroyRef, inject, Injectable, InjectionToken, signal } from '@angular/core';
+import {
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  Injectable,
+  InjectionToken,
+  signal,
+  untracked,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
+import { Subject, switchMap } from 'rxjs';
 
+import { AuthService } from './auth.service';
 import { catalogueSectionKey } from './catalogue.service';
 import { ga4Config } from './ga4-config';
 import { NativeRuntimeService } from './native-runtime.service';
@@ -20,6 +31,7 @@ type TagWindow = Window & {
 };
 
 const preferenceKey = 'oma-verstas.analytics.v1';
+const exclusionKey = 'oma-verstas.analytics.excluded.v1';
 const noAds = {
   ad_storage: 'denied',
   ad_user_data: 'denied',
@@ -96,11 +108,27 @@ export class SiteAnalyticsService {
     !inject(NativeRuntimeService).isNative;
   private readonly consent = signal<Consent | null>(null);
   readonly preference = this.consent.asReadonly();
-  private readonly settingsOpen = signal(false);
+  readonly settingsOpen = signal(false);
+  private readonly browserBlock = signal(false);
+  readonly browserExcluded = this.browserBlock.asReadonly();
+  private readonly auth = this.enabled ? inject(AuthService) : null;
+  private readonly recheck = new Subject<void>();
+  private readonly sessionConfirmed = signal<boolean | null>(true);
+  private readonly eligible = computed(() => {
+    const auth = this.auth;
+    if (!auth?.initialized() || auth.initializationFailed()) return null;
+    const user = auth.user();
+    if (user !== null && user?.analytics_excluded !== false) return false;
+    return this.sessionConfirmed();
+  });
+  readonly accountExcluded = computed(() => this.auth?.user()?.analytics_excluded === true);
   readonly pausedUntilReload = signal(false);
   private readonly prompt = signal(false);
   readonly visible = computed(
-    () => this.enabled && (this.settingsOpen() || (this.prompt() && !this.consent())),
+    () =>
+      this.enabled &&
+      (this.settingsOpen() ||
+        (this.prompt() && !this.consent() && !this.browserExcluded() && this.eligible() === true)),
   );
   private page: PublicPage | null = null;
   private lastPath?: string;
@@ -111,31 +139,69 @@ export class SiteAnalyticsService {
   private readonly disableKey = `ga-disable-${this.config?.measurementId}` as const;
 
   constructor() {
-    if (!this.enabled || !this.view) return;
+    if (!this.enabled || !this.view || !this.auth) return;
     const browser = this.view;
+    const auth = this.auth;
     const router = inject(Router);
     const destroy = inject(DestroyRef);
     try {
+      this.browserBlock.set(browser.localStorage.getItem(exclusionKey) === '1');
       this.consent.set(choice(browser.localStorage.getItem(preferenceKey)));
     } catch {
       // Storage is optional. No persisted choice means no automatic opt-in.
     }
     const sync = (event: StorageEvent) => {
-      if (event.key !== preferenceKey && event.key !== null) return;
       if (event.storageArea && event.storageArea !== browser.localStorage) return;
-      this.apply(choice(event.newValue));
+      if (event.key === exclusionKey) this.applyBrowserExclusion(event.newValue === '1');
+      if (event.key === preferenceKey || event.key === null) this.apply(choice(event.newValue));
+      if (event.key === null) this.applyBrowserExclusion(false);
     };
+    const verifySession = () => {
+      this.sessionConfirmed.set(null);
+      if (this.installed) browser[this.disableKey] = true;
+      this.recheck.next();
+    };
+    // Login in another tab can change the session cookie without updating this
+    // tab's user. Only a fresh server response can re-enable measurement.
+    this.recheck
+      .pipe(
+        switchMap(() => auth.mayMeasureCurrentSession()),
+        takeUntilDestroyed(destroy),
+      )
+      .subscribe((allowed) => {
+        this.sessionConfirmed.set(allowed);
+        if (allowed) this.measure();
+        else this.stop();
+      });
+    auth.signedInElsewhere.pipe(takeUntilDestroyed(destroy)).subscribe(verifySession);
     const restore = (event: PageTransitionEvent) => {
       if (!event.persisted) return;
-      // Other tabs may have withdrawn consent while this document was frozen.
+      // Reconcile both choices before checking the restored page.
+      this.sessionConfirmed.set(null);
       try {
+        this.applyBrowserExclusion(browser.localStorage.getItem(exclusionKey) === '1');
         this.apply(choice(browser.localStorage.getItem(preferenceKey)));
       } catch {
         this.apply(null);
       }
+      verifySession();
     };
     browser.addEventListener('storage', sync);
     browser.addEventListener('pageshow', restore);
+    effect(() => {
+      const allowed = this.eligible();
+      untracked(() => {
+        if (allowed) this.measure();
+        else {
+          // Don't replay an internal view as a guest when logout begins.
+          if (allowed === false) {
+            this.page = null;
+            this.prompt.set(false);
+          }
+          if (this.installed && this.sessionConfirmed() !== null) this.stop();
+        }
+      });
+    });
     // The unversioned worker can still block collect until its replacement takes control.
     // Re-check the current page and consent then, without replaying earlier navigation.
     const workers = browser.navigator.serviceWorker;
@@ -168,6 +234,23 @@ export class SiteAnalyticsService {
     this.settingsOpen.set(false);
   }
 
+  excludeBrowser(excluded: boolean): void {
+    if (!this.enabled) return;
+    try {
+      if (excluded) this.view?.localStorage.setItem(exclusionKey, '1');
+      else this.view?.localStorage.removeItem(exclusionKey);
+    } catch {
+      // In restricted storage contexts the setting still applies to this document.
+    }
+    this.applyBrowserExclusion(excluded);
+  }
+
+  private applyBrowserExclusion(excluded: boolean): void {
+    this.browserBlock.set(excluded);
+    if (excluded) this.stop();
+    else this.measure();
+  }
+
   choose(consent: Consent): void {
     if (!this.enabled) return;
     try {
@@ -182,34 +265,33 @@ export class SiteAnalyticsService {
     this.settingsOpen.set(false);
     if (this.consent() === consent) return;
     this.consent.set(consent);
-    if (consent !== 'granted') {
-      this.previous = '';
-      if (this.installed && this.view) {
-        this.view[this.disableKey] = true;
-        // ga-disable prevents new measurements. The Google tag can still
-        // flush a previously queued batch several seconds after withdrawal.
-        // Tighten this document's policy without disturbing the API or images.
-        if (!this.pausedUntilReload()) {
-          const policy = this.doc.createElement('meta');
-          policy.httpEquiv = 'Content-Security-Policy';
-          policy.content = "connect-src 'self' https://storage.yandexcloud.net";
-          policy.dataset['analyticsRevoked'] = '';
-          this.doc.head.append(policy);
-          this.pausedUntilReload.set(true);
-        }
-        this.view.gtag?.('consent', 'update', { ...noAds, analytics_storage: 'denied' });
-      }
-      this.expireCookies();
-      return;
+    if (consent !== 'granted') this.stop();
+    else this.measure();
+  }
+
+  private stop(): void {
+    this.previous = '';
+    if (this.installed && this.view && !this.pausedUntilReload()) {
+      this.view[this.disableKey] = true;
+      // ga-disable prevents new measurements. The Google tag can still
+      // flush a previously queued batch several seconds after withdrawal.
+      // Tighten this document's policy without disturbing the API or images.
+      const policy = this.doc.createElement('meta');
+      policy.httpEquiv = 'Content-Security-Policy';
+      policy.content = "connect-src 'self' https://storage.yandexcloud.net";
+      policy.dataset['analyticsRevoked'] = '';
+      this.doc.head.append(policy);
+      this.pausedUntilReload.set(true);
+      this.view.gtag?.('consent', 'update', { ...noAds, analytics_storage: 'denied' });
     }
-    this.measure();
+    this.expireCookies();
   }
 
   private navigate(url: string): void {
     const path = url.split(/[?#]/u, 1)[0].replace(/\/$/u, '') || '/';
     if (this.lastPath === path) return;
     this.lastPath = path;
-    this.page = publicAnalyticsPage(path, this.lang);
+    this.page = this.eligible() === false ? null : publicAnalyticsPage(path, this.lang);
     this.prompt.set(!!this.page && path !== '/privacy-policy');
     this.counted = false;
     if (!this.page) {
@@ -226,18 +308,28 @@ export class SiteAnalyticsService {
       !this.page ||
       !this.config ||
       !w ||
+      !this.eligible() ||
+      this.browserExcluded() ||
       this.waitingForWorker ||
       this.consent() !== 'granted' ||
       this.pausedUntilReload()
     )
       return;
+    // A storage event can arrive after this tab has already navigated.
+    try {
+      if (w.localStorage.getItem(exclusionKey) === '1') return this.applyBrowserExclusion(true);
+      if (w.localStorage.getItem(preferenceKey) === 'denied') return this.apply('denied');
+    } catch {
+      // A choice made in memory remains valid when storage is disabled.
+    }
+    w[this.disableKey] = false;
+    if (this.counted) return;
     const { measurementId, origin } = this.config;
     const fields = {
       page_location: origin + '/' + this.lang + this.page.path,
       page_referrer: this.previous,
       page_title: 'OMA VERSTAS — ' + this.page.title,
     };
-    w[this.disableKey] = false;
     if (!this.installed) {
       this.installed = true;
       w.dataLayer ??= [];
@@ -265,7 +357,6 @@ export class SiteAnalyticsService {
     } else {
       w.gtag?.('set', fields);
     }
-    if (this.counted) return;
     this.counted = true;
     this.previous = fields.page_location;
     w.gtag?.('event', 'page_view', { ...fields, send_to: measurementId });

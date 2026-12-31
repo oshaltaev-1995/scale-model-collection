@@ -1,9 +1,11 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NavigationEnd, NavigationStart, provideRouter, Router } from '@angular/router';
-import { Subject } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CookieNotice } from '../ui/cookie-notice';
+import { AuthService } from './auth.service';
 import { ga4Config as production } from './ga4-config.production';
 import { NativeRuntimeService } from './native-runtime.service';
 import {
@@ -14,10 +16,20 @@ import {
 
 const id = '3aed2932-abcf-4024-9c92-7ea9457eac96';
 const preference = 'oma-verstas.analytics.v1';
+const exclusion = 'oma-verstas.analytics.excluded.v1';
 const disable = 'ga-disable-' + production.measurementId;
 const selector = 'script[src^="https://www.googletagmanager.com/"]';
 
 describe('public site analytics', () => {
+  const anonymous = () => ({
+    initialized: signal(true),
+    initializationFailed: signal(false),
+    user: signal<{ analytics_excluded?: boolean; id: string; email: string } | null>(null),
+    signedInElsewhere: new Subject<void>(),
+    mayMeasureCurrentSession: vi.fn(() => of(true)),
+  });
+  let auth: ReturnType<typeof anonymous>;
+  const owner = { id: 'private-id', email: 'owner@example.invalid', analytics_excluded: true };
   const events = new Subject<NavigationEnd | NavigationStart>();
   function start(
     initial?: string,
@@ -32,6 +44,7 @@ describe('public site analytics', () => {
         { provide: Router, useValue: { events, navigated: initial !== undefined, url: initial } },
         { provide: NativeRuntimeService, useValue: { isNative: native } },
         { provide: SITE_ANALYTICS_CONFIG, useValue: config },
+        { provide: AuthService, useValue: auth },
       ],
     });
     return TestBed.inject(SiteAnalyticsService);
@@ -48,6 +61,7 @@ describe('public site analytics', () => {
       .map(([, , args]) => args);
   const original = document.documentElement.lang;
   beforeEach(() => {
+    auth = anonymous();
     document.documentElement.lang = 'en';
   });
   afterEach(() => {
@@ -59,6 +73,7 @@ describe('public site analytics', () => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     localStorage.removeItem(preference);
+    localStorage.removeItem(exclusion);
     for (const key of [disable, 'gtag', 'dataLayer']) Reflect.deleteProperty(window, key);
   });
 
@@ -67,6 +82,7 @@ describe('public site analytics', () => {
     const fixture = TestBed.createComponent(CookieNotice);
     fixture.detectChanges();
     const notice = fixture.nativeElement as HTMLElement;
+    expect(notice.querySelector('input[type=checkbox]')).toBeNull();
     expect(notice.querySelector('p')?.textContent).toMatch(/footer\.\s+Learn more/u);
     expect(notice.querySelector('a')?.getAttribute('href')).toContain(
       'privacy-policy#analytics-cookies',
@@ -75,6 +91,148 @@ describe('public site analytics', () => {
       'Decline',
       'Allow',
     ]);
+  });
+
+  it('only offers browser exclusion in settings and preserves consent across changes', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: '**', component: CookieNotice }]),
+        { provide: SITE_ANALYTICS_CONFIG, useValue: { ...production, origin: location.origin } },
+        { provide: NativeRuntimeService, useValue: { isNative: false } },
+        { provide: AuthService, useValue: auth },
+      ],
+    });
+    const analytics = TestBed.inject(SiteAnalyticsService);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    const fixture = TestBed.createComponent(CookieNotice);
+    const notice = fixture.nativeElement as HTMLElement;
+    analytics.openSettings();
+    fixture.detectChanges();
+    const checkbox = notice.querySelector<HTMLInputElement>('input[type=checkbox]')!;
+    expect(checkbox.checked).toBe(false);
+    checkbox.click();
+    expect(analytics.browserExcluded()).toBe(true);
+    expect(localStorage.getItem(exclusion)).toBe('1');
+    expect(localStorage.getItem(preference)).toBeNull();
+    analytics.choose('granted');
+    expect(analytics.visible()).toBe(false);
+    expect(document.querySelector(selector)).toBeNull();
+    await router.navigateByUrl('/terms');
+    analytics.excludeBrowser(false);
+    expect(views()).toHaveLength(1);
+    expect(views()[0].page_location).toBe(location.origin + '/en/terms');
+    analytics.excludeBrowser(true);
+    expect(Reflect.get(window, disable)).toBe(true);
+    expect(localStorage.getItem(preference)).toBe('granted');
+    analytics.excludeBrowser(false);
+    await router.navigateByUrl('/contacts');
+    expect(analytics.pausedUntilReload()).toBe(true);
+    expect(views()).toHaveLength(1);
+  });
+
+  it('never sends the first view for excluded accounts, missing flags or an unavailable session', () => {
+    localStorage.setItem(preference, 'granted');
+    auth.initialized.set(false);
+    const analytics = start('/');
+    navigate('/contacts');
+    expect(analytics.visible()).toBe(false);
+    expect(document.querySelector(selector)).toBeNull();
+    auth.initializationFailed.set(true);
+    auth.initialized.set(true);
+    TestBed.tick();
+    navigate('/terms');
+    auth.user.set({ id: owner.id, email: owner.email });
+    auth.initializationFailed.set(false);
+    TestBed.tick();
+    navigate('/catalogue');
+    auth.user.set(owner);
+    TestBed.tick();
+    analytics.choose('granted');
+    navigate('/support-project');
+    expect(analytics.accountExcluded()).toBe(true);
+    expect(commands()).toEqual([]);
+    expect(document.querySelector(selector)).toBeNull();
+  });
+
+  it('does not count the previous internal page when signing out', () => {
+    localStorage.setItem(preference, 'granted');
+    auth.initialized.set(false);
+    const analytics = start('/catalogue');
+    auth.user.set(owner);
+    auth.initialized.set(true);
+    TestBed.tick();
+    navigate('/terms');
+    auth.user.set(null);
+    TestBed.tick();
+    expect(analytics.preference()).toBe('granted');
+    expect(commands()).toEqual([]);
+    navigate('/login');
+    navigate('/contacts');
+    expect(views()).toHaveLength(1);
+    expect(views()[0]).toMatchObject({
+      page_location: location.origin + '/en/contacts',
+      page_referrer: '',
+    });
+  });
+
+  it('reconciles delayed auth, consent, worker activation and the last public route once', () => {
+    auth.initialized.set(false);
+    const { activate } = startWithLegacyWorker();
+    activate();
+    navigate('/catalogue');
+    navigate('/terms');
+    expect(commands()).toEqual([]);
+    auth.user.set({ ...owner, analytics_excluded: false });
+    auth.initialized.set(true);
+    TestBed.tick();
+    expect(views()).toHaveLength(1);
+    expect(views()[0]).toMatchObject({
+      page_location: location.origin + '/en/terms',
+      page_referrer: '',
+    });
+    expect(JSON.stringify(commands())).not.toMatch(/private-id|owner@|analytics_excluded/);
+    auth.user.set(owner);
+    navigate('/contacts');
+    TestBed.tick();
+    expect(views()).toHaveLength(1);
+    expect(Reflect.get(window, disable)).toBe(true);
+    expect(document.querySelector('meta[data-analytics-revoked]')).not.toBeNull();
+    expect(localStorage.getItem(preference)).toBe('granted');
+  });
+
+  it('keeps restored pages and other tabs silent until the latest session check succeeds', () => {
+    const before = new Subject<boolean>(),
+      after = new Subject<boolean>();
+    auth.mayMeasureCurrentSession.mockReturnValueOnce(before).mockReturnValueOnce(after);
+    const analytics = start('/catalogue');
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    auth.signedInElsewhere.next();
+    analytics.choose('granted');
+    before.next(true);
+    navigate('/terms');
+    expect(commands()).toEqual([]);
+    after.next(false);
+    navigate('/contacts');
+    expect(document.querySelector(selector)).toBeNull();
+    expect(localStorage.getItem(preference)).toBe('granted');
+  });
+
+  it('applies browser exclusions on startup and immediately in other tabs', () => {
+    localStorage.setItem(exclusion, '1');
+    localStorage.setItem(preference, 'granted');
+    const analytics = start('/');
+    expect(commands()).toEqual([]);
+    localStorage.removeItem(exclusion);
+    window.dispatchEvent(new StorageEvent('storage', { key: exclusion, newValue: null }));
+    expect(views()).toHaveLength(1);
+    localStorage.setItem(exclusion, '1');
+    navigate('/terms');
+    window.dispatchEvent(new StorageEvent('storage', { key: exclusion, newValue: '1' }));
+    expect(analytics.browserExcluded()).toBe(true);
+    expect(analytics.preference()).toBe('granted');
+    expect(Reflect.get(window, disable)).toBe(true);
+    expect(views()).toHaveLength(1);
   });
 
   it('only enables production on the exact HTTPS origin', () => {

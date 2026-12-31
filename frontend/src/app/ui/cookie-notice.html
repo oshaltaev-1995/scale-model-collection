@@ -1,6 +1,26 @@
 <aside id="cookie-notice" tabindex="-1" aria-labelledby="cookie-heading">
   <div>
-    <h2 id="cookie-heading" i18n="@@siteCookieTitle">Analytics cookies</h2>
+    <div class="heading">
+      <h2 id="cookie-heading" i18n="@@siteCookieTitle">Analytics cookies</h2>
+      @if (analytics.settingsOpen()) {
+        <button
+          type="button"
+          class="close"
+          aria-label="Close"
+          i18n-aria-label="@@closeAction"
+          (click)="analytics.closeSettings()"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M5 5l14 14M19 5 5 19"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      }
+    </div>
     <p>
       <span i18n="@@siteCookieMessage"
         >May we use Google Analytics to count visits to public pages? The site works without it. You
@@ -13,7 +33,26 @@
         >Learn more</a
       >
     </p>
-    @if (analytics.pausedUntilReload()) {
+    @if (analytics.settingsOpen()) {
+      <label class="exclude">
+        <input
+          type="checkbox"
+          #exclude
+          [checked]="analytics.browserExcluded()"
+          (change)="analytics.excludeBrowser(exclude.checked)"
+        />
+        <span i18n="@@siteCookieExcludeBrowser">Do not count my visits in this browser</span>
+      </label>
+    }
+    @if (analytics.browserExcluded()) {
+      <p class="status" role="status" i18n="@@siteCookieBrowserExcluded">
+        Visits are excluded even after you sign out. Your cookie choice is unchanged.
+      </p>
+    } @else if (analytics.accountExcluded()) {
+      <p class="status" role="status" i18n="@@siteCookieAccountExcluded">
+        Visits from this account are excluded from analytics.
+      </p>
+    } @else if (analytics.pausedUntilReload()) {
       <p class="status" i18n="@@siteCookiePaused">
         Analytics is off. If you allow it again, it will resume when you reload the site.
       </p>

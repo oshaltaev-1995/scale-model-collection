@@ -31260,6 +31260,24 @@
           <context context-type="sourcefile">src/app/core/catalogue-report.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="milaFooterLegal" datatype="html">
+        <source>Legal and privacy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaFooterTerms" datatype="html">
+        <source>Terms of Use</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaFooterPrivacy" datatype="html">
+        <source>Privacy Policy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="milaContacts" datatype="html">
         <source>Contacts</source>
         <context-group purpose="location">
@@ -35298,6 +35316,30 @@
       </trans-unit>
       <trans-unit id="siteCookieChoice" datatype="html">
         <source> We store your choice in this browser. You can change it at any time under Cookie settings in the footer. Declining stops analytics and removes the analytics cookies. It does not affect the site or your collection reports. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieExcludeBrowser" datatype="html">
+        <source>Do not count my visits in this browser</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieBrowserExcluded" datatype="html">
+        <source> Visits are excluded even after you sign out. Your cookie choice is unchanged. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieAccountExcluded" datatype="html">
+        <source> Visits from this account are excluded from analytics. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieExclusions" datatype="html">
+        <source> Cookie settings also let you exclude visits from this browser, even after signing out. This setting does not change your consent. We exclude visits from internal accounts while signed in. We do not send your account ID or email address to Google Analytics. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
         </context-group>

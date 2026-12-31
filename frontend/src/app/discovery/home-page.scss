@@ -17,11 +17,12 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: min(52vw, calc(100svh - 104px), 760px);
+  // On the 900 × 600 photo, the cars span 15.5% of its width with 10.5% below the wheels.
+  --support-space: max(104px, 10.5vw);
+
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(max(20vw + 114px, 26vw + 24px), 1fr);
-  justify-items: center;
-  padding: 32px 0 28px;
+  grid-template-rows: auto 15.5vw minmax(var(--support-space), auto);
+  place-items: center;
   background: var(--discovery-secondary);
   color: var(--discovery-primary);
 }
@@ -30,7 +31,7 @@
   position: absolute;
   z-index: -1;
   // Reserve the bottom of the photograph for the support link on narrow screens.
-  inset: 0 0 max(0px, 104px - 10vw);
+  inset: 0 0 calc(var(--support-space) - 10.5vw);
   overflow: hidden;
 }
 
@@ -57,6 +58,7 @@
 .hero-copy {
   display: flex;
   width: min(calc(100% - 48px), 740px);
+  padding-block: clamp(40px, 32px + 1.8vw, 56px);
   flex-direction: column;
   align-items: center;
   gap: 16px;
@@ -100,7 +102,7 @@ h1 {
 
 .hero-support {
   display: inline-flex;
-  align-self: end;
+  grid-row: 3;
   min-height: 48px;
   max-width: calc(100% - 48px);
   align-items: center;
@@ -294,10 +296,6 @@ button:focus-visible {
 }
 
 @media (width <= 1000px) {
-  .discovery-hero {
-    padding-top: 32px;
-  }
-
   .hero-cars {
     top: auto;
     aspect-ratio: 3 / 2;
@@ -335,13 +333,6 @@ button:focus-visible {
 }
 
 @media (width <= 600px) {
-  .discovery-hero {
-    min-height: auto;
-    grid-template-rows: auto auto;
-    gap: calc(20vw + 56px);
-    padding-block: 36px 28px;
-  }
-
   .hero-cars::after {
     background: linear-gradient(
       var(--discovery-secondary),

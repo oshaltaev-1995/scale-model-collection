@@ -9,6 +9,7 @@ from enum import StrEnum
 from functools import lru_cache
 from typing import Any, Literal
 from urllib.parse import urlparse
+from uuid import UUID
 
 from pydantic import AnyHttpUrl, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -93,6 +94,9 @@ class Settings(BaseSettings):
     db_pool_timeout_seconds: int = Field(default=5, ge=1, le=30)
     health_readiness_timeout_seconds: float = Field(default=2.0, ge=0.25, le=10)
     public_app_url: AnyHttpUrl = AnyHttpUrl("http://localhost:4200")
+    analytics_excluded_user_ids: frozenset[UUID] = Field(
+        default_factory=frozenset, repr=False, exclude=True
+    )
     public_app_locale_path_en: str | None = None
     public_app_locale_path_ru: str | None = None
     debug: bool = False

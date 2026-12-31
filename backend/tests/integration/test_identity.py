@@ -132,7 +132,7 @@ async def _verify(client: AsyncClient, database: Database, settings: Settings) -
     assert response.status_code == 200
 
 
-async def _login(client: AsyncClient) -> None:
+async def _login(client: AsyncClient, *, analytics_excluded: bool = False) -> None:
     csrf = client.cookies.get("XSRF-TOKEN")
     response = await client.post(
         "/api/v1/auth/login",
@@ -140,6 +140,26 @@ async def _login(client: AsyncClient) -> None:
         json={"email": "owner@example.com", "password": "a secure password for tests"},
     )
     assert response.status_code == 200, response.text
+    assert response.json()["analytics_excluded"] is analytics_excluded
+
+
+@pytest.mark.integration
+async def test_site_analytics_exclusion_is_private_and_account_specific(
+    identity_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = identity_context
+    await _register(client)
+    await _verify(client, database, settings)
+    async with database.sessions() as session:
+        user_id = (await session.scalars(select(User.id))).one()
+    other_id = uuid4()
+    settings.analytics_excluded_user_ids = frozenset({user_id, other_id})
+    await _login(client, analytics_excluded=True)
+    me = await client.get("/api/v1/auth/me")
+    assert me.json()["analytics_excluded"] is True
+    assert str(other_id) not in me.text
+    settings.analytics_excluded_user_ids = frozenset({other_id})
+    assert (await client.get("/api/v1/auth/me")).json()["analytics_excluded"] is False
 
 
 @pytest.mark.integration

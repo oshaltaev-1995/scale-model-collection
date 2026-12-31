@@ -314,6 +314,19 @@ describe('AuthService sign-out across tabs', () => {
     expect(auth.user()).toBeNull();
   });
 
+  it('announces sign-in without sharing account details with other tabs', async () => {
+    const { auth, channel, http } = setup();
+    const observed = vi.fn();
+    auth.signedInElsewhere.subscribe(observed);
+    const login = firstValueFrom(auth.login(user.email, 'test-only'));
+    http.expectOne('/api/v1/auth/login').flush({ ...user, analytics_excluded: true });
+    await login;
+    expect(channel.postMessage).toHaveBeenCalledExactlyOnceWith('signed-in');
+    channel.onmessage?.({ data: 'signed-in' });
+    expect(observed).toHaveBeenCalledOnce();
+    http.verify();
+  });
+
   it('leaves the private page once without re-sending a logout request', () => {
     const { auth, channel, navigate, http } = setup();
     channel.onmessage?.({ data: 'other' });
@@ -355,6 +368,42 @@ describe('AuthService initialization', () => {
     expect(await result).toBeNull();
     expect(auth.initialized()).toBe(true);
     expect(auth.initializationFailed()).toBe(false);
+  });
+
+  it('does not replace a successful internal login with an earlier guest response', async () => {
+    const { auth, controller } = setup();
+    const bootstrap = firstValueFrom(auth.ensureInitialized());
+    controller.expectOne('/api/v1/auth/csrf').flush({ code: 'AUTH_CSRF_READY' });
+    const guest = controller.expectOne('/api/v1/auth/me');
+    const login = firstValueFrom(auth.login(user.email, 'test-only'));
+    const internal = { ...user, analytics_excluded: true };
+    controller.expectOne('/api/v1/auth/login').flush(internal);
+    guest.flush({}, { status: 401, statusText: 'Unauthorized' });
+    expect(await login).toEqual(internal);
+    expect(await bootstrap).toEqual(internal);
+    expect(auth.user()).toEqual(internal);
+    controller.verify();
+  });
+
+  it('checks restored sessions without replacing the open page owner', async () => {
+    const { auth, controller } = setup();
+    auth.user.set(user);
+    for (const [body, expected] of [
+      [user, false],
+      [{ ...user, analytics_excluded: true }, false],
+      [{ ...user, analytics_excluded: false }, true],
+    ] as const) {
+      const allowed = firstValueFrom(auth.mayMeasureCurrentSession());
+      controller.expectOne('/api/v1/auth/me').flush(body);
+      expect(await allowed).toBe(expected);
+    }
+    for (const status of [401, 503]) {
+      const allowed = firstValueFrom(auth.mayMeasureCurrentSession());
+      controller.expectOne('/api/v1/auth/me').flush({}, { status, statusText: 'Unavailable' });
+      expect(await allowed).toBe(status === 401);
+    }
+    expect(auth.user()).toEqual(user);
+    controller.verify();
   });
 
   it('exposes a retryable state for a failed session probe and recovers', async () => {

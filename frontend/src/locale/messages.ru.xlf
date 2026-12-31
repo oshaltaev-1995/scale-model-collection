@@ -35342,6 +35342,27 @@
           <context context-type="sourcefile">src/app/core/catalogue-report.ts</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="milaFooterLegal" datatype="html">
+        <source>Legal and privacy</source>
+        <target state="final">Документы и конфиденциальность</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaFooterTerms" datatype="html">
+        <source>Terms of Use</source>
+        <target state="final">Соглашение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaFooterPrivacy" datatype="html">
+        <source>Privacy Policy</source>
+        <target state="final">Конфиденциальность</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="milaContacts" datatype="html">
         <source>Contacts</source>
         <target state="final">Контакты</target>
@@ -40180,6 +40201,34 @@
       <trans-unit id="siteCookieChoice" datatype="html">
         <source> We store your choice in this browser. You can change it at any time under Cookie settings in the footer. Declining stops analytics and removes the analytics cookies. It does not affect the site or your collection reports. </source>
         <target state="final">Мы сохраняем ваш выбор в этом браузере. Изменить его можно в любой момент через «Настройки cookie» внизу страницы. При отказе мы прекращаем сбор аналитики и удаляем аналитические cookie. Все возможности сайта, включая отчёты по коллекции, остаются доступными.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/legal/legal-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieExcludeBrowser" datatype="html">
+        <source>Do not count my visits in this browser</source>
+        <target state="final">Не учитывать мои посещения в этом браузере</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieBrowserExcluded" datatype="html">
+        <source> Visits are excluded even after you sign out. Your cookie choice is unchanged. </source>
+        <target state="final">Визиты не учитываются даже после выхода из аккаунта. Ваш выбор в отношении cookie сохраняется.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieAccountExcluded" datatype="html">
+        <source> Visits from this account are excluded from analytics. </source>
+        <target state="final">Посещения с этого аккаунта не учитываются в аналитике.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/cookie-notice.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="siteCookieExclusions" datatype="html">
+        <source> Cookie settings also let you exclude visits from this browser, even after signing out. This setting does not change your consent. We exclude visits from internal accounts while signed in. We do not send your account ID or email address to Google Analytics. </source>
+        <target state="final">В «Настройках cookie» можно исключить из аналитики посещения из этого браузера, в том числе после выхода из аккаунта. Эта настройка не меняет ваш выбор в отношении cookie. Посещения с внутренних аккаунтов мы не учитываем, пока пользователь в них авторизован. Мы не передаём в Google Analytics адрес электронной почты и идентификатор аккаунта.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
         </context-group>

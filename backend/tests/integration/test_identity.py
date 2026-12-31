@@ -395,6 +395,11 @@ async def test_verification_login_session_csrf_logout_and_tenant_boundary(
     identity_context: tuple[AsyncClient, Database, Settings],
 ) -> None:
     client, database, settings = identity_context
+    guest = await client.get("/api/v1/auth/csrf")
+    assert guest.status_code == 200
+    assert guest.headers["X-OMA-Guest"] == "1"
+    assert "no-store" in guest.headers["Cache-Control"]
+    assert (await client.get("/api/v1/auth/me")).status_code == 401
     await _register(client)
     await _verify(client, database, settings)
     await _login(client)
@@ -405,7 +410,9 @@ async def test_verification_login_session_csrf_logout_and_tenant_boundary(
     collection_id = me.json()["default_collection_id"]
     own = await client.get(f"/api/v1/auth/collections/{collection_id}")
     assert own.status_code == 200
-    assert (await client.get("/api/v1/auth/csrf")).status_code == 200
+    signed_in = await client.get("/api/v1/auth/csrf")
+    assert signed_in.status_code == 200
+    assert "X-OMA-Guest" not in signed_in.headers
     session_csrf = client.cookies.get("XSRF-TOKEN")
     second_client = AsyncClient(
         transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN

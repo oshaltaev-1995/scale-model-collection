@@ -44,11 +44,18 @@
     return;
   }
 
-  fetch('/api/v1/auth/me', {
+  const options = {
     credentials: 'same-origin',
+    cache: 'no-store',
     headers: { Accept: 'application/json' },
-  })
-    .then((response) => (response.ok ? response.json() : null))
+  };
+  fetch('/api/v1/auth/csrf', options)
+    .then((response) =>
+      response.ok && response.headers.get('X-OMA-Guest') === '1'
+        ? null
+        : fetch('/api/v1/auth/me', options),
+    )
+    .then((response) => (response?.ok ? response.json() : null))
     .then((user) =>
       go(supported.has(user?.preferred_locale) ? user.preferred_locale : fallbackLocale()),
     )

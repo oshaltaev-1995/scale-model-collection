@@ -107,10 +107,11 @@ export class AuthService {
     if (this.initialization) return this.initialization;
     const revision = ++this.revision;
     this.initialization = this.bootstrapCsrf().pipe(
-      map(() => true),
-      catchError(() => of(false)),
-      switchMap((csrfAvailable) =>
-        this.http.get<AuthUser>(`${this.apiBase}/auth/me`).pipe(
+      catchError(() => of(null)),
+      switchMap((csrf) => {
+        if (csrf?.guest) return of({ user: null, failed: false });
+        const csrfAvailable = csrf !== null;
+        return this.http.get<AuthUser>(`${this.apiBase}/auth/me`).pipe(
           map((user) => ({ user, failed: !csrfAvailable || !user })),
           catchError((error: unknown) =>
             of({
@@ -118,8 +119,8 @@ export class AuthService {
               failed: !csrfAvailable || !this.isExpectedGuest(error),
             }),
           ),
-        ),
-      ),
+        );
+      }),
       map((result) => {
         // A late guest probe must never replace a newer login or a retry.
         if (revision !== this.revision) return this.user();
@@ -140,8 +141,13 @@ export class AuthService {
     return this.ensureInitialized();
   }
 
-  bootstrapCsrf(): Observable<StatusResponse> {
-    return this.http.get<StatusResponse>(`${this.apiBase}/auth/csrf`);
+  bootstrapCsrf(): Observable<StatusResponse & { guest: boolean }> {
+    return this.http.get<StatusResponse>(`${this.apiBase}/auth/csrf`, { observe: 'response' }).pipe(
+      map(({ body, headers }) => ({
+        code: body?.code ?? '',
+        guest: body?.code === 'AUTH_CSRF_READY' && headers.get('X-OMA-Guest') === '1',
+      })),
+    );
   }
 
   loadCurrentUser(): void {

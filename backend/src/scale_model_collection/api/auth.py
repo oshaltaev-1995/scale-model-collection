@@ -128,7 +128,12 @@ async def csrf_bootstrap(
     settings = request.app.state.settings
     csrf = create_anonymous_csrf(settings)
     raw_session = request.cookies.get(settings.session_cookie_name)
-    if raw_session:
+    response.headers["Cache-Control"] = "private, no-store"
+    # This hint only skips a redundant identity request on a fresh visit.
+    # An existing cookie must always go through normal session validation.
+    if not raw_session:
+        response.headers["X-OMA-Guest"] = "1"
+    else:
         now = utcnow()
         row = (
             await session.execute(

@@ -360,6 +360,19 @@ describe('AuthService initialization', () => {
     };
   }
 
+  it('skips the protected identity request only for a confirmed guest', async () => {
+    const { auth, controller } = setup();
+    const result = firstValueFrom(auth.ensureInitialized());
+    controller
+      .expectOne('/api/v1/auth/csrf')
+      .flush({ code: 'AUTH_CSRF_READY' }, { headers: { 'X-OMA-Guest': '1' } });
+    expect(await result).toBeNull();
+    controller.expectNone('/api/v1/auth/me');
+    expect(auth.initialized()).toBe(true);
+    expect(auth.initializationFailed()).toBe(false);
+    controller.verify();
+  });
+
   it('treats a normal 401 probe as an initialized guest', async () => {
     const { auth, controller } = setup();
     const result = firstValueFrom(auth.ensureInitialized());

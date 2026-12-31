@@ -245,7 +245,8 @@ export class SiteAnalyticsService {
       const script = this.doc.createElement('script');
       script.async = true;
       script.referrerPolicy = 'no-referrer';
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      // Let the browser use script-src. The worker's fetch would need a wider connect-src.
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}&ngsw-bypass=1`;
       this.doc.head.append(script);
     } else {
       w.gtag?.('set', fields);

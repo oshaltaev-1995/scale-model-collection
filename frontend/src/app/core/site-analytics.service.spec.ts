@@ -113,7 +113,7 @@ describe('public site analytics', () => {
     expect(localStorage.getItem(preference)).toBe('granted');
     const script = document.querySelector<HTMLScriptElement>(selector);
     expect(script?.src).toBe(
-      'https://www.googletagmanager.com/gtag/js?id=' + production.measurementId,
+      `https://www.googletagmanager.com/gtag/js?id=${production.measurementId}&ngsw-bypass=1`,
     );
     expect(script?.referrerPolicy).toBe('no-referrer');
     expect(commands().filter(([type]) => type === 'consent')).toEqual(

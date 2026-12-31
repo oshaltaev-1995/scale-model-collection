@@ -42,7 +42,8 @@ export const appConfig: ApplicationConfig = {
       }),
       ...(nativeRuntimeAvailable() ? [withHashLocation()] : []),
     ),
-    provideServiceWorker('ngsw-worker.js', {
+    // Refresh installed workers that still have the pre-analytics connect-src policy.
+    provideServiceWorker('ngsw-worker.js?v=2', {
       enabled: !isDevMode() && !nativeRuntimeAvailable(),
       registrationStrategy: 'registerWhenStable:30000',
     }),

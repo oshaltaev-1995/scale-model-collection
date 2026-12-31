@@ -432,6 +432,29 @@ describe('LocalCollectionService', () => {
     expect(new Set(items.map((item) => item.id)).size).toBe(3);
   });
 
+  it('exports only the personal file when a model uses catalogue artwork', async () => {
+    const shelf = await service.createCollection('A');
+    const reference = { id: crypto.randomUUID(), name: 'RAF 2203' };
+    const item = await service.saveItem(shelf.id, {
+      name: reference.name,
+      catalogueItemId: reference.id,
+      catalogueReference: reference,
+    });
+    const files = async () => {
+      const backup = await service.exportPortableZip(shelf.id);
+      return unzipSync(new Uint8Array(await backup.arrayBuffer()));
+    };
+    const metadata = ['collection.xlsx', 'data.json', 'manifest.json'];
+    expect(Object.keys(await files()).sort()).toEqual(metadata);
+    await service.addPhoto(item.id, image(42, 'private.jpg'));
+    const exported = await files();
+    const photos = Object.keys(exported).filter((key) => key.startsWith('photos/'));
+    expect(photos).toHaveLength(1);
+    expect(Object.keys(exported).sort()).toEqual([...metadata, ...photos]);
+    expect([...exported[photos[0]]]).toEqual([42]);
+    expect(new TextDecoder().decode(exported['data.json'])).not.toContain('catalogue-media/');
+  });
+
   it('MP-18 preserves one catalogue reference for five physical copies in a re-export', async () => {
     const a = await service.createCollection('A');
     const reference = { id: crypto.randomUUID(), name: 'RAF 2203' };

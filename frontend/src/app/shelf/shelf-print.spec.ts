@@ -105,6 +105,31 @@ describe('Printing across shelves', () => {
     };
   }
 
+  it('requests only the display preview for a catalogue item in an archived list', async () => {
+    const urls: string[] = [];
+    vi.stubGlobal(
+      'Image',
+      class {
+        naturalWidth = 960;
+        naturalHeight = 640;
+        set src(value: string) {
+          urls.push(value);
+        }
+        decode = () => Promise.resolve();
+      },
+    );
+    const shelf = source('collection', 1);
+    const row = (await shelf.fetchPage(1, 1)).items[0];
+    row.display_image = {
+      source: 'catalogue',
+      url: 'gallery.webp',
+      zoom_url: 'zoom.webp',
+      attribution_required: false,
+    } as ShelfCard['display_image'];
+    await renderShelfPdf({ ...options(), ...shelf, list: true });
+    expect(urls.filter((url) => url.endsWith('.webp'))).toEqual(['gallery.webp']);
+  });
+
   it('starts each shelf on a new sheet, skips empty ones and counts copies across shelves', async () => {
     const opts = options();
     const empty = source('duplicates', 0);

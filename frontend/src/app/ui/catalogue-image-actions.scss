@@ -122,6 +122,11 @@
         height: 32px;
       }
     }
+
+    // Keep the glyph visible over dark personal photos without covering the image.
+    :host(.personal-photo) .zoom-affordance svg {
+      filter: drop-shadow(0 0 0.75px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+    }
   }
 }
 

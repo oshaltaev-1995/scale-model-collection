@@ -33,6 +33,7 @@
     />
     <app-catalogue-image-actions
       class="collection-image"
+      [class.personal-photo]="!!active()"
       [expanded]="viewer()"
       (zoomed)="viewer.set(true)"
     />

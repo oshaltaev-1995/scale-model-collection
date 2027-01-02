@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import {
@@ -9,9 +9,9 @@ import {
 import { CatalogueGroupingsPage } from './catalogue-groupings-page';
 
 describe('CatalogueGroupingsPage', () => {
-  async function render() {
+  async function render(selected = false) {
     const group = {
-      key: 'set-123',
+      key: selected ? 'saratov-historical-lineage-v1' : 'set-123',
       display_name_en: 'Rally',
       display_name_ru: 'Rally',
       item_count: 2,
@@ -26,7 +26,8 @@ describe('CatalogueGroupingsPage', () => {
     }));
     const response = { group, items, total: 2, page: 1, page_size: 100 };
     const api = {
-      presentationGroups: () => of([group]),
+      presentationGroups: () =>
+        of(selected ? [{ ...group, key: 'other', display_name_en: 'Unrelated' }, group] : [group]),
       changeGroupingState: vi.fn().mockReturnValue(of(undefined)),
       errorMessage: () => 'Try again',
       groupingMembers: vi.fn().mockReturnValue(of(response)),
@@ -44,7 +45,22 @@ describe('CatalogueGroupingsPage', () => {
     };
     TestBed.configureTestingModule({
       imports: [CatalogueGroupingsPage],
-      providers: [provideRouter([]), { provide: CatalogueAuthoringService, useValue: api }],
+      providers: [
+        provideRouter([]),
+        { provide: CatalogueAuthoringService, useValue: api },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              queryParamMap: convertToParamMap(
+                selected
+                  ? { edit: group.key, return: '/catalogue?cataloguePage=2#catalogue-makers-title' }
+                  : {},
+              ),
+            },
+          },
+        },
+      ],
     });
     const fixture = TestBed.createComponent(CatalogueGroupingsPage);
     const root: HTMLElement = fixture.nativeElement;
@@ -74,6 +90,30 @@ describe('CatalogueGroupingsPage', () => {
     await settle();
     return { api, root, group, fill, click };
   }
+
+  it('opens the requested Saratov record and links its own logo, preserving catalogue state', async () => {
+    const { api, root, group, fill, click } = await render(true);
+    expect(api.groupingMembers).toHaveBeenCalledWith(group.key, 1);
+    expect(api.groupingMembers).not.toHaveBeenCalledWith('other', 1);
+    const back = '/catalogue?cataloguePage=2#catalogue-makers-title';
+    expect(root.querySelector('.mila-editor-back')?.getAttribute('href')).toBe(back);
+    const logo = new URL(
+      root.querySelector('a[href^="/catalogue/logos"]')!.getAttribute('href')!,
+      'https://example.test',
+    );
+    expect(Object.fromEntries(logo.searchParams)).toEqual({
+      kind: 'manufacturer_group',
+      target: 'saratov-lineage',
+      locale_scope: 'en',
+      returnTo: back,
+    });
+    await fill('#group-title', 'Saratov');
+    await click('.metadata .save');
+    expect(api.saveGrouping).toHaveBeenCalledWith(
+      expect.objectContaining({ display_name_en: 'Saratov' }),
+      group,
+    );
+  });
 
   it('creates a grouping with an optional translation and disables membership edits while dirty', async () => {
     const { api, root, fill, click } = await render();

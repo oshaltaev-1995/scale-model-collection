@@ -7,7 +7,10 @@ import { canAdministerSite } from '../core/catalogue-access';
 @Component({
   selector: 'app-catalogue-edit-link',
   imports: [RouterLink],
-  host: { '[class.inline]': 'inline()' },
+  host: {
+    '[class.inline]': 'inline()',
+    '[class.tile]': '!inline() && kind() !== "items"',
+  },
   template: `
     @if (allowed() && identity()) {
       <a
@@ -32,7 +35,9 @@ import { canAdministerSite } from '../core/catalogue-access';
   styleUrl: './catalogue-edit-link.scss',
 })
 export class CatalogueEditLink {
-  readonly kind = input<'items' | 'manufacturers' | 'series' | 'manufacturer_group'>('items');
+  readonly kind = input<'items' | 'manufacturers' | 'series' | 'manufacturer_group' | 'grouping'>(
+    'items',
+  );
   readonly inline = input(false);
   readonly identity = input.required<string>();
   private readonly auth = inject(AuthService);
@@ -44,6 +49,7 @@ export class CatalogueEditLink {
   protected accessibleLabel(): string {
     if (this.kind() === 'manufacturers')
       return $localize`:@@catalogueContextEditManufacturer:Edit manufacturer`;
+    if (this.kind() === 'grouping') return $localize`:@@catalogueContextEditGrouping:Edit grouping`;
     if (this.kind() === 'series') return $localize`:@@catalogueContextEditSeries:Edit series`;
     if (this.kind() === 'manufacturer_group')
       return $localize`:@@catalogueContextEditGroupLogo:Edit section logo`;
@@ -52,6 +58,7 @@ export class CatalogueEditLink {
 
   protected editorLink(): string[] {
     if (this.kind() === 'items') return ['/catalogue/manage/items', this.identity()];
+    if (this.kind() === 'grouping') return ['/admin/catalogue-groupings'];
     if (this.kind() === 'manufacturer_group') return ['/catalogue/logos'];
     return ['/catalogue/manage'];
   }
@@ -61,6 +68,7 @@ export class CatalogueEditLink {
     const returnUrl = navigation?.finalUrl
       ? this.router.serializeUrl(navigation.finalUrl)
       : this.router.url || '/catalogue';
+    if (this.kind() === 'grouping') return { edit: this.identity(), return: returnUrl };
     if (this.kind() === 'manufacturer_group') {
       return {
         kind: this.kind(),

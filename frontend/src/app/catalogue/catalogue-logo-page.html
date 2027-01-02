@@ -7,7 +7,9 @@
   >
     @if (!embedded()) {
       <nav class="breadcrumb">
-        <a [routerLink]="returnTo" i18n="@@catalogueBackToWorkspace">Back to Catalogue workspace</a>
+        <a [routerLink]="returnLink" i18n="@@catalogueBackToWorkspace"
+          >Back to Catalogue workspace</a
+        >
       </nav>
 
       <header class="page-heading">

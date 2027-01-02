@@ -40,6 +40,27 @@
   }
 }
 
+:host(.tile) {
+  inset: 2px 2px auto auto;
+
+  a {
+    color: #fff;
+    svg {
+      width: 19px;
+      height: 19px;
+      filter: none;
+    }
+
+    &:is(:hover, :active) {
+      color: var(--mila-accent-on-navy);
+    }
+
+    &:focus-visible {
+      outline-color: #fff;
+    }
+  }
+}
+
 :host(.inline) {
   position: static;
   inset: auto;

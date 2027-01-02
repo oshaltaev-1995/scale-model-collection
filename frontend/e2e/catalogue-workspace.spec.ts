@@ -479,6 +479,7 @@ test(
     await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Manufacturers' })).toBeVisible();
     await expect(page.locator('app-catalogue-card')).toHaveCount(0);
+    await expect(page.locator('.catalogue-overview-grid app-catalogue-edit-link a')).toHaveCount(0);
     await expect(page.getByRole('link', { name: /Saratov line/ })).toContainText(
       'In my collection: 1 model',
     );
@@ -660,6 +661,41 @@ for (const mobile of [false, true]) {
         }
         await pencil.click();
         await expect(page).toHaveURL(new RegExp(`/catalogue/manage/items/${catalogueId}\\?`));
+      },
+    );
+
+    test(
+      'maker and series pencils leave the logo, title and counts clear',
+      { tag: '@web-release' },
+      async ({ page }) => {
+        await mockOwnerCatalogueTools(page);
+        const name = 'Start Scale Models (SSM)';
+        const maker = { ...catalogueItem.manufacturer, name, item_count: 524 };
+        await page.route('**/api/v1/catalogue/manufacturers?**', (route) =>
+          route.fulfill(json({ items: [maker], page: 1, total: 1, page_size: 100 })),
+        );
+        for (const [url, tile] of [
+          ['', page.locator('.catalogue-overview-grid > li').filter({ hasText: name })],
+          [`/manufacturers/${deagostiniId}`, page.locator('.taxonomy-cards > li').first()],
+        ] as const) {
+          await page.goto(`${englishOrigin}/catalogue${url}`);
+          const pencil = tile.locator('app-catalogue-edit-link a');
+          await expect(pencil).toHaveCSS('color', 'rgb(255, 255, 255)');
+          await expect(pencil).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+          await expect(pencil.locator('svg')).toHaveCSS('width', '19px');
+          await expect(pencil.locator('svg')).toHaveCSS('filter', 'none');
+          await page.evaluate(() => document.fonts.ready);
+          const hit = (await pencil.boundingBox())!;
+          expect(hit).toMatchObject({ width: 44, height: 44 });
+          for (const detail of ['.catalogue-logo, .series-logo', 'strong', 'small']) {
+            const box = (await tile.locator(detail).first().boundingBox())!;
+            expect(box.x + box.width <= hit.x || box.y >= hit.y + hit.height).toBe(true);
+          }
+          if (!mobile) {
+            await pencil.hover();
+            await expect(pencil).toHaveCSS('color', 'rgb(218, 84, 88)');
+          }
+        }
       },
     );
 

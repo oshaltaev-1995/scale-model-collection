@@ -174,6 +174,7 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
   protected publicAttribution = '';
   protected rightsConfirmed = false;
   protected returnTo = '/catalogue/manage';
+  protected returnLink = this.router.parseUrl(this.returnTo);
   private commandKey = crypto.randomUUID();
 
   constructor() {
@@ -278,7 +279,10 @@ export class CatalogueLogoPage implements OnInit, OnChanges, OnDestroy {
     const requestedScope = params.get('locale_scope');
     if (this.isLocaleScope(requestedScope)) this.localeScope = requestedScope;
     const requestedReturn = params.get('returnTo');
-    if (requestedReturn) this.returnTo = safeCatalogueEditorReturn(requestedReturn);
+    if (requestedReturn) {
+      this.returnTo = safeCatalogueEditorReturn(requestedReturn);
+      this.returnLink = this.router.parseUrl(this.returnTo);
+    }
     this.targetKey = params.get('target') ?? '';
     this.queueTargetSearch('');
     if (this.targetKey) void this.loadTarget();

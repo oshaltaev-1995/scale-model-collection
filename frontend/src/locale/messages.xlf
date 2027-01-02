@@ -30219,6 +30219,12 @@
           <context context-type="linenumber">41,46</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueContextEditGrouping" datatype="html">
+        <source>Edit grouping</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-edit-link.ts</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="catalogueContextEditGroupLogo" datatype="html">
         <source>Edit section logo</source>
         <context-group purpose="location">

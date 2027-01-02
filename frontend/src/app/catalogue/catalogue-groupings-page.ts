@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom, Observable } from 'rxjs';
 import {
   AuthoringItemPage,
@@ -30,7 +30,11 @@ import { CatalogueEditorFeedback } from './catalogue-editor-feedback';
 import { GroupingActions } from './grouping-actions';
 import { groupingLabel } from './grouping-label';
 import { localizedCountNoun } from '../core/localized-count';
-import { EditorLeaveState, EditorUnsavedChangesDialog } from '../ui/editor-unsaved-changes';
+import {
+  EditorLeaveState,
+  EditorUnsavedChangesDialog,
+  safeCatalogueEditorReturn,
+} from '../ui/editor-unsaved-changes';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { CataloguePagination } from './catalogue-pagination';
 
@@ -52,6 +56,11 @@ type Member = CatalogueGroupingMember;
 })
 export class CatalogueGroupingsPage implements OnInit {
   private readonly api = inject(CatalogueAuthoringService);
+  private readonly params = inject(ActivatedRoute).snapshot.queryParamMap;
+  private readonly requestedGroup = this.params.get('edit');
+  protected readonly returnUrl = this.params.has('return')
+    ? inject(Router).parseUrl(safeCatalogueEditorReturn(this.params.get('return')))
+    : null;
   private readonly locale = inject(LOCALE_ID);
   protected readonly ru = this.locale.startsWith('ru');
   protected readonly leaveState = new EditorLeaveState();
@@ -125,7 +134,17 @@ export class CatalogueGroupingsPage implements OnInit {
     try {
       const groups = await firstValueFrom(this.api.presentationGroups(undefined, true));
       this.groups.set(groups);
-      await this.show(groups.find((g) => g.key === this.current()?.key) ?? groups[0] ?? null);
+      // A section link must never open the first unrelated grouping for editing.
+      const key = this.current()?.key ?? this.requestedGroup;
+      const selected = key ? groups.find((group) => group.key === key) : groups[0];
+      if (key && !selected) {
+        this.loaded.set(false);
+        this.problem.set(
+          $localize`:@@catalogueErrorNotFound:This Catalogue record is unavailable.`,
+        );
+        return;
+      }
+      await this.show(selected ?? null);
     } catch (e) {
       this.fail(e);
     } finally {

@@ -213,6 +213,32 @@ describe('CataloguePage', () => {
     TestBed.resetTestingModule();
   });
 
+  it.each(['is_owner_admin', 'is_site_admin'])(
+    'links the Saratov tile to its actual grouping for %s only',
+    (role) => {
+      queryParams.next(convertToParamMap({}));
+      fixture.detectChanges();
+      const root: HTMLElement = fixture.nativeElement;
+      const card = root
+        .querySelector('a[href="/catalogue/sections/saratov-lineage"]')!
+        .closest('li')!;
+      const link = () => card.querySelector('app-catalogue-edit-link a');
+      expect(link()).toBeNull();
+      const auth = TestBed.inject(AuthService) as unknown as {
+        user: WritableSignal<Record<string, string | boolean> | null>;
+      };
+      auth.user.set({ id: 'viewer', [role]: true });
+      fixture.detectChanges();
+      const target = new URL(link()!.getAttribute('href')!, 'https://example.test');
+      expect(target.pathname).toBe('/admin/catalogue-groupings');
+      expect(target.searchParams.get('edit')).toBe('saratov-historical-lineage-v1');
+      expect(link()!.getAttribute('aria-label')).toBe('Edit grouping');
+      auth.user.set(null);
+      fixture.detectChanges();
+      expect(link()).toBeNull();
+    },
+  );
+
   it('ignores legacy collection intent/ownership in current web browse and search', async () => {
     fixture.destroy();
     Object.assign(TestBed.inject(ReleaseFeatures), { personalCollectionsEnabled: false });

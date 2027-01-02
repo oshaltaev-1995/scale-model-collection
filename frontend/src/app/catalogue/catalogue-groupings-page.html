@@ -1,8 +1,12 @@
 <section class="sets" [attr.inert]="leaveState.open() ? '' : null">
-  <a class="mila-editor-back" routerLink="/admin">
+  <a class="mila-editor-back" [routerLink]="returnUrl ?? '/admin'">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
-    <span i18n="@@catalogueArchiveBackManagement">Back to Management</span></a
-  >
+    @if (returnUrl) {
+      <span i18n="@@catalogueReturnLink">Back to catalogue</span>
+    } @else {
+      <span i18n="@@catalogueArchiveBackManagement">Back to Management</span>
+    }
+  </a>
   <header>
     <h1 class="mila-editor-title" i18n="@@catalogueGroupingsTitle">Catalogue groupings</h1>
     <button
@@ -155,6 +159,19 @@
                     [queryParams]="g.key === historical ? {} : { group: g.key }"
                     i18n="@@catalogueOpenPublicRecord"
                     >Open in Catalogue</a
+                  >
+                }
+                @if (g.key === historical && !archived()) {
+                  <a
+                    routerLink="/catalogue/logos"
+                    [queryParams]="{
+                      kind: 'manufacturer_group',
+                      target: 'saratov-lineage',
+                      locale_scope: ru ? 'ru' : 'en',
+                      returnTo: returnUrl?.toString() ?? '/catalogue/sections/saratov-lineage',
+                    }"
+                    i18n="@@catalogueContextEditGroupLogo"
+                    >Edit section logo</a
                   >
                 }
                 <app-grouping-actions

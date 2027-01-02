@@ -13,7 +13,14 @@
           [scopeKey]="group.key"
         />
       }
-      @if (canAdministerSite(auth.user()) && current.landing_manufacturer_id) {
+      @if (canAdministerSite(auth.user()) && current.key === 'saratov-lineage') {
+        <app-catalogue-edit-link
+          headingAction
+          kind="grouping"
+          [identity]="saratovGroupKey"
+          [inline]="true"
+        />
+      } @else if (canAdministerSite(auth.user()) && current.landing_manufacturer_id) {
         <app-catalogue-edit-link
           headingAction
           kind="manufacturers"
@@ -88,7 +95,13 @@
         <ul class="catalogue-overview-grid">
           @for (catalogue of visibleCatalogues(); track catalogue.key) {
             <li>
-              @if (catalogue.landing_manufacturer_id || catalogue.key.startsWith('manufacturer:')) {
+              @if (catalogue.key === 'saratov-lineage') {
+                <app-catalogue-edit-link kind="grouping" [identity]="saratovGroupKey" />
+              } @else if (catalogue.key === 'soviet-factory-models') {
+                <app-catalogue-edit-link kind="manufacturer_group" [identity]="catalogue.key" />
+              } @else if (
+                catalogue.landing_manufacturer_id || catalogue.key.startsWith('manufacturer:')
+              ) {
                 <app-catalogue-edit-link
                   kind="manufacturers"
                   [identity]="catalogue.landing_manufacturer_id || catalogue.key.slice(13)"

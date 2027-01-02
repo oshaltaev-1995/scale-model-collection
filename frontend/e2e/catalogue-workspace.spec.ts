@@ -592,9 +592,14 @@ test(
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expectNoOverflow(page);
     const mobileBoxes = await overviewCards.evaluateAll((cards) =>
-      cards.map((card) => card.getBoundingClientRect().left),
+      cards.map((card) => {
+        const { left, top } = card.getBoundingClientRect();
+        return { left, top };
+      }),
     );
-    expect(new Set(mobileBoxes).size).toBe(1);
+    expect(new Set(mobileBoxes.map(({ left }) => left)).size).toBe(2);
+    expect(mobileBoxes[0].top).toBe(mobileBoxes[1].top);
+    expect(mobileBoxes[0].left).toBeLessThan(mobileBoxes[1].left);
     await capture(page, 'catalogue-overview-cards-en-390-light.png');
 
     await page.goto(`${russianOrigin}/catalogue`);
@@ -721,6 +726,8 @@ test(
     await mockCatalogue(page);
     await page.goto(`${englishOrigin}/catalogue/items/${canonicalId}`);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    // Wait for the initial route to finish before opening its navigation drawer.
+    await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
     const drawer = page.getByRole('dialog', { name: 'Navigate' });
     const grid = page.locator('.catalogue-overview-grid');
     // Both entering the grid and selecting Catalogue again must close the drawer.

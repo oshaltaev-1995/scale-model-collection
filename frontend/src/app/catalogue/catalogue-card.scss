@@ -32,8 +32,8 @@
   text-decoration: none;
 }
 
-.catalogue-card:hover strong {
-  color: #a8393c;
+.catalogue-card:is(:hover, :focus-visible) strong {
+  color: var(--mila-accent-on-navy);
   text-decoration: none;
 }
 
@@ -116,6 +116,10 @@
   align-items: center;
   color: #f5efe8;
   text-underline-offset: 3px;
+}
+
+.card-matches a:is(:hover, :focus-visible) {
+  color: var(--mila-accent-on-navy);
 }
 
 .card-matches a:focus-visible {

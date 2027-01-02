@@ -130,8 +130,8 @@ a:hover {
   color: #f5efe8;
   text-decoration: none;
 }
-.catalogue-overview-grid a:hover strong {
-  color: #a8393c;
+.catalogue-overview-grid a:is(:hover, :focus-visible) strong {
+  color: var(--mila-accent-on-navy);
   text-decoration: none;
 }
 .catalogue-logo {

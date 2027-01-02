@@ -628,6 +628,72 @@ test(
   },
 );
 
+for (const mobile of [false, true]) {
+  test.describe(mobile ? 'phone' : 'desktop', () => {
+    test.use({
+      hasTouch: mobile,
+      isMobile: mobile,
+      viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 1000 },
+    });
+
+    test(
+      'owner Catalogue photo pencil stays unframed',
+      { tag: '@web-release' },
+      async ({ page }) => {
+        await mockOwnerCatalogueTools(page);
+        await mockPublishedCatalogueImages(page);
+        await page.goto(`${englishOrigin}/catalogue/search`);
+        const pencil = page.getByRole('link', { name: 'Edit Catalogue card' });
+        await expect(pencil).toHaveCSS('width', '44px');
+        await expect(pencil).toHaveCSS('height', '44px');
+        await expect(pencil).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        await expect(pencil).toHaveCSS('border-width', '0px');
+        await expect(pencil).toHaveCSS('box-shadow', 'none');
+        await expect(pencil.locator('svg')).toHaveCSS('width', '24px');
+        await expect(pencil.locator('svg')).toHaveCSS('filter', /drop-shadow/);
+        if (!mobile) {
+          await pencil.focus();
+          await expect(pencil).toHaveCSS('outline-style', 'solid');
+          await pencil.hover();
+          await expect(pencil).toHaveCSS('color', 'rgb(168, 57, 60)');
+          await expect(pencil).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        }
+        await pencil.click();
+        await expect(page).toHaveURL(new RegExp(`/catalogue/manage/items/${catalogueId}\\?`));
+      },
+    );
+
+    test(
+      'owner Catalogue pencils match on dark headings and stay distinct from image overlays',
+      { tag: '@web-release' },
+      async ({ page }) => {
+        await mockOwnerCatalogueTools(page);
+        for (const [url, label] of [
+          [`manufacturers/${deagostiniId}`, 'Edit manufacturer'],
+          [`items/${catalogueId}`, 'Edit model'],
+        ]) {
+          await page.goto(`${englishOrigin}/catalogue/${url}`);
+          const pencil = page.getByRole('link', { name: label, exact: true });
+          await expect(pencil).toHaveCSS('width', '44px');
+          await expect(pencil).toHaveCSS('height', '44px');
+          await expect(pencil).toHaveCSS('border-radius', '50%');
+          await expect(pencil).toHaveCSS('border', '1px solid rgba(245, 239, 232, 0.8)');
+          await expect(pencil).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+          await expect(pencil.locator('svg')).toHaveCSS('color', 'rgb(255, 255, 255)');
+          if (!mobile) {
+            await pencil.focus();
+            await expect(pencil).toHaveCSS('outline', 'rgb(245, 239, 232) solid 3px');
+            await pencil.hover();
+            await expect(pencil).toHaveCSS('border', '1px solid rgba(245, 239, 232, 0.8)');
+            await expect(pencil).toHaveCSS('background-color', 'rgba(245, 239, 232, 0.12)');
+            await expect(pencil.locator('svg')).toHaveCSS('color', 'rgb(218, 84, 88)');
+          }
+        }
+      },
+    );
+  });
+}
+
 test(
   'owner Catalogue tools and empty Favourites stay bounded at desktop and mobile widths',
   { tag: '@web-release' },

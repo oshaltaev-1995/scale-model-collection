@@ -176,8 +176,8 @@ h4 {
   font-size: 22px;
   color: #f5efe8;
 }
-.model:hover h4 {
-  color: #ee7476;
+.model:is(:hover, :focus-visible) h4 {
+  color: var(--mila-accent-on-navy);
 }
 .list {
   grid-template-columns: 1fr;

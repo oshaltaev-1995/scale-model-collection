@@ -96,8 +96,8 @@ h2 {
   color: #f5efe8;
 }
 
-.manufacturer-grid a:hover strong {
-  color: #a8393c;
+.manufacturer-grid a:is(:hover, :focus-visible) strong {
+  color: var(--mila-accent-on-navy);
 }
 
 .manufacturer-logo {

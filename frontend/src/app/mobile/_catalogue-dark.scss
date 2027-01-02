@@ -11,11 +11,6 @@ html.oma-handheld[data-theme='dark'] .phone-main {
     .list-heading-copy > p {
       color: var(--phone-muted);
     }
-    :is(.catalogue-overview-grid, .manufacturer-grid, .taxonomy-cards, .catalogue-card)
-      a:hover
-      strong,
-    .catalogue-card:hover strong,
-    .wishlist-card:has(> .card-open-link:hover) .card-body h3,
     .favourite-toggle:hover svg {
       color: var(--phone-red);
     }

@@ -56,3 +56,31 @@
   border-radius: 50%;
   box-shadow: none;
 }
+
+@mixin dark-heading {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(245 239 232 / 80%);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+
+  svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  &:is(:hover, :active) {
+    background: rgb(245 239 232 / 12%);
+    color: var(--mila-accent-on-navy);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #f5efe8;
+    outline-offset: 3px;
+  }
+}

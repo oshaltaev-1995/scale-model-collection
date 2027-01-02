@@ -28,7 +28,7 @@ a {
   font-weight: 400;
 }
 a:hover {
-  color: var(--mila-accent);
+  color: var(--mila-accent-on-navy);
   text-decoration: none;
 }
 a:focus-visible,
@@ -74,7 +74,7 @@ img {
 .project-logo::after {
   position: absolute;
   inset: 0;
-  background: var(--mila-accent);
+  background: var(--mila-accent-on-navy);
   mask: url('../../../public/brand/oma-verstas-primary-monochrome-light.svg') center / contain
     no-repeat;
   opacity: 0;
@@ -92,7 +92,7 @@ img {
   gap: clamp(6px, 1.65vw, 24px);
 }
 .utility-navigation .current-shelf {
-  color: #da5458;
+  color: var(--mila-accent-on-navy);
 }
 .utility-navigation > a,
 .utility-navigation .language-toggle,
@@ -112,7 +112,7 @@ img {
 }
 .utility-navigation .language-toggle:is(:hover, [aria-expanded='true']),
 .utility-navigation .utility-search:hover {
-  color: var(--mila-accent);
+  color: var(--mila-accent-on-navy);
 }
 svg {
   width: 30px;
@@ -260,7 +260,7 @@ svg {
 .catalogue-disclosure[aria-expanded='true'] {
   background: transparent;
   box-shadow: none;
-  color: var(--mila-accent);
+  color: var(--mila-accent-on-navy);
 }
 .catalogue-menu-scrim {
   position: fixed;

@@ -67,8 +67,8 @@ h2 {
   color: #f5efe8;
   text-decoration: none;
 }
-.taxonomy-cards a:hover strong {
-  color: #a8393c;
+.taxonomy-cards a:is(:hover, :focus-visible) strong {
+  color: var(--mila-accent-on-navy);
   text-decoration: none;
 }
 .taxonomy-cards strong {

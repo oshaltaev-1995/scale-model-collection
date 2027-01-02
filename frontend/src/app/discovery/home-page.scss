@@ -210,8 +210,8 @@ a:hover {
   text-decoration: none;
 }
 
-.manufacturer-card:hover strong {
-  color: #a8393c;
+.manufacturer-card:is(:hover, :focus-visible) strong {
+  color: var(--mila-accent-on-navy);
   text-decoration: none;
 }
 

@@ -1,4 +1,6 @@
 @use '../ui/edit-control';
+@use '../ui/phone-layout' as layout;
+@use '../ui/photo-action';
 
 :host {
   position: absolute;
@@ -6,9 +8,36 @@
   z-index: 2;
 }
 
-a {
-  @include edit-control.icon(44px);
-  box-shadow: 0 2px 4px #0002;
+@include layout.phone {
+  :host:not(.inline) {
+    inset: 2px 2px auto auto;
+  }
+}
+
+:host:not(.inline) a {
+  @include photo-action.unframed;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+
+  svg {
+    filter: photo-action.$outline;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #a8393c;
+    }
+  }
+
+  &:active {
+    color: #a8393c;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #a8393c;
+    outline-offset: -2px;
+  }
 }
 
 :host(.inline) {
@@ -19,7 +48,5 @@ a {
 }
 
 :host(.inline) a {
-  width: 48px;
-  height: 48px;
-  box-shadow: none;
+  @include edit-control.dark-heading;
 }

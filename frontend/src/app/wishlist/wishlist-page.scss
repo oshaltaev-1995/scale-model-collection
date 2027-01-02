@@ -79,8 +79,8 @@
   inset: 0;
   border-radius: inherit;
 }
-.wishlist-card:has(> .card-open-link:hover) .card-body h3 {
-  color: #a8393c;
+.wishlist-card:has(> .card-open-link:is(:hover, :focus-visible)) .card-body h3 {
+  color: var(--mila-accent-on-navy);
 }
 .card-image {
   align-items: center;

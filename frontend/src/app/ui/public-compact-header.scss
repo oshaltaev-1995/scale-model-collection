@@ -119,11 +119,11 @@
       :active,
       [aria-expanded='true']
     ) {
-    color: #da5458;
+    color: var(--mila-accent-on-navy);
   }
   @media (hover: hover) {
     .mila-header :is(.menu-toggle, .utility-account, .utility-search, .language-toggle):hover {
-      color: #da5458;
+      color: var(--mila-accent-on-navy);
     }
   }
   .user-menu {

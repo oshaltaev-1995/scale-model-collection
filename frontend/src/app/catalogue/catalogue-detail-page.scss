@@ -1,3 +1,5 @@
+@use '../ui/edit-control';
+
 :host {
   --smc-surface: #f5efe8;
   --smc-surface-raised: #f5efe8;
@@ -113,7 +115,7 @@
 }
 
 .record-maker-heading .record-maker:is(:hover, :focus-visible) {
-  color: var(--detail-maker-on-navy);
+  color: var(--mila-accent-on-navy);
   text-decoration: none;
 }
 
@@ -136,26 +138,9 @@
 }
 
 .model-edit {
+  @include edit-control.dark-heading;
   float: right;
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: 44px;
-  height: 44px;
   margin: 7px 0 0 16px;
-  border: 1px solid rgb(245 239 232 / 80%);
-  border-radius: 50%;
-  color: #fff;
-
-  &:hover {
-    background: rgb(245 239 232 / 12%);
-    color: #fff;
-  }
-
-  &:focus-visible {
-    outline: 3px solid #f5efe8;
-    outline-offset: 3px;
-  }
 }
 
 .detail-actions:empty {
@@ -250,7 +235,7 @@ a {
   text-decoration: none;
 }
 
-a:not(.button-link, .catalogue-return, .offer-item-link, .detail-breadcrumbs a):hover {
+a:not(.button-link, .catalogue-return, .offer-item-link, .detail-breadcrumbs a, .model-edit):hover {
   color: #a8393c;
   text-decoration: none;
 }

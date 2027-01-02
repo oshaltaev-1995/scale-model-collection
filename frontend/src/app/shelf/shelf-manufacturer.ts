@@ -36,6 +36,7 @@ export class ShelfManufacturer {
   protected readonly open = signal(false);
   protected readonly above = signal(false);
   protected readonly height = signal(440);
+  protected readonly inset = signal<number | null>(null);
   protected readonly term = signal('');
   private readonly choices = computed(() => {
     const counts = this.counts();
@@ -78,21 +79,34 @@ export class ShelfManufacturer {
           this.close();
         }
       };
+      const header = document.querySelector('.phone-bar');
+      const tabs = document.querySelector('.phone-tabs');
       const align = () => {
         const rect = this.trigger().nativeElement.getBoundingClientRect();
-        // Keep all rows reachable when the on-screen keyboard reduces the viewport.
+        // Native chrome remains fixed around the page. The keyboard can hide the tabs.
         const viewport = window.visualViewport;
-        const top = viewport?.offsetTop ?? 0;
-        const bottom = top + (viewport?.height ?? window.innerHeight);
-        const before = rect.top - top;
-        const after = bottom - rect.bottom;
-        if (after > bottom - top || before > bottom - top) {
+        const screenTop = viewport?.offsetTop ?? 0;
+        const screenBottom = screenTop + (viewport?.height ?? window.innerHeight);
+        const tabRect = tabs?.getBoundingClientRect();
+        const top = Math.max(screenTop, header?.getBoundingClientRect().bottom ?? 0);
+        const bottom = Math.min(screenBottom, tabRect?.height ? tabRect.top : screenBottom);
+        const offscreen = rect.bottom < top || rect.top > bottom;
+        const typing =
+          document.activeElement === field && viewport && viewport.height < window.innerHeight - 80;
+        if (offscreen && !typing) {
           this.open.set(false);
           return;
         }
+        const before = rect.top - top;
+        const after = bottom - rect.bottom;
         const above = after < 360 && before > after;
-        this.above.set(above);
-        this.height.set(Math.min(440, Math.max(138, (above ? before : after) - 18)));
+        const space = above ? before : after;
+        // On a very short screen a centred trigger leaves no room on either side
+        // for the search field and a complete option. Use the visible strip instead.
+        const overlay = offscreen || space < 156;
+        this.inset.set(overlay ? top + 6 - rect.top : null);
+        this.above.set(!overlay && above);
+        this.height.set(Math.max(0, Math.min(440, overlay ? bottom - top - 12 : space - 18)));
       };
       align();
       if (!window.matchMedia?.('(pointer:coarse)').matches) field.focus({ preventScroll: true });

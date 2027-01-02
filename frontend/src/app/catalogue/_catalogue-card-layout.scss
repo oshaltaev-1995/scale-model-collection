@@ -8,3 +8,46 @@
     width: 100%;
   }
 }
+
+// Shared by the homepage, catalogue, factory groups and series.
+@mixin phone-maker($logo, $count) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  gap: 8px;
+  padding: clamp(10px, 2.8vw, 12px);
+  border-radius: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  #{$logo} {
+    // When no mark exists, mirror the homepage initial. The name is already underneath.
+    --maker-label-size: 0px;
+    --maker-initial-size: 32px;
+    flex: none;
+    height: auto;
+    max-height: 144px;
+    aspect-ratio: 3 / 2;
+    border-radius: 10px;
+    padding: 8px;
+  }
+  strong {
+    // Give text the full line. A flex text node can lose the final letter after rotation in WebKit.
+    display: block;
+    width: 100%;
+    flex: 1 0 auto;
+    align-content: center;
+    overflow-wrap: break-word;
+    text-transform: none;
+    font:
+      400 clamp(14px, 3.8vw, 18px) / 1.25 'Russo One',
+      sans-serif;
+  }
+  #{$count} {
+    margin-top: auto;
+    color: #d3d6da;
+    font-size: clamp(12px, 3.2vw, 14px);
+    line-height: 1.4;
+  }
+}

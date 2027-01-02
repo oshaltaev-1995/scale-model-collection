@@ -1,3 +1,4 @@
+@use '../ui/phone-layout' as layout;
 @use 'catalogue-list-actions' as list;
 @use 'catalogue-card-layout';
 :host {
@@ -95,13 +96,6 @@
 a:hover {
   text-decoration: none;
 }
-.catalogue-results-heading h2 {
-  margin: 0;
-  font:
-    400 48px/1.2 'Russo One',
-    sans-serif;
-  text-transform: uppercase;
-}
 .catalogue-overview .catalogue-results-heading .ui-eyebrow {
   display: none;
 }
@@ -116,6 +110,7 @@ a:hover {
   list-style: none;
 }
 .catalogue-overview-grid li {
+  position: relative;
   min-width: 0;
 }
 .catalogue-overview-grid {
@@ -182,14 +177,12 @@ a:hover {
   min-width: 0;
   gap: 8px;
 }
-input,
 select,
 button {
   box-sizing: border-box;
   min-height: 44px;
   font: inherit;
 }
-input,
 select {
   width: 100%;
   min-width: 0;
@@ -206,15 +199,6 @@ button {
   background: #f5efe8;
   color: #192431;
   cursor: pointer;
-}
-button.primary {
-  background: #a8393c;
-  border-color: #a8393c;
-  color: #f5efe8;
-}
-button:disabled {
-  opacity: 0.5;
-  cursor: default;
 }
 .catalogue-results-heading p {
   margin: 0 0 20px;
@@ -240,15 +224,11 @@ button:disabled {
 .catalogue-state .clear-filters {
   @include list.clear-filters-button;
 }
-.inline-error {
-  color: var(--smc-danger, #9b2d20);
-}
 .section-count {
   color: #d3d6da;
 }
 a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
+button:focus-visible {
   outline: 3px solid #a8393c;
   outline-offset: 4px;
 }
@@ -290,18 +270,7 @@ summary:focus-visible {
   .catalogue-logo {
     padding: 12px;
   }
-  .catalogue-results-heading h2 {
-    font-size: 36px;
-  }
 }
-// Match the two-column logo frame while retaining the wider text area on narrow tablets.
-@media (540px < width < 592px) {
-  .catalogue-logo {
-    max-width: calc(50vw - 96px);
-    justify-self: center;
-  }
-}
-
 @media (width <= 540px) {
   .catalogue-header {
     gap: 20px;
@@ -337,21 +306,6 @@ summary:focus-visible {
   .catalogue-model-browser {
     padding: 24px 26px 40px;
   }
-  .catalogue-overview-grid,
-  .catalogue-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .catalogue-overview-grid a {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 20px;
-    text-align: center;
-  }
-  .catalogue-logo {
-    padding: 16px;
-  }
-  .catalogue-results-heading h2 {
-    font-size: 32px;
-  }
   .catalogue-context-filters {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -359,10 +313,6 @@ summary:focus-visible {
 
 #catalogue-makers-title {
   scroll-margin-block-start: 24px;
-}
-
-.catalogue-overview-grid li {
-  position: relative;
 }
 
 @include list.headings;
@@ -377,5 +327,25 @@ summary:focus-visible {
     min-height: 100px;
     grid-template-columns: minmax(0, 1fr);
     padding: 22px;
+  }
+}
+
+@include layout.phone {
+  .catalogue-overview,
+  .catalogue-model-browser {
+    padding-inline: clamp(16px, 5vw, 32px);
+  }
+  .catalogue-overview .catalogue-list-heading {
+    margin-bottom: 0;
+  }
+  .catalogue-overview-grid,
+  .catalogue-grid {
+    @include layout.phone-grid;
+  }
+  .catalogue-overview-grid a {
+    @include catalogue-card-layout.phone-maker('.catalogue-logo', 'small');
+  }
+  .catalogue-overview-copy {
+    display: contents;
   }
 }

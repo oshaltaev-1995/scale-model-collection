@@ -1,4 +1,6 @@
+@use '../ui/phone-layout' as layout;
 @use 'controls';
+@use '../catalogue/catalogue-card-layout';
 @include controls.controls;
 
 :host {
@@ -22,4 +24,12 @@ ul {
   gap: 16px;
   text-align: left;
   overflow-wrap: anywhere;
+}
+
+@include layout.phone {
+  // Override the native .shelves ul:not(.list) auto-fill grid in landscape.
+  :host ul.catalogue-grid:not(.list) {
+    @include catalogue-card-layout.align-card-rows;
+    @include layout.phone-grid;
+  }
 }

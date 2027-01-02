@@ -221,36 +221,42 @@
         (purge)="purge($event)"
       />
     } @else {
+      <ng-template #maker let-name let-id="id" let-sectionKey="sectionKey">
+        @if (sectionKey === 'saratov-lineage') {
+          <a
+            [routerLink]="['/catalogue/sections', sectionKey]"
+            [queryParams]="{ shelf: target() }"
+            >{{ name }}</a
+          >
+        } @else if (id) {
+          <a [routerLink]="['/catalogue/manufacturers', id]" [queryParams]="{ shelf: target() }">{{
+            name
+          }}</a>
+        } @else if (name) {
+          <a routerLink="/catalogue/search" [queryParams]="{ q: name, shelf: target() }">{{
+            name
+          }}</a>
+        } @else {
+          <span i18n="@@shelfUnknown">Manufacturer not specified</span>
+        }
+      </ng-template>
       @for (group of shelves(); track group.name) {
         <section class="maker">
-          <h3>
-            @if (group.sectionKey) {
-              <a
-                [routerLink]="['/catalogue/sections', group.sectionKey]"
-                [queryParams]="{ shelf: target() }"
-                >{{ group.name }}</a
-              >
-            } @else if (group.id) {
-              <a
-                [routerLink]="['/catalogue/manufacturers', group.id]"
-                [queryParams]="{ shelf: target() }"
-                >{{ group.name }}</a
-              >
-            } @else if (group.name) {
-              <a
-                routerLink="/catalogue/search"
-                [queryParams]="{ q: group.name, shelf: target() }"
-                >{{ group.name }}</a
-              >
-            } @else {
-              <span i18n="@@shelfUnknown">Manufacturer not specified</span>
-            }
-            @let count = groupCount(group.name, group.items.length);
-            @if (count !== undefined) {
-              <small>({{ formatCount(count) }})</small>
-            }
-          </h3>
-          <ul [class.list]="list()">
+          @if (!phoneGrid()) {
+            <h3>
+              <ng-container
+                *ngTemplateOutlet="
+                  maker;
+                  context: { $implicit: group.name, id: group.id, sectionKey: group.sectionKey }
+                "
+              />
+              @let count = groupCount(group.name, group.items.length);
+              @if (count !== undefined) {
+                <small>({{ formatCount(count) }})</small>
+              }
+            </h3>
+          }
+          <ul [class.list]="list()" [class.phone-tiles]="phoneGrid()">
             @for (row of group.items; track row.id) {
               <li>
                 <a
@@ -291,6 +297,20 @@
                     </svg>
                   }
                 </a>
+                @if (phoneGrid()) {
+                  <div class="tile-maker">
+                    <ng-container
+                      *ngTemplateOutlet="
+                        maker;
+                        context: {
+                          $implicit: row.manufacturer,
+                          id: row.manufacturer_id,
+                          sectionKey: row.catalogue_section_key,
+                        }
+                      "
+                    />
+                  </div>
+                }
               </li>
             }
           </ul>

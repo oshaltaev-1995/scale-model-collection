@@ -112,6 +112,39 @@ describe('CatalogueManufacturerPage', () => {
     expect(back?.getAttribute('href')).toBe('/catalogue?shelf=archive');
   });
 
+  it('uses ten phone cards for both models and series and retains the final series', () => {
+    fixture.destroy();
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    try {
+      fixture = TestBed.createComponent(CatalogueManufacturerPage);
+      fixture.detectChanges();
+      expect(listItems).toHaveBeenLastCalledWith(
+        expect.objectContaining({ page: 4, pageSize: 10 }),
+      );
+      const api = TestBed.inject(CatalogueService);
+      api.getManufacturer = () =>
+        of({
+          manufacturer,
+          item_count: 21,
+          series: Array.from({ length: 21 }, (_, i) => ({
+            ...series,
+            id: String(i),
+            name: 'Run ' + i,
+          })),
+        });
+      const root = fixture.nativeElement as HTMLElement;
+      for (const [index, size] of [10, 10, 1].entries()) {
+        query.next(convertToParamMap({ seriesPage: String(index + 1) }));
+        fixture.detectChanges();
+        const cards = root.querySelectorAll('.taxonomy-cards strong');
+        expect(cards).toHaveLength(size);
+        expect(cards[0].textContent).toBe('Run ' + index * 10);
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('does not silently truncate a large manufacturer page', () => {
     expect(listItems).toHaveBeenCalledWith({
       manufacturerId: 'maker-a',

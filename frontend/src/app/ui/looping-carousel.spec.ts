@@ -152,6 +152,51 @@ describe('LoopingCarousel', () => {
     expect(edited.value).toBe('local card state');
   });
 
+  it('moves a full 2 × 3 phone grid each way, wrapping a partial final group without duplicate views', async () => {
+    track.style.setProperty('--carousel-stack-size', '6');
+    fixture.componentInstance.source.set(
+      Array.from({ length: 14 }, (_, id) => ({ id, label: `Card ${id}` })),
+    );
+    await render();
+    expect(ids().slice(0, 6)).toEqual([0, 1, 2, 3, 4, 5]);
+    await move(1);
+    expect(ids().slice(0, 6)).toEqual([6, 7, 8, 9, 10, 11]);
+    await move(1);
+    expect(ids().slice(0, 6)).toEqual([12, 13, 0, 1, 2, 3]);
+    expect(new Set(ids()).size).toBe(14);
+    await move(-1);
+    expect(ids().slice(0, 6)).toEqual([6, 7, 8, 9, 10, 11]);
+    expect(scroll).not.toHaveBeenCalled();
+  });
+
+  it('retains the first visible card on entering, rotating and leaving phone layout', async () => {
+    await move(1);
+    track.style.setProperty('--carousel-stack-size', '6');
+    resize();
+    await render();
+    expect(ids()[0]).toBe(1);
+    await move(1);
+    expect(ids()[0]).toBe(7);
+    width = 820;
+    resize();
+    await render();
+    expect(ids()[0]).toBe(7);
+    track.style.removeProperty('--carousel-stack-size');
+    width = pitch * 4 - 16;
+    resize();
+    await render();
+    expect(firstId()).toBe(7);
+  });
+
+  it('ignores phone arrows when all items fit in one group', async () => {
+    track.style.setProperty('--carousel-stack-size', '6');
+    fixture.componentInstance.source.update((items) => items.slice(0, 6));
+    await render();
+    await move(-1);
+    expect(ids()).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(scroll).not.toHaveBeenCalled();
+  });
+
   it('queues rapid arrows until each smooth movement settles, without reversing its targets', async () => {
     carousel.move(1);
     carousel.move(1);

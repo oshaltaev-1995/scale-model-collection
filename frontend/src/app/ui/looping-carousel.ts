@@ -133,6 +133,13 @@ export class LoopingCarousel<T> implements OnDestroy {
     const stackSize = Number(getComputedStyle(this.host).getPropertyValue('--carousel-stack-size'));
     if (stackSize !== this.stackSize) {
       this.cancelWork();
+      // The desktop track keeps cards before the viewport to allow continuous scrolling.
+      // Keep the first visible card at the top when switching to the phone grid.
+      if (stackSize) {
+        this.offset.update((offset) =>
+          this.count <= stackSize ? 0 : this.modulo(offset + Math.round(this.anchor), this.count),
+        );
+      }
       this.stackSize = stackSize;
       this.geometry = undefined;
       this.ready = false;

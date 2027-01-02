@@ -1,4 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
+import { injectPhoneLayout } from '../ui/phone-layout';
 
 @Component({
   selector: 'app-catalogue-pagination',
@@ -110,8 +111,9 @@ import { Component, computed, input, output } from '@angular/core';
         gap: 2px;
       }
       button {
-        min-width: 34px;
-        padding-inline: 7px;
+        min-width: 38px;
+        padding-inline: 3px;
+        font-size: 16px;
       }
     }
   `,
@@ -121,9 +123,21 @@ export class CataloguePagination {
   readonly pageCount = input.required<number>();
   readonly label = input($localize`:@@cataloguePagesLabel:Catalogue pages`);
   readonly pageChange = output<number>();
+  private readonly phone = injectPhoneLayout();
   protected readonly pages = computed(() => {
     const current = this.page();
     const total = this.pageCount();
+    if (this.phone() && total > 5) {
+      // Keep both arrows and both endpoints on one line even with three-digit page numbers.
+      const middle = Math.min(total - 1, Math.max(2, current));
+      return [
+        1,
+        ...(middle > 2 ? [null] : []),
+        middle,
+        ...(middle < total - 1 ? [null] : []),
+        total,
+      ];
+    }
     if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
     const numbers = [
       ...new Set([

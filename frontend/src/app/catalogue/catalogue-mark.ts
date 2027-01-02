@@ -36,11 +36,14 @@ import { Component, input, signal } from '@angular/core';
     }
     span {
       text-align: center;
-      font: 400 clamp(12px, 14cqi, 24px)/1.2 var(--ov-font-editorial);
+      font: 400 var(--maker-label-size, clamp(12px, 14cqi, 24px))/1.2 var(--ov-font-editorial);
       color: var(--ov-ivory-100);
       max-width: 100%;
       overflow-wrap: anywhere;
       text-wrap: balance;
+    }
+    span::first-letter {
+      font-size: var(--maker-initial-size, inherit);
     }
   `,
 })

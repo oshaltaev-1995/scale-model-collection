@@ -32,6 +32,8 @@ export class DiscoveryHomePage implements OnDestroy {
   private request?: Subscription;
   private readonly logoRequests = new Map<string, Subscription>();
   private readonly attemptedLogoRecovery = new Set<string>();
+  // Keep in sync with $page-size in home-page.scss.
+  protected readonly phonePageSize = 6;
   protected readonly data = signal<CatalogueDiscovery | null>(null);
   protected readonly catalogues = computed<DiscoveryCatalogue[]>(() => [
     ...(this.data()?.manufacturer_groups ?? []).map((value) => ({

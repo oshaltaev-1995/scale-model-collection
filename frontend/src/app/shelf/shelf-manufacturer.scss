@@ -68,6 +68,8 @@ svg {
   flex-direction: column;
   gap: 8px;
   box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 12px;
   width: min(350px, 100vw - 24px);
   background: var(--phone-panel, #fbf8f4);
@@ -82,6 +84,7 @@ svg {
   }
 }
 .find {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -106,6 +109,7 @@ svg {
   }
 }
 .choices {
+  min-height: 44px;
   overflow-y: auto;
   overscroll-behavior: contain;
   button {
@@ -149,4 +153,9 @@ svg {
   :host {
     margin: -4px 0 19px;
   }
+}
+
+// With collapsed filters the native summary is hidden, leaving no margin below search.
+:host-context(.oma-handheld) {
+  margin: 14px 0 16px;
 }

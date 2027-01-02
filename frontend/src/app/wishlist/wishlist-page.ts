@@ -2,6 +2,8 @@ import {
   afterNextRender,
   Component,
   computed,
+  effect,
+  untracked,
   ElementRef,
   HostListener,
   inject,
@@ -17,6 +19,7 @@ import { finalize, of, Subscription, switchMap } from 'rxjs';
 import { CataloguePagination } from '../catalogue/catalogue-pagination';
 import { CataloguePrimaryImage } from '../core/catalogue.service';
 import { CollectionService, WishlistItem } from '../core/collection.service';
+import { injectPhoneLayout, pageForSize, PHONE_PAGE_SIZE } from '../ui/phone-layout';
 import { CataloguePreview } from '../ui/catalogue-preview';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
@@ -57,10 +60,20 @@ export class WishlistPage implements OnInit, OnDestroy {
   protected readonly dialogPending = signal(false);
   protected readonly total = signal(0);
   protected readonly page = signal(1);
-  private readonly pageSize = 12;
+  private readonly phone = injectPhoneLayout();
+  private readonly pageSize = signal(this.phone() ? PHONE_PAGE_SIZE : 12);
   protected readonly pageCount = computed(() =>
-    Math.max(1, Math.ceil(this.total() / this.pageSize)),
+    Math.max(1, Math.ceil(this.total() / this.pageSize())),
   );
+
+  constructor() {
+    effect(() => {
+      const size = this.phone() ? PHONE_PAGE_SIZE : 12;
+      // Do not replace the selected item while its removal is being confirmed.
+      if (this.removing() || this.pageSize() === size) return;
+      untracked(() => this.load());
+    });
+  }
 
   ngOnInit(): void {
     this.load();
@@ -83,6 +96,11 @@ export class WishlistPage implements OnInit, OnDestroy {
   }
 
   protected load(): void {
+    const size = this.phone() ? PHONE_PAGE_SIZE : 12;
+    if (this.pageSize() !== size) {
+      this.page.set(pageForSize(this.page(), this.pageSize(), size));
+      this.pageSize.set(size);
+    }
     const generation = ++this.wishlistRequestGeneration;
     this.wishlistRequest?.unsubscribe();
     this.previewRequest?.unsubscribe();
@@ -95,7 +113,7 @@ export class WishlistPage implements OnInit, OnDestroy {
       .listWishlist(this.query())
       .pipe(
         switchMap((result) => {
-          const lastPage = Math.max(1, Math.ceil(result.total / this.pageSize));
+          const lastPage = Math.max(1, Math.ceil(result.total / this.pageSize()));
           if (generation === this.wishlistRequestGeneration && this.page() > lastPage) {
             this.page.set(lastPage);
             return this.api.listWishlist(this.query());
@@ -132,7 +150,7 @@ export class WishlistPage implements OnInit, OnDestroy {
   }
 
   private query(): Parameters<CollectionService['listWishlist']>[0] {
-    return { state: 'active', catalogue_only: true, page: this.page(), page_size: this.pageSize };
+    return { state: 'active', catalogue_only: true, page: this.page(), page_size: this.pageSize() };
   }
 
   protected displayName(item: WishlistItem): string {

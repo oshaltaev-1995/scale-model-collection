@@ -1,5 +1,8 @@
 import {
   Component,
+  computed,
+  effect,
+  untracked,
   DestroyRef,
   ElementRef,
   inject,
@@ -12,6 +15,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subscription } from 'rxjs';
+import { injectPhoneLayout, pageForSize, PHONE_PAGE_SIZE } from '../ui/phone-layout';
 import { CatalogueCard } from '../catalogue/catalogue-card';
 import { CataloguePagination } from '../catalogue/catalogue-pagination';
 import { CatalogueItemPage, CatalogueService } from '../core/catalogue.service';
@@ -32,6 +36,8 @@ export class ShelfCatalogue implements OnChanges {
   private readonly api = inject(CatalogueService);
   private readonly destroy = inject(DestroyRef);
   private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
+  private readonly phone = injectPhoneLayout();
+  private readonly pageSize = computed(() => (this.phone() ? PHONE_PAGE_SIZE : PAGE_SIZE));
   private request?: Subscription;
   protected readonly results = signal<CatalogueItemPage | null>(null);
   protected readonly failed = signal(false);
@@ -39,10 +45,19 @@ export class ShelfCatalogue implements OnChanges {
     q: '',
     sort: 'catalogue' as ShelfFilters['sort'],
     page: 1,
-    pageSize: PAGE_SIZE,
+    pageSize: this.pageSize(),
   };
   protected pages = 0;
   protected readonly formatCount = new Intl.NumberFormat(inject(LOCALE_ID)).format;
+
+  constructor() {
+    effect(() => {
+      const size = this.pageSize();
+      if (size === this.query.pageSize) return;
+      const page = pageForSize(this.query.page, this.query.pageSize, size);
+      untracked(() => this.load(page));
+    });
+  }
 
   ngOnChanges() {
     this.load(1);
@@ -59,13 +74,13 @@ export class ShelfCatalogue implements OnChanges {
     this.request?.unsubscribe();
     this.results.set(null);
     this.failed.set(false);
-    this.query = { ...this.filters(), page, pageSize: PAGE_SIZE };
+    this.query = { ...this.filters(), page, pageSize: this.pageSize() };
     this.request = this.api
       .listItems(this.query)
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({
         next: (result) => {
-          this.pages = Math.ceil(result.total / PAGE_SIZE);
+          this.pages = Math.ceil(result.total / this.query.pageSize);
           this.results.set(result);
         },
         error: () => this.failed.set(true),

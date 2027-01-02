@@ -34,6 +34,7 @@ import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picke
 import { CatalogueCard } from './catalogue-card';
 import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
 import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.service';
+import { injectCatalogueGrid } from './catalogue-grid';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueMark } from './catalogue-mark';
@@ -104,14 +105,15 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly paginationFailure = signal(false);
   protected readonly total = signal(0);
   protected readonly page = signal(1);
-  protected readonly pageSize = 12;
+  private readonly grid = injectCatalogueGrid(() => {
+    if (this.routeSubscription && this.modelBrowserVisible()) this.loadItems();
+  });
   protected readonly searchOpen = signal(false);
   protected readonly modelBrowserVisible = signal(false);
   protected readonly searchPage = this.route.snapshot.data?.['catalogueSearch'] === true;
   protected readonly cataloguePage = signal(1);
-  protected readonly cataloguePageSize = 15;
   protected readonly cataloguePageCount = computed(() =>
-    Math.max(1, Math.ceil(this.catalogueSections().length / this.cataloguePageSize)),
+    Math.max(1, Math.ceil(this.catalogueSections().length / this.grid.cataloguePageSize())),
   );
   protected readonly currentCataloguePage = computed(() =>
     Math.min(this.cataloguePage(), this.cataloguePageCount()),
@@ -119,8 +121,8 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly visibleCatalogues = computed(() => {
     const page = this.currentCataloguePage();
     return this.catalogueSections().slice(
-      (page - 1) * this.cataloguePageSize,
-      page * this.cataloguePageSize,
+      (page - 1) * this.grid.cataloguePageSize(),
+      page * this.grid.cataloguePageSize(),
     );
   });
   protected readonly saratovGroupKey = SARATOV_HISTORICAL_LINEAGE_GROUP;
@@ -464,7 +466,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected pageCount(): number {
-    return Math.max(1, Math.ceil(this.total() / this.pageSize));
+    return Math.max(1, Math.ceil(this.total() / this.grid.pageSize()));
   }
 
   protected resultSummary(): string {
@@ -551,7 +553,7 @@ export class CataloguePage implements OnInit, OnDestroy {
       sort: this.sort,
       ownership: this.release.personalCollectionsEnabled ? this.ownership : 'all',
       page: this.page(),
-      pageSize: this.pageSize,
+      pageSize: this.grid.pageSize(),
     };
     this.itemsRequest = this.api
       .listItems(query)

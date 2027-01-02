@@ -1,3 +1,4 @@
+@use '../ui/phone-layout' as layout;
 @mixin clear-filters-button {
   border-color: #243447;
   padding-inline: 24px;
@@ -46,16 +47,6 @@
     min-width: 0;
     max-width: 100%;
   }
-  .catalogue-list-heading.has-grouped-actions {
-    column-gap: 40px;
-  }
-  .list-heading-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 12px;
-  }
   .list-heading-copy > p {
     margin: 8px 0 0;
     color: #526170;
@@ -70,8 +61,13 @@
       grid-column: 1;
       justify-self: center;
     }
-    .list-heading-actions {
-      justify-content: center;
+  }
+  @include layout.phone {
+    .catalogue-list-heading h2 {
+      font-size: clamp(22px, 7.5vw, 36px);
+    }
+    .catalogue-list-heading {
+      margin-bottom: 20px;
     }
   }
 }

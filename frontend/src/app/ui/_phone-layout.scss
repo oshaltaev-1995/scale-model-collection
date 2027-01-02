@@ -1,0 +1,16 @@
+// Keep in sync with PHONE_QUERY in phone-layout.ts.
+@mixin phone($max-width: 600px) {
+  @media (max-width: $max-width),
+    (orientation: landscape) and (pointer: coarse) and (max-height: 500px) {
+    @content;
+  }
+}
+
+@mixin phone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  @media (max-width: 360px) {
+    gap: 8px;
+  }
+}

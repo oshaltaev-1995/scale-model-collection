@@ -18,6 +18,7 @@ import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ProfileAccessService } from '../core/profile-onboarding.service';
 import { headerSearchScope, ReleaseFeatures } from '../core/release-features';
 import { SiteAnalyticsService } from '../core/site-analytics.service';
+import { PHONE_QUERY } from './phone-layout';
 import { CookieNotice } from './cookie-notice';
 import { GarageIcon } from './garage-icon';
 import { SupportIcon } from './support-icon';
@@ -339,7 +340,7 @@ export class PublicShell implements OnDestroy {
   protected viewportChanged(): void {
     this.languageOpen.set(false);
     this.measureHeader();
-    if (matchMedia('(max-width: 980px)').matches) {
+    if (matchMedia('(max-width: 980px)').matches || matchMedia(PHONE_QUERY).matches) {
       this.closeCatalogue();
       this.profileOpen.set(false);
     } else if (this.menuOpen()) this.closeMobileMenu();

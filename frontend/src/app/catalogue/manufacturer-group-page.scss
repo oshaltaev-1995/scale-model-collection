@@ -1,3 +1,5 @@
+@use 'catalogue-card-layout';
+@use '../ui/phone-layout' as layout;
 @use 'catalogue-list-actions' as list;
 :host {
   display: block;
@@ -174,14 +176,6 @@ button:focus-visible {
   }
 }
 
-// Match the two-column logo frame while retaining the wider text area on narrow tablets.
-@media (540px < width < 592px) {
-  .manufacturer-logo {
-    max-width: calc(50vw - 96px);
-    justify-self: center;
-  }
-}
-
 @media (width <= 540px) {
   .page-status,
   .group-manufacturers {
@@ -190,17 +184,6 @@ button:focus-visible {
   h2 {
     font-size: 32px;
   }
-  .manufacturer-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .manufacturer-grid a {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 20px;
-    text-align: center;
-  }
-  .manufacturer-logo {
-    padding: 16px;
-  }
 }
 
 .manufacturer-grid li {
@@ -208,3 +191,18 @@ button:focus-visible {
 }
 
 @include list.headings;
+
+@include layout.phone {
+  .group-manufacturers {
+    padding-inline: clamp(16px, 5vw, 32px);
+  }
+  .manufacturer-grid {
+    @include layout.phone-grid;
+  }
+  .manufacturer-grid a {
+    @include catalogue-card-layout.phone-maker('.manufacturer-logo', 'small');
+  }
+  .manufacturer-copy {
+    display: contents;
+  }
+}

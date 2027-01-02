@@ -1,3 +1,4 @@
+@use '../ui/phone-layout' as layout;
 :host {
   position: relative;
   display: flex;
@@ -160,5 +161,73 @@
   .card-body:not(:has(.card-meta)),
   .card-matches {
     padding-bottom: 62px;
+  }
+}
+
+@include layout.phone {
+  :host {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+    padding-bottom: 6px;
+  }
+  .card-preview {
+    grid-column: 1 / -1;
+    align-self: stretch;
+  }
+  .catalogue-card {
+    height: auto;
+    flex: 1;
+    border-radius: 16px;
+  }
+  .card-image {
+    border-radius: 16px 16px 0 0;
+  }
+  .card-body,
+  :host:has(.card-garage) .card-body,
+  :host:has(.card-garage) .card-body:not(:has(.card-meta)) {
+    min-height: 0;
+    padding: 10px 10px 4px;
+  }
+  .card-body strong {
+    font-size: clamp(14px, 3.8vw, 18px);
+    text-wrap: balance;
+  }
+  .compact-vehicle-title .card-body strong {
+    white-space: normal;
+    overflow: visible;
+  }
+  .card-maker,
+  .card-meta,
+  .card-matches {
+    font-size: clamp(12px, 3.2vw, 14px);
+  }
+  :host:has(.card-garage) .card-meta {
+    min-height: 0;
+    padding: 0;
+  }
+  .card-matches,
+  :host:has(.card-garage) .card-matches {
+    padding: 4px 10px;
+  }
+  .card-retry {
+    margin: 4px auto;
+    max-width: calc(100% - 16px);
+  }
+  .card-garage,
+  .card-actions {
+    position: static;
+    justify-self: center;
+    --garage-size: 25px;
+  }
+  :host:not(:has(.card-garage)) .card-actions {
+    grid-column: 1 / -1;
+  }
+  .card-actions.full-actions {
+    padding: 0 8px;
+    justify-self: stretch;
   }
 }

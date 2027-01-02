@@ -23,6 +23,7 @@
     [attr.aria-label]="chooseLabel"
     [class.above]="above()"
     [style.max-height.px]="height()"
+    [style.top.px]="inset()"
     (keydown)="navigate($event)"
   >
     <label class="find">

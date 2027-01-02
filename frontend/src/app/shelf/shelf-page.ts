@@ -1,8 +1,11 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { MOBILE_WORKSPACE } from '../mobile/mobile-mode';
 import { ShelfReports } from './shelf-reports';
 import {
   Component,
   computed,
+  effect,
+  untracked,
   inject,
   signal,
   DestroyRef,
@@ -23,6 +26,7 @@ import {
   sectionTitles,
 } from './shelf-sections';
 import { CatalogueFilterToolbar } from '../catalogue/catalogue-filter-toolbar';
+import { injectPhoneLayout, pageForSize, PHONE_PAGE_SIZE } from '../ui/phone-layout';
 import { CataloguePreview } from '../ui/catalogue-preview';
 import { SearchablePicker } from '../ui/searchable-picker';
 import { ShelfCatalogue } from './shelf-catalogue';
@@ -60,6 +64,7 @@ export function groupShelf(items: ShelfCard[]) {
 @Component({
   selector: 'app-shelf-page',
   imports: [
+    NgTemplateOutlet,
     CataloguePreview,
     RouterLink,
     SectionIcon,
@@ -74,7 +79,7 @@ export function groupShelf(items: ShelfCard[]) {
     ShelfCatalogue,
   ],
   templateUrl: './shelf-page.html',
-  styleUrl: './shelf-page.scss',
+  styleUrls: ['./shelf-page.scss', './shelf-phone.scss'],
 })
 export class ShelfPage {
   private readonly mobile = inject(MOBILE_WORKSPACE);
@@ -109,10 +114,19 @@ export class ShelfPage {
   protected readonly failed = signal(false);
   private readonly retriedImages = new Set<string>();
   protected readonly rows = signal<ShelfCard[]>([]);
-  protected readonly shelves = computed(() => groupShelf(this.rows()));
+  private readonly phone = injectPhoneLayout();
+  protected readonly phoneGrid = computed(
+    () => this.phone() && !this.list() && this.section() !== 'trash',
+  );
+  // One grid avoids a half-empty row for every maker with an odd number of models.
+  protected readonly shelves = computed<ReturnType<typeof groupShelf>>(() =>
+    this.phoneGrid() ? [{ name: '', id: null, items: this.rows() }] : groupShelf(this.rows()),
+  );
+  private readonly pageSize = computed(() => (this.phoneGrid() ? PHONE_PAGE_SIZE : PAGE_SIZE));
+  private requestedSize = this.pageSize();
   protected readonly total = signal(0);
   protected readonly page = signal(1);
-  protected readonly pageCount = computed(() => Math.ceil(this.total() / PAGE_SIZE));
+  protected readonly pageCount = computed(() => Math.ceil(this.total() / this.pageSize()));
   protected readonly filters = signal<ShelfFilters>({ q: '', manufacturer: '', sort: 'catalogue' });
   protected readonly filtered = computed(() => {
     const { q, manufacturer, missingManufacturer, sort } = this.filters();
@@ -209,10 +223,19 @@ export class ShelfPage {
                 filters.sort !== 'catalogue' ||
                 (section === 'trash' && this.filtered()))) ||
             (!changed && this.expanded);
-      } else if (page === this.page()) return;
+      } else if (page === this.page() && this.requestedSize === this.pageSize()) return;
       this.section.set(section);
       this.page.set(page);
       this.load();
+    });
+    effect(() => {
+      const size = this.pageSize();
+      untracked(() => {
+        if (this.requestedSize === size) return;
+        const page = pageForSize(this.page(), this.requestedSize, size);
+        if (page === this.page()) this.load();
+        else this.go(page, true);
+      });
     });
   }
   protected findInCatalogue() {
@@ -297,8 +320,9 @@ export class ShelfPage {
     this.request?.unsubscribe();
     this.loading.set(true);
     this.failed.set(false);
+    this.requestedSize = this.pageSize();
     this.request = this.api
-      .shelf(this.page(), PAGE_SIZE, this.section(), this.filters(), true)
+      .shelf(this.page(), this.requestedSize, this.section(), this.filters(), true)
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({
         next: (result) => {
@@ -331,9 +355,11 @@ export class ShelfPage {
     });
   }
   protected choose(list: boolean) {
+    const size = this.phone() && !list ? PHONE_PAGE_SIZE : PAGE_SIZE;
+    const page = pageForSize(this.page(), this.requestedSize, size);
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { view: list ? 'list' : null },
+      queryParams: { view: list ? 'list' : null, page: page === 1 ? null : page },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });

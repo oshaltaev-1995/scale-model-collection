@@ -158,6 +158,18 @@ describe('DiscoveryHomePage', () => {
     expect(cards.every((card) => card.componentInstance.compactVehicleTitle())).toBe(true);
   });
 
+  it('shows phone carousel controls only when another page is available', () => {
+    requests[0].next({
+      ...catalogue,
+      popular_models: Array.from({ length: 6 }, (_, index) => ({ ...model, id: `model-${index}` })),
+    });
+    requests[0].complete();
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('.single-phone-page #discovery-manufacturers')).toBeNull();
+    expect(root.querySelector('.single-phone-page #discovery-models')).not.toBeNull();
+  });
+
   it('keeps every published manufacturer available in the carousel with real API counts', () => {
     requests[0].next(catalogue);
     requests[0].complete();

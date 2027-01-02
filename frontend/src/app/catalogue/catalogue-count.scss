@@ -1,3 +1,4 @@
+@use '../ui/phone-layout' as layout;
 :host {
   display: block;
   --garage-size: 1.22em;
@@ -134,4 +135,11 @@ svg {
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
+}
+
+@include layout.phone {
+  :host(.series-count) :is(.totals, .run-copy) {
+    align-items: center;
+    justify-content: center;
+  }
 }

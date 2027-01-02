@@ -278,9 +278,6 @@ h4 {
   }
 }
 @media (max-width: 540px) {
-  ul {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .shelf-hero {
     padding-inline: 18px;
     .shelf-actions {

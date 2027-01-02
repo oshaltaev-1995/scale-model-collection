@@ -42,6 +42,7 @@ import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.
 import { SearchablePickerOption } from '../ui/searchable-picker';
 import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
 import { CatalogueCard } from './catalogue-card';
+import { injectCatalogueGrid } from './catalogue-grid';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueMark } from './catalogue-mark';
@@ -104,14 +105,15 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly page = signal(1);
   protected readonly total = signal(0);
-  protected readonly pageSize = 12;
+  private readonly grid = injectCatalogueGrid(() => this.retry());
   protected readonly seriesPage = signal(1);
   protected readonly seriesPageCount = computed(() =>
-    Math.max(1, Math.ceil((this.manufacturer()?.series.length ?? 0) / 12)),
+    Math.max(1, Math.ceil((this.manufacturer()?.series.length ?? 0) / this.grid.pageSize())),
   );
   protected readonly visibleSeries = computed(() => {
     const page = Math.min(this.seriesPage(), this.seriesPageCount());
-    return this.manufacturer()?.series.slice((page - 1) * 12, page * 12) ?? [];
+    const size = this.grid.pageSize();
+    return this.manufacturer()?.series.slice((page - 1) * size, page * size) ?? [];
   });
   protected readonly brandOptions = signal<SearchablePickerOption[]>([]);
   protected readonly filtersLoading = signal(false);
@@ -192,14 +194,14 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
                 ...(this.brandId ? { brandId: this.brandId } : {}),
                 sort: this.sort,
                 page: requestedPage,
-                pageSize: this.pageSize,
+                pageSize: this.grid.pageSize(),
               };
               // A maker with series is a navigation page. Models are browsed in the series,
               // so it does not fetch or render a second maker-wide model index below them.
               const loadPage = (parentGroup: Observable<CatalogueManufacturerGroup | null>) =>
                 forkJoin({
                   items: manufacturer.series.length
-                    ? of({ items: [], page: 1, page_size: this.pageSize, total: 0 })
+                    ? of({ items: [], page: 1, page_size: this.grid.pageSize(), total: 0 })
                     : this.api.listItems(query),
                   parentGroup,
                 }).pipe(
@@ -252,7 +254,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   }
 
   protected pageCount(): number {
-    return Math.max(1, Math.ceil(this.total() / this.pageSize));
+    return Math.max(1, Math.ceil(this.total() / this.grid.pageSize()));
   }
 
   protected selectedCollection(): string | null {
@@ -280,7 +282,7 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
         );
         if (!group) return of(null);
         return this.api
-          .listGroupManufacturers(key, this.parentGroupPage(), 12)
+          .listGroupManufacturers(key, this.parentGroupPage(), this.grid.pageSize())
           .pipe(
             map((page) => (page.items.some((maker) => maker.id === manufacturerId) ? group : null)),
           );

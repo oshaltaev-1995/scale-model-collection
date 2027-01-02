@@ -1,3 +1,6 @@
+@use '../catalogue/catalogue-card-layout' as cards;
+@use '../ui/phone-layout' as layout;
+
 :host {
   display: block;
 }
@@ -332,7 +335,9 @@ button:focus-visible {
   }
 }
 
-@media (width <= 690px), (width <= 1000px) and (height <= 480px) {
+@media (width <= 690px),
+  (width <= 1000px) and (height <= 480px),
+  (pointer: coarse) and (orientation: landscape) and (height <= 500px) {
   .discovery-hero {
     grid-template-rows: auto;
   }
@@ -386,44 +391,53 @@ button:focus-visible {
     gap: 8px;
     padding-inline: 18px 16px;
   }
+}
+
+@include layout.phone {
+  $page-size: 6;
 
   .discovery-section {
-    padding: 36px 24px;
+    padding: 32px clamp(16px, 5vw, 32px);
   }
 
   h2 {
-    max-width: 317px;
     margin: 0 auto 20px;
-    font-size: clamp(30px, 10.45vw, 42px);
+    font-size: clamp(22px, 7.5vw, 36px);
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
 
-  #discovery-makers-title {
-    font-size: clamp(24px, 7.8vw, 32px);
-  }
-
   .carousel {
     display: grid;
-    max-width: 317px;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 10px;
-    margin-inline: auto;
   }
 
   .carousel-track {
-    --carousel-stack-size: 3;
+    @include layout.phone-grid;
+    --carousel-stack-size: #{$page-size};
     width: 100%;
     grid-auto-flow: row;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
     overflow: visible;
     padding: 0;
     scroll-snap-type: none;
   }
 
-  .carousel-track > li:nth-child(n + 4) {
+  .carousel-track > li:nth-child(n + #{$page-size + 1}) {
     display: none;
+  }
+
+  .manufacturer-card {
+    @include cards.phone-maker('.manufacturer-image', '.manufacturer-count');
+  }
+
+  .manufacturer-initial {
+    font-size: 32px;
+  }
+
+  .manufacturer-attribution {
+    overflow-wrap: anywhere;
   }
 
   .carousel-arrow:is(.previous, .next) {
@@ -431,7 +445,8 @@ button:focus-visible {
     box-shadow: none;
   }
 
-  .carousel-single-page .carousel-arrow {
+  // WebKit can lose the previous arrow when :has() observes a reordering of the cards.
+  .carousel.single-phone-page .carousel-arrow {
     display: none;
   }
 

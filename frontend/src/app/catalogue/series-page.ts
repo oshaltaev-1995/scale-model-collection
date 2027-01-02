@@ -31,6 +31,7 @@ import { SearchablePickerOption } from '../ui/searchable-picker';
 import { CatalogueFilterToolbar } from './catalogue-filter-toolbar';
 import { localizedCountNoun } from '../core/localized-count';
 import { CatalogueCard } from './catalogue-card';
+import { injectCatalogueGrid } from './catalogue-grid';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueEditLink } from './catalogue-edit-link';
@@ -80,7 +81,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly page = signal(1);
   protected readonly total = signal(0);
-  protected readonly pageSize = 12;
+  private readonly grid = injectCatalogueGrid(() => this.retry());
   protected readonly brandOptions = signal<SearchablePickerOption[]>([]);
   protected readonly filtersLoading = signal(false);
   protected readonly filtersError = signal('');
@@ -160,7 +161,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
                     ? 'missing_from_collection'
                     : this.ownership,
                 page: requestedPage,
-                pageSize: this.pageSize,
+                pageSize: this.grid.pageSize(),
               };
               return forkJoin({
                 items: this.api.listItems(query),
@@ -183,7 +184,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
         next: ({ items, progress, series, query }) => {
           if (query.ownership === 'missing_from_collection' && !items.items.length) {
             const complete = items.total === 0 && !query.q?.trim() && !query.brandId;
-            const last = Math.max(1, Math.ceil(items.total / this.pageSize));
+            const last = Math.max(1, Math.ceil(items.total / this.grid.pageSize()));
             if (complete || items.page > last) {
               void this.router.navigate([], {
                 relativeTo: this.route,
@@ -242,7 +243,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   }
 
   protected pageCount(): number {
-    return Math.max(1, Math.ceil(this.total() / this.pageSize));
+    return Math.max(1, Math.ceil(this.total() / this.grid.pageSize()));
   }
 
   protected retryFilters(): void {

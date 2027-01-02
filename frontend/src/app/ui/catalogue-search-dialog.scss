@@ -319,3 +319,13 @@ input:focus-visible,
     border-radius: var(--search-radius);
   }
 }
+
+@media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+  .catalogue-search-dialog {
+    padding: 12px max(24px, env(safe-area-inset-left), env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom));
+  }
+  header {
+    margin-bottom: 12px;
+  }
+}

@@ -208,7 +208,10 @@ describe('CataloguePage', () => {
     fixture.detectChanges();
   });
 
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    TestBed.resetTestingModule();
+  });
 
   it('ignores legacy collection intent/ownership in current web browse and search', async () => {
     fixture.destroy();
@@ -412,10 +415,16 @@ describe('CataloguePage', () => {
     expect(card?.textContent).not.toContain('named after Vatutin');
   });
 
-  it('fills every non-final manufacturer page with fifteen real cards and keeps only the final remainder', async () => {
+  it.each([
+    { phone: false, sizes: [15, 15, 5] },
+    { phone: true, sizes: [10, 10, 7] },
+  ])('paginates manufacturers without duplicates or gaps ($phone)', async ({ phone, sizes }) => {
     fixture.destroy();
+    vi.stubGlobal('matchMedia', () => ({ matches: phone }));
     const api = TestBed.inject(CatalogueService);
-    const manufacturers = Array.from({ length: 32 }, (_, index) => ({
+    const total = sizes.reduce((sum, size) => sum + size, 0);
+    // The catalogue includes three groups in addition to the individual manufacturers.
+    const manufacturers = Array.from({ length: total - 3 }, (_, index) => ({
       id: `paged-maker-${index}`,
       name: `Paged maker ${index}`,
       item_count: 1,
@@ -430,7 +439,7 @@ describe('CataloguePage', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     const links: string[] = [];
-    for (const [index, count] of [15, 15, 5].entries()) {
+    for (const [index, count] of sizes.entries()) {
       queryParams.next(convertToParamMap({ cataloguePage: String(index + 1) }));
       fixture.detectChanges();
       await fixture.whenStable();
@@ -445,11 +454,39 @@ describe('CataloguePage', () => {
         root.querySelector('.catalogue-overview [aria-current="page"]')?.textContent?.trim(),
       ).toBe(String(index + 1));
     }
-    expect(links).toHaveLength(35);
-    expect(new Set(links).size).toBe(35);
+    expect(links).toHaveLength(total);
+    expect(new Set(links).size).toBe(total);
     expect(
       fixture.nativeElement.querySelector('.catalogue-overview button[aria-label="Next"]').disabled,
     ).toBe(true);
+  });
+
+  it('resizes a result page only across layout boundaries and preserves its first model', () => {
+    fixture.destroy();
+    const media = new EventTarget();
+    vi.stubGlobal('matchMedia', () => media);
+    const resize = (matches: boolean) => {
+      media.dispatchEvent(Object.assign(new Event('change'), { matches }));
+      fixture.detectChanges();
+    };
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    listItems.mockClear();
+    fixture = TestBed.createComponent(CataloguePage);
+    fixture.detectChanges();
+    expect(listItems).toHaveBeenLastCalledWith(expect.objectContaining({ page: 2, pageSize: 12 }));
+    resize(true);
+    expect(listItems).toHaveBeenLastCalledWith(expect.objectContaining({ page: 2, pageSize: 10 }));
+    resize(true);
+    expect(listItems).toHaveBeenCalledTimes(2);
+    resize(false);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith(
+      [],
+      expect.objectContaining({
+        queryParams: { page: null },
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      }),
+    );
   });
 
   it('renders reference records and uses URL-backed server pagination', () => {

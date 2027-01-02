@@ -31,6 +31,28 @@ describe('CataloguePagination', () => {
     );
   });
 
+  it('fits a large catalogue on a phone while retaining both endpoints and step actions', () => {
+    fixture.destroy();
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    try {
+      fixture = TestBed.createComponent(CataloguePagination);
+      fixture.componentRef.setInput('page', 121);
+      fixture.componentRef.setInput('pageCount', 482);
+      fixture.detectChanges();
+      const root = fixture.nativeElement as HTMLElement;
+      const pages = Array.from(root.querySelectorAll('button:not(.step)'), (b) =>
+        b.textContent?.trim(),
+      );
+      expect(pages).toEqual(['1', '121', '482']);
+      const destinations: number[] = [];
+      fixture.componentInstance.pageChange.subscribe((page) => destinations.push(page));
+      root.querySelectorAll<HTMLButtonElement>('.step').forEach((button) => button.click());
+      expect(destinations).toEqual([120, 122]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('disables the boundary and emits the chosen destination', () => {
     const destinations: number[] = [];
     fixture.componentInstance.pageChange.subscribe((page) => destinations.push(page));

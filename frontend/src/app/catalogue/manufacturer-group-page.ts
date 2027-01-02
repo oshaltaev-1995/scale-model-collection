@@ -27,6 +27,7 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { ReleaseFeatures } from '../core/release-features';
+import { injectCatalogueGrid } from './catalogue-grid';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueMark } from './catalogue-mark';
 import { CatalogueBackLink } from './catalogue-back-link';
@@ -71,9 +72,9 @@ export class CatalogueManufacturerGroupPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly page = signal(1);
   protected readonly total = signal(0);
-  protected readonly pageSize = 12;
+  private readonly grid = injectCatalogueGrid(() => this.retry());
   protected readonly pageCount = computed(() =>
-    Math.max(1, Math.ceil(this.total() / this.pageSize)),
+    Math.max(1, Math.ceil(this.total() / this.grid.pageSize())),
   );
   protected readonly selectedCollection = signal<string | null>(null);
   private readonly returnQuery = signal<Record<string, string[]>>({});
@@ -125,7 +126,11 @@ export class CatalogueManufacturerGroupPage implements OnInit, OnDestroy {
           this.error.set('');
           return forkJoin({
             groups: this.api.listManufacturerGroups(),
-            manufacturers: this.api.listGroupManufacturers(key, requestedPage, this.pageSize),
+            manufacturers: this.api.listGroupManufacturers(
+              key,
+              requestedPage,
+              this.grid.pageSize(),
+            ),
           }).pipe(
             catchError((error: unknown) => {
               this.error.set(this.api.errorMessage(error));

@@ -1,3 +1,4 @@
+@use '../ui/phone-layout' as layout;
 :host {
   display: block;
   min-width: 0;
@@ -223,4 +224,31 @@
 }
 .copy-list small {
   color: var(--smc-text-secondary);
+}
+
+@include layout.phone {
+  :host(.card-actions) {
+    .collect-actions.compact {
+      flex-direction: column;
+      gap: 4px;
+    }
+    .wishlist-action {
+      min-width: 44px;
+      min-height: 44px;
+    }
+    .favourites-only .wishlist-heart {
+      width: 25px;
+      height: 25px;
+    }
+    :is(.primary, .add-another) {
+      padding-inline: 8px;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+    .collect-followup:has(.inline-error) {
+      position: static;
+      width: auto;
+      padding: 6px;
+    }
+  }
 }

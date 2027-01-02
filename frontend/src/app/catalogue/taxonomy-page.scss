@@ -1,3 +1,4 @@
+@use '../ui/phone-layout' as layout;
 @use 'catalogue-list-actions' as list;
 @use 'catalogue-card-layout';
 :host {
@@ -214,10 +215,6 @@ button:focus-visible {
   .model-browser {
     padding: 32px 26px 40px;
   }
-  .taxonomy-cards,
-  .item-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
   h2 {
     margin-bottom: 28px;
     font-size: 32px;
@@ -238,3 +235,34 @@ button:focus-visible {
 }
 
 @include list.headings;
+
+.catalogue-list-heading.has-grouped-actions {
+  column-gap: 40px;
+}
+.list-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+@media (width <= 1200px) {
+  .list-heading-actions {
+    justify-content: center;
+  }
+}
+
+@include layout.phone {
+  .maker-series,
+  .series-records,
+  .model-browser {
+    padding-inline: clamp(16px, 5vw, 32px);
+  }
+  .item-grid,
+  .taxonomy-cards {
+    @include layout.phone-grid;
+  }
+  .taxonomy-cards a {
+    @include catalogue-card-layout.phone-maker('.series-logo', 'small');
+  }
+}

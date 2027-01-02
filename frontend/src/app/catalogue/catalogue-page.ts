@@ -37,6 +37,7 @@ import { CatalogueFilterOptionsService } from '../core/catalogue-filter-options.
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueMark } from './catalogue-mark';
+import { CatalogueBackLink } from './catalogue-back-link';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 import { ReleaseFeatures } from '../core/release-features';
@@ -55,6 +56,7 @@ import { CatalogueCount, CatalogueHoldings } from './catalogue-count';
     CatalogueFilterToolbar,
     CataloguePagination,
     CatalogueSectionActions,
+    CatalogueBackLink,
     CatalogueSectionHeader,
     FormsModule,
     RouterLink,
@@ -374,7 +376,6 @@ export class CataloguePage implements OnInit, OnDestroy {
         item_count: manufacturer.item_count ?? 0,
         name: manufacturer.name,
         display_name: manufacturer.navigation_label || manufacturer.display_name,
-        description: manufacturer.description,
         logo_url: manufacturer.logo_url,
         logo_source_url: manufacturer.logo_source_url,
         logo_attribution: manufacturer.logo_attribution,

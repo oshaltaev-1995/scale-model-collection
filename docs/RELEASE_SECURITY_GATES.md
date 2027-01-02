@@ -84,16 +84,16 @@ deployment evidence and is no longer deployment authority.
 Any rebuild, dependency/base change or registry digest change invalidates this evidence. The new
 exact artifact must be scanned again before acceptance.
 
-### December 30 web release exception
+### Pillow exception retired on 2027-01-02
 
-The owner accepted the residual risk of [CVE-2026-137940](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)
-on Pillow 13.0.0 for the web release through 2027-01-02 UTC. The full audit
-still runs and reports the finding. Only that exact, single result may produce
-a warning during the exception. The image severity gates remain unchanged.
-No direct use of ImageMath was found in the backend. This does not rule out
-indirect exposure. Upgrade to the fixed version when available, rerun the audit,
-rebuild both images, and remove this exception. From 2027-01-03 UTC any finding
-blocks CI again, including this one.
+The December 30 exception for [CVE-2026-137940](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)
+ended with the upgrade to Pillow 13.1.0. Any nonzero exit from the locked dependency
+audit blocks CI. The image severity gates remain unchanged.
+
+Revision `20270102_0101` binds both R7 recovery insert checks to the new processor.
+Deploy the matching worker and API together. Existing authorizations and stored
+images are unchanged. An older incompatible recovery target must remain preserved
+for review.
 
 ## 2. Erasure-aware recovery gate
 

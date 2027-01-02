@@ -1,9 +1,5 @@
 <section class="manufacturer-group-page">
-  <nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
-    <a routerLink="/catalogue" [queryParams]="shelfQuery()" i18n="@@catalogueBrowseTitle"
-      >Catalogue</a
-    >
-  </nav>
+  <app-catalogue-back-link [queryParams]="shelfQuery()" />
   @if (loading()) {
     <p class="page-status" role="status" i18n="@@catalogueNavigationLoading">Loading Catalogue…</p>
   } @else if (error()) {

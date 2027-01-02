@@ -17,9 +17,11 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  // The roofs are 234 px above the bottom of the 900 × 600 photograph.
+  // The original photo ends at row 574 of the 900 × 600 WebP. Roofs start at 366.
+  --photo-trim: calc(100vw * 26 / 900);
+  --tagline-size: 28px;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 26vw;
+  grid-template-rows: auto calc(26vw - var(--photo-trim));
   place-items: center;
   background: var(--discovery-secondary);
   color: var(--discovery-primary);
@@ -33,9 +35,12 @@
 }
 
 .hero-cars img {
-  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  // Cover scales by width on desktop and by height on portrait screens.
+  height: max(calc(100% + var(--photo-trim)), calc(100% * 600 / 574));
   object-fit: cover;
   object-position: center bottom;
 }
@@ -43,11 +48,7 @@
 .hero-cars::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    rgb(36 52 71 / 56%) 40%,
-    rgb(36 52 71 / 24%) 82%,
-    var(--discovery-secondary)
-  );
+  background: linear-gradient(rgb(36 52 71 / 56%) 40%, rgb(36 52 71 / 24%) 82%);
   content: '';
   pointer-events: none;
 }
@@ -81,11 +82,11 @@ h1 {
 .hero-tagline {
   width: 100%;
   margin: 0;
+  font-size: var(--tagline-size);
 }
 
 .hero-tagline,
 .hero-support {
-  font-size: 28px;
   line-height: 1.4;
 }
 
@@ -103,6 +104,8 @@ h1 {
 
 .hero-support {
   display: inline-flex;
+  margin-top: 8px;
+  font-size: calc(var(--tagline-size) - 2px);
   min-height: 48px;
   max-width: 100%;
   align-items: center;
@@ -296,15 +299,14 @@ button:focus-visible {
 @media (width <= 1000px) {
   .hero-cars {
     top: auto;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 900 / 574;
   }
 
   .hero-cars::after {
     background: linear-gradient(
       var(--discovery-secondary),
       rgb(36 52 71 / 66%) 38%,
-      rgb(36 52 71 / 20%) 65% 84%,
-      var(--discovery-secondary)
+      rgb(36 52 71 / 20%) 65%
     );
   }
 
@@ -351,6 +353,7 @@ button:focus-visible {
 
 @media (width <= 600px) {
   .hero-copy {
+    --tagline-size: clamp(20px, 5.75vw, 24px);
     width: min(calc(100% - 40px), 390px);
     gap: clamp(16px, 5.2vw, 20px);
   }
@@ -362,7 +365,6 @@ button:focus-visible {
 
   .hero-tagline,
   .hero-support {
-    font-size: clamp(20px, 5.75vw, 24px);
     line-height: 1.3;
   }
 

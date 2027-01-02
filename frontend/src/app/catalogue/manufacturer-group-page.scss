@@ -12,25 +12,6 @@
   margin-inline: auto;
 }
 
-.breadcrumbs {
-  width: 100%;
-  min-width: 0;
-  padding: 24px max(62px, calc((100% - 1316px) / 2));
-  overflow-x: auto;
-  background: #243447;
-  color: #f5efe8;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.breadcrumbs a:hover {
-  color: #a8393c;
-}
-
-.breadcrumbs a:focus-visible {
-  outline-color: #f5efe8;
-}
-
 a {
   color: inherit;
   text-decoration: none;
@@ -171,7 +152,6 @@ button:focus-visible {
 }
 
 @media (width <= 1000px) {
-  .breadcrumbs,
   .page-status {
     padding-inline: 56px;
   }
@@ -203,9 +183,6 @@ button:focus-visible {
 }
 
 @media (width <= 540px) {
-  .breadcrumbs {
-    padding: 20px 26px;
-  }
   .page-status,
   .group-manufacturers {
     padding: 32px 26px 40px;

@@ -45,6 +45,7 @@ import { CatalogueCard } from './catalogue-card';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueSectionActions } from './catalogue-section-actions';
 import { CatalogueMark } from './catalogue-mark';
+import { CatalogueBackLink } from './catalogue-back-link';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 import { ReleaseFeatures } from '../core/release-features';
@@ -63,6 +64,7 @@ import { CatalogueCount, CatalogueHoldings } from './catalogue-count';
     CatalogueFilterToolbar,
     CataloguePagination,
     CatalogueSectionActions,
+    CatalogueBackLink,
     CatalogueSectionHeader,
     RouterLink,
   ],

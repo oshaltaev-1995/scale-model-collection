@@ -1662,6 +1662,32 @@ describe('CatalogueDetailPage', () => {
     },
   );
 
+  it.each([
+    [null, '/catalogue/manufacturers/maker-a'],
+    [{ key: 'nash-avtoprom', display_name: 'Nash Avtoprom' }, '/catalogue/sections/nash-avtoprom'],
+  ] as const)(
+    'links a Nash Avtoprom model to its catalogue and %s maker context',
+    async (section, href) => {
+      await configure({
+        ...record,
+        name: 'KIM-10-50',
+        manufacturer: { ...record.manufacturer, name: 'Nash Avtoprom' },
+        catalogue_section: section,
+      });
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      const root = fixture.nativeElement as HTMLElement;
+      const links = [...root.querySelectorAll('.detail-breadcrumbs li a')];
+      expect(links.map((link) => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
+        ['Catalogue', '/catalogue'],
+        ['Nash Avtoprom', href],
+      ]);
+      expect(root.querySelector('.catalogue-breadcrumb')).toBeNull();
+    },
+  );
+
   it.each(['saratov-lineage', 'saratov-historical-lineage-v1'])(
     'uses the short Saratov section label for the canonical %s grouping',
     async (sectionKey) => {

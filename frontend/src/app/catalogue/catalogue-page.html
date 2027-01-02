@@ -1,10 +1,6 @@
 <section class="catalogue-page">
   @if (section(); as current) {
-    <nav class="catalogue-breadcrumb" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
-      <a routerLink="/catalogue" [queryParams]="shelfQuery()" i18n="@@catalogueBrowseTitle"
-        >Catalogue</a
-      >
-    </nav>
+    <app-catalogue-back-link [queryParams]="shelfQuery()" />
     <app-catalogue-section-header
       [title]="groupLabel(current)"
       [logo]="current"
@@ -117,9 +113,6 @@
                         [total]="catalogue.item_count"
                         [scopeKey]="catalogue.key"
                     /></small>
-                  }
-                  @if (catalogue.description?.trim(); as description) {
-                    <span class="catalogue-description">{{ description }}</span>
                   }
                 </span>
               </a>

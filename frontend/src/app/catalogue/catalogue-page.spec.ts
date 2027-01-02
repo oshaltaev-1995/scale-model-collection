@@ -920,21 +920,15 @@ describe('CataloguePage', () => {
     );
   });
 
-  it('previews localised manufacturer and section descriptions inside the existing card link', () => {
+  it('keeps descriptions out of manufacturer and section previews at every width', () => {
     queryParams.next(convertToParamMap({}));
     fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-    const descriptions = root.querySelectorAll('.catalogue-overview-grid a .catalogue-description');
-    expect(Array.from(descriptions, (node) => node.textContent)).toEqual([
-      'A publisher of collector series.',
-      'A range of scale models.',
-    ]);
-    expect(descriptions[1].closest('a')?.getAttribute('href')).toBe(
-      '/catalogue/manufacturers/new-maker',
-    );
-    expect(
-      root.querySelector('.coming-soon')?.parentElement?.querySelector('.catalogue-description'),
-    ).toBeNull();
+    const grid = fixture.nativeElement.querySelector('.catalogue-overview-grid') as HTMLElement;
+    expect(grid.querySelector('a[href="/catalogue/manufacturers/new-maker"]')).not.toBeNull();
+    expect(grid.querySelector('a[href="/catalogue/manufacturers/deagostini-id"]')).not.toBeNull();
+    expect(grid.textContent).not.toContain('A publisher of collector series.');
+    expect(grid.textContent).not.toContain('A range of scale models.');
+    expect(grid.querySelector('.catalogue-description')).toBeNull();
   });
 
   it('links public sections and manufacturers to their dedicated pages', () => {
@@ -969,7 +963,12 @@ describe('Catalogue section routes', () => {
       logo_url: '/catalogue-logos/saratov.webp',
       description: 'Saratov manufacturers and their historic model families.',
     },
-    { key: 'nash-avtoprom', item_count: 37, logo_url: '/catalogue-logos/nash.webp' },
+    {
+      key: 'nash-avtoprom',
+      item_count: 37,
+      logo_url: '/catalogue-logos/nash.webp',
+      description: 'A range of scale models.',
+    },
   ];
   const paginated = (items: unknown[] = []) =>
     of({ items, page: 1, page_size: 100, total: items.length });
@@ -1094,7 +1093,13 @@ describe('Catalogue section routes', () => {
     expect(root.querySelector('.taxonomy-logo img')?.getAttribute('src')).toBe(
       groups.find((group) => group.key === key)?.logo_url,
     );
-    expect(root.querySelector('.catalogue-breadcrumb a')?.getAttribute('href')).toBe('/catalogue');
+    expect(root.querySelector('.taxonomy-description')?.textContent).toBe(
+      groups.find((group) => group.key === key)?.description,
+    );
+    const back = root.querySelector('.catalogue-breadcrumb a');
+    expect(back?.getAttribute('href')).toBe('/catalogue');
+    expect(back?.textContent?.trim()).toBe('Back to catalogue');
+    expect(back?.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
     expect(root.querySelector('.catalogue-overview-grid')).toBeNull();
     expect(root.querySelector('.card-maker')?.textContent?.trim()).toBe('Tantal');
     expect(root.querySelector('.card-meta')?.textContent).toContain('Saratov numbered releases');

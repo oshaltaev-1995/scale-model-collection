@@ -12,7 +12,7 @@ from uuid import UUID, uuid4
 
 import pytest
 from pydantic import AnyHttpUrl, SecretStr
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select, text, update
 from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
 from tests.integration.test_p2_3a_migration import _alembic
 from tests.integration.test_private_media import MemoryStorage, NullEmail
@@ -26,6 +26,7 @@ from tests.schema_head import EXPECTED_ALEMBIC_HEAD_OUTPUT
 
 from scale_model_collection.auth import AuthenticatedContext
 from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker, claim_job
 from scale_model_collection.models import (
@@ -60,6 +61,7 @@ from scale_model_collection.r7_recovery import (
     R7RecoveryError,
     R7RecoveryService,
     canonical_dry_run_plan_bytes,
+    processor_compatibility_fingerprint,
     r7_schema_rollback_preflight,
 )
 from scale_model_collection.security import utcnow
@@ -75,6 +77,20 @@ pytest_plugins = ("tests.integration.test_r7_foundation",)
 pytestmark = pytest.mark.integration
 
 ORIGIN = "http://testserver"
+
+
+async def test_r7g_database_checks_match_running_processor(r7_database: Database) -> None:
+    expected = f"decode('{processor_compatibility_fingerprint().hex()}', 'hex')"
+    async with r7_database.sessions() as session:
+        for signature in (
+            "r7_validate_compensation_target_insert()",
+            "r7_validate_compensation_authorization_insert()",
+        ):
+            definition = await session.scalar(
+                text("SELECT pg_get_functiondef(CAST(:signature AS regprocedure))"),
+                {"signature": signature},
+            )
+            assert definition and definition.count(expected) == 1, signature
 
 
 class ObservedMemoryStorage(MemoryStorage):

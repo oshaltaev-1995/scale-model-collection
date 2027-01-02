@@ -29,6 +29,7 @@ import {
 import { ReleaseFeatures } from '../core/release-features';
 import { CataloguePagination } from './catalogue-pagination';
 import { CatalogueMark } from './catalogue-mark';
+import { CatalogueBackLink } from './catalogue-back-link';
 import { CatalogueSectionHeader } from './catalogue-section-header';
 
 import { CatalogueEditLink } from './catalogue-edit-link';
@@ -45,6 +46,7 @@ import { CatalogueCount, CatalogueHoldings } from './catalogue-count';
     CatalogueEditLink,
     CataloguePagination,
     CatalogueSectionActions,
+    CatalogueBackLink,
     CatalogueSectionHeader,
     RouterLink,
   ],

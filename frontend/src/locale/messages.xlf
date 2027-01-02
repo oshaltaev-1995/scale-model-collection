@@ -263,6 +263,9 @@
       <trans-unit id="removeDraftImage" datatype="html">
         <source>Remove photo</source>
       </trans-unit>
+      <trans-unit id="catalogueBackFromManufacturer" datatype="html">
+        <source>Back to catalogue</source>
+      </trans-unit>
       <trans-unit id="catalogueReturnLink" datatype="html">
         <source>Back to catalogue</source>
       </trans-unit>

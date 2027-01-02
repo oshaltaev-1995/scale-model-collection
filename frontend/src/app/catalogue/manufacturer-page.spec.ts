@@ -16,6 +16,7 @@ import { CatalogueManufacturerPage } from './manufacturer-page';
 const manufacturer = {
   id: 'maker-a',
   name: 'DeAgostini',
+  description: 'A publisher of collector series.',
   logo_url: '/catalogue-logos/deagostini.webp',
   created_at: '',
   updated_at: '',
@@ -99,6 +100,16 @@ describe('CatalogueManufacturerPage', () => {
     }).compileComponents();
     fixture = TestBed.createComponent(CatalogueManufacturerPage);
     fixture.detectChanges();
+  });
+
+  it('shows the manufacturer description and keeps the selected shelf on the way back', () => {
+    query.next(convertToParamMap({ shelf: 'archive' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.taxonomy-description')?.textContent).toBe(manufacturer.description);
+    const back = root.querySelector('.catalogue-breadcrumb a');
+    expect(back?.textContent?.trim()).toBe('Back to catalogue');
+    expect(back?.getAttribute('href')).toBe('/catalogue?shelf=archive');
   });
 
   it('does not silently truncate a large manufacturer page', () => {
@@ -306,6 +317,7 @@ describe('CatalogueManufacturerPage', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(api.getManufacturer).toHaveBeenCalledWith('maker-a');
     expect(api.listGroupManufacturers).toHaveBeenCalledWith(group.key, 2, 12);
+    expect(root.querySelector('.catalogue-breadcrumb')).toBeNull();
     const breadcrumbs = root.querySelector('.breadcrumbs')!;
     expect(breadcrumbs.textContent).toContain('Catalogue');
     expect(breadcrumbs.textContent).toContain('Soviet Factory Models');

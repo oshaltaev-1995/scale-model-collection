@@ -115,6 +115,9 @@ describe('CatalogueManufacturerGroupPage', () => {
     expect(listGroups).toHaveBeenCalledOnce();
     expect(listManufacturers).toHaveBeenCalledExactlyOnceWith(group.key, 1, 12);
     expect(listItems).not.toHaveBeenCalled();
+    const back = root.querySelector('.catalogue-breadcrumb a');
+    expect(back?.textContent?.trim()).toBe('Back to catalogue');
+    expect(back?.getAttribute('href')).toBe('/catalogue');
     expect(root.querySelector('h1')?.textContent).toBe(group.display_name);
     expect(root.querySelector('.taxonomy-description')?.textContent).toBe(group.description);
     expect(root.querySelector('.taxonomy-logo img')?.getAttribute('src')).toBe(group.logo_url);

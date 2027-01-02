@@ -311,6 +311,10 @@
         <source> Discard selected file </source><target state="final">Отменить выбор файла</target>
       </trans-unit>
       <trans-unit id="removeDraftImage" datatype="html"><source>Remove photo</source><target>Убрать фото</target></trans-unit>
+      <trans-unit id="catalogueBackFromManufacturer" datatype="html">
+        <source>Back to catalogue</source>
+        <target>Назад к каталогу</target>
+      </trans-unit>
       <trans-unit id="catalogueReturnLink" datatype="html">
         <source>Back to catalogue</source>
         <target>К каталогу</target>

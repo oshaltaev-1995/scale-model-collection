@@ -215,6 +215,7 @@ def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
         "20261230_0098_private_photo_frame.py",
         "20261230_0099_restriction_reviews.py",
         "20261230_0100_r7_catalogue_renderer.py",
+        "20270102_0101_r7_pillow_13_1.py",
     ]
     with pytest.raises(DeploySafetyError, match="unknown"):
         migration_path(scripts, current_revision="unknown_revision", target_revision=target)

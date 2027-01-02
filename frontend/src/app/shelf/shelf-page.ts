@@ -238,6 +238,12 @@ export class ShelfPage {
       });
     });
   }
+  protected selectSection(event: MouseEvent, key: ShelfView) {
+    // The catalogue is inline. Re-selecting this section does not change the route.
+    if (key !== this.section() || event.button !== 0) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    this.inCatalogue = false;
+  }
   protected findInCatalogue() {
     this.inCatalogue = true;
     this.toolbar().focusSearch();

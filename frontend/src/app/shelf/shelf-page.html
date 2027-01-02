@@ -35,8 +35,12 @@
 <section class="shelves" id="models" aria-labelledby="model-title">
   <nav class="tabs" aria-label="Collection sections" i18n-aria-label="@@shelfSections">
     @for (key of sections; track key) {
+      @let returning = inCatalogue && section() === key;
       <a
         routerLink="/collections"
+        [queryParamsHandling]="returning ? 'preserve' : 'replace'"
+        [preserveFragment]="returning"
+        (click)="selectSection($event, key)"
         [queryParams]="{ section: key === 'collection' ? null : key, view: list() ? 'list' : null }"
         [attr.aria-current]="section() === key ? 'page' : null"
       >

@@ -31310,7 +31310,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="milaDesignCredit" datatype="html">
-        <source>© 2026. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.</source>
+        <source>© 2026–2027. Designed and developed by Oleg Shaltaev and Mila Shaltaeva.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/ui/public-shell.html</context>
           <context context-type="linenumber">54,56</context>

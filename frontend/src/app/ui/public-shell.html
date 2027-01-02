@@ -77,14 +77,15 @@
   </a>
   <nav
     class="utility-navigation"
-    aria-label="Your account and catalogue search"
+    aria-label="Your account and site search"
     i18n-aria-label="@@milaUtilityNavigation"
   >
     <button
       type="button"
       class="utility-search"
       (click)="openSearch()"
-      [attr.aria-label]="searchLabel()"
+      aria-label="Search site"
+      i18n-aria-label="@@milaSearchSite"
       aria-haspopup="dialog"
       [attr.aria-expanded]="searchOpen()"
       [attr.aria-controls]="searchOpen() ? 'catalogue-header-search' : null"

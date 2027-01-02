@@ -121,11 +121,6 @@ export class PublicShell implements OnDestroy {
     this.navigationId();
     return this.social() ? headerSearchScope(this.router.url) : 'catalogue';
   });
-  protected readonly searchLabel = computed(() =>
-    this.searchScope() === 'catalogue'
-      ? $localize`:@@milaSearchCatalogue:Search catalogue`
-      : $localize`:@@circleGlobalSearch:Search models and collectors`,
-  );
   protected readonly profileOpen = signal(false);
   protected readonly signingOut = signal(false);
   protected readonly logoutError = signal(false);

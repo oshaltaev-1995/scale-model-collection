@@ -35241,11 +35241,19 @@
         </context-group>
       </trans-unit>
       <trans-unit id="milaUtilityNavigation" datatype="html">
-        <source>Your account and catalogue search</source>
-        <target state="final">Аккаунт и поиск по каталогу</target>
+        <source>Your account and site search</source>
+        <target state="final">Аккаунт и поиск по сайту</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/ui/public-shell.html</context>
           <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaSearchSite" datatype="html">
+        <source>Search site</source>
+        <target state="final">Поиск по сайту</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="milaSearchCatalogue" datatype="html">
@@ -39596,7 +39604,6 @@
       <trans-unit id="savedHelp" datatype="html"><source>Only you can see your bookmarks. Bookmarking a collection adds a link to it. Use the heart in the catalogue for models you want to buy.</source><target state="final">Закладки видите только вы. Когда вы добавляете коллекцию в закладки, здесь появляется ссылка на неё. Модели для будущей покупки отмечайте сердечком в каталоге.</target></trans-unit>
       <trans-unit id="savedHelpLabel" datatype="html"><source>About bookmarks</source><target state="final">О закладках</target></trans-unit>
       <trans-unit id="settingsAccountTab" datatype="html"><source>Account</source><target state="final">Аккаунт</target></trans-unit>
-      <trans-unit id="circleGlobalSearch" datatype="html"><source>Search models and collectors</source><target state="final">Поиск моделей и коллекционеров</target></trans-unit>
       <trans-unit id="circleNewNotifications" datatype="html"><source>New notifications</source><target state="final">Новые уведомления</target></trans-unit>
       <trans-unit id="termsGeneralHeading" datatype="html"><source>General provisions</source><target state="final">Общие положения</target></trans-unit>
       <trans-unit id="managementCommunity" datatype="html">

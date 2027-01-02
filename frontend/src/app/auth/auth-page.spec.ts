@@ -102,7 +102,65 @@ describe('AuthPage mode-specific submission', () => {
     vi.useRealTimers();
   });
 
-  it.each(['login', 'register', 'forgot', 'reset', 'verify'] as const)(
+  it.each(['login', 'register'] as const)(
+    'switches language on %s without a leave prompt, including after silent autofill or typing',
+    async (mode) => {
+      const fixture = await render(mode);
+      const root = fixture.nativeElement as HTMLElement;
+      const navigation = TestBed.inject(PendingLocaleNavigationService);
+      const changeLanguage = () => {
+        expect(navigation.request()).toBe(true);
+        fixture.detectChanges();
+        expect(root.querySelector('[role="alertdialog"]')).toBeNull();
+        expect(navigation.armUnload()).toBe(true);
+        const unload = new Event('beforeunload', { cancelable: true });
+        window.dispatchEvent(unload);
+        expect(unload.defaultPrevented).toBe(false);
+        navigation.cancel();
+        fixture.detectChanges();
+      };
+      changeLanguage();
+      root.querySelector<HTMLInputElement>('#email')!.value = 'collector@example.test';
+      root.querySelector<HTMLInputElement>('#password')!.value = 'autofilled test value';
+      window.dispatchEvent(new Event('pageshow'));
+      fixture.detectChanges();
+      expect(fixture.componentInstance.hasUnsavedChanges()).toBe(false);
+      changeLanguage();
+      fill(fixture, '#password', 'synthetic input for locale test');
+      if (mode === 'register') {
+        root.querySelector<HTMLInputElement>('#accept-terms')!.click();
+        root.querySelector<HTMLInputElement>('#acknowledge-privacy')!.click();
+      }
+      changeLanguage();
+      // The one-time approval must not mask ordinary reloads of an edited form.
+      const reload = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(reload);
+      expect(reload.defaultPrevented).toBe(true);
+      expect(TestBed.inject(AuthService).login).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(['login', 'register'] as const)(
+    'does not interrupt a pending %s with a language switch',
+    async (mode) => {
+      const fixture = await render(mode);
+      const auth = TestBed.inject(AuthService);
+      if (mode === 'login') vi.mocked(auth.login).mockReturnValueOnce(new Subject<AuthUser>());
+      else {
+        vi.spyOn(auth, 'register').mockReturnValueOnce(new Subject<{ code: string }>());
+        fixture.nativeElement.querySelector('#accept-terms').click();
+        fixture.nativeElement.querySelector('#acknowledge-privacy').click();
+      }
+      fill(fixture, '#email', 'collector@example.test');
+      fill(fixture, '#password', 'synthetic input for pending test');
+      submit(fixture);
+      expect(auth[mode]).toHaveBeenCalledOnce();
+      expect(TestBed.inject(PendingLocaleNavigationService).request()).toBe(false);
+      expect(fixture.nativeElement.querySelector('[role="alertdialog"]')).toBeNull();
+    },
+  );
+
+  it.each(['forgot', 'reset', 'verify'] as const)(
     'protects current %s input on locale leave while Stay preserves all entered values',
     async (mode) => {
       const fixture = await render(mode, mode === 'reset' ? 'synthetic-prefilled-token' : '');
@@ -118,14 +176,6 @@ describe('AuthPage mode-specific submission', () => {
         fill(fixture, '#token', 'synthetic-modified-token');
       } else {
         fill(fixture, '#email', 'draft@example.test');
-        if (mode !== 'forgot') fill(fixture, '#password', 'synthetic unsaved password');
-      }
-      if (mode === 'register') {
-        for (const id of ['accept-terms', 'acknowledge-privacy']) {
-          const checkbox = fixture.nativeElement.querySelector('#' + id) as HTMLInputElement;
-          checkbox.checked = true;
-          checkbox.dispatchEvent(new Event('change'));
-        }
       }
       const form = (fixture.componentInstance as unknown as { form: { getRawValue(): unknown } })
         .form;

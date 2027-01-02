@@ -482,7 +482,7 @@ test(
     await expect(page.getByRole('link', { name: /Saratov line/ })).toContainText(
       'In my collection: 1 model',
     );
-    await page.getByRole('button', { name: 'Search catalogue' }).click();
+    await page.getByRole('button', { name: 'Search site', exact: true }).click();
     const headerSearch = page.getByRole('dialog', { name: 'Search' });
     await headerSearch.getByLabel('Search Catalogue').fill('Москвич');
     await headerSearch.getByRole('button', { name: 'Search', exact: true }).click();

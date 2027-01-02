@@ -297,6 +297,29 @@ describe('PublicShell catalogue navigation', () => {
     expect(root.querySelector('.catalogue-menu-panel')).toBeNull();
   });
 
+  it.each([true, false])(
+    'lets guests search the catalogue from the site search button (community %s)',
+    async (enabled) => {
+      communityEnabled.set(enabled);
+      fixture.detectChanges();
+      const search = root.querySelector<HTMLButtonElement>(
+        '.utility-navigation > .utility-search',
+      )!;
+      expect(search.getAttribute('aria-label')).toBe('Search site');
+      search.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(root.querySelector('.search-scopes')).toBeNull();
+      const input = root.querySelector<HTMLInputElement>('#catalogue-header-query')!;
+      expect(input.labels?.[0]?.textContent?.trim()).toBe('Search Catalogue');
+      input.value = 'GAZ-21';
+      input.dispatchEvent(new Event('input'));
+      root.querySelector<HTMLButtonElement>('.submit-search')!.click();
+      await fixture.whenStable();
+      expect(router.url).toBe('/catalogue/search?q=GAZ-21');
+    },
+  );
+
   it('switches from catalogue to search and measures the actual header edge', async () => {
     await openCatalogue();
     vi.spyOn(
@@ -489,9 +512,7 @@ describe('PublicShell catalogue navigation', () => {
       const search = root.querySelector<HTMLButtonElement>(
         '.utility-navigation > .utility-search',
       )!;
-      expect(search.getAttribute('aria-label')).toBe(
-        scope ? 'Search models and collectors' : 'Search catalogue',
-      );
+      expect(search.getAttribute('aria-label')).toBe('Search site');
       search.click();
       fixture.detectChanges();
       await fixture.whenStable();

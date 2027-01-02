@@ -54,6 +54,7 @@ export class AuthPage implements OnInit {
   private readonly verificationTarget = viewChild<ElementRef<HTMLElement>>('verificationTarget');
   protected readonly authLinkQuery = { returnUrl: this.requestedReturnUrl() };
   protected readonly mode = this.route.snapshot.data['mode'] as AuthMode;
+  private readonly credentialEntry = this.mode === 'login' || this.mode === 'register';
   protected readonly signedOut =
     this.router.currentNavigation?.()?.extras.info instanceof SignOutNavigation;
   protected readonly busy = signal(false);
@@ -96,14 +97,17 @@ export class AuthPage implements OnInit {
       validators: [Validators.requiredTrue],
     }),
   });
-  private readonly localeGuard = this.localeNavigation.register(() =>
-    this.leaveState.request(this.hasUnsavedChanges()),
-  );
+  private readonly localeGuard = this.localeNavigation.register(() => {
+    // Switching the language on an entry page is like switching the login/register tab.
+    // Never persist credentials across bundles or interrupt a request already in flight.
+    if (this.credentialEntry) return !this.busy();
+    return this.leaveState.request(this.hasUnsavedChanges());
+  });
 
   constructor() {
     // iOS Keychain and password managers may fill or clear both inputs without
     // events. Watch only the mounted credential form, outside change detection.
-    if (this.mode === 'login' || this.mode === 'register') {
+    if (this.credentialEntry) {
       const zone = inject(NgZone);
       afterNextRender(() => {
         this.refreshCredentials();
@@ -131,6 +135,7 @@ export class AuthPage implements OnInit {
   }
 
   hasUnsavedChanges(): boolean {
+    if (this.credentialEntry && this.form.pristine) return this.busy();
     return (
       this.busy() || (this.localeBaseline !== null && this.formSnapshot() !== this.localeBaseline)
     );
@@ -195,13 +200,13 @@ export class AuthPage implements OnInit {
   // Autofill and restored pages can change native inputs without sending
   // Angular an input event. Read only the fields of the current form.
   protected syncCredentials(form: HTMLFormElement): void {
-    if (this.mode !== 'login' && this.mode !== 'register') return;
+    if (!this.credentialEntry) return;
     for (const key of ['email', 'password'] as const) {
       const field = form.elements.namedItem(key);
       const control = this.form.controls[key];
       if (field instanceof HTMLInputElement && field.value !== control.value) {
+        // A silent autofill is not a user edit. Native input events still mark the form dirty.
         control.setValue(field.value, { emitModelToViewChange: false });
-        control.markAsDirty();
         this.changes.markForCheck();
       }
     }
@@ -211,7 +216,7 @@ export class AuthPage implements OnInit {
     if (this.busy()) return;
     if (entryForm) this.syncCredentials(entryForm);
     if (!this.canSubmit()) {
-      if (entryForm && (this.mode === 'login' || this.mode === 'register')) {
+      if (entryForm && this.credentialEntry) {
         this.error.set('');
         this.form.markAllAsTouched();
         const fields = this.form.controls;

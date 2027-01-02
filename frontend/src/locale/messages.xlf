@@ -31172,10 +31172,17 @@
         </context-group>
       </trans-unit>
       <trans-unit id="milaUtilityNavigation" datatype="html">
-        <source>Your account and catalogue search</source>
+        <source>Your account and site search</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/ui/public-shell.html</context>
           <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="milaSearchSite" datatype="html">
+        <source>Search site</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/public-shell.html</context>
+          <context context-type="linenumber">87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="milaSearchCatalogue" datatype="html">
@@ -34854,7 +34861,6 @@
       <trans-unit id="savedHelp" datatype="html"><source>Only you can see your bookmarks. Bookmarking a collection adds a link to it. Use the heart in the catalogue for models you want to buy.</source></trans-unit>
       <trans-unit id="savedHelpLabel" datatype="html"><source>About bookmarks</source></trans-unit>
       <trans-unit id="settingsAccountTab" datatype="html"><source>Account</source></trans-unit>
-      <trans-unit id="circleGlobalSearch" datatype="html"><source>Search models and collectors</source></trans-unit>
       <trans-unit id="circleNewNotifications" datatype="html"><source>New notifications</source></trans-unit>
       <trans-unit id="termsGeneralHeading" datatype="html"><source>General provisions</source></trans-unit>
       <trans-unit id="managementCommunity" datatype="html">

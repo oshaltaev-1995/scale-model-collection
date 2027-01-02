@@ -146,18 +146,20 @@ async def export_snapshot(directory: Path):
             ).all():
                 aliases.setdefault(item_id, []).append(value)
             facts = await catalogue.public_saratov_facts(session, ids)
-            primary = {}
-            for start in range(0, len(items), 400):
-                primary.update(
-                    await catalogue.primary_image_projections(
-                        session,
-                        assets,
-                        settings,
-                        [(item, maker) for item, maker, *_ in items[start : start + 400]],
-                        derivative_kind="detail",
-                    )
-                )
             for lang in ("ru", "en"):
+                # DisplayAssets caches the files. Each locale needs its own alt text and notes.
+                primary = {}
+                for start in range(0, len(items), 400):
+                    primary.update(
+                        await catalogue.primary_image_projections(
+                            session,
+                            assets,
+                            settings,
+                            [(item, maker) for item, maker, *_ in items[start : start + 400]],
+                            derivative_kind="detail",
+                            locale=lang,
+                        )
+                    )
                 request = SimpleNamespace(
                     headers={"x-oma-locale": lang},
                     app=SimpleNamespace(state=SimpleNamespace(settings=settings)),

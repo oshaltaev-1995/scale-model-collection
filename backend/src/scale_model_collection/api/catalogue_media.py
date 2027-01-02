@@ -23,6 +23,7 @@ from scale_model_collection.catalogue_display_names import (
     catalogue_item_display_name,
     requested_locale,
 )
+from scale_model_collection.catalogue_english_notes import catalogue_image_credit
 from scale_model_collection.catalogue_illustration_factory import sync_illustration_moderation
 from scale_model_collection.catalogue_media import (
     ACTIVE_SUBMISSION_STATUSES,
@@ -1193,6 +1194,7 @@ async def catalogue_media_gallery(
         item, merged_from_id = await _canonical_item(session, catalogue_item_id)
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
+    locale = requested_locale(request, _auth.user.preferred_locale)
     reusable = await approved_primary_rows(session, [item.id], derivative_kind="gallery")
     rows = [reusable[item.id]] if item.id in reusable else []
     try:
@@ -1218,7 +1220,9 @@ async def catalogue_media_gallery(
                 prototype_granularity=media.prototype_granularity,
                 caption=media.caption,
                 attribution_required=media.attribution_required,
-                public_attribution=media.public_attribution,
+                public_attribution=catalogue_image_credit(
+                    media.public_attribution, media.content_kind, locale
+                ),
                 is_primary=media.is_primary,
                 derivative=CatalogueMediaDerivativeResponse(
                     kind=derivative.kind,

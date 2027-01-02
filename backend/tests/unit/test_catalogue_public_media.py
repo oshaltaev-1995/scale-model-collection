@@ -121,7 +121,7 @@ async def test_catalogue_image_projection_requests_and_returns_the_selected_deri
     item_id = uuid4()
     media_id = uuid4()
     item = SimpleNamespace(id=item_id, name="Москвич-412")
-    maker = SimpleNamespace(name="Тантал")
+    maker = SimpleNamespace(name="Тантал", display_name_en="Tantal")
     media = SimpleNamespace(
         id=media_id,
         media_type="front",
@@ -171,6 +171,7 @@ async def test_catalogue_image_projection_requests_and_returns_the_selected_deri
     assert projected[item_id].media_id == media_id
     assert (projected[item_id].width, projected[item_id].height) == (960, 640)
     assert projected[item_id].url == "https://media.example.test/gallery.webp"
+    assert projected[item_id].alt_text.startswith("Tantal ")
     assert projected[item_id].attribution_required is True
     assert projected[item_id].public_attribution == "Fixture Author — CC BY 4.0"
     assert "storage_key" not in projected[item_id].model_dump()
@@ -260,7 +261,7 @@ async def test_display_grants_keep_illustrations_and_own_photos_separate(
         session,
         storage,
         settings,
-        cast(Any, [(catalogue, SimpleNamespace(name="Радон"))]),
+        cast(Any, [(catalogue, SimpleNamespace(name="Радон", display_name_en=None))]),
         derivative_kind="detail",
     )
     expected = "signed/detail" if zoom_available else None
@@ -284,3 +285,17 @@ async def test_display_grants_keep_illustrations_and_own_photos_separate(
     assert fallback and fallback.source == "catalogue" and fallback.url == "signed/gallery"
     assert fallback.zoom_url == expected
     assert sorted(requests) == ["detail", "gallery", "personal"]
+
+
+def test_localized_editorial_notes_preserve_original_and_unknown_credits() -> None:
+    from scale_model_collection.catalogue_english_notes import catalogue_image_credit
+
+    source = "В названии OMA указано «автокран». Фотогалерея SSM1488 называет AV-3 эвакуатором: на трёхосной Praga видны задняя подъёмная оснастка и стрела. Этот выпуск окрашен в хаки."
+    english = catalogue_image_credit(source, "prototype_illustration", "en")
+    assert english and english.startswith("OMA lists this model as a mobile crane.")
+    assert "SSM1488" in english and "AV-3" in english
+    assert catalogue_image_credit(source, "prototype_illustration", "ru") == source
+    assert catalogue_image_credit(source, "photo", "en") == source
+    updated = source + " © Author"
+    assert catalogue_image_credit(updated, "prototype_illustration", "en") == updated
+    assert catalogue_image_credit(None, "prototype_illustration", "en") is None

@@ -8,12 +8,16 @@ and product vocabulary below is projected.  This is intentionally not a translit
 from __future__ import annotations
 
 import re
+from functools import cache
 from typing import Any, cast
 
 from fastapi import Request
-from sqlalchemy import func
+from sqlalchemy import String, false, func, literal
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.catalogue_english_imports import COLOURS, IMPORTED_TITLES, PROTOTYPES
 from scale_model_collection.catalogue_english_names import LEGACY_ENGLISH_CATALOGUE_NAMES
 from scale_model_collection.models import CatalogueItem
 
@@ -90,8 +94,9 @@ SEARCH_MARQUES = tuple(
 # Catalogue marque labels are shared reference vocabulary, not personal names or
 # arbitrary release text. Only these already reviewed names have locale forms.
 _BRAND_EN = {russian.casefold(): english for english, russian in _TOKEN_MAP.items()}
-_BRAND_EN.update({"ер-аз": "ErAZ", "ераз": "ErAZ"})
+_BRAND_EN.update({"ер-аз": "ErAZ", "ераз": "ErAZ", "урал": "Ural", "газ-саз": "GAZ-SAZ"})
 _BRAND_RU = {english.casefold(): russian for english, russian in _TOKEN_MAP.items()}
+_BRAND_RU.update({"ural": "Урал", "gaz-saz": "ГАЗ-САЗ"})
 
 
 def catalogue_brand_display_name(source_name: str, locale: str) -> str:
@@ -185,17 +190,90 @@ def conservative_russian_catalogue_name(source_name: str) -> str:
 def catalogue_item_display_name(item: Any, locale: str) -> str:
     """Use the saved name for this locale, keeping the source identity separate."""
 
-    field = "display_name_ru" if locale == "ru" else "display_name_en"
-    persisted = getattr(item, field, None)
-    if isinstance(persisted, str) and persisted.strip():
-        # A reviewed legacy import copied its Russian source into both locale
-        # fields. Project only an exact known duplicate, never a custom EN title.
-        if locale == "en" and persisted.strip() == item.name.strip():
-            return LEGACY_ENGLISH_CATALOGUE_NAMES.get(item.name.strip(), persisted.strip())
-        return persisted.strip()
     if locale == "ru":
-        return conservative_russian_catalogue_name(item.name)
-    return LEGACY_ENGLISH_CATALOGUE_NAMES.get(item.name.strip(), cast(str, item.name))
+        russian = (getattr(item, "display_name_ru", None) or "").strip()
+        return russian or conservative_russian_catalogue_name(item.name)
+
+    source = item.name.strip()
+    saved = (getattr(item, "display_name_en", None) or "").strip()
+    # A copied source and a missing translation represent the same original label.
+    override = saved if saved != source else ""
+    maker = getattr(item, "manufacturer_id", None)
+    if maker is not None and (translated := IMPORTED_TITLES.get(maker, {}).get((source, override))):
+        return translated
+    return override or LEGACY_ENGLISH_CATALOGUE_NAMES.get(source, saved or cast(str, item.name))
+
+
+def catalogue_prototype_label(value: str | None, locale: str) -> str | None:
+    return PROTOTYPES.get(value, value) if value and locale == "en" else value
+
+
+def catalogue_colour_label(value: str | None, locale: str) -> str | None:
+    return COLOURS.get(value, value) if value and locale == "en" else value
+
+
+def _title_columns() -> tuple[Any, Any]:
+    """Mirror the exact source/override pair used by the Python projection."""
+    source = func.trim(CatalogueItem.name)
+    saved = func.trim(CatalogueItem.display_name_en)
+    return source, func.coalesce(func.nullif(saved, source), "")
+
+
+type _EnglishLabels = dict[str, dict[str, dict[str, str]]]
+
+
+@cache
+def _import_search_index() -> tuple[tuple[str, str, str, str, str], ...]:
+    from scale_model_collection.catalogue_search import normalize_catalogue_search_text
+
+    return tuple(
+        (str(maker), source, override, title, normalize_catalogue_search_text(title))
+        for maker, labels in IMPORTED_TITLES.items()
+        for (source, override), title in labels.items()
+    )
+
+
+def _matching_labels(query: str | None) -> _EnglishLabels:
+    from scale_model_collection.catalogue_search import catalogue_text_matcher
+
+    matches = catalogue_text_matcher(query) if query else None
+    result: _EnglishLabels = {}
+    for maker, source, saved, title, normalized in _import_search_index():
+        if matches is None or matches(normalized):
+            result.setdefault(maker, {}).setdefault(source, {})[saved] = title
+    return result
+
+
+@cache
+def _sort_labels() -> _EnglishLabels:
+    return _matching_labels(None)
+
+
+def _translated_title(labels: _EnglishLabels) -> ColumnElement[str]:
+    # The number of SQL parameters stays constant even for very broad queries.
+    return func.jsonb_extract_path_text(
+        literal(labels, type_=JSONB), CatalogueItem.manufacturer_id.cast(String), *_title_columns()
+    )
+
+
+@cache
+def _prototype_search_index() -> tuple[tuple[str, str], ...]:
+    from scale_model_collection.catalogue_search import normalize_catalogue_search_text
+
+    return tuple(
+        (source, normalize_catalogue_search_text(label)) for source, label in PROTOTYPES.items()
+    )
+
+
+def imported_title_match(normalized_query: str) -> ColumnElement[bool]:
+    """Match translations only while the same source and saved text still apply."""
+    from scale_model_collection.catalogue_search import catalogue_text_matcher
+
+    labels = _matching_labels(normalized_query)
+    matches = catalogue_text_matcher(normalized_query)
+    prototypes = [source for source, label in _prototype_search_index() if matches(label)]
+    titles = _translated_title(labels).is_not(None) if labels else false()
+    return titles | CatalogueItem.prototype_model.in_(prototypes) if prototypes else titles
 
 
 def reviewed_english_catalogue_search_titles(query: str) -> tuple[str, ...]:
@@ -216,12 +294,21 @@ def reviewed_english_catalogue_search_titles(query: str) -> tuple[str, ...]:
     )
 
 
-def catalogue_item_sort_expression(locale: str) -> Any:
+def catalogue_item_sort_expression(locale: str, *, by_title: bool = False) -> Any:
     if locale == "ru":
         return func.coalesce(
             CatalogueItem.normalized_display_name_ru,
             CatalogueItem.normalized_name,
         )
+    if by_title:
+        # Sort before pagination. Use a single bound lookup rather than a CASE
+        # per model. Keep the existing catalogue/issue ordering lightweight.
+        source, saved = _title_columns()
+        imported = _translated_title(_sort_labels())
+        legacy = func.jsonb_extract_path_text(
+            literal(LEGACY_ENGLISH_CATALOGUE_NAMES, type_=JSONB), source
+        )
+        return func.lower(func.coalesce(imported, func.nullif(saved, ""), legacy, source))
     return func.coalesce(
         func.nullif(func.lower(func.trim(CatalogueItem.display_name_en)), ""),
         CatalogueItem.normalized_name,

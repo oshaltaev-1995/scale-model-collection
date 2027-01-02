@@ -36,12 +36,15 @@ from scale_model_collection.catalogue_discovery import CURATED_MODEL_IDS, DISCOV
 from scale_model_collection.catalogue_display_images import optional_zoom_url
 from scale_model_collection.catalogue_display_names import (
     catalogue_brand_display_name,
+    catalogue_colour_label,
     catalogue_item_display_name,
     catalogue_item_sort_expression,
+    catalogue_prototype_label,
     requested_locale,
     reviewed_english_catalogue_search_titles,
 )
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.catalogue_english_notes import catalogue_image_credit
 from scale_model_collection.catalogue_guides import ModelGuide, guide_for_item, pilot_for_item
 from scale_model_collection.catalogue_historical_facts import (
     HistoricalFacts,
@@ -518,7 +521,7 @@ def _catalogue_order(
     locale: str,
 ) -> tuple[Any, ...]:
     if sort_key == "title":
-        return (catalogue_item_sort_expression(locale), CatalogueItem.id)
+        return (catalogue_item_sort_expression(locale, by_title=True), CatalogueItem.id)
     if sort_key == "article":
         return (
             *_natural_text_order(
@@ -612,9 +615,9 @@ def _item_response(
         name=catalogue_item_display_name(item, locale),
         article_number=article_number,
         issue_number=item.issue_number,
-        prototype_model=item.prototype_model,
+        prototype_model=catalogue_prototype_label(item.prototype_model, locale),
         prototype_production_years=item.prototype_production_years,
-        colour_name=item.colour_name,
+        colour_name=catalogue_colour_label(item.colour_name, locale),
         release_date=item.release_date,
         created_at=item.created_at,
         updated_at=item.updated_at,
@@ -840,6 +843,7 @@ async def primary_image_projections(
             continue
         if isinstance(grant, BaseException):
             raise grant
+        maker_label = maker.display_name_en if locale == "en" else maker.display_name_ru
         result[item.id] = CataloguePrimaryImageResponse(
             media_id=media.id,
             url=grant.url,
@@ -851,9 +855,11 @@ async def primary_image_projections(
             view_type=media.media_type,
             content_kind=media.content_kind,
             prototype_granularity=media.prototype_granularity,
-            alt_text=f"{maker.name} {catalogue_item_display_name(item, locale)}",
+            alt_text=f"{maker_label or maker.name} {catalogue_item_display_name(item, locale)}",
             attribution_required=media.attribution_required,
-            public_attribution=media.public_attribution,
+            public_attribution=catalogue_image_credit(
+                media.public_attribution, media.content_kind, locale
+            ),
         )
     return result
 

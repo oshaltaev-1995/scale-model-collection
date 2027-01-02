@@ -1882,3 +1882,72 @@ async def test_catalogue_search_preserves_totals_for_empty_pages_and_literal_fra
         assert makers.status_code == 200
         assert makers.json()["total"] == 2
         assert [row["item_count"] for row in makers.json()["items"]] == [[1], [2], []][page - 1]
+
+
+async def test_imported_titles_search_and_sort_in_the_public_language(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, _settings = catalogue_context
+    nap = UUID("ce100109-0c0e-4379-aa5b-fc12c6130c21")
+    async with database.sessions() as session, session.begin():
+        session.add(
+            CatalogueManufacturer(
+                id=nap,
+                name="Наш Автопром",
+                normalized_name="наш автопром",
+                display_name_en="Nash Avtoprom (NAP)",
+            )
+        )
+        await session.flush()
+        service = CatalogueMutationService(session)
+        brand = await service.create_brand("Урал")
+        first = await service.create_item(
+            manufacturer_id=nap,
+            name="500А бортовой - голубой/серый",
+            article_number="500A.01",
+            prototype_model="ГАЗ-М20В «Победа»",
+            colour_name="голубой/серый",
+        )
+        second = await service.create_item(
+            manufacturer_id=nap,
+            name="355 АЦ пожарная автоцистерна",
+            article_number="H925",
+            brand_id=brand.id,
+        )
+        second.display_name_en = "UralZIS-355 АЦ пожарная автоцистерна"
+        custom = await service.create_item(
+            manufacturer_id=nap, name="500А бортовой - голубой/серый", article_number="other"
+        )
+        custom.display_name_en = "Custom release"
+        other = await service.create_manufacturer("Different factory")
+        await service.create_item(manufacturer_id=other.id, name=first.name)
+        first_id = str(first.id)
+
+    async def find(term: str = "", lang: str = "en", **options: str) -> list[dict[str, object]]:
+        response = await client.get(
+            "/api/v1/catalogue/items",
+            params={"q": term, "sort": "title", **options},
+            headers={"X-OMA-Locale": lang},
+        )
+        assert response.status_code == 200, response.text[:300]
+        return response.json()["items"]
+
+    truck = "MAZ-500A flatbed truck — light blue/grey"
+    assert [item["name"] for item in await find("flatbed truck")] == [truck]
+    assert [item["name"] for item in await find("fire tanker")] == ["UralZIS-355 ATs fire tanker"]
+    assert [item["name"] for item in await find("GAZ-M20V Pobeda")] == [truck]
+    assert [item["name"] for item in await find("Ural")] == ["UralZIS-355 ATs fire tanker"]
+    assert [
+        item["name"] for item in await find(manufacturer_id=str(nap), page_size="1", page="2")
+    ] == [truck]
+    assert len(await find("a")) >= 2
+    en = (await find("500A.01"))[0]
+    ru = (await find("500A.01", lang="ru"))[0]
+    assert en["id"] == ru["id"] == first_id
+    assert en["colour_name"] == "Light blue/grey"
+    assert ru["colour_name"] == "голубой/серый"
+    assert en["prototype_model"] == "GAZ-M20V Pobeda"
+    assert ru["prototype_model"] == "ГАЗ-М20В «Победа»"
+    assert ru["name"] == "500А бортовой - голубой/серый"
+    detail = await client.get(f"/api/v1/catalogue/items/{first_id}", headers={"X-OMA-Locale": "en"})
+    assert detail.json()["name"] == truck

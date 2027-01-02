@@ -10,7 +10,7 @@ from typing import Any
 from sqlalchemy import String, cast, func, literal, or_, select
 from sqlalchemy.sql.elements import ColumnElement
 
-from scale_model_collection.catalogue_display_names import SEARCH_MARQUES
+from scale_model_collection.catalogue_display_names import SEARCH_MARQUES, imported_title_match
 from scale_model_collection.models import CatalogueAlias, CatalogueItem
 
 _SEARCH_DASHES = "-\u058a\u05be\u1400\u1806\u2010\u2011\u2012\u2013\u2014\u2015\u2e17\u2e1a\u2e3a\u2e3b\u2e40\u301c\u3030\u30a0\ufe31\ufe32\ufe58\ufe63\uff0d"
@@ -204,4 +204,5 @@ def catalogue_search_predicate(
     return or_(
         *(matches(column) for column in item_columns),
         alias_match,
+        imported_title_match(normalized_query),
     )
